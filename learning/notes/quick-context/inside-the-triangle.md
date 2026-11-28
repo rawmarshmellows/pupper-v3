@@ -5,7 +5,7 @@ created: 2026-04-01
 
 # Inside the Triangle
 
-> **Related:** [[quick-context/differential-pair]] | [[quick-context/high-gain-amplifier-stage]] | [[quick-context/comparator]] | [[quick-context/op-amp]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/micro-context/current-mirror]] | [[learning/notes/micro-context/tail-current]] | [[learning/notes/quick-context/differential-pair]] | [[learning/notes/quick-context/capacitance]] | [[learning/notes/quick-context/capacitor]]
 
 > **TL;DR:** The triangle symbol on a schematic hides 5--20 [[quick-context/transistor|transistors]] wired in three stages: a [[quick-context/differential-pair|differential pair]] that senses the input difference, a [[quick-context/high-gain-amplifier-stage|current-mirror gain stage]] that amplifies it to a full-rail swing, and an output stage that drives the load. The same three stages appear in both [[quick-context/op-amp|op-amps]] and [[quick-context/comparator|comparators]]---the only difference is whether a compensation capacitor is added between stages 2 and 3.
 
@@ -353,7 +353,7 @@ WHAT HAPPENS WHEN YOU SWAP THEM
 **Q1:** What are the three stages inside an op-amp or comparator, and what does each convert?
 <details>
 <summary>Answer</summary>
-**Stage 1: Differential pair** — converts a voltage difference into a current difference (V → I). **Stage 2: High-gain amplifier** — converts the current difference into a large voltage swing (I → V). **Stage 3: Output buffer** — converts the high-impedance voltage into a low-impedance output that can drive loads (V → V, with impedance transformation). See: How It Works (Signal Path diagram).
+**Stage 1: [[learning/notes/quick-context/differential-pair|Differential pair]]** — converts a voltage difference into a current difference (V → I). **Stage 2: High-gain amplifier** — converts the current difference into a large voltage swing (I → V). **Stage 3: Output buffer** — converts the high-impedance voltage into a low-impedance output that can drive loads (V → V, with impedance transformation). See: How It Works (Signal Path diagram).
 </details>
 
 **Q2:** What single component differentiates an op-amp from a comparator?
@@ -371,13 +371,13 @@ WHAT HAPPENS WHEN YOU SWAP THEM
 **Q4:** An engineer measures an LM358 op-amp's response time when used as a comparator and gets 10 $\mu$s. An LM393 comparator responds in ~1.3 $\mu$s. Both have similar transistor counts. Why the ~8× speed difference?
 <details>
 <summary>Answer</summary>
-**The LM358's internal 30 pF compensation capacitor limits its slew rate.** The cap must charge/discharge through the tail current: $SR = 100\ \mu A / 30\ pF = 3.3\ V/\mu s$. To swing 3.3V takes $\sim 1\ \mu s$, and overdrive recovery adds more delay, pushing total response to ~10 $\mu$s. The LM393 has no compensation cap, so node A charges only the parasitic capacitance, giving much faster slewing. Additionally, the LM393's output stage and input stage are designed for overdrive recovery, while the LM358's are not. See: Concrete Example (What Happens When You Swap Them).
+**The LM358's internal 30 pF compensation capacitor limits its slew rate.** The cap must charge/discharge through the [[learning/notes/micro-context/tail-current|tail current]]: $SR = 100\ \mu A / 30\ pF = 3.3\ V/\mu s$. To swing 3.3V takes $\sim 1\ \mu s$, and overdrive recovery adds more delay, pushing total response to ~10 $\mu$s. The LM393 has no compensation cap, so node A charges only the parasitic capacitance, giving much faster slewing. Additionally, the LM393's output stage and input stage are designed for overdrive recovery, while the LM358's are not. See: Concrete Example (What Happens When You Swap Them).
 </details>
 
 **Q5:** Could you build a "universal" IC that works as both an op-amp and a comparator by adding a switch to connect/disconnect the compensation capacitor?
 <details>
 <summary>Answer</summary>
-**In theory yes, but it would be a poor version of both.** The compensation cap is only one of several design differences. Op-amps also have: (1) trimmed input offset voltage (important for precision, less critical for comparators), (2) output stages optimized for linear operation over the full swing range, (3) bias currents optimized for low noise rather than speed. Comparators have: (1) output stages optimized for clean logic levels and fast transitions, (2) input stages designed for large overdrive without saturation, (3) internal clamping to prevent latch-up under overdrive. A switchable cap would give you the speed difference but not the output or overdrive optimizations. In practice, both parts cost $0.20, so using the right one for the job is cheaper than building a compromise.
+**In theory yes, but it would be a poor version of both.** The compensation cap is only one of several design differences. Op-amps also have: (1) trimmed [[learning/notes/micro-context/input-offset-voltage|input offset voltage]] (important for precision, less critical for comparators), (2) output stages optimized for linear operation over the full swing range, (3) bias currents optimized for low noise rather than speed. Comparators have: (1) output stages optimized for clean logic levels and fast transitions, (2) input stages designed for large overdrive without saturation, (3) internal clamping to prevent latch-up under overdrive. A switchable cap would give you the speed difference but not the output or overdrive optimizations. In practice, both parts cost $0.20, so using the right one for the job is cheaper than building a compromise.
 </details>
 
 </details>

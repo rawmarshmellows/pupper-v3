@@ -4,6 +4,8 @@ created: 2026-03-26
 updated: 2026-03-27
 ---
 
+> **Related:** [[learning/notes/quick-context/esp32]] | [[learning/notes/micro-context/plc-programmable-logic-controller]] | [[learning/notes/quick-context/bare-minimal-data-storage-circuit]] | [[learning/notes/quick-context/embedded-communication-protocols]] | [[learning/notes/quick-context/wifi-chip-arduino-uno-r4]]
+
 # Microcontroller
 
 > **See also:** [[quick-context/embedded-communication-protocols]]

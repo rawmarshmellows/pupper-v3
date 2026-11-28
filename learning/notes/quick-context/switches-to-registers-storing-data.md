@@ -5,7 +5,7 @@ created: 2026-04-09
 
 # Switches to Registers — Storing Data with Real Hardware
 
-> **Related:** [[learning/notes/quick-context/d-flip-flop]] | [[learning/notes/quick-context/physics-of-writing-data-to-memory]] | [[learning/notes/quick-context/code-to-gates-and-bootstrapping]]
+> **Related:** [[learning/notes/micro-context/ceramic-resonator]] | [[learning/notes/micro-context/clock-edges]] | [[learning/notes/micro-context/clock-source]] | [[learning/notes/micro-context/clock-speed]] | [[learning/notes/micro-context/crystal-oscillator]]
 
 > **TL;DR:** A physical switch provides a 1 or 0, a clock signal says "capture NOW," and a [[learning/notes/quick-context/d-flip-flop|D flip-flop]] stores the bit at the clock edge. Chain eight flip-flops into a register (a real chip: the 74HC574), connect eight switches and eight LEDs, and you've built the fundamental unit of all computing memory. Every register in every CPU, every byte in every [[learning/notes/micro-context/sram|SRAM]] cache, and every address in every RAM chip is just a scaled-up version of this exact circuit.
 
@@ -20,7 +20,7 @@ Combinational logic (AND, OR, NOT gates built from [[learning/notes/quick-contex
 | **Physical Switch** | A mechanical device (toggle switch, DIP switch) that connects a wire to either Vcc (HIGH / 1) or GND (LOW / 0). This is the simplest way a human provides a binary input to a circuit. |
 | **Clock Signal** | A square wave that alternates between HIGH and LOW at a fixed rate. In this circuit, even a push button can serve as a manual clock — each press creates one rising edge that tells the flip-flop "capture now." See [[learning/notes/micro-context/clock-edges]]. |
 | **D Flip-Flop (DFF)** | A circuit that stores one bit. On the rising [[learning/notes/micro-context/clock-edges|clock edge]], it captures whatever value is on its D input and holds it at Q until the next clock edge. The 74HC74 chip contains two independent DFFs. See [[learning/notes/quick-context/d-flip-flop]]. |
-| **8-Bit Register** | Eight D flip-flops sharing a single clock line. On one clock edge, all eight capture their D inputs simultaneously — storing a full byte. The 74HC574 is a real chip that does exactly this. |
+| **8-Bit Register** | Eight D flip-flops sharing a single clock line. On one [[learning/notes/micro-context/clock-edges|clock edge]], all eight capture their D inputs simultaneously — storing a full byte. The 74HC574 is a real chip that does exactly this. |
 | **Output Enable (OE)** | A control pin on the 74HC574 that connects or disconnects the outputs from the rest of the circuit (tri-state). When OE is LOW, outputs are active. When HIGH, they go high-impedance — as if the chip isn't there. This lets multiple registers share one data bus. |
 
 <details>
@@ -374,7 +374,7 @@ This is the [[learning/notes/quick-context/code-to-gates-and-bootstrapping|fetch
 **Q1:** Why does the LED stay on after you flip the switch back to LOW (before pressing the clock button again)?
 <details>
 <summary>Answer</summary>
-The D flip-flop is **edge-triggered** — it only samples its D input at the rising edge of the clock. Between clock edges, it ignores all changes on D and holds its stored value at Q. The LED reflects Q (the stored value), not D (the current switch position). This is the fundamental property that makes it memory: capture once, hold until told otherwise. See: How It Works (Experiment 1).
+The D flip-flop is **edge-triggered** — it only samples its D input at the rising edge of the clock. Between [[learning/notes/micro-context/clock-edges|clock edges]], it ignores all changes on D and holds its stored value at Q. The LED reflects Q (the stored value), not D (the current switch position). This is the fundamental property that makes it memory: capture once, hold until told otherwise. See: How It Works (Experiment 1).
 </details>
 
 **Q2:** The 74HC574 has an Output Enable (OE) pin. What would happen if you connected OE to HIGH instead of GND?

@@ -5,7 +5,7 @@ created: 2026-03-28
 
 # RC Oscillator
 
-> **Related:** [[quick-context/resistor]] | [[quick-context/capacitor]] | [[quick-context/frequency-and-filtering]] | [[quick-context/pwm-controller-circuit]]
+> **Related:** [[learning/notes/quick-context/clock-sources-and-timing]] | [[learning/notes/micro-context/buck-converter]] | [[learning/notes/micro-context/ceramic-resonator]] | [[learning/notes/micro-context/clock-source]] | [[learning/notes/micro-context/crystal-oscillator]]
 
 > **TL;DR:** An RC oscillator generates a repeating waveform (sawtooth, square, or triangle) using only [[quick-context/resistor|resistors]] and [[quick-context/capacitor|capacitors]] -- no quartz crystal or resonator needed. It's the cheap, "good enough" clock source inside PWM controller ICs, 555 timers, and microcontroller internal oscillators (like the STM32's HSI), where ±1-5% frequency accuracy is acceptable because a feedback loop or protocol tolerance compensates for drift.
 
@@ -20,7 +20,7 @@ Many circuits need a periodic signal -- a clock, a ramp, a trigger -- but don't 
 | **RC Time Constant ($\tau = RC$)** | The time it takes a [[quick-context/capacitor\|capacitor]] charging through a [[quick-context/resistor\|resistor]] to reach ~63% of its final voltage. This is the fundamental timing element -- $R$ and $C$ values set the oscillation frequency. |
 | **Threshold / Trip Point** | A voltage level (set by a [[quick-context/comparator\|comparator]] or [[quick-context/transistor\|transistor]] switch) at which the circuit changes state -- triggering a reset, discharge, or direction change in the waveform. |
 | **Sawtooth Wave** | A waveform that ramps linearly from low to high, then snaps back to zero. Produced when a constant current charges a capacitor, then a switch discharges it instantly. This is the waveform inside [[quick-context/pwm-controller-circuit\|PWM controller ICs]]. |
-| **Relaxation Oscillator** | The general class of oscillator that works by charging a capacitor to a threshold, then rapidly discharging it and repeating. The 555 timer and the sawtooth generator inside buck converter ICs are both relaxation oscillators. |
+| **Relaxation Oscillator** | The general class of oscillator that works by charging a capacitor to a threshold, then rapidly discharging it and repeating. The 555 timer and the sawtooth generator inside [[learning/notes/micro-context/buck-converter|buck converter]] ICs are both relaxation oscillators. |
 | **Frequency Accuracy** | How close the actual output frequency is to the target. RC oscillators are typically ±1-5% due to component tolerances and temperature drift, vs. ±0.002% for [[micro-context/crystal-oscillator\|crystals]] and ±0.5% for [[micro-context/ceramic-resonator\|ceramic resonators]]. |
 
 <details>
@@ -290,7 +290,7 @@ The 555 timer is the most famous RC oscillator IC ever made (over a billion sold
 <details>
 <summary><strong>Test Your Understanding</strong> -- 5 progressive questions</summary>
 
-**Q1:** Why is an RC oscillator less accurate than a crystal oscillator?
+**Q1:** Why is an RC oscillator less accurate than a [[learning/notes/micro-context/crystal-oscillator|crystal oscillator]]?
 <details>
 <summary>Answer</summary>
 An RC oscillator's frequency depends on resistor and capacitor values, which drift ±1-5% with temperature, manufacturing tolerance, and aging. A crystal oscillator's frequency is set by the mechanical dimensions of a quartz crystal, which is inherently stable (±20 ppm). The crystal vibrates at a precise resonant frequency determined by physics; the RC circuit charges at a rate determined by component values that change with conditions. See: How It Works (Frequency Drift Sources).
@@ -312,7 +312,7 @@ $R1 + 2 \times R2 = 1.44 / (10{,}000 \times 10 \times 10^{-9}) = 14.4\text{ k}\O
 Choose $R1 = R2 = 4.7\text{ k}\Omega$: $4.7\text{k} + 2 \times 4.7\text{k} = 14.1\text{ k}\Omega$, giving $f \approx 10.2\text{ kHz}$. Or for closer to 50% duty cycle, use $R1 = 1\text{ k}\Omega$, $R2 = 6.8\text{ k}\Omega$: $1\text{k} + 13.6\text{k} = 14.6\text{ k}\Omega$, giving $f \approx 9.86\text{ kHz}$ with duty cycle = 53%. See: Concrete Example.
 </details>
 
-**Q4:** The STM32 boots on its internal 16 MHz RC oscillator (HSI), then switches to an external 8 MHz ceramic resonator. Why start on the less accurate clock?
+**Q4:** The STM32 boots on its internal 16 MHz RC oscillator (HSI), then switches to an external 8 MHz [[learning/notes/micro-context/ceramic-resonator|ceramic resonator]]. Why start on the less accurate clock?
 <details>
 <summary>Answer</summary>
 **Startup speed.** The internal RC oscillator is ready in microseconds because it's just transistors switching -- no external component needs to stabilize. An external crystal or resonator needs milliseconds to reach stable oscillation (the mechanical/piezoelectric element must build up energy). The MCU boots on HSI immediately, runs its startup code, configures the PLL to lock onto the external resonator, and then switches over. If the external oscillator fails, the MCU can fall back to HSI and keep running (at reduced accuracy). See: The Key Tension (startup time row).

@@ -5,7 +5,7 @@ created: 2026-02-10
 
 # Post-Sale Account Engagement
 
-> **Related:** [[quick-context/sales-methodology-layering]] | [[quick-context/mcdonald-kam-model]] | [[quick-context/sandler-kare-segmentation]] | [[quick-context/miller-heiman-strategic-selling-lamp]]
+> **Related:** [[learning/notes/quick-context/whitespace-mapping]] | [[learning/notes/quick-context/miller-heiman-strategic-selling-lamp]] | [[learning/notes/micro-context/power-supply-rejection-ratio]] | [[learning/notes/quick-context/existing-account-management-playbook]] | [[learning/notes/micro-context/common-mode-rejection-ratio]]
 
 > **TL;DR:** Winning an account is the starting line, not the finish—effective post-sale engagement requires segmenting accounts by strategic potential and relationship maturity, then applying differentiated playbooks: high-touch for strategic accounts, scaled engagement for growth accounts, and efficient automation for transactional accounts.
 

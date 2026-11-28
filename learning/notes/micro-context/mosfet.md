@@ -4,6 +4,8 @@ created: 2026-02-25
 updated: 2026-06-08
 ---
 
+> **Related:** [[learning/notes/quick-context/doped-silicon]] | [[learning/notes/quick-context/capacitor]] | [[learning/notes/quick-context/diode]] | [[learning/notes/quick-context/transistor]] | [[learning/notes/quick-context/voltage]]
+
 # MOSFET
 
 > **See also:** [[quick-context/transistor]]
