@@ -3,7 +3,7 @@ topic: Galvanic Cells (Batteries)
 created: 2026-01-23
 ---
 
-> **Related:** [[quick-context/electrolysis]] | [[quick-context/electricity-generation]] | [[quick-context/chemical-bonds-spectrum]] | [[quick-context/electrodes]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/micro-context/electromagnetic-induction]] | [[learning/notes/micro-context/anode]] | [[learning/notes/micro-context/cathode]] | [[learning/notes/micro-context/microcontroller]] | [[learning/notes/micro-context/oxidation]]
 
 > **TL;DR:** Galvanic cells (batteries) harvest electricity from spontaneous chemical reactions by forcing electrons to flow through an external circuit; certain metals naturally want to give up electrons while others want to accept them, and batteries exploit this difference to power devices.
 
@@ -17,7 +17,7 @@ This is the **thermodynamic opposite of [[quick-context/electrolysis|electrolysi
 
 | Term | Definition |
 |------|------------|
-| **[[quick-context/reduction-potential\|Electrode potential (E°)]]** | A measure of how strongly a material wants to gain or lose electrons, measured in volts relative to a standard hydrogen electrode. Zinc (E° = -0.76V) readily gives up electrons; copper (E° = +0.34V) readily accepts them. The *difference* between two electrodes determines cell voltage. |
+| **Electrode potential (E°)** | A measure of how strongly a material wants to gain or lose electrons, measured in volts relative to a standard hydrogen electrode. Zinc (E° = -0.76V) readily gives up electrons; copper (E° = +0.34V) readily accepts them. The *difference* between two electrodes determines cell voltage. |
 | **Anode/Cathode** | In a galvanic cell, the **anode** is where [[quick-context/anions-and-oxidation\|oxidation]] occurs (electrons leave, metal dissolves)—it's the *negative* terminal. The **cathode** is where [[quick-context/cations-and-reduction\|reduction]] occurs (electrons arrive, ions deposit)—it's the *positive* terminal. **Warning**: This is reversed from electrolysis, where cathode is negative. The definitions follow electron flow direction, which reverses when you flip from spontaneous to forced reactions. |
 | **[[quick-context/making-electrolytes\|Electrolyte]]** | The ionic medium (liquid, gel, or solid) that allows ions to move between [[quick-context/electrodes\|electrodes]], completing the internal circuit. Electrons flow through the external wire; ions flow through the electrolyte. Without both paths, no current flows. |
 | **State of Charge (SoC)** | The percentage of remaining capacity in a battery (100% = full, 0% = empty). As the battery discharges, reactants are consumed and SoC drops. Most batteries shouldn't be fully discharged—lithium-ion degrades rapidly below ~20% SoC. |
@@ -236,7 +236,7 @@ This also explains why batteries degrade: you're physically moving atoms around 
 
 - **[[quick-context/chemical-bonds-spectrum]]** — Battery reactions involve breaking and forming bonds. The energy released comes from forming more stable bonds in the products than existed in the reactants.
 
-- **[[quick-context/reduction-potential|Electrochemical Series (Standard Reduction Potentials)]]** — The ranked list of E° values that predicts which metals will oxidize/reduce relative to others. Metals with more negative E° make better anodes; more positive E° make better cathodes.
+- **Electrochemical Series (Standard Reduction Potentials)** — The ranked list of E° values that predicts which metals will oxidize/reduce relative to others. Metals with more negative E° make better anodes; more positive E° make better cathodes.
 
 - **Battery Management Systems (BMS)** — The electronics that monitor and protect battery packs: cell balancing, overcharge/overdischarge protection, temperature monitoring. Critical for lithium-ion safety.
 

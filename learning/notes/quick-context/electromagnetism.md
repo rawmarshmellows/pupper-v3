@@ -5,7 +5,7 @@ created: 2026-02-09
 
 # Electromagnetism
 
-> **Related:** [[quick-context/electric-magnetic-field-unification|Field Unification]] | [[quick-context/electric-current]] | [[quick-context/inductor]] | [[quick-context/electricity-generation]] | [[quick-context/capacitor]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/quick-context/coil-magnetic-field]] | [[learning/notes/micro-context/electromagnetic-induction]] | [[learning/notes/quick-context/maxwell-equations]] | [[learning/notes/quick-context/self-induction]] | [[learning/notes/quick-context/capacitor]]
 
 > **TL;DR:** Electromagnetism is the unified physics of electric and magnetic fields—moving charges create magnetic fields, changing magnetic fields create electric fields, and this interplay enables motors, generators, transformers, inductors, and all wireless communication. Maxwell unified these phenomena in 1865, revealing that light itself is an electromagnetic wave.
 
@@ -247,7 +247,7 @@ carrying energy from the sun to Earth across 150 million km of vacuum.
 
 ## How a Generator Creates Electricity
 
-A generator converts mechanical rotation into electrical current using electromagnetic induction. This is how 99%+ of grid electricity is produced.
+A generator converts mechanical rotation into electrical current using [[learning/notes/micro-context/electromagnetic-induction|electromagnetic induction]]. This is how 99%+ of grid electricity is produced.
 
 ```
 GENERATOR OPERATION — Step by Step
@@ -334,7 +334,7 @@ GENERATOR OPERATION — Step by Step
     You can't get electrical energy without putting in mechanical work.
 ```
 
-**The one thing most outsiders get wrong about this is...** thinking generators "create" energy from magnets. They don't. The magnetic field is just a medium for transferring energy from mechanical motion to electrical current. When you spin the generator faster, you don't "get more energy from the magnet"—you're putting in more mechanical work, which becomes electrical energy. Lenz's Law guarantees this: the generator pushes back against you exactly as hard as the electrical load demands. A generator with nothing connected spins freely; connect a heavy load and it becomes hard to turn. The energy always comes from whatever is spinning the shaft.
+**The one thing most outsiders get wrong about this is...** thinking generators "create" energy from magnets. They don't. The magnetic field is just a medium for transferring energy from mechanical motion to electrical current. When you spin the generator faster, you don't "get more energy from the magnet"—you're putting in more mechanical work, which becomes electrical energy. [[learning/notes/quick-context/lenzs-law|Lenz's Law]] guarantees this: the generator pushes back against you exactly as hard as the electrical load demands. A generator with nothing connected spins freely; connect a heavy load and it becomes hard to turn. The energy always comes from whatever is spinning the shaft.
 
 </details>
 
@@ -397,7 +397,7 @@ GENERATOR OPERATION — Step by Step
 **Q5:** Light travels at 3×10⁸ m/s. Maxwell calculated this speed from measurements of electric and magnetic constants made in a laboratory. How did he know these were related?
 <details>
 <summary>Answer</summary>
-**He derived it from his equations.** Maxwell's equations predict that changing electric fields create magnetic fields and vice versa, allowing self-sustaining waves that propagate at speed c = 1/√(ε₀μ₀), where ε₀ (permittivity) and μ₀ (permeability) are the electric and magnetic properties of free space. When he plugged in the measured values, he got c ≈ 3×10⁸ m/s—matching the known speed of light. This was the first clue that light is an electromagnetic wave, not a separate phenomenon.
+**He derived it from his equations.** [[learning/notes/quick-context/maxwell-equations|Maxwell's equations]] predict that changing electric fields create magnetic fields and vice versa, allowing self-sustaining waves that propagate at speed c = 1/√(ε₀μ₀), where ε₀ (permittivity) and μ₀ (permeability) are the electric and magnetic properties of free space. When he plugged in the measured values, he got c ≈ 3×10⁸ m/s—matching the known speed of light. This was the first clue that light is an electromagnetic wave, not a separate phenomenon.
 </details>
 
 </details>

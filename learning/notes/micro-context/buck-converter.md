@@ -4,6 +4,8 @@ created: 2026-01-27
 updated: 2026-03-27
 ---
 
+> **Related:** [[learning/notes/quick-context/self-induction]] | [[learning/notes/micro-context/anode]] | [[learning/notes/micro-context/cathode]] | [[learning/notes/micro-context/microcontroller]] | [[learning/notes/quick-context/capacitance]]
+
 # Buck Converter
 
 ## Human notes

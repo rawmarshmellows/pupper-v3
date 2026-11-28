@@ -5,13 +5,13 @@ created: 2026-04-08
 
 # D Flip-Flop — The Atom of Digital Memory
 
-> **Related:** [[quick-context/code-to-gates-and-bootstrapping]] | [[quick-context/uart]] | [[quick-context/physics-of-writing-data-to-memory]] | [[micro-context/clock-edges]]
+> **Related:** [[learning/notes/micro-context/ceramic-resonator]] | [[learning/notes/micro-context/clock-edges]] | [[learning/notes/micro-context/clock-speed]] | [[learning/notes/micro-context/crystal-oscillator]] | [[learning/notes/micro-context/microcontroller]]
 
 > **TL;DR:** A D flip-flop (DFF) is a circuit that stores exactly one bit. It has one data input (D), one output (Q), and a clock input. On each [[micro-context/clock-edges|clock edge]], it captures whatever value is on D and holds it at Q until the next clock edge — ignoring all input changes in between. This "sample once per tick" behavior is what makes digital systems work: it gives combinational logic a fixed window to settle before results are captured. Everything that stores state in a computer — registers, counters, shift registers, SRAM — is built from D flip-flops or their close relatives. In the [Nand2Tetris Python implementation](learning/references/courses/python-nand-to-tetris-part-1/src/hardware/sequential_chips/data_flip_flop_chip.py), each function call represents one clock tick: `out(t) = in(t-1)`.
 
 ## The Core Problem
 
-Combinational logic (AND, OR, NOT gates) can compute any function, but it has no memory — the output changes the instant the inputs change. To build anything useful (a counter, a register, a CPU), you need circuits that can **remember** a value and only update it at controlled moments. The D flip-flop solves this: it samples its input once per clock edge and holds the result stable, giving the rest of the circuit a reliable, unchanging value to work with until the next tick.
+Combinational logic (AND, OR, NOT gates) can compute any function, but it has no memory — the output changes the instant the inputs change. To build anything useful (a counter, a register, a CPU), you need circuits that can **remember** a value and only update it at controlled moments. The D flip-flop solves this: it samples its input once per [[learning/notes/micro-context/clock-edges|clock edge]] and holds the result stable, giving the rest of the circuit a reliable, unchanging value to work with until the next tick.
 
 ## 5 Essential Terms
 
@@ -248,7 +248,7 @@ BUILDING BLOCKS FROM D FLIP-FLOPS
 <details>
 <summary><strong>The Key Tension</strong> — Speed vs. reliability (the clock constraint)</summary>
 
-The fundamental tension in synchronous design is **clock speed vs. correctness**.
+The fundamental tension in synchronous design is **[[learning/notes/micro-context/clock-speed|clock speed]] vs. correctness**.
 
 Every combinational logic path between two flip-flops has a **propagation delay** — the time for a signal to ripple through all the gates. The clock period must be long enough for the slowest path (the "critical path") to settle before the next clock edge samples the result. Too fast → signals haven't settled → flip-flops capture wrong values → the circuit produces garbage.
 
@@ -412,7 +412,7 @@ Because the DFF's contract is `out(t) = in(t-1)` — the output at time t equals
 To implement **hold** behavior. A bare DFF always captures whatever is on D at each clock edge — it can't "choose" to keep its current value. The MUX adds that choice: when `load=0`, the MUX routes the DFF's current output back to its input, so the DFF re-stores the same value. When `load=1`, the MUX routes the new input data instead. Without the feedback MUX, you'd need to continuously drive the correct value on D every tick, which is impractical when you want to "set and forget" a register value. See: Concrete Example (BitRegisterChip).
 </details>
 
-**Q4:** If flip-flops only sample at clock edges, what happens if you chain the output of one flip-flop into the input of another?
+**Q4:** If flip-flops only sample at [[learning/notes/micro-context/clock-edges|clock edges]], what happens if you chain the output of one flip-flop into the input of another?
 <details>
 <summary>Answer</summary>
 This is exactly how **shift registers** and **pipelines** work. On each clock edge, flip-flop B captures the value that flip-flop A had been *holding* (not the value A is about to capture). This works because the propagation delay through a flip-flop is much shorter than the clock period — by the time A's output changes to its new value, B has already captured A's old value. The one-tick delay per flip-flop is what makes pipelining possible: data moves one stage per clock tick, like items on a conveyor belt. The [[quick-context/uart|UART shift register]] uses exactly this pattern — 8 DFFs chained together, each bit shifting one position per baud clock tick.

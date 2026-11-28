@@ -5,7 +5,7 @@ created: 2026-03-29
 
 # AC-to-DC Rectification
 
-> **Related:** [[quick-context/diode]] | [[quick-context/capacitor]] | [[quick-context/electric-current]]
+> **Related:** [[learning/notes/micro-context/full-bridge-rectifier]] | [[learning/notes/micro-context/reverse-and-forward-bias]] | [[learning/notes/micro-context/ac-dc-current]] | [[learning/notes/quick-context/capacitance]] | [[learning/notes/quick-context/capacitor]]
 
 > **TL;DR:** The power grid delivers AC because transformers make it efficient to transmit, but electronics need DC -- so every power supply uses diodes (one-way valves built from PN junctions) to rectify AC into DC, then smoothing capacitors to flatten the ripple into steady voltage.
 

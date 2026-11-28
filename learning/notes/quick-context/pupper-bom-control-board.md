@@ -5,7 +5,7 @@ created: 2026-02-25
 
 # Pupper v3 Control Board BOM — Every Part Explained
 
-> **Related:** [[quick-context/pupper-brain]] | [[quick-context/pcb-printed-circuit-board]] | [[quick-context/schematic-reading]] | [[quick-context/common-ic-packages]]
+> **Related:** [[learning/notes/micro-context/buck-converter]] | [[learning/notes/micro-context/ceramic-resonator]] | [[learning/notes/micro-context/clock-source]] | [[learning/notes/micro-context/decoupling-capacitor]] | [[learning/notes/micro-context/i2s-audio-amplifier]]
 
 > **TL;DR:** The Pupper v3 Control Board Rev 3.5 BOM contains 36 line items (about 80 individual parts) spanning 7 functional categories — dual STM32 microcontrollers for real-time motor control, 4 [[micro-context/can-bus-transceiver|CAN transceivers]] for servo communication, a BNO086 [[small-context/imu-robot-balance-sensing|IMU]] for orientation sensing, a TPS54561 [[micro-context/buck-converter|buck converter]] for power, an [[micro-context/i2s-audio-amplifier|I2S audio amplifier]], a 16-bit [[micro-context/adc-analog-to-digital-converter|ADC]] for battery monitoring, plus the passive components (capacitors, resistors, inductors, ferrite beads) and connectors that tie everything together.
 
@@ -114,7 +114,7 @@ The 120Ω resistors (R1-R4) are CAN bus termination [[quick-context/resistor|res
 
 ### Category 5: Power Supply — Buck Converter (U8, D1, L1)
 
-**TPS54561DPRR** (U8) — Wide-input (4.5–60V) buck converter, 5A output, adjustable frequency (100 kHz – 2.5 MHz), WSON-10 package with exposed thermal pad.
+**TPS54561DPRR** (U8) — Wide-input (4.5–60V) [[learning/notes/micro-context/buck-converter|buck converter]], 5A output, adjustable frequency (100 kHz – 2.5 MHz), WSON-10 package with exposed thermal pad.
 
 This is the board's main power supply, converting battery voltage (typically 7–24V) down to 5V for all logic. The supporting components form a complete switching power supply:
 
@@ -174,7 +174,7 @@ All small caps are C0402 (1.0 × 0.5 mm) — too small to hand-solder. The 47μF
 
 | Value | Qty | Designators | Function |
 |-------|-----|-------------|----------|
-| 120Ω | 4 | R1-R4 | CAN bus termination |
+| 120Ω | 4 | R1-R4 | [[learning/notes/micro-context/can-bus-termination|CAN bus termination]] |
 | 60.4kΩ / 11.5kΩ | 2 | R5,R6 | Buck converter feedback divider → 5.0V |
 | 34kΩ / 174kΩ | 2 | R10,R13 | Buck converter frequency set |
 | 10kΩ | 3 | R18,R21,R23 | Pull-up resistors (I2C, reset) |

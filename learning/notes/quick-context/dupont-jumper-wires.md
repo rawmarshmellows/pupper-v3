@@ -3,6 +3,8 @@ topic: DuPont Jumper Wires
 created: 2026-04-03
 ---
 
+> **Related:** [[learning/notes/micro-context/microcontroller]] | [[learning/notes/micro-context/oxidation]] | [[learning/notes/quick-context/soldering]] | [[learning/notes/quick-context/voltage]] | [[learning/notes/quick-context/robot-cell-integration-best-practices]]
+
 # DuPont Jumper Wires
 
 > **TL;DR:** DuPont jumper wires are cheap, solder-free cables with 2.54mm-pitch crimp connectors used to quickly wire up breadboard and microcontroller circuits. They're the universal prototyping cable of hobbyist electronics -- indispensable for experimentation, unreliable for anything permanent.

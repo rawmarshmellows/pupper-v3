@@ -5,7 +5,7 @@ created: 2026-03-27
 
 # PWM Controller Circuit
 
-> **Related:** [[micro-context/buck-converter]] | [[micro-context/pwm-pulse-width-modulation]] | [[quick-context/op-amp]] | [[quick-context/transistor]] | [[quick-context/pupper-bom-control-board]]
+> **Related:** [[learning/notes/micro-context/buck-converter]] | [[learning/notes/quick-context/self-induction]] | [[learning/notes/micro-context/microcontroller]] | [[learning/notes/quick-context/capacitance]] | [[learning/notes/quick-context/capacitor]]
 
 > **TL;DR:** Inside every buck converter IC is a tiny analog feedback loop: an oscillator generates a sawtooth wave, an error amplifier compares the output voltage to a reference, and a comparator intersects the two signals to produce the PWM pulse that drives the [[micro-context/mosfet|MOSFET]] gate. The whole loop runs autonomously at hundreds of kHz with no software involvement.
 
@@ -182,7 +182,7 @@ Modern buck ICs typically run at 400kHz–2MHz, optimizing for small size. The T
 <details>
 <summary><strong>Concrete Example</strong> — Designing the feedback divider for 5V output</summary>
 
-A buck converter IC has $V_{REF} = 0.8V$ internally. You want $V_{OUT} = 5V$. The feedback divider must scale 5V down to 0.8V:
+A [[learning/notes/micro-context/buck-converter|buck converter]] IC has $V_{REF} = 0.8V$ internally. You want $V_{OUT} = 5V$. The feedback divider must scale 5V down to 0.8V:
 
 $$V_{FB} = V_{OUT} \times \frac{R_2}{R_1 + R_2} = V_{REF}$$
 

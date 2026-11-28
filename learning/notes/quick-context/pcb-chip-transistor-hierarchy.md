@@ -4,7 +4,7 @@ created: 2026-01-23
 ---
 
 
-> **Related:** [[quick-context/doped-silicon]] | [[quick-context/semiconductor-fabrication]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/quick-context/bga-ball-grid-array]] | [[learning/notes/micro-context/decoupling-capacitor]] | [[learning/notes/quick-context/wire-bonding]] | [[learning/notes/quick-context/bond-pad]] | [[learning/notes/quick-context/capacitor]]
 
 > **TL;DR:** The packaging hierarchy bridges nine orders of magnitude (from 5nm transistors to millimeter-scale connectors) through progressive "fan-out" of connections, with each level (die, substrate, package, PCB) handling different concerns like computation, signal redistribution, and power delivery.
 
@@ -207,7 +207,7 @@ TRACING A MEMORY READ: CPU → DRAM
    Note: DRAM latency dominates! Packaging/PCB is <5% of total.
 ```
 
-**The one thing most outsiders get wrong about this is...** thinking "the chip" is what you see and solder onto a board. What you see is the *package*—a protective housing with the actual silicon die hidden inside, often smaller than your pinky nail. A CPU package might be 45mm × 45mm, but the die inside could be 200mm² (~14mm × 14mm). The package exists because you can't directly handle or solder to a bare die—it's too fragile, its connections are too small, and it would be destroyed by moisture and mechanical stress. The die is the brain; the package is the skull.
+**The one thing most outsiders get wrong about this is...** thinking "the chip" is what you see and solder onto a board. What you see is the *package*—a protective housing with the actual [[learning/notes/quick-context/silicon-die|silicon die]] hidden inside, often smaller than your pinky nail. A CPU package might be 45mm × 45mm, but the die inside could be 200mm² (~14mm × 14mm). The package exists because you can't directly handle or solder to a bare die—it's too fragile, its connections are too small, and it would be destroyed by moisture and mechanical stress. The die is the brain; the package is the skull.
 
 </details>
 
@@ -234,7 +234,7 @@ TRACING A MEMORY READ: CPU → DRAM
 **Q1:** Why can't you solder wires directly to a silicon die's transistors?
 <details>
 <summary>Answer</summary>
-Transistors are ~5nm in size—far smaller than any wire or soldering tool. The die's bond pads (~50 μm) are the smallest practical connection point, and even those require specialized wire bonding or flip-chip processes, not conventional soldering. The packaging hierarchy exists specifically to bridge this scale gap. See: The Core Problem
+Transistors are ~5nm in size—far smaller than any wire or soldering tool. The die's bond pads (~50 μm) are the smallest practical connection point, and even those require specialized [[learning/notes/quick-context/wire-bonding|wire bonding]] or flip-chip processes, not conventional soldering. The packaging hierarchy exists specifically to bridge this scale gap. See: The Core Problem
 </details>
 
 **Q2:** What's the key advantage of flip-chip packaging over wire bonding?

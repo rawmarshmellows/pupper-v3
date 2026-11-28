@@ -5,7 +5,7 @@ created: 2026-04-04
 
 # Singular Value Decomposition (SVD)
 
-> **Related:** [[quick-context/helmert-transform|Helmert Transform]] | [[quick-context/covariance-matrix|Covariance Matrix]] | [[quick-context/absolute-orientation|Absolute Orientation]] | [[quick-context/similarity-transform|Similarity Transform]]
+> **Related:** [[learning/notes/quick-context/absolute-orientation]] | [[learning/notes/quick-context/covariance-matrix]] | [[learning/notes/quick-context/helmert-transform]] | [[learning/notes/quick-context/similarity-transform]] | [[learning/notes/quick-context/bare-minimal-data-storage-circuit]]
 
 > **TL;DR:** SVD factorizes any $m \times n$ matrix into $U\Sigma V^T$ -- three matrices revealing the geometry of the linear map as a rotation, a scaling along orthogonal axes, and another rotation. It's the Swiss Army knife of linear algebra.
 
@@ -262,7 +262,7 @@ print("Rotation error:", np.linalg.norm(R_true - R_estimated))
 - **Condition number** -- $\kappa(A) = \sigma_1 / \sigma_r$, the ratio of largest to smallest singular value; measures how sensitive $Ax = b$ is to perturbations
 - **Eckart-Young-Mirsky theorem** -- Proves that the truncated SVD gives the optimal low-rank matrix approximation in both Frobenius and spectral norms
 - **Moore-Penrose pseudoinverse** -- Computed via SVD as $A^+ = V\Sigma^+ U^T$; generalizes matrix inversion to non-square and rank-deficient matrices
-- **Procrustes analysis** -- The statistical version of the absolute orientation problem; SVD provides the optimal orthogonal transformation between shape configurations
+- **Procrustes analysis** -- The statistical version of the [[learning/notes/quick-context/absolute-orientation|absolute orientation problem]]; SVD provides the optimal orthogonal transformation between shape configurations
 
 </details>
 
@@ -281,10 +281,10 @@ The rank is 2 (number of non-zero singular values). Geometrically, the zero sing
 Eigendecomposition requires a square matrix (it solves $A\mathbf{v} = \lambda\mathbf{v}$, which only makes sense when $A$ maps a space to itself). A $5 \times 3$ matrix maps $\mathbb{R}^3$ to $\mathbb{R}^5$ -- these are different spaces, so eigenvalues are undefined. SVD handles rectangular matrices by using *two* sets of orthogonal vectors ($U$ for the output space, $V$ for the input space) instead of one. See: How It Works, connection to eigendecomposition.
 </details>
 
-**Q3:** In the Kabsch algorithm, you compute $R = VU^T$ from the SVD of the cross-covariance matrix $H$. Why do you multiply $V$ and $U^T$ rather than, say, $UV^T$ or some other combination?
+**Q3:** In the Kabsch algorithm, you compute $R = VU^T$ from the SVD of the cross-[[learning/notes/quick-context/covariance-matrix|covariance matrix]] $H$. Why do you multiply $V$ and $U^T$ rather than, say, $UV^T$ or some other combination?
 <details>
 <summary>Answer</summary>
-The SVD gives $H = U\Sigma V^T$. The matrix $H$ encodes the correlation between source and target coordinates. The optimal rotation must map the principal directions of the source (captured by $V$) to the principal directions of the target (captured by $U$). Since $VU^T = V(U^T)$ composes "rotate from standard axes to source directions" with "rotate from target directions to standard axes," the product $VU^T$ is the rotation from source to target. The alternative $UV^T$ would give the transpose (inverse) rotation. The $\Sigma$ is discarded because it only encodes stretching magnitudes, not direction. See: How It Works, SVD in the Helmert Transform context.
+The SVD gives $H = U\Sigma V^T$. The matrix $H$ encodes the correlation between source and target coordinates. The optimal rotation must map the principal directions of the source (captured by $V$) to the principal directions of the target (captured by $U$). Since $VU^T = V(U^T)$ composes "rotate from standard axes to source directions" with "rotate from target directions to standard axes," the product $VU^T$ is the rotation from source to target. The alternative $UV^T$ would give the transpose (inverse) rotation. The $\Sigma$ is discarded because it only encodes stretching magnitudes, not direction. See: How It Works, SVD in the [[learning/notes/quick-context/helmert-transform|Helmert Transform]] context.
 </details>
 
 **Q4:** You compute $R = VU^T$ and get $\det(R) = -1$. Someone suggests "just negate $R$." Why is this wrong, and what is the correct fix?
