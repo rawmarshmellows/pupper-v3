@@ -2,6 +2,7 @@
 term: Capacitive Voltage Sensing
 created: 2026-06-08
 ---
+> **Related:** [[learning/notes/micro-context/ac-dc-current]] | [[learning/notes/micro-context/ads1110-battery-adc]] | [[learning/notes/micro-context/current-electrons-per-second]] | [[learning/notes/micro-context/current-inductor-capacitor-relationship]] | [[learning/notes/micro-context/current-mirror]]
 
 # Capacitive Voltage Sensing
 

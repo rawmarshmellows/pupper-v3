@@ -101,8 +101,8 @@ $$f_{SYSCLK} = f_{source} \times \frac{N}{M \times P}$$
 For the Pupper v3 STM32F446:
 - $f_{source} = 8\text{ MHz}$ (ceramic resonator)
 - PLL multiplies to: $8\text{ MHz} \times 22.5 = 180\text{ MHz}$
-- APB1 = $180 \div 4 = 45\text{ MHz}$ (timers, UART, I2C, CAN)
-- APB2 = $180 \div 2 = 90\text{ MHz}$ (SPI, ADC)
+- APB1 = $180 \div 4 = 45\text{ MHz}$ (timers, UART, [[learning/notes/micro-context/i2c|I2C]], CAN)
+- APB2 = $180 \div 2 = 90\text{ MHz}$ ([[learning/notes/micro-context/spi|SPI]], ADC)
 
 ### Clock Edges and Signal Settling
 

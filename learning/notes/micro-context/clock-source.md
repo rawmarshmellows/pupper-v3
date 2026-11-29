@@ -2,6 +2,7 @@
 term: Clock Source
 created: 2026-03-27
 ---
+> **Related:** [[learning/notes/micro-context/can-bus-termination]] | [[learning/notes/micro-context/can-bus-transceiver]] | [[learning/notes/micro-context/clock-edges]] | [[learning/notes/micro-context/clock-speed]] | [[learning/notes/micro-context/clock-speed-vs-temperature]]
 
 # Clock Source
 
