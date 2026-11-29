@@ -3,6 +3,7 @@ term: STM32 Microcontroller
 created: 2026-01-27
 updated: 2026-04-05
 ---
+> **Related:** [[learning/notes/micro-context/microcontroller]] | [[learning/notes/quick-context/can-bus]] | [[learning/notes/micro-context/can-bus-termination]] | [[learning/notes/micro-context/can-bus-transceiver]] | [[learning/notes/micro-context/clock-edges]]
 
 # STM32 Microcontroller
 

@@ -2,6 +2,7 @@
 term: Coriolis Effect
 created: 2026-03-28
 ---
+> **Related:** [[learning/notes/micro-context/electromagnetic-induction]] | [[learning/notes/micro-context/piezoelectric-effect]] | [[learning/notes/quick-context/covariance-matrix]] | [[learning/notes/quick-context/faraday-tensor]] | [[learning/notes/quick-context/helmert-transform]]
 
 # Coriolis Effect
 

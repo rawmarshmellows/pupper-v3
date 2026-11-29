@@ -3,6 +3,7 @@ term: ADC (Analog-to-Digital Converter)
 created: 2026-01-27
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/micro-context/ac-dc-current]] | [[learning/notes/micro-context/ads1110-battery-adc]] | [[learning/notes/micro-context/bjt-mosfet-igbt]] | [[learning/notes/micro-context/capacitive-voltage-sensing]] | [[learning/notes/micro-context/common-mode-rejection-ratio]]
 
 # ADC (Analog-to-Digital Converter)
 
@@ -14,7 +15,7 @@ updated: 2026-03-27
 
 - The ADC samples the analog input voltage at regular intervals determined by the sample rate.
 - Each sample is compared against an internal reference voltage and quantized to the nearest digital level (e.g., one of 65,536 levels for 16-bit).
-- The resulting binary number is stored in a register and made available to the MCU via a bus interface (I2C, SPI, or internal peripheral).
+- The resulting binary number is stored in a register and made available to the MCU via a bus interface ([[learning/notes/micro-context/i2c|I2C]], [[learning/notes/micro-context/spi|SPI]], or internal peripheral).
 - Higher bit resolution means finer voltage steps, but noise floor and reference stability ultimately limit practical accuracy.
 
 ```

@@ -2,6 +2,7 @@
 term: Piezoelectric Effect
 created: 2026-03-27
 ---
+> **Related:** [[learning/notes/micro-context/coriolis-effect]] | [[learning/notes/micro-context/electromagnetic-induction]] | [[learning/notes/quick-context/covariance-matrix]] | [[learning/notes/quick-context/faraday-tensor]] | [[learning/notes/quick-context/helmert-transform]]
 
 # Piezoelectric Effect
 

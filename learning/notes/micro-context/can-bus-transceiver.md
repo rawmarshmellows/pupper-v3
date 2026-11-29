@@ -3,6 +3,7 @@ term: CAN Bus Transceiver
 created: 2026-01-27
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/micro-context/can-bus-termination]] | [[learning/notes/micro-context/clock-edges]] | [[learning/notes/micro-context/clock-source]] | [[learning/notes/micro-context/clock-speed]] | [[learning/notes/micro-context/clock-speed-vs-temperature]]
 
 # CAN Bus Transceiver
 
@@ -13,7 +14,7 @@ updated: 2026-03-27
 ## How It Works
 
 - The MCU's CAN peripheral generates a serial data stream (TX) using the CAN protocol's bit timing and arbitration rules.
-- The transceiver converts this single-ended TX signal into a differential pair (CANH and CANL) with opposite voltage swings.
+- The transceiver converts this single-ended TX signal into a [[learning/notes/quick-context/differential-pair|differential pair]] (CANH and CANL) with opposite voltage swings.
 - On receive, the transceiver subtracts CANL from CANH, canceling any common-mode noise picked up on the wire pair.
 - This differential signaling allows reliable multi-drop communication over long cables in electrically noisy environments.
 

@@ -3,6 +3,7 @@ term: Homogeneous Transformation Matrix
 created: 2026-03-11
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/micro-context/microcontroller]] | [[learning/notes/micro-context/plc-programmable-logic-controller]] | [[learning/notes/micro-context/stm32-microcontroller]] | [[learning/notes/quick-context/can-bus]] | [[learning/notes/quick-context/integration-failure-modes-solutions]]
 
 # Homogeneous Transformation Matrix
 

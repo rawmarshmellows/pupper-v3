@@ -3,6 +3,7 @@ term: Diode Rectification (AC → DC)
 created: 2026-02-07
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/quick-context/ac-to-dc-rectification]] | [[learning/notes/quick-context/voltage-thermodynamics-electrolysis]] | [[learning/notes/micro-context/ac-dc-current]] | [[learning/notes/micro-context/ads1110-battery-adc]] | [[learning/notes/micro-context/capacitive-voltage-sensing]]
 
 # Diode Rectification (AC → DC)
 

@@ -2,6 +2,7 @@
 term: Input Bias Current (I_B)
 created: 2026-06-07
 ---
+> **Related:** [[learning/notes/micro-context/ac-dc-current]] | [[learning/notes/micro-context/ads1110-battery-adc]] | [[learning/notes/micro-context/capacitive-voltage-sensing]] | [[learning/notes/micro-context/current-electrons-per-second]] | [[learning/notes/micro-context/current-inductor-capacitor-relationship]]
 
 # Input Bias Current ($I_B$)
 
@@ -9,7 +10,7 @@ created: 2026-06-07
 
 **Definition:** The tiny current that flows into (or out of) a comparator's or op-amp's input pin to bias its input transistors. For CMOS-input parts it is essentially zero — picoamps.
 
-> **What "bias the input transistors" means:** *Biasing* a transistor = holding it at the standing DC operating point where it sits **turned-on, in its active (amplifying) region**, ready to respond. The input differential pair must be biased "on" *before* it can sense `V(+) − V(−)`. $I_B$ is the current that upkeep costs — pulled from whatever drives the input pin.
+> **What "bias the input transistors" means:** *Biasing* a transistor = holding it at the standing DC operating point where it sits **turned-on, in its active (amplifying) region**, ready to respond. The input [[learning/notes/quick-context/differential-pair|differential pair]] must be biased "on" *before* it can sense `V(+) − V(−)`. $I_B$ is the current that upkeep costs — pulled from whatever drives the input pin.
 
 ## How It Works
 
