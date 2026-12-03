@@ -7,11 +7,11 @@ created: 2026-04-01
 
 > **Related:** [[quick-context/transistor]] | [[quick-context/high-gain-amplifier-stage]] | [[quick-context/inside-the-triangle|All Stages Together]] | [[quick-context/op-amp]] | [[quick-context/comparator]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
 
-> **TL;DR:** A differential pair is two matched [[quick-context/transistor|transistors]] sharing a single tail current source, forming the universal input stage of [[quick-context/op-amp|op-amps]], [[quick-context/comparator|comparators]], and ADCs---it converts a voltage difference between two inputs into a current difference, rejecting any signal common to both inputs.
+> **TL;DR:** A differential pair is two matched [[quick-context/transistor|transistors]] sharing a single [[learning/notes/micro-context/tail-current|tail current]] source, forming the universal input stage of [[quick-context/op-amp|op-amps]], [[quick-context/comparator|comparators]], and ADCs---it converts a voltage difference between two inputs into a current difference, rejecting any signal common to both inputs.
 
 ## The Core Problem: Sensing a Tiny Voltage Difference in a Noisy World
 
-A sensor outputs a 2 mV signal sitting on top of a 1.5V common-mode voltage, and both wires pick up 50 mV of 60 Hz noise from nearby power lines. You need to amplify the 2 mV signal and ignore the 1.55V of unwanted voltage. A single transistor amplifier can't do this---it amplifies everything. A differential pair amplifies only the *difference* between its two inputs, naturally rejecting noise and DC offsets that appear on both wires equally. This is why every op-amp, comparator, and instrumentation amplifier starts with a differential pair at its input.
+A sensor outputs a 2 mV signal sitting on top of a 1.5V common-mode voltage, and both wires pick up 50 mV of 60 Hz noise from nearby power lines. You need to amplify the 2 mV signal and ignore the 1.55V of unwanted voltage. A single [[learning/notes/quick-context/transistor|transistor]] amplifier can't do this---it amplifies everything. A differential pair amplifies only the *difference* between its two inputs, naturally rejecting noise and DC offsets that appear on both wires equally. This is why every op-amp, [[learning/notes/quick-context/comparator|comparator]], and instrumentation amplifier starts with a differential pair at its input.
 
 ## 5 Essential Terms
 

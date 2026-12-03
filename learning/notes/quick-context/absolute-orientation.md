@@ -5,23 +5,23 @@ created: 2026-04-04
 
 # Absolute Orientation Problem
 
-> **Related:** [[quick-context/helmert-transform|Helmert Transform]] | [[quick-context/similarity-transform|Similarity Transform]] | [[quick-context/singular-value-decomposition|SVD]] | [[quick-context/covariance-matrix|Covariance Matrix]]
+> **Related:** [[learning/notes/quick-context/3d-printer-hotends]] | [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool]] | [[learning/notes/quick-context/3d-printing-filament-types]] | [[learning/notes/quick-context/3d-printing-slicer-settings]] | [[learning/notes/quick-context/ac-to-dc-rectification]]
 
-> **TL;DR:** The absolute orientation problem asks: given two sets of corresponding 3D points, find the rotation, scale, and translation that best aligns them -- fundamental to photogrammetry, robotics, and 3D reconstruction.
+> **TL;DR:** The absolute orientation problem asks: given two sets of corresponding 3D points, find the rotation, [[learning/notes/micro-context/coriolis-effect|scale]], and [[learning/notes/quick-context/pupper-lab2-forward-kinematics|translation]] that best aligns them -- fundamental to photogrammetry, robotics, and 3D reconstruction.
 
 ## The Core Problem
 
-Every measurement system lives in its own coordinate frame. A LIDAR scanner, a photogrammetric model, a robot arm, and a GPS receiver each produce points in different coordinate systems with different origins, orientations, and scales. Without a way to align these frames, you cannot combine data from multiple sensors, register a 3D model to the real world, or verify that a manufactured part matches its CAD design. Absolute orientation is the mathematical machinery that bridges isolated coordinate systems into a single coherent reference frame.
+Every measurement [[learning/notes/quick-context/lenzs-law|system]] lives in its own coordinate [[learning/notes/quick-context/can-bus|frame]]. A LIDAR scanner, a photogrammetric model, a robot arm, and a GPS receiver each produce points in different coordinate systems with different origins, orientations, and scales. Without a way to align these frames, you cannot combine data from multiple sensors, register a 3D model to the real world, or verify that a manufactured [[learning/notes/quick-context/bare-minimal-data-storage-circuit|part]] matches its CAD design. Absolute orientation is the mathematical machinery that bridges isolated coordinate systems into a single coherent reference frame.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
 | **Corresponding points** | Matched pairs of points $(p_i, q_i)$ measured in two different coordinate systems -- the known input to the problem |
-| **Least-squares alignment** | Finding the transformation parameters that minimize $\sum \|\|s R \mathbf{p_i} + \mathbf{t} - \mathbf{q_i}\|\|^2$ across all point pairs |
-| **Horn's method** | Closed-form solution (1987) that represents rotation as a unit quaternion and finds it via the eigenvector of a $4 \times 4$ symmetric matrix |
-| **Unit quaternion** | A 4-component vector $q = (q_0, q_x, q_y, q_z)$ with $\|q\| = 1$ that encodes a 3D rotation without gimbal lock or trigonometric singularities |
-| **Residual error** | The RMS distance between transformed source points and their target correspondences after alignment -- measures solution quality |
+| **Least-squares alignment** | Finding the transformation [[learning/notes/quick-context/helmert-transform|parameters]] that minimize $\sum \|\|s R \mathbf{p_i} + \mathbf{t} - \mathbf{q_i}\|\|^2$ across all [[learning/notes/quick-context/covariance-matrix|point]] pairs |
+| **Horn's method** | Closed-[[learning/notes/quick-context/singular-value-decomposition|form]] solution (1987) that represents rotation as a unit quaternion and finds it [[learning/notes/quick-context/metal-interconnect-layers|via]] the eigenvector of a $4 \times 4$ symmetric matrix |
+| **Unit quaternion** | A 4-[[learning/notes/quick-context/raspberry-pi-ai-hat|component]] vector $q = (q_0, q_x, q_y, q_z)$ with $\|q\| = 1$ that encodes a 3D rotation without gimbal lock or trigonometric singularities |
+| **Residual error** | The RMS [[learning/notes/quick-context/data-bus-and-arbitration|distance]] between transformed [[learning/notes/quick-context/electricity-generation|source]] points and their target correspondences after alignment -- measures solution quality |
 
 <details>
 <summary><strong>How It Works</strong> -- From point pairs to optimal alignment</summary>
@@ -36,17 +36,17 @@ The key insight (shared by all closed-form methods) is that translation decouple
 
 ### Three Major Solution Methods
 
-| Method | Year | Rotation Representation | Handles Scale? | Key Matrix |
+| Method | [[learning/notes/quick-context/dupont-jumper-wires|Year]] | Rotation Representation | Handles Scale? | Key Matrix |
 |--------|------|------------------------|----------------|------------|
 | **Horn** | 1987 | Unit quaternion | Yes | $4 \times 4$ symmetric $N$ |
-| **Arun et al.** | 1987 | SVD of cross-covariance | No (rigid only) | $3 \times 3$ cross-covariance $H$ |
+| **Arun et al.** | 1987 | [[learning/notes/quick-context/singular-value-decomposition|SVD]] of [[learning/notes/quick-context/covariance-matrix|cross-covariance]] | No (rigid only) | $3 \times 3$ cross-[[learning/notes/quick-context/covariance-matrix|covariance]] $H$ |
 | **Umeyama** | 1991 | SVD with scale correction | Yes | $3 \times 3$ cross-covariance $H$ |
 
 Umeyama's extension fixed a flaw in Arun's method where the [[quick-context/singular-value-decomposition|SVD]] could produce a reflection (determinant $-1$) instead of a proper rotation -- most obviously with coplanar points, but also with severely noisy data in general. Arun's ad-hoc fix of flipping a column of $U$ does not always yield the correct least-squares solution; Umeyama provided a principled correction using $\det(V)\det(U)$.
 
 ### Step-by-Step: SVD Solution (Arun/Umeyama)
 
-This is the most widely implemented approach and the one used in the [[quick-context/helmert-transform|Helmert Transform]].
+This is the most widely implemented [[learning/notes/quick-context/ac-to-dc-rectification|approach]] and the one used in the [[quick-context/helmert-transform|Helmert Transform]].
 
 **Step 1 -- Compute centroids and center the data**
 
@@ -58,7 +58,7 @@ $$\mathbf{p}'_i = \mathbf{p}_i - \bar{\mathbf{p}}, \qquad \mathbf{q}'_i = \mathb
 
 $$H = \sum_{i=1}^{n} \mathbf{p}'_i \, \mathbf{q}'^T_i$$
 
-This $3 \times 3$ matrix encodes how the two point sets co-vary in each dimension pair.
+This $3 \times 3$ matrix encodes how the two point sets co-vary in each [[learning/notes/quick-context/existing-account-management-playbook|dimension]] pair.
 
 **Step 3 -- Compute the SVD**
 
@@ -118,20 +118,20 @@ $$\mathbf{t} = \bar{\mathbf{q}} - s R \, \bar{\mathbf{p}}$$
 
 | Scenario | Minimum Points | Why |
 |----------|---------------|-----|
-| Rigid (6 DOF: 3 rotation + 3 translation) | 3 non-collinear | 3 points define a plane, giving 9 equations for 6 unknowns |
+| Rigid (6 DOF: 3 rotation + 3 translation) | [[learning/notes/quick-context/helmert-transform|3 non-collinear]] | 3 points define a plane, giving 9 equations for 6 unknowns |
 | [[quick-context/similarity-transform|Similarity]] (7 DOF: + scale) | 3 non-collinear | Scale adds 1 DOF but 3 points still provide enough constraints |
 | Robust estimation | 5+ recommended | Redundancy allows outlier detection and error estimation |
 
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> -- Closed-form vs iterative, clean data vs messy reality</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> -- Closed-form vs iterative, clean data vs messy reality</summary>
 
 ### Closed-Form vs Iterative (ICP)
 
-The three classical methods (Horn, Arun, Umeyama) all assume **known correspondences** -- you already know which point in set A matches which point in set B. This is the clean, solved problem.
+The three classical methods (Horn, Arun, Umeyama) all assume **known correspondences** -- you already know which point in set A matches which point in set B[[learning/notes/quick-context/glass-transition-temperature|. This is the]] clean, solved problem.
 
-In practice, correspondences are often unknown. The **Iterative Closest Point (ICP)** algorithm handles this by alternating between:
+In practice, correspondences are often unknown. The **Iterative Closest Point (ICP)** [[learning/notes/quick-context/ppo-proximal-policy-optimization|algorithm]] handles this by alternating between:
 1. Estimating correspondences (nearest-neighbor matching)
 2. Solving absolute orientation on those estimated pairs
 3. Repeating until convergence
@@ -151,10 +151,10 @@ Closed-form solutions are least-squares methods -- a single mismatched correspon
 1. Randomly select the minimum subset (3 point pairs)
 2. Compute the transformation using a closed-form solver
 3. Count how many other pairs agree (inliers)
-4. Repeat many times; keep the transformation with the most inliers
+4. Repeat many times; [[learning/notes/quick-context/existing-account-management-playbook|keep]] the transformation with the most inliers
 5. Recompute using all inliers
 
-This wraps the elegant closed-form math inside a robust statistical framework -- combining the best of both worlds.
+This wraps the elegant closed-form math inside a robust statistical [[learning/notes/quick-context/playbook-main|framework]] -- combining the best of both worlds.
 
 ### Connection to Procrustes Analysis
 
@@ -167,7 +167,7 @@ In statistics, the same problem is called **orthogonal Procrustes analysis** (na
 
 ### Scenario
 
-You have reconstructed a 3D model from drone photographs using Structure-from-Motion (SfM). The model exists in an arbitrary coordinate system. You also have 5 ground control points (GCPs) measured with a total station in a real-world coordinate system (e.g., UTM). You need to register the model to the real world.
+You have reconstructed a 3D model from drone photographs using Structure-from-Motion (SfM). The model exists in an arbitrary coordinate system. You also have 5 ground control points (GCPs) measured with a [[learning/notes/quick-context/similarity-transform|total]] station in a real-world coordinate system (e.g., UTM). You need to register the model to the real world.
 
 ### Python Implementation
 
@@ -258,21 +258,21 @@ print(f"RMS error: {np.sqrt(np.mean(residuals**2)):.4f} m")
 
 ### What to Expect
 
-- **Scale** will be large (roughly the ratio of world-frame distances to model-frame distances)
+- **Scale** will be large (roughly the [[learning/notes/quick-context/silicon-die|ratio]] of world-frame distances to model-frame distances)
 - **Residuals** should be small if the SfM model is accurate; large residuals on specific points suggest either a bad GCP measurement or a model distortion
 - **3 points** give zero residual (exact fit); 5+ points give residual information that reveals data quality
 
-**The one thing most outsiders get wrong about this is...** assuming you need special software to do it. The core algorithm is 10 lines of linear algebra. The hard part is never the math -- it is getting reliable correspondences. In photogrammetry, that means carefully surveying GCPs with sub-centimeter accuracy and correctly identifying them in the imagery. In robotics, it means precise calibration targets. The algorithm itself is a solved problem from 1987; the engineering challenge is in the data.
+**The one thing most outsiders get wrong about this is...** assuming you need special software to do it. The core algorithm is 10 lines of [[learning/notes/quick-context/tensor|linear algebra]]. The hard part is never the math -- it is getting reliable correspondences. In photogrammetry, that means carefully surveying GCPs with sub-centimeter [[learning/notes/quick-context/helmert-transform|accuracy]] and correctly identifying them in the imagery. In robotics, it means precise calibration targets. The algorithm itself is a solved problem from 1987; the engineering [[learning/notes/quick-context/parallel-vs-series-voltage|challenge]] is in the data.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong> -- Related topics to explore</summary>
 
-- **[[quick-context/helmert-transform|Helmert Transform]]** -- The 7-parameter similarity transformation (3 rotation + 3 translation + 1 scale) that is the direct solution to the absolute orientation problem
+- **[[quick-context/helmert-transform|Helmert Transform]]** -- The 7-[[learning/notes/quick-context/dupont-jumper-wires|parameter]] similarity transformation (3 rotation + 3 translation + 1 scale) that is the direct solution to the absolute orientation problem
 - **[[quick-context/similarity-transform|Similarity Transform]]** -- The class of geometric transformations (preserving shape but not size) that absolute orientation recovers
 - **[[quick-context/singular-value-decomposition|Singular Value Decomposition]]** -- The matrix factorization at the heart of the Arun/Umeyama solution methods
-- **[[quick-context/covariance-matrix|Covariance Matrix]]** -- The cross-covariance matrix $H$ between centered point sets is the key intermediate quantity in the SVD solution
+- **[[quick-context/covariance-matrix|Covariance Matrix]]** -- The [[learning/notes/quick-context/helmert-transform|cross-covariance matrix]] $H$ between centered point sets is the key intermediate quantity in the SVD solution
 - **Relative orientation** -- Finding the transformation between two camera views without ground control; must be solved before absolute orientation in the classical photogrammetric pipeline
 - **Iterative Closest Point (ICP)** -- Iterative algorithm that solves absolute orientation repeatedly to align point clouds when correspondences are unknown
 - **RANSAC** -- Robust estimation framework that wraps around absolute orientation solvers to handle outlier correspondences
@@ -287,7 +287,7 @@ print(f"RMS error: {np.sqrt(np.mean(residuals**2)):.4f} m")
 **Q1:** Why do all closed-form absolute orientation methods start by subtracting the centroids from each point set?
 <details>
 <summary>Answer</summary>
-Centering the data decouples translation from rotation. Once you subtract centroids, the remaining problem is purely rotational (and optionally scale). Translation is recovered last as $\mathbf{t} = \bar{\mathbf{q}} - sR\bar{\mathbf{p}}$. This decomposition reduces a 7-parameter optimization to a simpler 4-parameter problem (3 rotation + 1 scale). See: How It Works, Steps 1 and 6.
+Centering the data decouples translation from rotation. Once you subtract centroids, the remaining problem is purely rotational (and optionally scale). Translation is recovered last as $\mathbf{t} = \bar{\mathbf{q}} - sR\bar{\mathbf{p}}$. This [[learning/notes/quick-context/singular-value-decomposition|decomposition]] reduces a 7-parameter optimization to a simpler 4-parameter problem (3 rotation + 1 scale). See: How It Works, Steps 1 and 6.
 </details>
 
 **Q2:** What is the minimum number of corresponding point pairs needed to solve absolute orientation, and what geometric condition must they satisfy?
@@ -296,22 +296,22 @@ Centering the data decouples translation from rotation. Once you subtract centro
 Three point pairs minimum, and they must be non-collinear (not all on the same line). Three non-collinear points define a plane, providing 9 scalar equations (3 points x 3 coordinates) for the 7 unknowns (3 rotation + 3 translation + 1 scale). If the points are collinear, the rotation around the line is ambiguous. See: How It Works, Minimum Points Required table.
 </details>
 
-**Q3:** The SVD of the cross-covariance matrix produces $H = U\Sigma V^T$. Why do we use $R = VU^T$ instead of just $R = V\Sigma^{-1}U^T$ (the inverse)?
+**Q3:** The SVD of the cross-[[learning/notes/quick-context/covariance-matrix|covariance matrix]] produces $H = U\Sigma V^T$. Why do we use $R = VU^T$ instead of just $R = V\Sigma^{-1}U^T$ (the inverse)?
 <details>
 <summary>Answer</summary>
-$R$ must be an orthogonal matrix ($R^TR = I$, $\det(R) = +1$). The product $VU^T$ is guaranteed orthogonal because $U$ and $V$ are orthogonal matrices from the SVD. The singular values in $\Sigma$ encode the scale/magnitude of the covariance, not the rotation -- including them would produce a non-orthogonal matrix. The SVD separates the "rotation-like" components ($U$, $V$) from the "stretching" component ($\Sigma$), and we only need the rotational parts. See: How It Works, Steps 3-4.
+$R$ must be an orthogonal matrix ($R^TR = I$, $\det(R) = +1$). The [[learning/notes/quick-context/raspberry-pi-ai-hat|product]] $VU^T$ is guaranteed orthogonal because $U$ and $V$ are orthogonal matrices from the SVD. The [[learning/notes/quick-context/singular-value-decomposition|singular values]] in $\Sigma$ encode the scale/magnitude of the covariance, not the rotation -- including them would produce a non-orthogonal matrix. The SVD separates the "rotation-like" [[learning/notes/quick-context/tensor|components]] ($U$, $V$) from the "stretching" component ($\Sigma$), and we only need the rotational parts. See: How It Works, Steps [[learning/notes/quick-context/existing-account-management-playbook|3-4]].
 </details>
 
 **Q4:** You solve absolute orientation using 4 ground control points and get an RMS residual of 0.02 m. Your colleague says "the alignment is accurate to 2 cm." What is wrong with this claim?
 <details>
 <summary>Answer</summary>
-The residual only measures internal consistency -- how well the transformation fits the control points used to compute it. It does not measure absolute accuracy, which also depends on: (1) measurement error in the GCPs themselves, (2) systematic errors like lens distortion or datum inconsistencies, and (3) whether the transformation model is appropriate (e.g., using a similarity transform when there is local deformation). With only 4 points for a 7-parameter model, there is almost no redundancy to detect bad data. A low residual with few points can mask large real-world errors. You need independent check points -- points not used in the solution -- to validate accuracy. See: The Key Tension, Concrete Example.
+The residual only measures internal consistency -- how well the transformation fits the control points used to compute it. It does not measure [[learning/notes/quick-context/how-passive-and-discrete-components-are-made|absolute accuracy]], which also depends on: (1) measurement error in the GCPs themselves, (2) systematic errors like lens distortion or datum inconsistencies, and (3) whether the transformation model is appropriate (e.g., using a [[learning/notes/quick-context/similarity-transform|similarity transform]] when there is local deformation). With only 4 points for a 7-parameter model, there is almost no redundancy to detect bad data. A low residual with few points can mask large real-world errors. You need independent check points -- points not used in the solution -- to validate accuracy. See: The Key Tension, Concrete Example.
 </details>
 
 **Q5:** A SLAM system builds a local map using ICP (which solves absolute orientation at each iteration). Over time, the map drifts. When it detects a loop closure (revisiting a known location), it needs to correct the accumulated drift. How does absolute orientation fit into the loop closure correction, and why is the closed-form solution alone insufficient?
 <details>
 <summary>Answer</summary>
-At loop closure, the system has two representations of the same place -- the current scan and the earlier map. Absolute orientation (via ICP) can align these to compute the drift correction. However, the closed-form solution alone is insufficient for two reasons: (1) the correction must be distributed across all poses in the trajectory, not just applied at the closure point, requiring a graph optimization (pose-graph SLAM) that adjusts all transformations jointly; (2) the accumulated drift means correspondences between the current scan and the old map may be significantly offset, requiring ICP's iterative correspondence-estimation rather than pre-known pairs. The closed-form absolute orientation solver is a building block used inside ICP and inside pose-graph optimization, but the system-level problem requires additional machinery. See: The Key Tension (closed-form vs iterative).
+At loop closure, the system has two representations of the same place -- the [[learning/notes/quick-context/dupont-jumper-wires|current]] scan and the earlier map. Absolute orientation (via ICP) can align these to compute the drift correction. However, the closed-form solution alone is insufficient for two reasons: (1) the correction must be distributed across all poses in the [[learning/notes/quick-context/post-sale-account-engagement|trajectory]], not just applied at the closure point, requiring a graph optimization (pose-graph SLAM) that adjusts all transformations jointly; (2) the accumulated drift means correspondences between the current scan and the old map may be significantly offset, requiring ICP's iterative correspondence-estimation rather than pre-known pairs. The closed-form absolute orientation solver is a building block used inside ICP and inside pose-graph optimization, but the system-[[learning/notes/quick-context/existing-account-management-playbook|level]] problem requires additional machinery. See: The Key Tension (closed-form vs iterative).
 </details>
 
 </details>
