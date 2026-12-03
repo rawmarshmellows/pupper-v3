@@ -3,6 +3,7 @@ term: Current Behavior with Inductors vs Capacitors
 created: 2026-02-08
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/quick-context/capacitor]] | [[learning/notes/quick-context/inductor]] | [[learning/notes/micro-context/ac-dc-current]] | [[learning/notes/micro-context/current-mirror]] | [[learning/notes/micro-context/tail-current]]
 
 # Current Behavior with Inductors vs Capacitors
 
@@ -10,8 +11,8 @@ updated: 2026-03-27
 
 ## How It Works
 
-- An inductor stores energy in a magnetic field; increasing current builds the field gradually ($V = L \times dI/dt$), so current can't jump instantly.
-- A capacitor stores energy in an electric field; adding charge raises voltage gradually ($I = C \times dV/dt$), so voltage can't jump instantly.
+- An [[learning/notes/quick-context/inductor|inductor]] stores energy in a magnetic field; increasing current builds the field gradually ($V = L \times dI/dt$), so current can't jump instantly.
+- A [[learning/notes/quick-context/capacitor|capacitor]] stores energy in an electric field; adding charge raises voltage gradually ($I = C \times dV/dt$), so voltage can't jump instantly.
 - Inductors pass DC freely (just a wire at steady state) but resist AC (high impedance at high frequency).
 - Capacitors block DC (open circuit at steady state) but pass AC (low impedance at high frequency).
 
@@ -33,4 +34,4 @@ updated: 2026-03-27
     • Blocks AC (high impedance)  • Passes AC (low impedance)
 ```
 
-**Key insight:** Think of an inductor as "current inertia" (hard to start or stop current) and a capacitor as "voltage inertia" (hard to change voltage quickly).
+**Key insight:** Think of an [[learning/notes/quick-context/inductor|inductor]] as "current inertia" (hard to start or stop current) and a [[learning/notes/quick-context/capacitor|capacitor]] as "voltage inertia" (hard to change voltage quickly).

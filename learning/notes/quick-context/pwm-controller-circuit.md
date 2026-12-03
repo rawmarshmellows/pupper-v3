@@ -5,9 +5,9 @@ created: 2026-03-27
 
 # PWM Controller Circuit
 
-> **Related:** [[micro-context/buck-converter]] | [[micro-context/pwm-pulse-width-modulation]] | [[quick-context/op-amp]] | [[quick-context/transistor]] | [[quick-context/pupper-bom-control-board]]
+> **Related:** [[learning/notes/micro-context/short-circuit]] | [[learning/notes/micro-context/plc-programmable-logic-controller]] | [[learning/notes/micro-context/pwm-pulse-width-modulation]] | [[learning/notes/quick-context/pcb-printed-circuit-board]] | [[learning/notes/quick-context/can-bus]]
 
-> **TL;DR:** Inside every buck converter IC is a tiny analog feedback loop: an oscillator generates a sawtooth wave, an error amplifier compares the output voltage to a reference, and a comparator intersects the two signals to produce the PWM pulse that drives the [[micro-context/mosfet|MOSFET]] gate. The whole loop runs autonomously at hundreds of kHz with no software involvement.
+> **TL;DR:** Inside every [[learning/notes/micro-context/buck-converter|buck converter]] IC is a tiny analog feedback loop: an oscillator generates a sawtooth wave, an error amplifier compares the output voltage to a reference, and a [[learning/notes/quick-context/comparator|comparator]] intersects the two signals to produce the PWM pulse that drives the [[micro-context/mosfet|MOSFET]] gate. The whole loop runs autonomously at hundreds of kHz with no software involvement.
 
 ## The Core Problem
 
@@ -249,9 +249,9 @@ See [[micro-context/buck-converter#real-example-pupper-v3-control-board]] for th
 - **[[quick-context/capacitor]]** — Output capacitor smoothing and the MOSFET gate capacitance that the driver must charge
 - **[[quick-context/inductor]]** — Energy storage element; its $V = L \times dI/dt$ relationship determines the current ramp rate
 - **[[quick-context/resistor]]** — Feedback divider resistors set the output voltage; compensation network uses R-C
-- **[[micro-context/mosfet]]** — The power switch being controlled; gate capacitance affects switching speed
-- **[[quick-context/self-induction]]** — Why the inductor's collapsing field drives current through the freewheeling diode in Phase 2
-- **[[micro-context/decoupling-capacitor]]** — Related concept: local charge reservoirs near ICs, same principle as output capacitor filtering
+- **[[micro-context/mosfet]]** — The power switch being controlled; gate [[learning/notes/quick-context/capacitance|capacitance]] affects switching speed
+- **[[quick-context/self-induction]]** — Why the [[learning/notes/quick-context/inductor|inductor]]'s collapsing field drives current through the freewheeling [[learning/notes/quick-context/diode|diode]] in Phase 2
+- **[[micro-context/decoupling-capacitor]]** — Related concept: local charge reservoirs near ICs, same principle as output [[learning/notes/quick-context/capacitor|capacitor]] filtering
 
 </details>
 
@@ -261,19 +261,19 @@ See [[micro-context/buck-converter#real-example-pupper-v3-control-board]] for th
 **Q1:** What happens to the PWM duty cycle if the load suddenly draws more current?
 <details>
 <summary>Answer</summary>
-VOUT drops → V_FB drops below Vref → error amplifier output rises → comparator intersection moves later in the ramp → wider pulse → higher duty cycle → more energy delivered → VOUT recovers. See: The Closed Feedback Loop diagram.
+VOUT drops → V_FB drops below Vref → error amplifier output rises → [[learning/notes/quick-context/comparator|comparator]] intersection moves later in the ramp → wider pulse → higher duty cycle → more energy delivered → VOUT recovers. See: The Closed Feedback Loop diagram.
 </details>
 
-**Q2:** If you want to change a buck converter's output from 5V to 3.3V, what do you physically change on the board?
+**Q2:** If you want to change a [[learning/notes/micro-context/buck-converter|buck converter]]'s output from 5V to 3.3V, what do you physically change on the board?
 <details>
 <summary>Answer</summary>
-Change R1 in the feedback divider (the resistor between VOUT and the FB pin). A smaller R1 means V_FB reaches Vref at a lower VOUT, so the controller regulates to a lower voltage. See: Concrete Example.
+Change R1 in the feedback divider (the [[learning/notes/quick-context/resistor|resistor]] between VOUT and the FB pin). A smaller R1 means V_FB reaches Vref at a lower VOUT, so the controller regulates to a lower voltage. See: Concrete Example.
 </details>
 
-**Q3:** Why can't you just use a microcontroller's PWM output to regulate a buck converter?
+**Q3:** Why can't you just use a [[learning/notes/micro-context/microcontroller|microcontroller]]'s PWM output to regulate a buck converter?
 <details>
 <summary>Answer</summary>
-A microcontroller's PWM timer typically runs at kHz rates with microsecond resolution, but a buck converter needs cycle-by-cycle correction at 500kHz+ with nanosecond switching transitions. Even though hardware interrupt latency is fast (~12 cycles, ~71ns on a 168MHz Cortex-M4), the total response time including ISR entry, ADC sampling, and computation pushes practical latency to ~1μs — comparable to an entire switching period. The analog comparator inside the IC responds in nanoseconds with no software overhead. Also, the gate driver needs to source/sink amps of current to charge the MOSFET gate capacitance — an MCU GPIO pin can't do that.
+A [[learning/notes/micro-context/microcontroller|microcontroller]]'s PWM timer typically runs at kHz rates with microsecond resolution, but a buck converter needs cycle-by-cycle correction at 500kHz+ with nanosecond switching transitions. Even though hardware interrupt latency is fast (~12 cycles, ~71ns on a 168MHz Cortex-M4), the total response time including ISR entry, ADC sampling, and computation pushes practical latency to ~1μs — comparable to an entire switching period. The analog comparator inside the IC responds in nanoseconds with no software overhead. Also, the gate driver needs to source/sink amps of current to charge the [[learning/notes/micro-context/mosfet|MOSFET]] gate [[learning/notes/quick-context/capacitance|capacitance]] — an MCU GPIO pin can't do that.
 </details>
 
 **Q4:** What goes wrong if the error amplifier's compensation network makes the loop respond too fast?

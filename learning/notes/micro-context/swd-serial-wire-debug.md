@@ -3,19 +3,20 @@ term: SWD (Serial Wire Debug)
 created: 2026-03-25
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/quick-context/wire-bonding]] | [[learning/notes/micro-context/4-wire-kelvin-measurement]] | [[learning/notes/quick-context/usb-peripheral-hardware]] | [[learning/notes/quick-context/embedded-communication-protocols]]
 
 # SWD (Serial Wire Debug)
 
 > **See also:** [[micro-context/st-link-v2-programmer|ST-Link V2]] | [[micro-context/stm32-microcontroller|STM32]] | [[micro-context/i2c|I2C]] | [[micro-context/spi|SPI]]
 
-**Definition:** A 2-signal debug protocol designed by ARM for Cortex-M microcontrollers. It replaces the older 4+ wire JTAG interface with just **SWDIO** (bidirectional data) and **SWCLK** (clock), providing the same core debug features: flash programming, breakpoints, single-stepping, and live memory/register inspection. A typical SWD cable adds 3.3V power and GND for a 4-wire connection total.
+**Definition:** A 2-signal debug protocol designed by ARM for Cortex-M microcontrollers. It replaces the older 4+ wire JTAG interface with just **SWDIO** (bidirectional data) and **SWCLK** ([[learning/notes/quick-context/uart|clock]]), providing the same core debug features: flash programming, breakpoints, single-stepping, and live [[learning/notes/quick-context/firmware|memory]]/register inspection. A typical SWD cable adds 3.3V [[learning/notes/quick-context/d-flip-flop|power]] and GND for a 4-wire connection [[learning/notes/quick-context/similarity-transform|total]].
 
 ## How It Works
 
 - The debugger drives SWCLK and exchanges data bidirectionally on SWDIO using a rigid request→ACK→data packet protocol.
-- Each SWD transaction accesses the chip's Debug Access Port (DAP), which bridges to the internal bus — giving the debugger the same memory access as the CPU.
-- Through this bus access, the debugger can erase and write flash (programming), set hardware breakpoints, single-step instructions, and inspect registers/memory in real time.
-- All of this happens over just 2 signal wires (plus power and ground), replacing the older 4+ wire JTAG interface.
+- Each SWD transaction accesses the [[learning/notes/quick-context/raspberry-pi-5-components|chip]]'s Debug Access Port (DAP), which bridges to the internal [[learning/notes/quick-context/data-bus-and-arbitration|bus]] — giving the debugger the same memory access as the CPU.
+- Through this bus access, the debugger can [[learning/notes/quick-context/physics-of-writing-data-to-memory|erase]] and [[learning/notes/quick-context/physics-of-writing-data-to-memory|write]] flash (programming), set hardware breakpoints, single-step instructions, and inspect registers/memory in real time.
+- All of this happens over just 2 signal [[learning/notes/quick-context/uart|wires]] (plus power and ground), replacing the older 4+ wire JTAG interface.
 
 ## Physical Connection
 
@@ -37,7 +38,7 @@ SWCLK is always driven by the debugger (typically 1-4 MHz)
 
 ## How SWD Fits Into the ARM Debug Architecture
 
-SWD isn't just a wire protocol — it's the transport layer for ARM's **CoreSight** debug architecture. Understanding the layers helps you know what's happening when you click "Debug" in your IDE.
+SWD isn't just a wire protocol — it's the transport [[learning/notes/quick-context/flip-chip|layer]] for ARM's **CoreSight** debug architecture. Understanding the layers helps you know what's happening when you click "Debug" in your IDE.
 
 ```
 YOUR PC                     DEBUG PROBE              TARGET MCU
@@ -67,9 +68,9 @@ DAP = Debug Access Port = DP + AP together. Every Cortex-M has one.
 ```
 
 **Key terminology:**
-- **DP (Debug Port):** The SWD-facing side. Manages the wire protocol, handshake, and error detection. Every SWD transaction talks to the DP first.
-- **MEM-AP (Memory Access Port):** Bridges the DP to the chip's AHB/APB bus. This is what lets an external debugger read/write any memory address — flash, SRAM, peripheral registers — as if it were the CPU itself.
-- **DAP (Debug Access Port):** The DP + AP(s) together. The ARM spec name for the whole debug subsystem.
+- **DP (Debug Port):** The SWD-facing side. Manages the wire protocol, [[learning/notes/quick-context/robot-cell-integration-best-practices|handshake]], and [[learning/notes/quick-context/uart|error detection]]. Every SWD transaction talks to the DP first.
+- **MEM-AP (Memory Access Port):** Bridges the DP to the chip's AHB/APB bus. This is what lets an external debugger [[learning/notes/quick-context/physics-of-writing-data-to-memory|read]]/write any memory [[learning/notes/quick-context/ram-addressing-decoder|address]] — flash, SRAM, peripheral registers — as if it were the CPU itself.
+- **DAP (Debug Access Port):** The DP + AP(s) together. The ARM [[learning/notes/quick-context/bjt-specifications|spec]] name for the whole debug subsystem.
 
 ## The SWD Protocol: What Happens on the Wire
 
@@ -114,15 +115,15 @@ SWDIO: [--8-bit request-->][T][ACK][T][---32-bit data + parity---]
 
 SWD gives the debugger the same bus access as the CPU. Here's what that enables:
 
-| Capability | How it works via SWD |
+| Capability | How it works [[learning/notes/quick-context/metal-interconnect-layers|via]] SWD |
 |---|---|
-| **Flash programming** | Write to flash controller registers to unlock flash, erase sectors, then write 32-bit words. The debug probe's software (OpenOCD, STM32CubeProgrammer) automates this sequence. |
-| **Hardware breakpoints** | Write a target address into one of the CPU's FPB (Flash Patch and Breakpoint) comparator registers. Cortex-M4 has 6 hardware breakpoints. When the PC matches, the CPU halts. |
-| **Software breakpoints** | Replace an instruction with `BKPT` (0xBExx). Unlimited count but only works in RAM, not flash (without erasing). |
+| **Flash programming** | Write to flash controller registers to unlock flash, erase sectors, then write 32-bit words. The debug [[learning/notes/quick-context/oscilloscope-and-multimeter|probe]]'s software (OpenOCD, STM32CubeProgrammer) automates this sequence. |
+| **Hardware breakpoints** | Write a target address into one of the CPU's FPB (Flash Patch and Breakpoint) [[learning/notes/quick-context/comparator|comparator]] registers. Cortex-M4 has 6 hardware breakpoints. When the PC matches, the CPU halts. |
+| **Software breakpoints** | Replace an [[learning/notes/quick-context/cpu-fetch-execute-cycle|instruction]] with `BKPT` (0xBExx). Unlimited count but only works in RAM, not flash (without erasing). |
 | **Single-stepping** | Set the STEP bit in the Debug Halting Control register (DHCSR). CPU executes one instruction then halts again. |
 | **Register inspection** | Read/write all CPU registers (R0-R15, PSR, etc.) through the DCRSR/DCRDR register pair while the CPU is halted. |
 | **Live memory view** | Read any address in the memory map without halting the CPU. This is how "live watch" works in IDEs — it polls memory via SWD while the program runs. |
-| **SWO trace (optional)** | A third wire (not part of SWD itself) that streams `printf`-style trace data from the ITM (Instrumentation Trace Macrocell). Requires hardware support — official [[micro-context/st-link-v2-programmer|ST-Link V2]] has it, most clones don't. |
+| **SWO [[learning/notes/quick-context/pcb-printed-circuit-board|trace]] (optional)** | A third wire (not [[learning/notes/quick-context/bare-minimal-data-storage-circuit|part]] of SWD itself) that streams `printf`-style trace data from the ITM (Instrumentation Trace Macrocell). Requires hardware [[learning/notes/quick-context/existing-account-management-playbook|support]] — official [[micro-context/st-link-v2-programmer|ST-Link V2]] has it, most clones don't. |
 
 ## SWD vs JTAG: When Each Wins
 
@@ -152,11 +153,11 @@ Use JTAG when: Multiple devices on one debug chain, need boundary
                scan for board-level testing, or targeting Cortex-A/R
 ```
 
-**Why SWD won for Cortex-M:** ARM designed SWD specifically for the microcontroller market where boards are small, there's only one debug target, and boundary scan is overkill. The 2-wire protocol reuses the same DAP architecture as JTAG internally — the silicon is almost identical — so there's no feature penalty for the simpler wiring.
+**Why SWD won for Cortex-M:** ARM designed SWD specifically for the [[learning/notes/micro-context/microcontroller|microcontroller]] market where boards are small, there's only one debug target, and boundary scan is overkill. The 2-wire protocol reuses the same DAP architecture as JTAG internally — the [[learning/notes/quick-context/transistor|silicon]] is almost identical — so there's no [[learning/notes/quick-context/inside-the-triangle|feature]] penalty for the [[learning/notes/quick-context/can-bus|simpler wiring]].
 
 ## SWD in the Pupper
 
-On the Pupper V3 control board, the [[micro-context/stm32-microcontroller|STM32F446]] exposes SWD on a pin header. The workflow:
+On the Pupper V3 control board, the [[micro-context/stm32-microcontroller|STM32F446]] exposes SWD on a [[learning/notes/micro-context/stm32-microcontroller|pin]] header. The workflow:
 
 ```
 1. Connect ST-Link clone to SWD header (verify pinout with multimeter!)
@@ -173,6 +174,6 @@ On the Pupper V3 control board, the [[micro-context/stm32-microcontroller|STM32F
      (gdb) continue
 ```
 
-The `DPIDR` register (Debug Port ID Register) is the first thing read over SWD — it confirms the target is alive and identifies the ARM core variant. If you see `Error: SWD DPIDR 0x00000000`, the target isn't powered or the wires are wrong.
+The `DPIDR` register (Debug Port ID Register) is the first thing read over SWD — it confirms the target is alive and identifies the ARM core [[learning/notes/quick-context/esp32|variant]]. If you see `Error: SWD DPIDR 0x00000000`, the target isn't powered or the wires are wrong.
 
-**Key insight:** SWD gives you god-mode access to the chip's entire memory map through just 2 wires. The protocol is simple enough that a $10 clone programmer running open-source software provides the same flash/debug experience as a $500 J-Link for hobby and coursework use. JTAG only becomes necessary when you're debugging multiple chips on one board or need IEEE boundary scan for manufacturing test.
+**Key insight:** SWD gives you god-mode access to the chip's entire memory map through just 2 wires. The protocol is simple enough that a $10 clone programmer running open-[[learning/notes/quick-context/electricity-generation|source]] software provides the same flash/debug experience as a $500 J-Link for hobby and coursework use. JTAG only becomes necessary when you're [[learning/notes/quick-context/firmware|debugging]] multiple chips on one board or need IEEE boundary scan for manufacturing test.
