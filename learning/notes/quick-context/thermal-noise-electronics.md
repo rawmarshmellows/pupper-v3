@@ -11,7 +11,7 @@ created: 2026-01-26
 
 ## The Core Problem: Random Motion Creates Random Signals
 
-Every conductor above absolute zero (−273°C) contains electrons in constant, chaotic thermal motion. This isn't a flaw—it's fundamental physics. The same thermal energy that keeps water liquid and polymers flexible also causes electrons to jiggle randomly in every wire, resistor, and [[quick-context/transistor|transistor]]. These random movements create tiny, unpredictable voltage fluctuations called **thermal noise** (or Johnson-Nyquist noise). In [[quick-context/transistor-analog-to-digital|digital circuits]], thermal noise randomly perturbs the voltage levels that represent "0" and "1". If a signal is supposed to be 0.9V but noise adds +0.05V or −0.08V at random moments, the actual measured voltage fluctuates unpredictably.
+Every conductor above absolute zero (−273°C) contains electrons in constant, chaotic thermal motion. This isn't a flaw—it's fundamental physics. The same thermal energy that keeps water liquid and polymers flexible also causes electrons to jiggle randomly in every wire, [[learning/notes/quick-context/resistor|resistor]], and [[quick-context/transistor|transistor]]. These random movements create tiny, unpredictable voltage fluctuations called **thermal noise** (or Johnson-Nyquist noise). In [[quick-context/transistor-analog-to-digital|digital circuits]], thermal noise randomly perturbs the voltage levels that represent "0" and "1". If a signal is supposed to be 0.9V but noise adds +0.05V or −0.08V at random moments, the actual measured voltage fluctuates unpredictably.
 
 Why does this matter? Modern transistors operate at voltages below 1V with noise margins of only ~0.1-0.2V. At these scales, thermal noise (typically microvolts to millivolts) becomes a significant fraction of the operating margin. If noise exceeds the margin, a "1" might be misread as "0" or vice versa—a **bit flip**. In a chip with 50 billion transistors switching billions of times per second, even rare noise-induced errors accumulate. Without engineering around thermal noise, digital computing would produce unreliable garbage.
 
@@ -341,7 +341,7 @@ THIS IS WHY:
 
 - **Statistical Mechanics / Boltzmann Distribution** — The deeper physics explaining why thermal noise follows specific statistical distributions; temperature determines the probability of finding electrons at different energy levels.
 
-- **[[quick-context/capacitor|Capacitor]]** — DRAM uses tiny capacitors to store bits. The fundamental noise floor V_n = sqrt(kT/C) limits how small these capacitors can be—smaller capacitance means more thermal noise relative to signal.
+- **[[quick-context/capacitor|Capacitor]]** — DRAM uses tiny capacitors to store bits. The fundamental noise floor V_n = sqrt(kT/C) limits how small these capacitors can be—smaller [[learning/notes/quick-context/capacitance|capacitance]] means more thermal noise relative to signal.
 
 </details>
 

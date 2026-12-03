@@ -34,7 +34,7 @@ A silicon die is manufactured through a process that's essentially "printing" ci
 
 **Step 2: Slice into wafers.** The crystal ingot is sliced into thin discs called wafers (about 0.75mm thick, 300mm diameter). Each wafer will become hundreds of dies.
 
-**Step 3: Print the transistors.** Using photolithography (like darkroom photography, but with UV light and masks), patterns are projected onto the wafer. Chemicals are deposited and etched away, building up transistor structures atom-layer by atom-layer. This repeats hundreds of times.
+**Step 3: Print the transistors.** Using photolithography (like darkroom photography, but with UV light and masks), patterns are projected onto the wafer. Chemicals are deposited and etched away, building up [[learning/notes/quick-context/transistor|transistor]] structures atom-layer by atom-layer. This repeats hundreds of times.
 
 **Step 4: Add metal wiring.** After transistors are complete, copper wiring layers are added on top—typically 10-15 layers of microscopic metal lines connecting the transistors together.
 

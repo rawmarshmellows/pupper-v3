@@ -12,8 +12,8 @@ updated: 2026-03-27
 
 ## How It Works
 
-- At the anode, chemical species lose electrons (oxidation) — these electrons flow out through the external circuit to do useful work.
-- In electrolysis, the external power supply pulls electrons away from the anode, making it positive (+).
+- At the anode, chemical species lose electrons ([[learning/notes/micro-context/oxidation|oxidation]]) — these electrons flow out through the external circuit to do useful work.
+- In [[learning/notes/quick-context/electrolysis|electrolysis]], the external power supply pulls electrons away from the anode, making it positive (+).
 - In a battery, the anode material spontaneously oxidizes, pushing electrons out — making it the negative (−) terminal from the external circuit's perspective.
 
 ```

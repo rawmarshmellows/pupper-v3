@@ -14,7 +14,7 @@ updated: 2026-03-27
 
 - An electric field (from a voltage source) pushes free electrons through the conductor in a coordinated drift.
 - At any cross-section of the wire, the number of electrons passing per second determines the current in amperes.
-- One ampere equals one coulomb (6.24 × 10¹⁸ electrons) flowing past that point every second.
+- One ampere equals one [[learning/notes/micro-context/coulomb-history|coulomb]] (6.24 × 10¹⁸ electrons) flowing past that point every second.
 
 ```
 1 Ampere = 1 Coulomb/second = 6.24 × 10¹⁸ electrons/second
