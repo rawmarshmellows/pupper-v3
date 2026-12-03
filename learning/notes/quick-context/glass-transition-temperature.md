@@ -239,7 +239,7 @@ Related concepts that deepen your understanding of glass transition temperature:
 
 - **[[quick-context/polymer-crystallinity-vs-amorphous]]** — Understanding why amorphous polymers have a distinct Tg while semi-crystalline polymers have both Tg and a melting point (Tm).
 
-- **[[quick-context/melt-index]]** — How polymer flow characteristics relate to processing temperature; a high melt index means easier flow, which connects to how far above Tg you need to go for processing.
+- **[[quick-context/melt-index]]** — How polymer flow characteristics relate to processing temperature; a high [[learning/notes/quick-context/melt-index|melt index]] means easier flow, which connects to how far above Tg you need to go for processing.
 
 - **[[quick-context/3d-printing-filament-types]]** — Practical comparison of filament materials and their Tg values, helping you choose the right material for your application's thermal environment.
 
