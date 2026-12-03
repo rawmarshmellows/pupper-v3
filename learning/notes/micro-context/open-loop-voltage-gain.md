@@ -15,7 +15,7 @@ created: 2026-06-07
 - The [[quick-context/differential-pair|differential pair]] turns an input difference into a small current imbalance.
 - That imbalance drives a very high-impedance [[quick-context/high-gain-amplifier-stage|gain node]] (the current-mirror load), so even microamps create a huge voltage swing.
 - 100 dB = 100,000×, so a millivolt of input difference would demand a 100 V output — far past the rails — so the output simply pins to $V^+$ or $V^-$.
-- This rail-slamming saturation *is* the clean digital snap a comparator is built to produce.
+- This rail-slamming saturation *is* the clean digital snap a [[learning/notes/quick-context/comparator|comparator]] is built to produce.
 
 ```
    tiny dV in                        output pinned to rail

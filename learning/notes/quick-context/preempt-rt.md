@@ -186,7 +186,7 @@ Spinlocks disable preemption while held—if a low-priority task holds a spinloc
 Probably not. The max latency of 47us is already half your cycle budget. Cyclictest measures scheduling latency, not your actual control code execution time. If your control iteration takes 30us and scheduling adds 47us, you're already at 77us—leaving only 23us margin. You'd want max latency under 20us for a 100us loop, or need to move to a dual-kernel solution like Xenomai.
 </details>
 
-**Q3:** Why can't PREEMPT_RT be used for SIL-rated safety functions?
+**Q3:** Why can't PREEMPT_RT be used for [[learning/notes/quick-context/sil-rated-safety-functions|SIL-rated safety functions]]?
 <details>
 <summary>Answer</summary>
 SIL (Safety Integrity Level) certification requires formal proof of bounded behavior, extensive testing, and hardware-level fail-safes. PREEMPT_RT provides probabilistic guarantees ("typically under 100us") not formal ones—a misbehaving driver or hardware issue could still cause an unbounded delay. Additionally, the complexity of the Linux kernel makes formal verification effectively impossible. Safety PLCs have certified hardware watchdogs, redundant processors, and audited code paths that Linux cannot match.

@@ -405,7 +405,7 @@ The Gerber file list maps directly to the layer stack:
 
 - **[[quick-context/pcb-printed-circuit-board]]** — The parent topic covering PCB fundamentals: what traces, vias, pads, and planes do. This layers file details the individual Gerber files that describe each manufacturing step.
 
-- **[[quick-context/soldering]]** — The paste mask layer is designed specifically for the reflow soldering process. Stencil printing, paste volume, and pad opening ratios directly determine solder joint quality.
+- **[[quick-context/soldering]]** — The paste mask layer is designed specifically for the reflow [[learning/notes/quick-context/soldering|soldering]] process. Stencil printing, paste volume, and pad opening ratios directly determine solder joint quality.
 
 - **[[quick-context/grounding-and-return-paths]]** — Ground planes live on copper layers. On a 2-layer board, one copper layer often serves as a partial ground plane; on 4+ layer boards, dedicated inner layers provide unbroken ground planes for better return paths.
 

@@ -502,7 +502,7 @@ Each fin is ~5-7nm wide. The process repeats hundreds of times.
 
 - **[[quick-context/silicon-die|Silicon Die]]** — The end product of fabrication. Understanding die structure (transistors in FEOL, metal interconnects in BEOL) shows what all these fabrication steps are building toward.
 
-- **[[quick-context/transistor|Transistors]]** — The fundamental components being fabricated. Knowing how a transistor works (gate, source, drain, channel) clarifies why specific fabrication steps exist.
+- **[[quick-context/transistor|Transistors]]** — The fundamental components being fabricated. Knowing how a [[learning/notes/quick-context/transistor|transistor]] works (gate, source, drain, channel) clarifies why specific fabrication steps exist.
 
 - **[[quick-context/doped-silicon|Doped Silicon]]** — Ion implantation creates doped regions. Understanding n-type vs p-type silicon explains why implantation is essential.
 

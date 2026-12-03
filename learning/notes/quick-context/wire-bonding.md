@@ -30,7 +30,7 @@ Wire bonding is essentially robotic micro-sewing. A machine called a "wire bonde
 
 **Step 1: Ball Formation** — An electrical spark melts the tip of the gold or copper wire, forming a tiny ball (like a match head, but microscopic). Surface tension makes it perfectly round.
 
-**Step 2: Ball Bond** — The machine presses this ball onto the chip's bond pad while applying ultrasonic vibration. The vibration creates friction heat that welds the ball to the pad in milliseconds. This is the first attachment point.
+**Step 2: Ball Bond** — The machine presses this ball onto the chip's [[learning/notes/quick-context/bond-pad|bond pad]] while applying ultrasonic vibration. The vibration creates friction heat that welds the ball to the pad in milliseconds. This is the first attachment point.
 
 **Step 3: Looping** — The machine lifts up and arcs the wire over to the substrate's landing pad, creating a curved bridge. The loop shape is precisely controlled.
 

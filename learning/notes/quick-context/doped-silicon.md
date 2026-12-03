@@ -288,7 +288,7 @@ Different parts of a transistor need different doping:
 <details>
 <summary><strong>Concrete Example</strong></summary>
 
-How a Transistor Is Actually Made
+How a [[learning/notes/quick-context/transistor|Transistor]] Is Actually Made
 
 Here's a simplified view of how doping is done in real chip manufacturing:
 
@@ -400,7 +400,7 @@ N-type silicon has extra free electrons (from dopants like phosphorus with 5 bon
 **Q2:** Why is pure, undoped silicon a poor conductor?
 <details>
 <summary>Answer</summary>
-In pure silicon, every electron is "locked" in covalent bonds with neighboring atoms. There are no free electrons available to carry electrical current. Doping adds either extra electrons (N-type) or creates holes (P-type) that can move and carry current. See: Step 1 in "How It Works"
+In pure silicon, every electron is "locked" in [[learning/notes/quick-context/covalent-bonds|covalent bonds]] with neighboring atoms. There are no free electrons available to carry electrical current. Doping adds either extra electrons (N-type) or creates holes (P-type) that can move and carry current. See: Step 1 in "How It Works"
 </details>
 
 **Q3:** Why do different regions of a transistor require different doping concentrations?

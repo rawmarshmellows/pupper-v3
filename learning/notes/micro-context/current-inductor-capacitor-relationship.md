@@ -34,4 +34,4 @@ updated: 2026-03-27
     • Blocks AC (high impedance)  • Passes AC (low impedance)
 ```
 
-**Key insight:** Think of an inductor as "current inertia" (hard to start or stop current) and a capacitor as "voltage inertia" (hard to change voltage quickly).
+**Key insight:** Think of an [[learning/notes/quick-context/inductor|inductor]] as "current inertia" (hard to start or stop current) and a [[learning/notes/quick-context/capacitor|capacitor]] as "voltage inertia" (hard to change voltage quickly).

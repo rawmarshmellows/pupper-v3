@@ -17,9 +17,9 @@ Every digital circuit needs a heartbeat -- a precise, repeating signal that tell
 
 | Term | Definition |
 |------|------------|
-| **Clock Source** | The component that generates the base frequency reference -- either an on-chip [[quick-context/rc-oscillator|RC oscillator]] (HSI), an external [[micro-context/ceramic-resonator|ceramic resonator]], or a [[micro-context/crystal-oscillator|quartz crystal]] (HSE). The Pupper v3 uses an 8 MHz ceramic resonator. |
+| **[[learning/notes/micro-context/clock-source|Clock Source]]** | The component that generates the base frequency reference -- either an on-chip [[quick-context/rc-oscillator|RC oscillator]] (HSI), an external [[micro-context/ceramic-resonator|ceramic resonator]], or a [[micro-context/crystal-oscillator|quartz crystal]] (HSE). The Pupper v3 uses an 8 MHz [[learning/notes/micro-context/ceramic-resonator|ceramic resonator]]. |
 | **PLL (Phase-Locked Loop)** | An on-chip circuit that multiplies the low base frequency up to operating speed. The Pupper's STM32F446 multiplies 8 MHz $\times$ 22.5 = 180 MHz. The PLL's job is speed; the source's job is stability. |
-| **Clock Edge** | The precise moment when the clock signal transitions between states -- rising (0->1) or falling (1->0). [[micro-context/clock-edges|Flip-flops and registers]] capture data only at edges, ignoring the messy analog transitions in between. |
+| **[[learning/notes/micro-context/clock-edges|Clock Edge]]** | The precise moment when the clock signal transitions between states -- rising (0->1) or falling (1->0). [[micro-context/clock-edges|Flip-flops and registers]] capture data only at edges, ignoring the messy analog transitions in between. |
 | **SYSCLK / Bus Dividers** | The PLL output (SYSCLK) is too fast for some peripherals, so it's divided down: APB1 at $\div 4$ (45 MHz max), APB2 at $\div 2$ (90 MHz max) on the STM32F446. |
 | **Dynamic Power ($P = CV^2f$)** | Every clock edge charges and discharges [[learning/notes/quick-context/transistor|transistor]] gate capacitances, converting electrical energy to heat. Power scales linearly with frequency and quadratically with voltage -- the fundamental reason CPUs throttle when hot. |
 
@@ -271,7 +271,7 @@ PUPPER V3 CLOCK CHAIN (per STM32)
 If the board needed USB connectivity. USB requires ±0.25% clock accuracy, and while ceramic resonators nominally meet this spec at room temperature, their accuracy degrades over the full operating temperature range. A quartz crystal's ±0.002% (20 ppm) provides a 100x margin. The Pupper v3 control board has no USB -- communication is via CAN bus (±1.58% tolerance) and UART -- so ceramic resonators are more than adequate and save 4 external capacitors across the two MCUs. See: The Key Tension (protocol requirements).
 </details>
 
-**Q3:** If you doubled the Pupper's STM32 clock speed from 180 MHz to 360 MHz (and had to raise voltage from 1.8V to 2.2V to make it stable), how much more power would it dissipate?
+**Q3:** If you doubled the Pupper's STM32 [[learning/notes/micro-context/clock-speed|clock speed]] from 180 MHz to 360 MHz (and had to raise voltage from 1.8V to 2.2V to make it stable), how much more power would it dissipate?
 
 <details>
 <summary>Answer</summary>
@@ -283,7 +283,7 @@ $\frac{P_{new}}{P_{old}} = \frac{V_{new}^2 \times f_{new}}{V_{old}^2 \times f_{o
 About 3x more power -- nearly triple. The frequency doubling contributes 2x, and the voltage increase from 1.8V to 2.2V contributes another 1.49x ($2.2^2 / 1.8^2$). This is why voltage scaling dominates: a modest 22% voltage increase causes a 49% power increase due to the $V^2$ relationship. See: How It Works (Power-Temperature Equation).
 </details>
 
-**Q4:** The STM32 boots on its internal 16 MHz RC oscillator, then switches to the external 8 MHz ceramic resonator. Explain two reasons for this sequence.
+**Q4:** The STM32 boots on its internal 16 MHz [[learning/notes/quick-context/rc-oscillator|RC oscillator]], then switches to the external 8 MHz ceramic resonator. Explain two reasons for this sequence.
 
 <details>
 <summary>Answer</summary>
@@ -298,7 +298,7 @@ About 3x more power -- nearly triple. The frequency doubling contributes 2x, and
 <details>
 <summary>Answer</summary>
 
-**Advantages:** A single crystal oscillator module would give both MCUs phase-coherent clocks from one source, potentially simplifying CAN bus timing between the two MCUs. Crystal accuracy (±0.002%) would provide a 250x margin over CAN's ±1.58% requirement. One oscillator module replaces two resonators.
+**Advantages:** A single [[learning/notes/micro-context/crystal-oscillator|crystal oscillator]] module would give both MCUs phase-coherent clocks from one source, potentially simplifying CAN bus timing between the two MCUs. Crystal accuracy (±0.002%) would provide a 250x margin over CAN's ±1.58% requirement. One oscillator module replaces two resonators.
 
 **Disadvantages:** (1) A crystal oscillator module is more expensive than two $0.15 ceramic resonators and requires its own power supply. (2) It creates a single point of failure -- if it dies, both MCUs lose their clock, whereas independent resonators provide fault isolation. (3) Running a high-frequency clock trace between two MCUs on a PCB creates EMI and requires careful impedance-matched routing. (4) The STM32's HSE input expects a resonator or crystal on its OSC_IN/OSC_OUT pins, not a buffered clock output -- you'd need to use a different input mode (HSE bypass). (5) The existing ±0.5% accuracy is already 3x better than CAN requires, so the improved accuracy provides zero practical benefit. The engineering maxim applies: don't add complexity to solve a problem you don't have. See: Concrete Example (why ceramic over crystal).
 </details>

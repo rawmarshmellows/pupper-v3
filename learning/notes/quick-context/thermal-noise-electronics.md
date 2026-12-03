@@ -32,7 +32,7 @@ From Random Motion to Voltage Fluctuations
 
 ### The Microscopic Picture
 
-At any temperature above absolute zero, atoms vibrate and electrons possess kinetic energy. In a conductor, free electrons (the same ones that carry [[quick-context/electric-current|current]]) bounce around randomly, colliding with the vibrating atomic lattice. Each electron carries a tiny negative charge. When electrons randomly cluster more on one side of a resistor than the other—purely by statistical chance—a momentary voltage appears across the resistor. A nanosecond later, the random motion shifts the distribution, and the voltage changes. This creates a continuous, random "hiss" of voltage fluctuations.
+At any temperature above absolute zero, atoms vibrate and electrons possess kinetic energy. In a conductor, free electrons (the same ones that carry [[quick-context/electric-current|current]]) bounce around randomly, colliding with the vibrating atomic lattice. Each electron carries a tiny negative charge. When electrons randomly cluster more on one side of a [[learning/notes/quick-context/resistor|resistor]] than the other—purely by statistical chance—a momentary voltage appears across the resistor. A nanosecond later, the random motion shifts the distribution, and the voltage changes. This creates a continuous, random "hiss" of voltage fluctuations.
 
 ```
 THERMAL MOTION OF ELECTRONS IN A RESISTOR

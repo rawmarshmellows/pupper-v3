@@ -3,7 +3,7 @@ topic: Anions and Oxidation
 created: 2026-01-22
 ---
 
-> **Related:** [[learning/notes/micro-context/oxidation]] | [[learning/notes/quick-context/3d-printer-hotends]] | [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool]] | [[learning/notes/quick-context/3d-printing-filament-types]] | [[learning/notes/quick-context/3d-printing-slicer-settings]]
+> **Related:** [[learning/notes/micro-context/oxidation]]
 
 > **TL;DR:** Anions are negatively-charged atoms (from [[learning/notes/quick-context/cations-and-reduction|gaining electrons]]), and [[learning/notes/micro-context/oxidation|oxidation]] is the process of losing electrons—in [[learning/notes/quick-context/electrolysis|electrolysis]], anions migrate to the positive [[learning/notes/micro-context/anode|anode]] where they get oxidized, releasing electrons that flow through the circuit.
 
@@ -11,7 +11,7 @@ created: 2026-01-22
 
 Everything in the universe is made of atoms, and atoms can gain or lose tiny particles called **electrons** (which carry negative [[learning/notes/quick-context/electrodes|charge]]). When atoms lose or gain electrons, they become **ions**—charged particles that can move through liquids and conduct electricity. **Anions** are atoms that have *gained* extra electrons, making them negatively charged (think: "**A**nion = **A**dded electrons = negative"). **[[learning/notes/micro-context/oxidation|Oxidation]]** is the process where something *loses* electrons.
 
-Why does this matter? Without understanding anions and oxidation, we couldn't explain how batteries work, how [[quick-context/rust|metals rust]], how we extract aluminum from ore, or how our bodies generate energy. In [[quick-context/electrolysis|electrolysis]] specifically—using electricity to drive [[learning/notes/quick-context/electricity-generation|chemical reactions]]—anions migrate toward the positive [[quick-context/electrodes|electrode]] and undergo oxidation, releasing [[quick-context/electric-current|electrons]] into the circuit. This is how we split water, purify metals, and manufacture chlorine gas. If oxidation didn't happen at the [[learning/notes/quick-context/cations-and-reduction|electrode]], the electrical circuit would be incomplete and nothing would work.
+Why does this matter? Without understanding anions and [[learning/notes/micro-context/oxidation|oxidation]], we couldn't explain how batteries work, how [[quick-context/rust|metals rust]], how we extract aluminum from ore, or how our bodies generate energy. In [[quick-context/electrolysis|electrolysis]] specifically—using electricity to drive [[learning/notes/quick-context/electricity-generation|chemical reactions]]—anions migrate toward the positive [[quick-context/electrodes|electrode]] and undergo oxidation, releasing [[quick-context/electric-current|electrons]] into the circuit. This is how we split water, purify metals, and manufacture chlorine gas. If oxidation didn't happen at the [[learning/notes/quick-context/cations-and-reduction|electrode]], the electrical circuit would be incomplete and nothing would work.
 
 ## 5 Essential Terms
 
@@ -26,7 +26,7 @@ Why does this matter? Without understanding anions and oxidation, we couldn't ex
 <details>
 <summary><strong>How It Works</strong></summary>
 
-Oxidation at the anode follows a predictable sequence driven by [[learning/notes/quick-context/cations-and-reduction|electrical attraction]]. First, the [[learning/notes/quick-context/d-flip-flop|power]] supply pulls electrons away from the anode, making it positive. This positive electrode then attracts anions (negative ions) floating in the [[learning/notes/quick-context/absolute-orientation|solution]]—[[learning/notes/quick-context/cations-and-reduction|opposite charges attract]], so Cl⁻, OH⁻, or other anions drift toward the anode surface. When an anion reaches the electrode, the electrode's "hunger" for electrons (its positive charge) strips electrons away from the anion. The anion loses its extra electron(s), becoming neutral. These released electrons flow into the wire, traveling toward the power supply and completing the circuit.
+Oxidation at the [[learning/notes/micro-context/anode|anode]] follows a predictable sequence driven by [[learning/notes/quick-context/cations-and-reduction|electrical attraction]]. First, the [[learning/notes/quick-context/d-flip-flop|power]] supply pulls electrons away from the anode, making it positive. This positive electrode then attracts anions (negative ions) floating in the [[learning/notes/quick-context/absolute-orientation|solution]]—[[learning/notes/quick-context/cations-and-reduction|opposite charges attract]], so Cl⁻, OH⁻, or other anions drift toward the anode surface. When an anion reaches the electrode, the electrode's "hunger" for electrons (its positive charge) strips electrons away from the anion. The anion loses its extra electron(s), becoming neutral. These released electrons flow into the wire, traveling toward the power supply and completing the circuit.
 
 The transformation from charged ion to neutral species often involves dramatic changes. When chloride anions (Cl⁻) lose their electrons at the anode, two neutral chlorine atoms immediately bond together to [[learning/notes/quick-context/singular-value-decomposition|form]] Cl₂ gas, which bubbles away. When hydroxide anions (OH⁻) are oxidized, four of them combine to release one O₂ [[learning/notes/quick-context/atoms-molecules-polymers-basics|molecule]] plus water. The key insight is that oxidation is not destruction—it's transformation. The atoms remain; only their electrical [[learning/notes/quick-context/pupper-lab7-vision-tracking|state]] changes. And those released electrons don't disappear—they become the [[learning/notes/quick-context/dupont-jumper-wires|current]] flowing through your circuit.
 
@@ -182,7 +182,7 @@ so they go to the Anode to lose electrons!
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-1. **[[quick-context/cations-and-reduction|Reduction]]** — The opposite of oxidation; gaining electrons. In electrolysis, while anions get oxidized at the [[quick-context/electrodes|anode]], cations (positive ions) get reduced at the [[quick-context/electrodes|cathode]]. The two processes are always coupled.
+1. **[[quick-context/cations-and-reduction|Reduction]]** — The opposite of oxidation; gaining electrons. In [[learning/notes/quick-context/electrolysis|electrolysis]], while anions get oxidized at the [[quick-context/electrodes|anode]], cations (positive ions) get reduced at the [[quick-context/electrodes|cathode]]. The two processes are always coupled.
 
 2. **Electrochemical Series** — A ranking of how easily different species lose or gain electrons. This determines which anion gets oxidized when multiple are present (the selectivity problem mentioned above).
 

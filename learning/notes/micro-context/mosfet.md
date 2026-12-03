@@ -38,7 +38,7 @@ NMOS cross-section:
 
 ## The Gate as a Capacitor (No DC Gate Current)
 
-The gate plate, the thin oxide, and the silicon channel form a **parallel-plate capacitor** ($C_{gate}$): two conductors separated by an insulating dielectric. This is the root reason a MOSFET switches by *field*, not by *current*.
+The gate plate, the thin oxide, and the silicon channel form a **parallel-plate [[learning/notes/quick-context/capacitor|capacitor]]** ($C_{gate}$): two conductors separated by an insulating dielectric. This is the root reason a MOSFET switches by *field*, not by *current*.
 
 ```
    GATE     ──────────   ← plate 1 (metal / polysilicon)

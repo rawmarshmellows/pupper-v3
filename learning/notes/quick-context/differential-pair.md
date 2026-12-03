@@ -18,7 +18,7 @@ A sensor outputs a 2 mV signal sitting on top of a 1.5V common-mode voltage, and
 | Term | Definition |
 |------|------------|
 | **Matched transistors (Q1, Q2)** | Two transistors fabricated identically (same geometry, same process, physically adjacent on the die) so they have the same threshold voltage, transconductance, and temperature behavior. Matching is what makes the circuit reject common-mode signals. |
-| **Tail current source** | A fixed current source (e.g., 100 $\mu$A) connected to the shared source node. It sets the total current budget that Q1 and Q2 compete for. The tail is what converts a voltage difference into a current difference. |
+| **[[learning/notes/micro-context/tail-current|Tail current]] source** | A fixed current source (e.g., 100 $\mu$A) connected to the shared source node. It sets the total current budget that Q1 and Q2 compete for. The tail is what converts a voltage difference into a current difference. |
 | **Common-mode signal** | The average of the two inputs: $V_{CM} = (V_+ + V_-) / 2$. A differential pair rejects this---if both inputs rise by the same amount, both transistors try to conduct more, but the tail current can't increase, so nothing changes at the output. |
 | **Differential signal** | The difference between the two inputs: $V_{DIFF} = V_+ - V_-$. This is what the pair amplifies. A 1 mV differential signal on top of a 1.5V common-mode voltage produces the same output as a 1 mV signal on top of 0V. |
 | **Common-Mode Rejection Ratio (CMRR)** | How well the pair ignores common-mode signals vs. amplifying differential signals, in dB. A CMRR of 80 dB means common-mode signals are attenuated 10,000× relative to differential signals. Higher = better. |
@@ -81,7 +81,7 @@ Conventional current is defined opposite to electron flow.
 
 ### How the Voltage Difference Steers Current
 
-Both transistors share the same source node. Each transistor's conductivity depends on its gate-to-source voltage ($V_{gs}$):
+Both transistors share the same source node. Each [[learning/notes/quick-context/transistor|transistor]]'s conductivity depends on its gate-to-source voltage ($V_{gs}$):
 
 $$V_{gs1} = V(+) - V_{source\_node}$$
 $$V_{gs2} = V(-) - V_{source\_node}$$

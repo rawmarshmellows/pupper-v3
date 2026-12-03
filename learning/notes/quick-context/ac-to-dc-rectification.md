@@ -5,7 +5,7 @@ created: 2026-03-29
 
 # AC-to-DC Rectification
 
-> **Related:** [[learning/notes/micro-context/diode-rectification]] | [[learning/notes/quick-context/3d-printer-hotends]] | [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool]] | [[learning/notes/quick-context/3d-printing-filament-types]] | [[learning/notes/quick-context/3d-printing-slicer-settings]]
+> **Related:** [[learning/notes/micro-context/diode-rectification]]
 
 > **TL;DR:** The [[learning/notes/quick-context/d-flip-flop|power]] grid delivers AC because [[learning/notes/quick-context/electromagnetism|transformers]] make it efficient to transmit, but electronics need DC -- so every power supply uses diodes (one-way valves built from PN junctions) to rectify AC into DC, then smoothing capacitors to flatten the ripple into steady [[learning/notes/quick-context/dupont-jumper-wires|voltage]].
 
@@ -62,7 +62,7 @@ This one-way behavior is what makes rectification possible.
 
 ### Step 3: Half-Wave Rectification (Single Diode)
 
-The simplest rectifier: one diode passes only the positive half of AC and blocks the negative half.
+The simplest rectifier: one [[learning/notes/quick-context/diode|diode]] passes only the positive half of AC and blocks the negative half.
 
 ```
 AC input               After single diode
@@ -137,7 +137,7 @@ After bridge (bumpy):            + Capacitor (smooth):
  still pulsating                  nearly flat DC output
 ```
 
-The RC time constant (R_load x C) determines how much ripple remains. Bigger [[learning/notes/quick-context/capacitor|capacitor]] or lighter load = smoother DC. Full-wave rectification helps too -- the capacitor only has to bridge half the gap compared to half-wave.
+The RC time constant (R_load x C) determines how much ripple remains. Bigger [[learning/notes/quick-context/capacitor|capacitor]] or lighter load = smoother DC. Full-wave rectification helps too -- the [[learning/notes/quick-context/capacitor|capacitor]] only has to bridge half the gap compared to half-wave.
 
 </details>
 
@@ -182,7 +182,7 @@ outlet         to ~7V AC)       (4 diodes)     (smooth)     (steady 5V)
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
+- **How a Computer Works — Index-Spine** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
 
 ### Source Micro-Contexts (Glossary Stubs)
 

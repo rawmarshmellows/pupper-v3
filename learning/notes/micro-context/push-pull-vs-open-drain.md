@@ -11,7 +11,7 @@ updated: 2026-06-07
 
 **What does "This lets many outputs share one line safely (wired-AND: any device can pull LOW, none fight)" mean?**
 
-An open-drain output has only two states: **pull LOW** (its [[learning/notes/micro-context/mosfet|NMOS]] turns on, connecting the line to GND) or **release** (NMOS off, line floats). It can *never* drive HIGH on its own — a single shared pull-up resistor does that, holding the line HIGH whenever everyone has released.
+An open-drain output has only two states: **pull LOW** (its [[learning/notes/micro-context/mosfet|NMOS]] turns on, connecting the line to GND) or **release** (NMOS off, line floats). It can *never* drive HIGH on its own — a single shared pull-up [[learning/notes/quick-context/resistor|resistor]] does that, holding the line HIGH whenever everyone has released.
 
 - **"none fight"** → Bus contention (a near-short) only happens when one output drives HIGH while another drives LOW — that's two transistors fighting, VCC dumping straight to GND. Open-drain *deletes* the HIGH-driving [[learning/notes/quick-context/transistor|transistor]], so that fight is physically impossible. The worst case is several devices pulling LOW at once, which just means several NMOS share the one pull-up's small current — harmless.
 - **"any device can pull LOW"** → One device turning on its NMOS drags the *whole* shared line LOW, regardless of what the others do. Low always wins.
@@ -19,7 +19,7 @@ An open-drain output has only two states: **pull LOW** (its [[learning/notes/mic
 
 ### "Any device can pull LOW" — where OUT/NMOS sit, and why low always wins
 
-Each "device" on a shared open-drain line is an IC whose output stage is open-drain: the box's top is its **OUT** pin, and the NMOS inside is that chip's *own* output transistor. For a [[learning/notes/quick-context/comparator|comparator]] that NMOS is **Q6** (the output stage the [[learning/notes/quick-context/comparator-specification|datasheet]] grades). A **"released" device** has its NMOS *off* — OUT is then an open circuit: high-impedance, floating (it can't pull HIGH — open-drain has no high-side transistor — and isn't pulling LOW). A device that *trips* turns its NMOS on, connecting OUT to GND.
+Each "device" on a shared open-drain line is an IC whose output stage is open-drain: the box's top is its **OUT** pin, and the NMOS inside is that chip's *own* output [[learning/notes/quick-context/transistor|transistor]]. For a [[learning/notes/quick-context/comparator|comparator]] that NMOS is **Q6** (the output stage the [[learning/notes/quick-context/comparator-specification|datasheet]] grades). A **"released" device** has its NMOS *off* — OUT is then an open circuit: high-impedance, floating (it can't pull HIGH — open-drain has no high-side transistor — and isn't pulling LOW). A device that *trips* turns its NMOS on, connecting OUT to GND.
 
 The pull-up is *weak* (e.g. 4.7 kΩ); an NMOS turned on is a *strong* path to GND (tens of ohms), so one tripped device drags the WHOLE line near 0 V (~0.7 mA in the lopsided divider). Released devices supply no current and can't fight it. Below, three open-drain comparators share one FAULT line; **CMP A has tripped, B and C are released:**
 
@@ -43,7 +43,7 @@ The pull-up is *weak* (e.g. 4.7 kΩ); an NMOS turned on is a *strong* path to GN
                    pulls LOW
 ```
 
-Read one column top-to-bottom: the shared FAULT line → that [[learning/notes/quick-context/comparator|comparator]]'s **OUT** pin → its internal **NMOS (Q6)** → GND. CMP A's Q6 is ON (solid path to GND), so it pulls FAULT LOW; CMP B and C are released (Q6 off, OUT open) and just float with whatever the line does. Even if all three tripped, they'd be parallel paths to GND — still LOW, no short. **No number of released devices beats one that's pulling.** Only an *open-drain* comparator (LMC7221) can sit here — a push-pull part (LMC7211-N) has a high-side transistor too and would fight (contention). The leftmost `●` is just where the single pull-up taps the line, not a device.
+Read one column top-to-bottom: the shared FAULT line → that [[learning/notes/quick-context/comparator|comparator]]'s **OUT** pin → its internal **NMOS (Q6)** → GND. CMP A's Q6 is ON (solid path to GND), so it pulls FAULT LOW; CMP B and C are released (Q6 off, OUT open) and just float with whatever the line does. Even if all three tripped, they'd be parallel paths to GND — still LOW, no short. **No number of released devices beats one that's pulling.** Only an *open-drain* [[learning/notes/quick-context/comparator|comparator]] (LMC7221) can sit here — a push-pull part (LMC7211-N) has a high-side transistor too and would fight (contention). The leftmost `●` is just where the single pull-up taps the line, not a device.
 
 Examples:
 - **Fault/alarm bus** (the diagram above) — several open-drain comparators, each watching a different rail; any one tripping pulls FAULT LOW, so the MCU watches a single pin for "something's wrong."

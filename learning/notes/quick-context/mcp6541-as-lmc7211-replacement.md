@@ -119,7 +119,7 @@ The LMC7211-N has **zero** internal hysteresis — its threshold is a single poi
 <details>
 <summary><strong>The Key Tension</strong> — Range and speed vs current and integration</summary>
 
-These two parts sit on opposite sides of a classic comparator trade. The LMC7211-N buys **voltage range and speed** with a higher standing current and no built-in hysteresis. The MCP6541 buys **ultra-low current and integrated hysteresis** by giving up high-voltage operation and speed.
+These two parts sit on opposite sides of a classic [[learning/notes/quick-context/comparator|comparator]] trade. The LMC7211-N buys **voltage range and speed** with a higher standing current and no built-in hysteresis. The MCP6541 buys **ultra-low current and integrated hysteresis** by giving up high-voltage operation and speed.
 
 | Axis | LMC7211-N | MCP6541 (C623499) | Who wins |
 |---|---|---|---|
@@ -152,7 +152,7 @@ Run the [[quick-context/comparator-specification|spec checklist]] against two di
   Clean switch, no chatter     3.3 mV built-in hysteresis   ✓ free bonus
 ```
 
-**Verdict: a near-perfect drop-in *upgrade*.** Same SOT23-5 footprint, ~10× less current (longer battery life), and the built-in hysteresis actually *solves* the offset-chatter the spec note flagged for this exact circuit — no external feedback resistor needed. The only re-check (VOS) passes.
+**Verdict: a near-perfect drop-in *upgrade*.** Same SOT23-5 footprint, ~10× less current (longer battery life), and the built-in hysteresis actually *solves* the offset-chatter the spec note flagged for this exact circuit — no external feedback [[learning/notes/quick-context/resistor|resistor]] needed. The only re-check (VOS) passes.
 
 **Case B — 12 V industrial threshold detector driving a fast logic edge:**
 

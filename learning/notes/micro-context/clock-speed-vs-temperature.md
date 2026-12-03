@@ -13,7 +13,7 @@ updated: 2026-03-27
 
 ## How It Works
 
-- Every clock edge causes transistors to charge and discharge gate capacitances, converting electrical energy into heat ($P = CV^2f$).
+- Every [[learning/notes/micro-context/clock-edges|clock edge]] causes transistors to charge and discharge gate capacitances, converting electrical energy into heat ($P = CV^2f$).
 - Higher clock speeds require more switching events per second, linearly increasing dynamic power dissipation.
 - Pushing clocks higher often demands raising supply voltage too, which increases power quadratically ($V^2$).
 - When junction temperature rises too high, firmware thermal throttling reduces [[learning/notes/micro-context/clock-speed|clock speed]] to bring power back under the cooling budget.
@@ -38,4 +38,4 @@ THE HEAT-SPEED RELATIONSHIP
   └─────────────────────────────────────────────────────────┘
 ```
 
-**Key insight:** Clock speed and temperature are locked in a feedback loop—faster clocks make more heat, but heat increases [[quick-context/transistor-analog-to-digital|leakage current]] and [[quick-context/thermal-noise-electronics|thermal noise]], degrading performance until the chip must slow down or risk errors.
+**Key insight:** [[learning/notes/micro-context/clock-speed|Clock speed]] and temperature are locked in a feedback loop—faster clocks make more heat, but heat increases [[quick-context/transistor-analog-to-digital|leakage current]] and [[quick-context/thermal-noise-electronics|thermal noise]], degrading performance until the chip must slow down or risk errors.

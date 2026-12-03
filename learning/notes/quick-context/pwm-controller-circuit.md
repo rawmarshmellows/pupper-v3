@@ -261,10 +261,10 @@ See [[micro-context/buck-converter#real-example-pupper-v3-control-board]] for th
 **Q1:** What happens to the PWM duty cycle if the load suddenly draws more current?
 <details>
 <summary>Answer</summary>
-VOUT drops → V_FB drops below Vref → error amplifier output rises → comparator intersection moves later in the ramp → wider pulse → higher duty cycle → more energy delivered → VOUT recovers. See: The Closed Feedback Loop diagram.
+VOUT drops → V_FB drops below Vref → error amplifier output rises → [[learning/notes/quick-context/comparator|comparator]] intersection moves later in the ramp → wider pulse → higher duty cycle → more energy delivered → VOUT recovers. See: The Closed Feedback Loop diagram.
 </details>
 
-**Q2:** If you want to change a buck converter's output from 5V to 3.3V, what do you physically change on the board?
+**Q2:** If you want to change a [[learning/notes/micro-context/buck-converter|buck converter]]'s output from 5V to 3.3V, what do you physically change on the board?
 <details>
 <summary>Answer</summary>
 Change R1 in the feedback divider (the [[learning/notes/quick-context/resistor|resistor]] between VOUT and the FB pin). A smaller R1 means V_FB reaches Vref at a lower VOUT, so the controller regulates to a lower voltage. See: Concrete Example.
@@ -273,7 +273,7 @@ Change R1 in the feedback divider (the [[learning/notes/quick-context/resistor|r
 **Q3:** Why can't you just use a [[learning/notes/micro-context/microcontroller|microcontroller]]'s PWM output to regulate a buck converter?
 <details>
 <summary>Answer</summary>
-A microcontroller's PWM timer typically runs at kHz rates with microsecond resolution, but a buck converter needs cycle-by-cycle correction at 500kHz+ with nanosecond switching transitions. Even though hardware interrupt latency is fast (~12 cycles, ~71ns on a 168MHz Cortex-M4), the total response time including ISR entry, ADC sampling, and computation pushes practical latency to ~1μs — comparable to an entire switching period. The analog comparator inside the IC responds in nanoseconds with no software overhead. Also, the gate driver needs to source/sink amps of current to charge the [[learning/notes/micro-context/mosfet|MOSFET]] gate capacitance — an MCU GPIO pin can't do that.
+A [[learning/notes/micro-context/microcontroller|microcontroller]]'s PWM timer typically runs at kHz rates with microsecond resolution, but a buck converter needs cycle-by-cycle correction at 500kHz+ with nanosecond switching transitions. Even though hardware interrupt latency is fast (~12 cycles, ~71ns on a 168MHz Cortex-M4), the total response time including ISR entry, ADC sampling, and computation pushes practical latency to ~1μs — comparable to an entire switching period. The analog comparator inside the IC responds in nanoseconds with no software overhead. Also, the gate driver needs to source/sink amps of current to charge the [[learning/notes/micro-context/mosfet|MOSFET]] gate [[learning/notes/quick-context/capacitance|capacitance]] — an MCU GPIO pin can't do that.
 </details>
 
 **Q4:** What goes wrong if the error amplifier's compensation network makes the loop respond too fast?

@@ -14,7 +14,7 @@ created: 2026-06-08
 
 - The source conductor and the sense plate form a small coupling [[learning/notes/quick-context/capacitor|capacitor]] $C_c$ across the air/dielectric gap — no metal-to-metal contact.
 - The source's electric field induces a proportional charge on the plate, $Q = C_c \cdot V_{source}$, so the plate "feels" the voltage through the field alone.
-- $C_c$ in series with a reference capacitor $C_{ref}$ to ground makes a capacitive divider: $V_{sense} = V_{source} \cdot \dfrac{C_c}{C_c + C_{ref}}$.
+- $C_c$ in series with a reference [[learning/notes/quick-context/capacitor|capacitor]] $C_{ref}$ to ground makes a capacitive divider: $V_{sense} = V_{source} \cdot \dfrac{C_c}{C_c + C_{ref}}$.
 - For a *changing* (AC) source the field drives a displacement current $I = C_c \, dV/dt$ into the plate; this tiny signal feeds a high-impedance [[quick-context/differential-pair|differential pair]], which amplifies it against a reference and rejects common-mode noise.
 
 ```
@@ -44,5 +44,5 @@ Yes, relative to ground — [[quick-context/voltage|voltage]] is always a differ
 **Where does the [[learning/notes/quick-context/differential-pair|differential pair]]'s reference come from?**
 For single-ended sensing (this diagram) the "ref" is just the device's own **ground / 0 V** node — the pair amplifies $V_{sense} - 0$. Other architectures: a **non-contact tester** compares against a fixed **threshold** (bandgap/divider) and beeps when exceeded; a **differential capacitive sensor** (e.g. MEMS accelerometer) uses a **second plate** moving the opposite way, measuring $C_1 - C_2$.
 
-**Why is a capacitor in series *less* capacitance?**
+**Why is a capacitor in series *less* [[learning/notes/quick-context/capacitance|capacitance]]?**
 Series stacks the dielectric gaps, so the chain acts like one cap with a thicker gap — and $C = \varepsilon A / d$ shrinks as $d$ grows (two identical caps in series = double gap = half C). Equivalently, the same charge $Q$ sits on each cap but the voltages add, so $C = Q/V$ falls. Result: $1/C_{total} = 1/C_1 + 1/C_2$, always *smaller than the smallest* member — which is why the tiny coupling cap $C_c$ dominates the divider and makes $V_{sense}$ a small fraction of the source. See [[quick-context/capacitance]].

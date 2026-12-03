@@ -308,7 +308,7 @@ WHY THIS MATTERS FOR CLOCK RECOVERY
 
 ### The Output Driver: MOSFETs That Create the Signal
 
-The final stage is a pair of [[learning/notes/micro-context/mosfet|CMOS push-pull drivers]] — the same transistor topology used in every digital output:
+The final stage is a pair of [[learning/notes/micro-context/mosfet|CMOS push-pull drivers]] — the same [[learning/notes/quick-context/transistor|transistor]] topology used in every digital output:
 
 ```
 OUTPUT DRIVER — ONE PER DATA LINE (D+ and D-)

@@ -21,7 +21,7 @@ Most digital-logic curricula draw the clock as a small triangle on a schematic a
 1. The clock is a **physical voltage waveform** produced by an oscillator (a 555 timer, an [[learning/notes/quick-context/rc-oscillator|RC oscillator]], or a [[learning/notes/micro-context/crystal-oscillator|crystal]]). It has a frequency, a duty cycle, and a real wire you can poke with a scope.
 2. The clock signal is **broadcast** to every register in the system at the same time — that's how 32 D flip-flops in one register file all update on a single instant.
 3. **The clock does not choose *what* to store.** The data lines (the D inputs) do. The clock only chooses *when* the storage element samples those data lines.
-4. **Whether a given clock edge "counts" for a given register** is itself controlled by combinational logic — usually an AND gate that says "this register only updates when *its* enable line is HIGH right now."
+4. **Whether a given [[learning/notes/micro-context/clock-edges|clock edge]] "counts" for a given register** is itself controlled by combinational logic — usually an AND gate that says "this register only updates when *its* enable line is HIGH right now."
 
 Once you see all four facts on a breadboard with their own LEDs, "the clock controls the computer" stops being mystical and becomes: *the clock is a metronome every register listens to, and combinational logic picks which registers actually clap on each beat.*
 

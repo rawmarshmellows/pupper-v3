@@ -186,7 +186,7 @@ SIMPLE LED BLINK CIRCUIT
 
 - **[[quick-context/capacitor]]** — Two parallel lines (non-polarized) or one curved line (polarized). Usually found near IC power pins (decoupling). Reference designator: C.
 
-- **[[quick-context/transistor]]** — [[learning/notes/micro-context/mosfet|MOSFET]] and BJT have distinct symbols. The arrow direction indicates NPN vs PNP (BJT) or N-channel vs P-channel (MOSFET). Reference designator: Q.
+- **[[quick-context/transistor]]** — [[learning/notes/micro-context/mosfet|MOSFET]] and BJT have distinct symbols. The arrow direction indicates NPN vs PNP (BJT) or N-channel vs P-channel ([[learning/notes/micro-context/mosfet|MOSFET]]). Reference designator: Q.
 
 - **[[quick-context/diode]]** — Triangle with a bar. Arrow points in the direction of conventional current flow. LEDs add small arrows indicating light emission. Reference designator: D.
 
@@ -202,7 +202,7 @@ SIMPLE LED BLINK CIRCUIT
 **Q1:** You see "R47 10kΩ" on a schematic. What does each part mean?
 <details>
 <summary>Answer</summary>
-**R = [[learning/notes/quick-context/resistor|resistor]], 47 = the 47th resistor in this design, 10kΩ = its value (10,000 ohms).** R is the reference designator prefix for resistors. The number uniquely identifies this specific resistor. The value tells you what to install. Combined, they let you find, specify, and communicate about any component unambiguously.
+**R = [[learning/notes/quick-context/resistor|resistor]], 47 = the 47th [[learning/notes/quick-context/resistor|resistor]] in this design, 10kΩ = its value (10,000 ohms).** R is the reference designator prefix for resistors. The number uniquely identifies this specific resistor. The value tells you what to install. Combined, they let you find, specify, and communicate about any component unambiguously.
 </details>
 
 **Q2:** Two points on a schematic both have the label "SDA" but no wire between them. Are they connected?

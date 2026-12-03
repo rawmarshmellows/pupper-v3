@@ -450,7 +450,7 @@ There's a fundamental tension between density, cost, and reliability. Finer trac
 **Q4:** Someone claims "the substrate is just the plastic case around a chip—it doesn't really matter for performance." What's wrong with this?
 <details>
 <summary>Answer</summary>
-The substrate is not just packaging—it's a sophisticated multi-layer circuit with its own complex signal routing. It directly affects electrical performance (signal integrity, power delivery), thermal performance (heat path from die), and mechanical reliability. For advanced chips, substrate design and manufacturing can cost more than the silicon die itself, and substrate availability has been a major production bottleneck. See: The one thing most outsiders get wrong...
+The substrate is not just packaging—it's a sophisticated multi-layer circuit with its own complex signal routing. It directly affects electrical performance (signal integrity, power delivery), thermal performance (heat path from die), and mechanical reliability. For advanced chips, substrate design and manufacturing can cost more than the [[learning/notes/quick-context/silicon-die|silicon die]] itself, and substrate availability has been a major production bottleneck. See: The one thing most outsiders get wrong...
 </details>
 
 **Q5:** Why does the "onion" fan-out pattern mean that center die bumps are the hardest to route, and what does this imply for substrate layer count as die bump density increases?

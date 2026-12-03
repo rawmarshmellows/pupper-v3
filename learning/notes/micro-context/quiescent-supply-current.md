@@ -30,4 +30,4 @@ created: 2026-06-07
    7 uA -> years off a single coin cell.
 ```
 
-**Key insight:** Quiescent current is the price of always-on readiness — it's why a micropower comparator can watch a battery for years off the same cell it monitors, while a fast comparator might drain that cell in days.
+**Key insight:** Quiescent current is the price of always-on readiness — it's why a micropower [[learning/notes/quick-context/comparator|comparator]] can watch a battery for years off the same cell it monitors, while a fast comparator might drain that cell in days.

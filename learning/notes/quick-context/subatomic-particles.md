@@ -191,7 +191,7 @@ INSIDE PROTONS AND NEUTRONS: QUARKS
 
 ## Why the Nucleus Doesn't Fly Apart
 
-Here's a puzzle: protons are all positively charged. Positive charges repel each other (electromagnetism). So why doesn't the nucleus explode?
+Here's a puzzle: protons are all positively charged. Positive charges repel each other ([[learning/notes/quick-context/electromagnetism|electromagnetism]]). So why doesn't the nucleus explode?
 
 ```
 THE NUCLEAR STABILITY PUZZLE

@@ -38,4 +38,4 @@ created: 2026-04-02
                  GND
 ```
 
-**Key insight:** The [[learning/notes/quick-context/differential-pair|tail current source]] is what makes a differential pair reject common-mode signals — if both inputs rise together, neither [[learning/notes/quick-context/transistor|transistor]] can draw more current because the total is clamped, so the [[learning/notes/quick-context/comparator|output]] doesn't change.
+**Key insight:** The [[learning/notes/quick-context/differential-pair|tail current source]] is what makes a [[learning/notes/quick-context/differential-pair|differential pair]] reject common-mode signals — if both inputs rise together, neither [[learning/notes/quick-context/transistor|transistor]] can draw more current because the total is clamped, so the [[learning/notes/quick-context/comparator|output]] doesn't change.

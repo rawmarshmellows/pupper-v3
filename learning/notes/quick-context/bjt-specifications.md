@@ -91,7 +91,7 @@ B ─►┤  PNP  │
 ```
 
 **2. $V_{CEO}$ — the off-state voltage ceiling.**
-When a switch transistor is *off*, it is blocking the supply: almost the entire $V_{CC}$ drops across the collector–emitter terminals. $V_{CEO}$ is how much it can block before the junction avalanche-breaks-down and conducts uncontrollably (often destroying the part). The subscript spells out the test condition: **C**ollector–**E**mitter, base **O**pen.
+When a switch [[learning/notes/quick-context/transistor|transistor]] is *off*, it is blocking the supply: almost the entire $V_{CC}$ drops across the collector–emitter terminals. $V_{CEO}$ is how much it can block before the junction avalanche-breaks-down and conducts uncontrollably (often destroying the part). The subscript spells out the test condition: **C**ollector–**E**mitter, base **O**pen.
 
 $$V_{CEO} > V_{CC} \quad(\text{always — with margin, ideally } V_{CEO} \ge 2\times V_{CC})$$
 
