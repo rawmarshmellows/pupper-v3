@@ -3,7 +3,7 @@ topic: Voltage and Thermodynamic Relationship in Electrolysis
 created: 2026-01-22
 ---
 
-> **Related:** [[quick-context/electrolysis]]
+> **Related:** [[quick-context/electrolysis]] | [[quick-context/parallel-vs-series-voltage]] | [[quick-context/usb-peripheral-hardware]] | [[quick-context/voltage-current-causality]] | [[quick-context/voltage]]
 
 > **TL;DR:** The equation dG = -nFE links the energy requirement of a reaction (Gibbs free energy) to the minimum voltage needed for electrolysis, with water splitting requiring at least 1.23V theoretically but 1.8-2.5V in practice due to overpotential losses.
 
@@ -69,7 +69,7 @@ ENERGY FLOW IN ELECTROLYSIS
     ┌─────────────────────────────────────────────────────────┐
     │                   ELECTROLYSIS CELL                     │
     │                                                         │
-    │   CATHODE (-)              ANODE (+)                    │
+    │   [[micro-context/cathode|CATHODE]] (-)              [[micro-context/anode|ANODE]] (+)                    │
     │   ┌─────────┐              ┌─────────┐                  │
     │   │  2H⁺ +  │              │  H₂O →  │                  │
     │   │  2e⁻ →  │              │ ½O₂ +   │                  │
@@ -77,7 +77,7 @@ ENERGY FLOW IN ELECTROLYSIS
     │   │         │              │   2e⁻   │                  │
     │   └────┬────┘              └────┬────┘                  │
     │        │    ←── H⁺ ions ───     │                       │
-    │        │       (electrolyte)    │                       │
+    │        │       ([[quick-context/electrolyte|electrolyte]])    │                       │
     │        └────────────────────────┘                       │
     │                                                         │
     └─────────────────────────────────────────────────────────┘
@@ -95,7 +95,7 @@ ENERGY FLOW IN ELECTROLYSIS
     │  (2 mol e⁻)(96,485 C/mol)(1.23 V) = 237,000 J          │
     │                                                        │
     │  Voltage is just energy-per-electron translated        │
-    │  into volts (joules per coulomb)                       │
+    │  into volts (joules per [[micro-context/coulomb-history|coulomb]])                       │
     └────────────────────────────────────────────────────────┘
 ```
 
