@@ -3,6 +3,7 @@ term: CNC Turning
 created: 2026-01-27
 updated: 2026-03-27
 ---
+> **Related:** [[micro-context/cnc-milling]] | [[micro-context/cnc-process-selection]] | [[quick-context/cnc-machining]]
 
 # CNC Turning
 
