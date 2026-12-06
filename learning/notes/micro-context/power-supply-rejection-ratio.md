@@ -2,6 +2,7 @@
 term: Power-Supply Rejection Ratio (PSRR)
 created: 2026-06-07
 ---
+> **Related:** [[micro-context/common-mode-rejection-ratio]] | [[micro-context/power-inductor]] | [[micro-context/quiescent-supply-current]] | [[quick-context/power-watts-joules]]
 
 # Power-Supply Rejection Ratio ($PSRR$)
 

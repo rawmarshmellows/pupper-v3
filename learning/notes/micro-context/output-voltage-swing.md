@@ -2,6 +2,7 @@
 term: Output Voltage Swing (V_OH / V_OL)
 created: 2026-06-07
 ---
+> **Related:** [[micro-context/input-offset-voltage]] | [[micro-context/capacitive-voltage-sensing]] | [[micro-context/offset-voltage-drift]] | [[micro-context/open-loop-voltage-gain]] | [[quick-context/voltage-current-causality]]
 
 # Output Voltage Swing ($V_{OH}$ / $V_{OL}$)
 
