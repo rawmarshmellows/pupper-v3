@@ -2,6 +2,7 @@
 term: Offset Voltage Drift (TCV_OS)
 created: 2026-06-07
 ---
+> **Related:** [[micro-context/input-offset-voltage]] | [[micro-context/capacitive-voltage-sensing]] | [[micro-context/open-loop-voltage-gain]] | [[micro-context/output-voltage-swing]] | [[quick-context/voltage-current-causality]]
 
 # Offset Voltage Drift ($TCV_{OS}$)
 

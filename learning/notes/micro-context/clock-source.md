@@ -2,6 +2,7 @@
 term: Clock Source
 created: 2026-03-27
 ---
+> **Related:** [[micro-context/clock-edges]] | [[micro-context/clock-speed-vs-temperature]] | [[micro-context/clock-speed]] | [[quick-context/clock-sources-and-timing]] | [[quick-context/how-source-code-is-stored]]
 
 # Clock Source
 

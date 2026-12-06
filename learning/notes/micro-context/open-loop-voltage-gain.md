@@ -2,6 +2,7 @@
 term: Open-Loop Voltage Gain (A_V)
 created: 2026-06-07
 ---
+> **Related:** [[micro-context/capacitive-voltage-sensing]] | [[micro-context/input-offset-voltage]] | [[micro-context/offset-voltage-drift]] | [[micro-context/output-voltage-swing]] | [[micro-context/push-pull-vs-open-drain]]
 
 # Open-Loop Voltage Gain ($A_V$)
 

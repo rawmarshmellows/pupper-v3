@@ -3,6 +3,7 @@ term: ADS1110 (Battery Voltage ADC)
 created: 2026-02-25
 updated: 2026-03-27
 ---
+> **Related:** [[micro-context/capacitive-voltage-sensing]] | [[micro-context/input-offset-voltage]] | [[micro-context/offset-voltage-drift]] | [[micro-context/open-loop-voltage-gain]] | [[micro-context/output-voltage-swing]]
 
 # ADS1110 (Battery Voltage ADC)
 

@@ -2,6 +2,7 @@
 term: Input Common-Mode Range (CMVR)
 created: 2026-06-07
 ---
+> **Related:** [[micro-context/common-mode-rejection-ratio]] | [[micro-context/input-bias-current]] | [[micro-context/input-offset-voltage]] | [[quick-context/common-ic-packages]]
 
 # Input Common-Mode Range ($CMVR$)
 

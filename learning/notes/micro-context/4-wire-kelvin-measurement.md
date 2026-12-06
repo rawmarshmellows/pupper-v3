@@ -3,6 +3,7 @@ term: 4-Wire Kelvin Measurement
 created: 2026-01-27
 updated: 2026-03-27
 ---
+> **Related:** [[micro-context/swd-serial-wire-debug]] | [[quick-context/capacitive-sensing-measurement]] | [[quick-context/wire-bonding]] | [[quick-context/pupper-lab4-gait-control]] | [[quick-context/usb-peripheral-hardware]]
 
 # 4-Wire Kelvin Measurement
 

@@ -2,6 +2,7 @@
 term: Quiescent Supply Current (I_S)
 created: 2026-06-07
 ---
+> **Related:** [[micro-context/input-bias-current]] | [[micro-context/ac-dc-current]] | [[micro-context/current-electrons-per-second]] | [[micro-context/current-inductor-capacitor-relationship]] | [[micro-context/current-mirror]]
 
 # Quiescent Supply Current ($I_S$)
 

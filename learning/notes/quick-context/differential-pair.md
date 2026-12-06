@@ -177,7 +177,7 @@ COMMON-MODE REJECTION
 
 Both BJTs and MOSFETs can be used as Q1/Q2:
 - **BJT pairs:** higher transconductance ($g_m$), faster, lower input offset voltage
-- **MOSFET pairs:** essentially zero input current, easier to integrate on-chip, dominate in IC design
+- **[[micro-context/mosfet|MOSFET]] pairs:** essentially zero input current, easier to integrate on-chip, dominate in IC design
 
 </details>
 
@@ -188,7 +188,7 @@ The differential pair's performance depends on three competing goals:
 
 | Want | Problem |
 |------|---------|
-| **Better matching** (lower offset) | Requires larger transistors → slower, more capacitance |
+| **Better matching** (lower offset) | Requires larger transistors → slower, more [[quick-context/capacitance|capacitance]] |
 | **Higher gain** ($g_m$) | Requires more tail current → more power, more heat |
 | **Faster response** | Requires smaller transistors → worse matching, more offset |
 | **Higher CMRR** | Requires a perfect tail current source (infinite output impedance), which doesn't exist |

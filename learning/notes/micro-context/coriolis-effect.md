@@ -2,6 +2,7 @@
 term: Coriolis Effect
 created: 2026-03-28
 ---
+> **Related:** [[micro-context/piezoelectric-effect]] | [[micro-context/mosfet]]
 
 # Coriolis Effect
 

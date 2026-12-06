@@ -2,6 +2,7 @@
 term: Switch Matrix
 created: 2026-04-07
 ---
+> **Related:** [[micro-context/homogeneous-transformation-matrix]] | [[quick-context/covariance-matrix]]
 
 # Switch Matrix
 

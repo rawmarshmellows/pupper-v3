@@ -3,6 +3,7 @@ term: I2C
 created: 2026-02-25
 updated: 2026-03-27
 ---
+> **Related:** [[quick-context/qwiic-stemma-qt-i2c]]
 
 # I2C
 
