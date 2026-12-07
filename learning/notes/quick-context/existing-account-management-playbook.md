@@ -1,4 +1,5 @@
 # Existing Account Management Playbook
+> **Related:** [[learning/notes/micro-context/ac-dc-current]] | [[learning/notes/micro-context/common-mode-rejection-ratio]] | [[learning/notes/micro-context/input-bias-current]] | [[learning/notes/micro-context/input-offset-voltage]] | [[learning/notes/micro-context/offset-voltage-drift]]
 
 > A step-by-step guide for managing and growing existing accounts, synthesizing Miller Heiman LAMP, McDonald KAM Model, KARE Segmentation, Challenger methodology, and Post-Sale Engagement frameworks.
 
@@ -225,7 +226,7 @@ _____________________________________________________________
 2.
 3.
 
-### 4.3 [[quick-context/whitespace-mapping|Whitespace Analysis]]
+### 4.3 [[learning/notes/quick-context/whitespace-mapping|Whitespace Analysis]]
 
 Where can we expand within this account?
 
