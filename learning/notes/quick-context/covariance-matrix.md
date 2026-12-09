@@ -5,23 +5,23 @@ created: 2026-04-04
 
 # Covariance Matrix
 
-> **Related:** [[quick-context/helmert-transform|Helmert Transform]] | [[quick-context/absolute-orientation|Absolute Orientation]] | [[quick-context/singular-value-decomposition|Singular Value Decomposition]] | [[quick-context/similarity-transform|Similarity Transform]]
+> **Related:** [[learning/notes/quick-context/singular-value-decomposition]] | [[learning/notes/quick-context/helmert-transform]] | [[learning/notes/quick-context/similarity-transform]] | [[learning/notes/micro-context/homogeneous-transformation-matrix]] | [[learning/notes/micro-context/switch-matrix]]
 
 > **TL;DR:** A covariance matrix captures how pairs of variables move together -- its diagonal holds variances and its off-diagonals hold covariances. It's the fundamental object for understanding multivariate spread, correlation, and the basis for PCA, Mahalanobis distance, and point cloud alignment.
 
 ## The Core Problem
 
-A single variable has variance -- one number that describes how spread out it is. But when you have two or more variables, variance alone is blind to their *relationships*. Two sensors might drift together, three GPS coordinates might be correlated through satellite geometry, or twelve point-cloud dimensions might cluster along a hidden axis. The covariance matrix is the minimal structure that captures all pairwise linear relationships in multivariate data. Without it, you cannot perform principal component analysis, compute Mahalanobis distance, estimate Kalman filter uncertainty, or solve the [[quick-context/absolute-orientation|absolute orientation]] problem.
+[[learning/notes/quick-context/anions-and-oxidation|A]] single variable has variance -- one number that describes how spread [[learning/notes/micro-context/push-pull-vs-open-drain|out]] it is. But [[learning/notes/quick-context/bare-minimal-data-storage-circuit|when]] you have [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] or more variables, variance alone is blind to their *relationships*. Two sensors might drift together, three GPS coordinates might be correlated through satellite geometry, or twelve [[learning/notes/quick-context/epson-rc-plus-programming|point]]-cloud dimensions might cluster along a hidden axis. The covariance matrix is the minimal structure that captures all pairwise linear relationships in multivariate data. Without it, you cannot perform principal [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|component]] analysis, compute Mahalanobis [[learning/notes/quick-context/embedded-communication-protocols|distance]], estimate Kalman filter uncertainty, or solve the [[quick-context/absolute-orientation|absolute orientation]] problem.
 
 ## 5 Essential Terms
 
-| Term | Definition |
+| Term | [[learning/notes/quick-context/capacitance|Definition]] |
 |------|------------|
 | **Variance** | The expected squared deviation of a single variable from its mean: $\sigma^2 = E[(X - \mu)^2]$ -- the diagonal entries of a covariance matrix |
-| **Covariance** | The expected product of deviations of two variables from their means: $\text{Cov}(X, Y) = E[(X - \mu_X)(Y - \mu_Y)]$ -- the off-diagonal entries |
-| **Positive semi-definite** | A matrix property guaranteeing $\mathbf{v}^T \Sigma \mathbf{v} \geq 0$ for all vectors $\mathbf{v}$ -- every covariance matrix must satisfy this because variance can never be negative |
-| **Cross-covariance** | A covariance matrix between *two different* vectors $\mathbf{x}$ and $\mathbf{y}$, written $H = E[(\mathbf{x} - \bar{\mathbf{x}})(\mathbf{y} - \bar{\mathbf{y}})^T]$ -- not necessarily square or symmetric, and central to the [[quick-context/helmert-transform|Helmert transform]] |
-| **Correlation matrix** | The covariance matrix normalized so every diagonal entry is 1: $R_{ij} = \Sigma_{ij} / (\sigma_i \sigma_j)$ -- strips out magnitude, leaving only the strength and direction of linear relationships |
+| **Covariance** | The expected product of deviations of two variables from their means: $\[[learning/notes/quick-context/how-source-code-is-stored|text]]{Cov}(X, Y) = E[(X - \mu_X)(Y - \mu_Y)]$ -- the [[learning/notes/quick-context/bjt-specifications|off]]-diagonal entries |
+| **Positive semi-definite** | A matrix property guaranteeing $\mathbf{[[learning/notes/quick-context/capacitor|v]]}^T \Sigma \mathbf{v} \geq [[learning/notes/quick-context/meddpicc-qualification-framework|0]]$ for all vectors $\mathbf{v}$ -- every covariance matrix must satisfy this because variance can never be negative |
+| **Cross-covariance** | A covariance matrix between *two different* vectors $\mathbf{x}$ and $\mathbf{y}$, written $H = E[(\mathbf{x} - \bar{\mathbf{x}})(\mathbf{y} - \bar{\mathbf{y}})^T]$ -- [[learning/notes/micro-context/can-bus-termination|not]] necessarily square or symmetric, and central to the [[quick-context/helmert-transform|Helmert transform]] |
+| **Correlation matrix** | The covariance matrix normalized so every diagonal entry is 1: $R_{ij} = \Sigma_{ij} / (\sigma_i \sigma_j)$ -- strips out magnitude, leaving [[learning/notes/quick-context/comparator-specification|only]] the [[learning/notes/quick-context/cnc-machining|strength]] and direction of linear relationships |
 
 <details>
 <summary><strong>How It Works</strong> -- Building and interpreting covariance matrices</summary>
@@ -36,7 +36,7 @@ This produces a $p \times p$ symmetric matrix. The $(j,k)$ entry is the covarian
 
 ### Cross-covariance: two datasets, correspondence structure
 
-Given $n$ paired observations of vectors $\mathbf{x}$ (input) and $\mathbf{y}$ (output), the cross-covariance matrix is:
+Given $n$ paired observations of vectors $\mathbf{x}$ (input) and $\mathbf{y}$ (output), the [[learning/notes/quick-context/helmert-transform|cross-covariance matrix]] is:
 
 $$H = \sum_{i=1}^{n} (\mathbf{x}_i - \bar{\mathbf{x}})(\mathbf{y}_i - \bar{\mathbf{y}})^T$$
 
@@ -77,12 +77,12 @@ Since $\Sigma$ is symmetric, the spectral theorem guarantees it has real eigenva
 
 For any vector $\mathbf{v}$, the quantity $\mathbf{v}^T \Sigma \mathbf{v}$ equals the variance of the linear combination $\mathbf{v}^T \mathbf{x}$. Variance cannot be negative, so $\mathbf{v}^T \Sigma \mathbf{v} \geq 0$ for all $\mathbf{v}$. This is the definition of positive semi-definiteness. It guarantees all eigenvalues are $\geq 0$, and the ellipsoid never has a "negative radius."
 
-A covariance matrix is strictly positive *definite* (all eigenvalues > 0) when no variable is a perfect linear combination of the others. It becomes merely semi-definite (some eigenvalues = 0) when there is perfect linear dependency -- the ellipsoid collapses to a lower-dimensional ellipse.
+A covariance matrix is strictly positive *definite* (all eigenvalues > 0) when [[learning/notes/micro-context/capacitive-voltage-sensing|no]] variable is a perfect linear combination of the others. It becomes merely semi-definite (some eigenvalues = 0) when there is perfect linear dependency -- the ellipsoid collapses to a lower-dimensional ellipse.
 
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> -- Sample vs population and the bias-variance tradeoff</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> -- Sample vs population and the bias-variance tradeoff</summary>
 
 ### Bessel's correction: $n$ vs $n - 1$
 
@@ -101,12 +101,12 @@ The $n - 1$ denominator (Bessel's correction) accounts for the fact that using t
 Covariance is based on squared deviations, making it highly sensitive to outliers. A single extreme point can dominate the entire matrix. Robust alternatives include:
 
 - **Minimum covariance determinant (MCD)** -- finds the subset of points with smallest determinant covariance
-- **Ledoit-Wolf shrinkage** -- shrinks the sample covariance toward a structured target (e.g., diagonal matrix)
+- **Ledoit-Wolf [[learning/notes/quick-context/polymer-crystallinity-vs-amorphous|shrinkage]]** -- shrinks the sample covariance toward a structured target (e.g., diagonal matrix)
 - **Median absolute deviation (MAD)** -- replaces variance with a robust scale estimator
 
 ### Cross-covariance: no Bessel's correction needed?
 
-In the [[quick-context/helmert-transform|Helmert transform]] and [[quick-context/absolute-orientation|absolute orientation]] problem, the cross-covariance $H = \sum (\mathbf{x}_i - \bar{\mathbf{x}})(\mathbf{y}_i - \bar{\mathbf{y}})^T$ is typically written *without* the $\frac{1}{n-1}$ factor. This is because the rotation extracted via [[quick-context/singular-value-decomposition|SVD]] depends only on the *direction* of $H$'s singular vectors, not its magnitude. Scaling $H$ by a constant does not change the SVD's $U$ or $V$ matrices.
+In the [[quick-context/helmert-transform|Helmert transform]] and [[quick-context/absolute-orientation|absolute orientation]] problem, the cross-covariance $H = \sum (\mathbf{x}_i - \bar{\mathbf{x}})(\mathbf{y}_i - \bar{\mathbf{y}})^T$ is typically written *without* the $\frac{1}{n-1}$ factor. This is because the rotation extracted [[learning/notes/quick-context/metal-interconnect-layers|via]] [[quick-context/singular-value-decomposition|SVD]] depends only on the *direction* of $H$'s singular vectors, not its magnitude. Scaling $H$ by a constant does not change the SVD's $U$ or $V$ matrices.
 
 </details>
 
@@ -115,13 +115,13 @@ In the [[quick-context/helmert-transform|Helmert transform]] and [[quick-context
 
 ### Auto-covariance: 2D dataset
 
-Consider 4 points in 2D:
+Consider [[learning/notes/quick-context/similarity-transform|4]] points in 2D:
 
 | Point | $x$ | $y$ |
 |-------|-----|-----|
 | A | 2 | 4 |
-| B | 4 | 6 |
-| C | 6 | 7 |
+| [[learning/notes/quick-context/faraday-tensor|B]] | 4 | 6 |
+| [[learning/notes/micro-context/cathode|C]] | 6 | 7 |
 | D | 8 | 9 |
 
 **Step 1: Compute means**
@@ -159,7 +159,7 @@ print(cov)
 #  [5.333  4.333]]
 ```
 
-The correlation coefficient is $r = 5.33 / \sqrt{6.67 \times 4.33} \approx 0.992$ -- strong positive correlation.
+The correlation coefficient is $[[learning/notes/quick-context/cations-and-reduction|r]] = 5.33 / \sqrt{6.67 \times 4.33} \approx 0.992$ -- strong positive correlation.
 
 ### Cross-covariance: Helmert transform setup
 
@@ -211,16 +211,16 @@ The cross-covariance matrix $H$ encodes all the rotational information. The [[qu
 </details>
 
 <details>
-<summary><strong>Peripheral Knowledge</strong> -- Related topics to explore</summary>
+<summary><strong>Peripheral Knowledge</strong> -- Related [[learning/notes/quick-context/ros2-architecture|topics]] to explore</summary>
 
 - **[[quick-context/helmert-transform|Helmert Transform]]** -- Uses the cross-covariance matrix $H$ as the key input to SVD-based rotation estimation
 - **[[quick-context/absolute-orientation|Absolute Orientation]]** -- The problem of finding the best rigid-body transform between two point sets, solved through cross-covariance + SVD
-- **[[quick-context/singular-value-decomposition|Singular Value Decomposition]]** -- The decomposition $H = U\Sigma V^T$ that extracts rotation from the cross-covariance matrix
+- **[[quick-context/singular-value-decomposition|Singular Value Decomposition]]** -- The [[learning/notes/quick-context/chemical-bonds-spectrum|decomposition]] $H = U\Sigma V^T$ that extracts rotation from the cross-covariance matrix
 - **[[quick-context/similarity-transform|Similarity Transform]]** -- Extends the Helmert transform with scale; covariance is used in least-squares estimation of all parameters
-- **Principal Component Analysis (PCA)** -- Eigendecomposition of the auto-covariance matrix yields the principal components; the dominant eigenvectors capture the most variance
+- **Principal Component Analysis (PCA)** -- Eigendecomposition of the auto-covariance matrix yields the principal [[learning/notes/quick-context/tensor|components]]; the dominant eigenvectors capture the most variance
 - **Mahalanobis distance** -- Distance metric $d = \sqrt{(\mathbf{x} - \mu)^T \Sigma^{-1} (\mathbf{x} - \mu)}$ that accounts for covariance structure, used in outlier detection and Kalman filter gating
 - **Kalman filter** -- Propagates a state estimate and its covariance matrix through time; the covariance matrix tracks uncertainty at every step
-- **Correlation matrix** -- The standardized form of the covariance matrix where all diagonal entries equal 1; obtained by dividing each entry by the product of the marginal standard deviations
+- **Correlation matrix** -- The standardized [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|form]] of the covariance matrix where all diagonal entries equal 1; obtained by dividing each entry by the product of the marginal standard deviations
 
 </details>
 
@@ -233,7 +233,7 @@ The cross-covariance matrix $H$ encodes all the rotational information. The [[qu
 The $(i, j)$ entry is the covariance between variable $i$ and variable $j$ -- how much they tend to move together. The diagonal entries ($i = j$) are the variances of each individual variable. See: 5 Essential Terms.
 </details>
 
-**Q2:** Why must every covariance matrix be positive semi-definite? What would it mean physically if an eigenvalue were negative?
+**Q2:** [[learning/notes/quick-context/atoms-molecules-polymers-basics|Why]] must every covariance matrix be positive semi-definite? What would it mean physically if an eigenvalue were negative?
 <details>
 <summary>Answer</summary>
 The quantity $\mathbf{v}^T \Sigma \mathbf{v}$ equals the variance of the linear combination $\mathbf{v}^T \mathbf{x}$. Variance is always $\geq 0$, so $\mathbf{v}^T \Sigma \mathbf{v} \geq 0$ for all $\mathbf{v}$. A negative eigenvalue would imply that some linear combination of your variables has negative variance -- which is impossible. If you encounter a "covariance matrix" with a negative eigenvalue, something has gone wrong numerically. See: How It Works.
@@ -242,7 +242,7 @@ The quantity $\mathbf{v}^T \Sigma \mathbf{v}$ equals the variance of the linear 
 **Q3:** In the Helmert transform, why can we omit the $\frac{1}{n-1}$ factor when computing the cross-covariance matrix $H$?
 <details>
 <summary>Answer</summary>
-The rotation matrix is extracted from $H$ via SVD: $H = U\Sigma V^T$, and $R = V D U^T$. The singular vectors $U$ and $V$ depend only on the *direction* of $H$, not its magnitude. Multiplying $H$ by any positive scalar $\frac{1}{n-1}$ scales the singular values $\Sigma$ but leaves $U$ and $V$ unchanged. So the rotation result is identical with or without the normalization factor. See: The Key Tension.
+The rotation matrix is extracted from $H$ via SVD: $H = U\Sigma V^T$, and $R = V D U^T$. The singular vectors $U$ and $V$ depend only on the *direction* of $H$, not its magnitude. Multiplying $H$ by any positive scalar $\frac{1}{n-1}$ scales the [[learning/notes/quick-context/singular-value-decomposition|singular values]] $\Sigma$ but leaves $U$ and $V$ unchanged. So the rotation result is [[learning/notes/quick-context/ram-addressing-decoder|identical]] with or without the normalization factor. See: The Key Tension.
 </details>
 
 **Q4:** Someone claims "the cross-covariance matrix is always symmetric." What's wrong with this statement, and when *is* a covariance matrix guaranteed to be symmetric?

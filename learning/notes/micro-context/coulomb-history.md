@@ -2,13 +2,14 @@
 term: Coulomb (Unit History)
 created: 2026-01-26
 updated: 2026-03-27
----
+---> **Related:** [[learning/notes/quick-context/transistor-design-history]]
+
 
 # Coulomb (Unit History)
 
 > **See also:** [[quick-context/electric-current]] | [[micro-context/current-electrons-per-second]]
 
-**Definition:** The coulomb (C) is the SI unit of electric charge, named after French physicist Charles-Augustin de Coulomb (1736–1806). Originally defined by electrostatic force experiments, it's now defined as the charge transported by 1 ampere in 1 second.
+**[[learning/notes/quick-context/capacitance|Definition]]:** The coulomb ([[learning/notes/micro-context/cathode|C]]) is the SI unit of electric [[learning/notes/quick-context/cations-and-reduction|charge]], named after French physicist Charles[[learning/notes/quick-context/3d-printing-filament-types|-]]Augustin de Coulomb (1736–1806). Originally defined by electrostatic force experiments, it's now defined as the charge transported by [[learning/notes/quick-context/meddpicc-qualification-framework|1]] ampere in 1 second.
 
 ## How It Works
 
@@ -32,4 +33,4 @@ TIMELINE:
        → 1 C = exactly 6.241509074×10¹⁸ electrons
 ```
 
-**Key insight:** The coulomb was defined before electrons were discovered (1897)—the unit came from macroscopic force measurements, and only later was mapped to electron count.
+**Key insight:** The coulomb was defined before [[learning/notes/quick-context/anions-and-oxidation|electrons]] were discovered (1897)—the unit came from macroscopic force measurements, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] [[learning/notes/quick-context/comparator-specification|only]] later was mapped to electron [[learning/notes/quick-context/switches-to-registers-storing-data|count]].

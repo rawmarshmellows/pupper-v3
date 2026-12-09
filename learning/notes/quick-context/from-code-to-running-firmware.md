@@ -5,22 +5,22 @@ created: 2026-03-26
 
 # From Code to Running Firmware
 
-> **Related:** [[quick-context/code-to-gates-and-bootstrapping]] | [[quick-context/pupper-brain]]
+> **Related:** [[learning/notes/quick-context/firmware]] | [[learning/notes/quick-context/code-to-gates-and-bootstrapping]] | [[learning/notes/quick-context/from-vacuum-tubes-to-coding-on-screens]] | [[learning/notes/quick-context/uart]] | [[learning/notes/quick-context/d-flip-flop]]
 
 > **TL;DR:** After the compiler produces object files, the **linker** combines them using a **linker script** that maps code and data to physical memory regions (flash at `0x08000000`, RAM at `0x20000000`). The result is an **ELF file** containing machine code, initialized data, and debug symbols. A debug probe [[quick-context/firmware|flashes]] the relevant sections into the MCU's flash memory. On power-up, the CPU loads the stack pointer from address 0x0, jumps to `Reset_Handler`, which copies `.data` from flash to RAM, zeros `.bss`, calls `SystemInit()`, and finally calls `main()`.
 
 ## The Core Problem
 
-The [[quick-context/code-to-gates-and-bootstrapping|compilation chain]] explains how source code becomes machine instructions, but it stops at "binary instructions." A real [[micro-context/microcontroller|microcontroller]] has two distinct memories (flash and RAM) at fixed addresses, a vector table the CPU reads on boot, and startup code that must run before your `main()` function. The linker, linker script, ELF format, flash programmer, and startup code are the missing layers between "compiled object files" and "robot legs moving."
+The [[quick-context/code-to-gates-and-bootstrapping|compilation chain]] explains how [[learning/notes/quick-context/differential-pair|source]] code becomes machine instructions, but it stops at "binary instructions." A real [[micro-context/microcontroller|microcontroller]] has [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] distinct memories (flash [[learning/notes/micro-context/push-pull-vs-open-drain|and]] RAM) at fixed addresses, a vector table the CPU reads on boot, and startup code that must run before your `main()` [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|function]]. The linker, linker script, ELF format, flash programmer, and startup code are the missing layers between "compiled object files" and "robot legs moving."
 
 ## 5 Essential Terms
 
-| Term | Definition |
+| Term | [[learning/notes/quick-context/capacitance|Definition]] |
 |------|------------|
-| **Linker** | The tool (e.g., `arm-none-eabi-ld`) that combines compiled object files (`.o`) into a single executable, resolving symbol references (e.g., connecting a `call motor_update` to the actual function address) and placing everything at the correct memory addresses. |
+| **Linker** | The tool (e.[[learning/notes/quick-context/cations-and-reduction|g]]., `arm-none-eabi-ld`) that combines compiled object files (`.o`) into a single executable, resolving symbol references (e.g., connecting a `call motor_update` to the actual function [[learning/notes/quick-context/how-source-code-is-stored|address]]) and placing everything at the correct [[learning/notes/quick-context/bare-minimal-data-storage-circuit|memory]] addresses. |
 | **Linker Script** (`.ld`) | A configuration file that tells the linker where physical memory lives — flash origin, RAM origin, their sizes — and which code/data sections go where. It's the bridge between the software world (sections) and the hardware world (memory addresses). |
-| **ELF** (Executable and Linkable Format) | The output file format containing machine code (`.text`), initialized data (`.data`), the vector table (`.isr_vector`), debug symbols (DWARF), and a header describing where each section belongs in memory. The flash tool reads the ELF to know what bytes go where. |
-| **Vector Table** | An array of 32-bit addresses at the very start of flash. Entry 0 is the initial stack pointer, entry 1 is the `Reset_Handler` address, and entries 2+ are exception/interrupt handler addresses. The CPU reads entries 0 and 1 from hardware on every reset — no software involved. |
+| **ELF** (Executable and Linkable Format) | The output file format containing [[learning/notes/quick-context/python-to-machine-code-pipeline|machine code]] (`.text`), initialized data (`.data`), the vector table (`.isr_vector`), debug symbols (DWARF), and a header describing where each section belongs in memory. The flash tool reads the ELF to know what bytes go where. |
+| **Vector Table** | An array of 32-bit addresses at the very start of flash. Entry [[learning/notes/quick-context/meddpicc-qualification-framework|0]] is the initial stack pointer, entry 1 is the `Reset_Handler` address, and entries 2+ are exception/[[learning/notes/quick-context/keypress-to-pixel-pipeline|interrupt]] handler addresses. The CPU reads entries 0 and 1 from hardware on every reset — [[learning/notes/micro-context/capacitive-voltage-sensing|no]] software involved. |
 | **Startup Code** (`startup_*.s`) | Assembly code that runs before `main()`. It defines the vector table, copies initialized globals from flash to RAM (`.data`), zeros uninitialized globals (`.bss`), calls `SystemInit()` to configure clocks, then calls `main()`. |
 
 <details>
@@ -171,7 +171,7 @@ FLASH (0x08000000)                    RAM (0x20000000)
 When the [[micro-context/stm32-microcontroller|STM32]] powers on (or resets), the hardware does two things with zero software involvement:
 
 1. Loads the value at address `0x00000000` into the **Main Stack Pointer** (MSP)
-2. Loads the value at address `0x00000004` into the **Program Counter** (PC) — this is the `Reset_Handler` address
+2. Loads the value at address `0x00000004` into the **Program Counter** ([[learning/notes/quick-context/bambu-p2s-print-quality|PC]]) — this is the `Reset_Handler` address
 
 On STM32, flash at `0x08000000` is aliased to `0x00000000` by default, so the vector table at the start of flash is what the CPU sees.
 
@@ -215,16 +215,16 @@ BOOT SEQUENCE TIMELINE
   └────────────────────────────────────────────────────────────┘
 ```
 
-Steps 4-5 are why the linker script exports symbols like `_sdata`, `_edata`, `_sbss`, `_ebss`, `_sidata` — the startup assembly code references them to know where to copy and zero.
+Steps [[learning/notes/quick-context/similarity-transform|4]]-5 are [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] the linker script exports symbols like `_sdata`, `_edata`, `_sbss`, `_ebss`, `_sidata` — the startup assembly code references them to know where to copy and zero.
 
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> — Flash vs. RAM and the .data problem</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> — Flash vs. RAM and the .data problem</summary>
 
 The fundamental tension in embedded firmware is: **code and constants can live in flash (cheap, large, persistent), but variables must live in RAM (expensive, small, volatile)**. This creates the `.data` problem.
 
-A global variable like `int speed = 100;` needs to be `100` when your code first reads it. But RAM is empty after power-on. The only persistent storage is flash. So the initial value `100` must be stored in flash, then copied to RAM before `main()` runs. This is why:
+A global variable like `int speed = 100;` needs to be `100` when your code first reads it. But RAM is empty after [[learning/notes/quick-context/d-flip-flop|power]]-on. The only persistent [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool|storage]] is flash. So the initial value `100` must be stored in flash, then copied to RAM before `main()` runs. This is why:
 
 - The linker script has the cryptic `> RAM AT> FLASH` directive
 - The startup code does a flash-to-RAM copy loop
@@ -238,14 +238,14 @@ A global variable like `int speed = 100;` needs to be `100` when your code first
 | `.bss` | Nowhere (just zeroed) | RAM | No initial value to store — just zero it |
 | Stack | — | RAM (top-down) | Grows downward from `_estack` |
 
-The `.bss` optimization is elegant: since all uninitialized globals start at zero, there's no point storing thousands of zero bytes in flash. The linker just records the start and end addresses, and the startup code zeroes that range in RAM. This can save significant flash space — a `uint8_t buffer[4096];` takes 0 bytes in flash but 4096 in RAM.
+The `.bss` optimization is elegant: since all uninitialized globals start at zero, there's no [[learning/notes/quick-context/epson-rc-plus-programming|point]] storing thousands of zero bytes in flash. The linker just records the start and end addresses, and the startup code zeroes that range in RAM. This can save significant flash space — a `uint8_t buffer[4096];` takes 0 bytes in flash but 4096 in RAM.
 
-**The tradeoff:** More `.data` = slower boot (more bytes to copy). More `.bss` = negligible boot cost (just zeroing). This is why embedded developers prefer uninitialized globals or explicit initialization in `main()` over initialized globals when boot time matters.
+**The tradeoff:** More `.data` = slower boot (more bytes to copy). More `.bss` = negligible boot [[learning/notes/quick-context/bond-pad|cost]] (just zeroing). This is why embedded developers prefer uninitialized globals or explicit initialization in `main()` over initialized globals when boot time matters.
 
 </details>
 
 <details>
-<summary><strong>Concrete Example</strong> — Tracing SPIneV1.elf from source to boot</summary>
+<summary><strong>Concrete Example</strong> — Tracing [[learning/notes/micro-context/spinev1-elf|SPIneV1.elf]] from source to boot</summary>
 
 Here's the exact journey for the Pupper's [[micro-context/spinev1-elf|SPIneV1.elf]] firmware:
 
@@ -262,7 +262,7 @@ void can_transmit(uint32_t id, uint8_t *data) {  // → goes in .text (code)
 }
 ```
 
-The compiler produces `can.o` with four sections — but no fixed addresses yet.
+The [[learning/notes/quick-context/code-to-gates-and-bootstrapping|compiler]] produces `can.o` with four sections — but no fixed addresses yet.
 
 ### Step 2: Linking
 
@@ -300,11 +300,11 @@ The resulting [[micro-context/spinev1-elf|SPIneV1.elf]] contains:
 | `.rodata` | (after .text) | ~2 KB | String constants, lookup tables |
 | `.data` | `0x2000_0000` (VMA) / flash (LMA) | ~500 bytes | Initialized globals |
 | `.bss` | (after .data in RAM) | ~2 KB | Uninitialized globals |
-| `.debug_*` | (not loaded) | ~200 KB | DWARF symbols for debugging |
+| `.debug_*` | ([[learning/notes/micro-context/can-bus-termination|not]] loaded) | ~200 KB | DWARF symbols for debugging |
 
 ### Step 4: Flashing
 
-OpenOCD reads the ELF, extracts the loadable sections, and writes them to flash via the [[micro-context/st-link-v2-programmer|ST-Link]] over [[micro-context/swd-serial-wire-debug|SWD]]:
+OpenOCD reads the ELF, extracts the loadable sections, and writes them to flash [[learning/notes/quick-context/metal-interconnect-layers|via]] the [[micro-context/st-link-v2-programmer|ST-Link]] over [[micro-context/swd-serial-wire-debug|SWD]]:
 
 ```bash
 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg \
@@ -316,7 +316,7 @@ It only writes `.isr_vector`, `.text`, `.rodata`, and `.data` init values to fla
 ### Step 5: Boot
 
 Power on → hardware reads vector table from `0x08000000`:
-- Word 0 → MSP = `0x20020000` (top of 128KB RAM)
+- [[learning/notes/quick-context/ram-addressing-decoder|Word]] 0 → MSP = `0x20020000` (top of 128KB RAM)
 - Word 1 → PC = address of `Reset_Handler`
 
 `Reset_Handler` in `startup_stm32f446retx.s` copies `.data`, zeros `.bss`, calls `SystemInit()` (configures the PLL: $f_{CPU} = 8\text{MHz} \times \frac{180}{8} = 180\text{MHz}$), calls `__libc_init_array()`, and jumps to `main()`.
@@ -336,19 +336,19 @@ Your motor control loop starts running. The entire sequence from power-on to `ma
 
 - **[[micro-context/spinev1-elf]]** — The specific ELF firmware for the Pupper's motor control MCU. A concrete instance of everything described here.
 
-- **[[quick-context/firmware|flashing firmware]]** — The physical act of writing firmware to flash via SWD. Focuses on the debug probe side of the process.
+- **[[quick-context/firmware|flashing firmware]]** — The physical act of writing firmware to flash via SWD. Focuses on the debug [[learning/notes/quick-context/oscilloscope-and-multimeter|probe]] side of the process.
 
 - **[[micro-context/swd-serial-wire-debug]]** — The 2-wire debug protocol used to flash firmware and set breakpoints. Explains what happens on the wire when OpenOCD programs the chip.
 
 - **[[micro-context/stm32-microcontroller]]** — The STM32F446 MCU that this whole pipeline targets. Includes the block diagram showing flash, SRAM, and peripherals.
 
-- **[[quick-context/pupper-bom-control-board]]** — The hardware BOM showing the dual STM32s (U1, U5) that each receive their own firmware through this pipeline.
+- **[[quick-context/pupper-bom-control-board]]** — The hardware [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|BOM]] showing the [[learning/notes/quick-context/comparator-specification|dual]] STM32s (U1, U5) that each receive their own firmware through this pipeline.
 
 - **Relocatable vs. Position-Independent Code** — Object files (`.o`) contain relocatable code with placeholder addresses. The linker resolves these. Position-independent code (PIC) can run at any address — useful for bootloaders but rarely needed on bare-metal MCUs with fixed memory maps.
 
-- **Bootloaders** — A bootloader is a small program that lives at the start of flash and can reprogram the rest of flash (e.g., over UART or USB), without needing an external debug probe. The STM32 has a factory-programmed bootloader in system memory that can be activated by setting the BOOT0 pin high.
+- **Bootloaders** — A [[learning/notes/quick-context/firmware|bootloader]] is a small program that lives at the start of flash and can reprogram the rest of flash (e.g., over [[learning/notes/quick-context/embedded-communication-protocols|UART]] or USB), without needing an external debug probe. The STM32 has a factory-programmed bootloader in system memory that can be activated by setting the BOOT0 pin high.
 
-- **[[quick-context/physics-of-writing-data-to-memory]]** — The physics beneath this pipeline: how the flash programmer's bytes actually become trapped electrons on floating gates inside the MCU's flash cells, and why flash has erase-before-write constraints and limited P/E cycles.
+- **[[quick-context/physics-of-writing-data-to-memory]]** — The physics beneath this pipeline: how the flash programmer's bytes actually become trapped [[learning/notes/quick-context/anions-and-oxidation|electrons]] on floating gates inside the MCU's flash cells, and why flash has erase-before-write constraints and limited P/E cycles.
 
 - **[[quick-context/from-vacuum-tubes-to-coding-on-screens]]** — The big-picture story: how programming interfaces evolved from plugboards and punch cards to typing code on screens. Explains the historical context for *why* we have compilers, operating systems, and the whole toolchain that produces the ELF files described here.
 
@@ -360,19 +360,19 @@ Your motor control loop starts running. The entire sequence from power-on to `ma
 **Q1:** Why does the linker script need to know the physical addresses of flash and RAM?
 <details>
 <summary>Answer</summary>
-Because the CPU accesses memory by absolute address. When your code does `can_error_count++`, the machine instruction contains the literal RAM address (e.g., `0x20000004`) where that variable lives. The linker must assign these addresses at link time so every instruction points to the correct physical location. Unlike a desktop OS (which has virtual memory and address space randomization), a bare-metal MCU has no memory management unit to remap addresses — what the linker assigns is what the hardware sees. See: How It Works (The Linker Script)
+Because the CPU accesses memory by absolute address. When your code does `can_error_count++`, the machine [[learning/notes/quick-context/cpu-fetch-execute-cycle|instruction]] contains the literal RAM address (e.g., `0x20000004`) where that variable lives. The linker must assign these addresses at link time so every instruction points to the correct physical location. Unlike a desktop OS (which has virtual memory and address space randomization), a bare-metal MCU has no memory management unit to remap addresses — what the linker assigns is what the hardware sees. See: How It Works (The Linker Script)
 </details>
 
 **Q2:** What would happen if you skipped the `.data` copy in the startup code?
 <details>
 <summary>Answer</summary>
-All initialized global variables would have garbage values instead of their intended initial values. For example, `uint32_t can_baud_rate = 1000000;` would contain whatever random value was in RAM after power-on instead of 1,000,000. The initial values exist only in flash (at the LMA), and without the copy, the RAM locations (at the VMA) where the code reads them would be uninitialized. This would cause subtle, hard-to-debug failures — the code compiles and links fine, and might even work sometimes if RAM happens to contain useful values from a previous run. See: The Key Tension
+All initialized global variables would have garbage values instead of their intended initial values. For example, `uint32_t can_baud_rate = 1000000;` would contain whatever random value was in RAM after power-on instead of 1,000,000. The initial values exist only in flash (at the LMA), and without the copy, the RAM locations (at the VMA) where the code reads them would be uninitialized. This would cause subtle, hard-to-debug failures — the code compiles and links [[learning/notes/micro-context/thread-pitch-screws|fine]], and might even work sometimes if RAM happens to contain useful values from a previous run. See: The Key Tension
 </details>
 
 **Q3:** The `.bss` section takes 0 bytes in flash but can use kilobytes of RAM. Why is this an important optimization?
 <details>
 <summary>Answer</summary>
-Flash space is limited (512KB on the STM32F446) and shared between code, constants, and `.data` initial values. A large uninitialized buffer like `uint8_t dma_buffer[4096]` would waste 4KB of flash storing nothing but zeros if `.bss` weren't handled separately. By only recording the start and end addresses, the linker keeps flash usage proportional to *meaningful* data. The startup code then zeros the region in RAM with a fast loop — much more efficient than storing and copying thousands of zero bytes. This is why embedded developers prefer `static uint8_t buf[1024];` (goes in `.bss`, 0 flash bytes) over `static uint8_t buf[1024] = {0};` (compilers may place this in `.data`, costing 1024 flash bytes, though most modern compilers are smart enough to put it in `.bss` anyway). See: The Key Tension
+Flash space is limited (512KB on the STM32F446) and shared between code, constants, and `.data` initial values. A large uninitialized buffer like `uint8_t dma_buffer[4096]` would waste 4KB of flash storing [[learning/notes/quick-context/tlv7211-as-lmc7211-replacement|nothing]] but zeros if `.bss` weren't handled separately. By only recording the start and end addresses, the linker keeps flash usage proportional to *meaningful* data. The startup code then zeros the region in RAM with a [[learning/notes/quick-context/comparator|fast]] loop — much more efficient than storing and copying thousands of zero bytes. This is why embedded developers prefer `static uint8_t buf[1024];` (goes in `.bss`, 0 flash bytes) over `static uint8_t buf[1024] = {0};` (compilers may place this in `.data`, costing 1024 flash bytes, though most modern compilers are smart enough to put it in `.bss` anyway). See: The Key Tension
 </details>
 
 **Q4:** If the vector table must be at address `0x00000000` but STM32 flash starts at `0x08000000`, how does the CPU find it?
@@ -384,7 +384,7 @@ STM32 uses **memory aliasing**: the flash region at `0x08000000` is also mapped 
 **Q5:** The ELF file for SPIneV1 is ~250KB, but the actual flash usage is ~55KB. Where does the other ~195KB go?
 <details>
 <summary>Answer</summary>
-The extra ~195KB is almost entirely **DWARF debug information** (`.debug_info`, `.debug_line`, `.debug_abbrev`, `.debug_str`, etc.) — the symbol tables, source line mappings, and type information that let you do step-through debugging in STM32CubeIDE or GDB. These sections have no LMA (Load Memory Address) — the flash programmer skips them entirely. They exist only in the ELF file on your PC, where the debugger reads them to map between machine addresses and your source code. A stripped `.bin` file (produced by `arm-none-eabi-objcopy -O binary SPIneV1.elf SPIneV1.bin`) would be ~55KB — just the raw bytes that actually go into flash. See: Concrete Example (Step 3: ELF File Contents)
+The extra ~195KB is almost entirely **DWARF debug information** (`.debug_info`, `.debug_line`, `.debug_abbrev`, `.debug_str`, etc.) — the symbol tables, source line mappings, and [[learning/notes/quick-context/bjt-specifications|type]] information that let you do step-through debugging in STM32CubeIDE or GDB. These sections have no LMA (Load Memory Address) — the flash programmer skips them entirely. They exist only in the ELF file on your PC, where the debugger reads them to map between machine addresses and your source code. A stripped `.bin` file (produced by `arm-none-eabi-objcopy -O binary SPIneV1.elf SPIneV1.bin`) would be ~55KB — just the raw bytes that actually go into flash. See: Concrete Example (Step 3: ELF File Contents)
 </details>
 
 </details>

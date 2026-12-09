@@ -3,7 +3,7 @@ topic: PLC and why it's different to software and how it's implemented
 created: 2026-01-14
 ---
 
-> **Related:** [[quick-context/plc-vs-software-control]] | [[quick-context/preempt-rt]] | [[quick-context/sil-rated-safety-functions]]
+> **Related:** [[learning/notes/quick-context/plc-vs-software-control]] | [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement]] | [[learning/notes/quick-context/integration-failure-modes-solutions]] | [[learning/notes/quick-context/preempt-rt]] | [[learning/notes/quick-context/sil-rated-safety-functions]]
 
 > **TL;DR:** PLCs are purpose-built for deterministic, fail-safe control in harsh industrial environments where general-purpose computers would crash, freeze, or get people killed.
 
@@ -11,24 +11,24 @@ created: 2026-01-14
 
 ## The Core Problem: When Computers Crash, People Die
 
-A **Programmable Logic Controller (PLC)** exists because general-purpose computers fail catastrophically in industrial environments—they crash, they need reboots, they have non-deterministic timing, and when they freeze, people die or million-dollar equipment destroys itself. PLCs solve the problem of executing control logic with absolute determinism and reliability in harsh conditions (vibration, temperature extremes, electrical noise).
+[[learning/notes/quick-context/anions-and-oxidation|A]] **Programmable Logic Controller (PLC)** exists because [[learning/notes/quick-context/singular-value-decomposition|general]]-purpose computers fail catastrophically in industrial environments—they crash, they need reboots, they have non-deterministic [[learning/notes/quick-context/comparator-specification|timing]], [[learning/notes/micro-context/push-pull-vs-open-drain|and]] [[learning/notes/quick-context/bare-minimal-data-storage-circuit|when]] they freeze, people die or million-dollar equipment destroys itself. PLCs solve the problem of executing control logic with absolute determinism and [[learning/notes/quick-context/bond-pad|reliability]] in harsh conditions (vibration, temperature extremes, electrical noise).
 
-Before PLCs, factories used massive relay panels with hundreds of physical switches wired together; changing the logic meant rewiring. PLCs replaced that with programmable logic while keeping the same deterministic, fail-safe behavior. If a PLC stops running, a conveyor might crush someone, a chemical reactor might overheat, or a robot arm might swing into a human. The failure mode isn't "restart the app"—it's "call the coroner."
+Before PLCs, factories used massive relay panels with hundreds of physical switches wired together; changing the logic meant rewiring. PLCs replaced that with programmable logic while keeping the same deterministic, fail-safe behavior. If a PLC stops running, a conveyor might crush someone, a chemical reactor might overheat, or a robot arm might swing into a human. The [[learning/notes/quick-context/pupper-lab5-neural-controller|failure mode]] isn't "restart the app"—it's "call the coroner."
 
 ## 5 Essential Terms
 
-| Term | Definition |
+| Term | [[learning/notes/quick-context/capacitance|Definition]] |
 |------|------------|
-| **Scan Cycle** | The fixed-interval loop where a PLC reads inputs, runs logic, and writes outputs—typically 10-50ms, absolutely predictable. |
-| **Ladder Logic** | Visual programming language resembling electrical relay diagrams, designed for electricians who understood relays, not programmers. |
-| **I/O Modules** | Hardware cards that connect PLCs to real-world sensors and actuators—the physical interface to the plant. |
+| **[[learning/notes/quick-context/plc-vs-software-control|Scan Cycle]]** | The fixed-interval loop where a PLC reads inputs, runs logic, and writes outputs—typically 10-50ms, absolutely predictable. |
+| **Ladder Logic** | Visual programming language resembling electrical relay diagrams, designed for electricians who understood relays, [[learning/notes/micro-context/can-bus-termination|not]] programmers. |
+| **I/O Modules** | [[learning/notes/quick-context/code-to-gates-and-bootstrapping|Hardware]] cards that connect PLCs to real-world sensors and actuators—the physical interface to the plant. |
 | **HMI** | Human-Machine Interface—the touchscreen operators use to monitor and control the process. |
-| **Fail-safe** | The designed behavior when something goes wrong, always defaulting to the safest state (usually: stop everything). |
+| **Fail-safe** | The designed behavior when something goes wrong, always defaulting to the safest state (usually: [[learning/notes/quick-context/camera-fundamentals|stop]] everything). |
 
 <details>
 <summary><strong>How It Works</strong></summary>
 
-The PLC executes in a **scan cycle**: read all inputs, execute all logic top-to-bottom, write all outputs, repeat forever at a predictable interval (often 10-50ms). This makes timing behavior absolutely predictable.
+The PLC executes in a **scan cycle**: read all inputs, execute all logic top-to-bottom, [[learning/notes/quick-context/d-flip-flop|write]] all outputs, repeat forever at a predictable interval (often 10-50ms). This makes timing behavior absolutely predictable.
 
 ```
 ┌─────────────────────────────────────────┐
@@ -44,23 +44,23 @@ The PLC executes in a **scan cycle**: read all inputs, execute all logic top-to-
 └─────────────────────────────────────────┘
 ```
 
-Modern PLCs support IEC 61131-3 languages:
+Modern PLCs support IEC 61131-3 [[learning/notes/quick-context/firmware|languages]]:
 - **Ladder Logic** - Visual, looks like relay circuits
-- **Structured Text (ST)** - Looks like Pascal, closest to "real programming"
-- **Function Block Diagram (FBD)** - Visual dataflow
+- **Structured [[learning/notes/quick-context/how-source-code-is-stored|Text]] (ST)** - Looks like Pascal, closest to "real programming"
+- **[[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|Function]] Block Diagram (FBD)** - Visual dataflow
 
-The key difference from software: a PLC doesn't "crash" in the traditional sense. If the program has a bug, the scan cycle still runs. If hardware fails, the system goes to a defined fail-safe state. There's no blue screen, no segfault, no "application not responding."
+The key difference from software: a PLC doesn't "crash" in the traditional sense. If the program has a bug, the scan cycle still runs. If hardware fails, the system goes to a defined fail-safe state. There's [[learning/notes/micro-context/capacitive-voltage-sensing|no]] blue [[learning/notes/quick-context/data-bus-and-arbitration|screen]], no segfault, no "application not responding."
 
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
 The central tension in PLC work is **determinism vs. flexibility**. Traditional PLC programming uses Ladder Logic, which executes in a fixed scan cycle making timing behavior absolutely predictable—but makes complex algorithms painful.
 
 Modern practitioners argue constantly about:
 - When to use IEC 61131-3 languages (Structured Text looks like Pascal) versus sticking with ladder logic that any maintenance electrician can troubleshoot at 3am
-- Whether to stay in proprietary vendor ecosystems (Allen-Bradley, Siemens, Mitsubishi all have incompatible tooling) versus pushing toward more open, software-like approaches
+- [[learning/notes/quick-context/differential-pair|Whether]] to stay in proprietary vendor ecosystems (Allen-Bradley, Siemens, Mitsubishi all have incompatible tooling) versus pushing toward more open, software-like approaches
 
 The industry philosophy is inverted from software: in software, you optimize for features and fix bugs with patches; in PLC programming, you optimize for *never needing to change it* and for *any failure to be obvious and recoverable*. The code isn't clever—it's deliberately simple, because cleverness kills people when a maintenance tech has to debug it during an emergency at 2am with the plant manager screaming.
 
@@ -96,7 +96,7 @@ The Python version:
 - Requires a software engineer to debug
 - Needs updates for security patches, dependency changes
 
-**The one thing most outsiders get wrong about this is...** thinking PLCs are just "embedded systems" or "slow computers running simple code." The entire paradigm is inverted: in software, you optimize for features and fix bugs with patches; in PLC programming, you optimize for *never needing to change it* and for *any failure to be obvious and recoverable*. The code isn't clever—it's deliberately simple, because cleverness kills people when a maintenance tech has to debug it during an emergency at 2am with the plant manager screaming.
+**The [[learning/notes/quick-context/ram-addressing-decoder|one]] thing most outsiders get wrong about this is...** thinking PLCs are just "embedded systems" or "slow computers running simple code." The entire paradigm is inverted: in software, you optimize for features and fix bugs with patches; in PLC programming, you optimize for *never needing to change it* and for *any failure to be obvious and recoverable*. The code isn't clever—it's deliberately simple, because cleverness kills people when a maintenance tech has to debug it during an emergency at 2am with the plant manager screaming.
 
 </details>
 
@@ -106,15 +106,15 @@ The Python version:
 - **[[quick-context/plc-vs-software-control]]** - How PLCs and software divide responsibilities in modern robotic systems
 - **[[quick-context/preempt-rt]]** - Linux kernel patches that let software approach (but not match) PLC determinism
 - **[[quick-context/preempt-rt-ros2-plc-replacement]]** — The 2025-2026 state of replacing PLCs entirely with PREEMPT_RT + ROS2, including production hardware and real factory deployments
-- **[[quick-context/sil-rated-safety-functions]]** - The certification framework that makes PLCs mandatory for safety-critical functions
-- **[[quick-context/isa-95-levels]]** - Where PLCs fit in the automation hierarchy (Level 1-2)
+- **[[quick-context/sil-rated-safety-functions]]** - The certification framework that makes PLCs mandatory for [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement|safety-critical functions]]
+- **[[quick-context/isa-95-levels]]** - Where PLCs fit in the automation hierarchy ([[learning/notes/quick-context/isa-95-levels|Level 1]]-2)
 
 </details>
 
 <details>
 <summary><strong>Test Your Understanding</strong></summary>
 
-**Q1:** Why do PLCs use ladder logic instead of a "normal" programming language?
+**Q1:** [[learning/notes/quick-context/atoms-molecules-polymers-basics|Why]] do PLCs use ladder logic instead of a "normal" programming language?
 <details>
 <summary>Answer</summary>
 Ladder logic was designed for electricians who understood relay circuits, not programmers. It visually resembles the relay panels it replaced, making it readable by maintenance technicians who need to troubleshoot at 3am without software engineering training. The visual format also makes it easy to verify safety interlocks by inspection.
@@ -123,19 +123,19 @@ Ladder logic was designed for electricians who understood relay circuits, not pr
 **Q2:** What happens if a PLC program has an infinite loop?
 <details>
 <summary>Answer</summary>
-The PLC's watchdog timer detects that the scan cycle exceeded its maximum allowed time and forces the system into a fail-safe state (usually stopping all outputs). Unlike a computer that would freeze, the PLC has hardware-level protection against runaway code. This is why scan cycle time is monitored and bounded.
+The PLC's [[learning/notes/quick-context/integration-failure-modes-solutions|watchdog timer]] detects that the scan cycle exceeded its maximum allowed time and forces the system into a fail-safe state (usually stopping all outputs). Unlike a computer that would freeze, the PLC has hardware-level protection against runaway code. This is why scan cycle time is monitored and bounded.
 </details>
 
 **Q3:** Why can't you just run PLC logic on a Raspberry Pi with careful programming?
 <details>
 <summary>Answer</summary>
-Three reasons: (1) Linux on a Pi has non-deterministic timing—garbage collection, kernel interrupts, or SD card writes can cause multi-millisecond delays. (2) A Pi lacks the electrical hardening (noise immunity, wide temperature range, vibration resistance) for industrial environments. (3) No safety certification—regulators won't accept it for safety-critical functions regardless of how well it works in testing.
+Three [[learning/notes/quick-context/pupper-lab7-vision-tracking|reasons]]: ([[learning/notes/quick-context/meddpicc-qualification-framework|1]]) Linux on a Pi has non-deterministic timing—garbage collection, kernel [[learning/notes/quick-context/keypress-to-pixel-pipeline|interrupts]], or SD card writes can cause multi-millisecond delays. (2) A Pi lacks the electrical hardening ([[learning/notes/quick-context/embedded-communication-protocols|noise immunity]], wide temperature range, vibration resistance) for industrial environments. (3) No safety certification—regulators won't accept it for safety-critical functions regardless of how well it works in testing.
 </details>
 
 **Q4:** What is the scan cycle, and why is its predictability important?
 <details>
 <summary>Answer</summary>
-The scan cycle is the fixed-interval loop where a PLC reads all inputs, executes all logic top-to-bottom, and writes all outputs—typically every 10-50ms. Its predictability is critical because industrial processes depend on knowing exactly when actions will occur. If timing varies unpredictably, a conveyor might start before a part is in position, or a safety interlock might not trigger in time.
+The scan cycle is the fixed-interval loop where a PLC reads all inputs, executes all logic top-to-bottom, and writes all outputs—typically every 10-50ms. Its predictability is critical because industrial processes depend on knowing exactly when actions will occur. If timing varies unpredictably, a conveyor might start before a part is in position, or a safety interlock might not [[learning/notes/quick-context/oscilloscope-and-multimeter|trigger]] in time.
 </details>
 
 **Q5:** Why do PLCs default to a "fail-safe" state rather than trying to recover automatically?
