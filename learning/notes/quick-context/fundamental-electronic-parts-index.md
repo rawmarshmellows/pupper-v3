@@ -4,7 +4,7 @@ created: 2026-02-06
 updated: 2026-02-07
 ---
 
-> **Related:** [[quick-context/pcb-chip-transistor-hierarchy]] | [[quick-context/transistor]] | [[quick-context/capacitor]] | [[quick-context/electric-current]]
+> **Related:** [[learning/notes/quick-context/capacitor]] | [[learning/notes/quick-context/resistor]] | [[learning/notes/quick-context/diode]] | [[learning/notes/quick-context/inductor]] | [[learning/notes/quick-context/code-to-gates-and-bootstrapping]]
 
 > **TL;DR:** This is a navigational index of all fundamental electronic components—from passive parts (resistors, capacitors, inductors) through active devices (transistors, diodes) to the physical hierarchy that connects them (dies, substrates, packages, PCBs). Use it as a map to find existing quick-context files and spot gaps in coverage.
 
@@ -12,20 +12,20 @@ updated: 2026-02-07
 
 ## The Core Problem: Electronics Has Too Many Pieces to Hold in Your Head
 
-A modern electronic system spans nine orders of magnitude (5 nm transistors to 5 mm connectors) and involves dozens of distinct component types, each governed by different physics. Beginners drown in vocabulary; experienced engineers forget where one abstraction layer ends and the next begins. This index organizes every fundamental electronic part into a coherent hierarchy so you can find the concept you need and understand how it relates to everything else.
+[[learning/notes/quick-context/anions-and-oxidation|A]] modern electronic system spans nine orders of magnitude (5 nm transistors to 5 mm connectors) and involves dozens of distinct [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|component]] types, each governed by different physics. Beginners drown in vocabulary; experienced engineers forget where [[learning/notes/quick-context/ram-addressing-decoder|one]] abstraction layer ends and the next begins. This index organizes every fundamental electronic part into a coherent hierarchy so you [[learning/notes/quick-context/embedded-communication-protocols|can]] find the concept you need and understand how it relates to everything else.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
-| **Passive component** | A part that cannot amplify or switch signals—it can only store or dissipate energy. Resistors, capacitors, and inductors are the three fundamental passives. |
-| **Active component** | A part that can amplify or switch—it adds energy from a power supply into a signal path. Transistors and diodes are the primary examples. |
-| **Discrete component** | A single part in its own package soldered to a PCB (a standalone resistor, a single transistor). Contrast with "integrated," where billions of components are fabricated together on one die. |
-| **Integrated circuit (IC)** | Billions of transistors (plus resistors, capacitors, and wiring) fabricated together on a single [[quick-context/silicon-die|silicon die]]—a complete functional block like a CPU, memory chip, or sensor. |
-| **Packaging hierarchy** | The chain of physical structures (die → substrate → package → PCB) that connects nanometer-scale transistors to the centimeter-scale world. See [[quick-context/pcb-chip-transistor-hierarchy|PCB-Chip-Transistor Hierarchy]]. |
+| **Passive component** | A part that cannot amplify or [[learning/notes/quick-context/switches-to-registers-storing-data|switch]] signals—it can only store or dissipate energy. Resistors, [[learning/notes/quick-context/voltage|capacitors]], and inductors are the three fundamental passives. |
+| **Active component** | A part that can amplify or switch—it adds energy from a [[learning/notes/quick-context/d-flip-flop|power]] supply into a signal path. Transistors and diodes are the primary examples. |
+| **[[learning/notes/quick-context/how-passive-and-discrete-components-are-made|Discrete]] component** | A single part in its own package soldered to a PCB (a standalone resistor, a single transistor). Contrast with "[[learning/notes/quick-context/playbook-main|integrated]]," where billions of [[learning/notes/quick-context/tensor|components]] are fabricated together on one die. |
+| **Integrated circuit (IC)** | [[learning/notes/quick-context/bond-pad|Billions of transistors]] (plus resistors, capacitors, and wiring) fabricated together on a single silicon die—a complete functional block like a CPU, [[learning/notes/quick-context/bare-minimal-data-storage-circuit|memory]] chip, or sensor. |
+| **Packaging hierarchy** | The chain of physical structures (die → substrate → package → PCB) that connects nanometer-scale transistors to the centimeter-scale world. See PCB-Chip-Transistor Hierarchy. |
 
 <details>
-<summary><strong>How It Works — The Full Parts Map</strong></summary>
+<summary><strong>How It Works — The [[learning/notes/quick-context/singular-value-decomposition|Full]] Parts Map</strong></summary>
 
 ## 1. Passive Components — Store or Dissipate Energy
 
@@ -63,9 +63,9 @@ THE THREE FUNDAMENTAL PASSIVES
 
 | Part | Existing Quick-Context? | Key Concept |
 |------|------------------------|-------------|
-| **[[quick-context/capacitor\|Capacitor]]** | Yes | Q=CV (charge = capacitance × voltage), dielectrics, RC time constants, decoupling |
-| **[[quick-context/resistor\|Resistor]]** | Yes | Ohm's law (V=IR: voltage = current × resistance), power dissipation (P=I²R: power = current² × resistance), voltage dividers, pull-up/pull-down |
-| **[[quick-context/inductor\|Inductor]]** | Yes | Magnetic energy storage (E=½LI²: energy = ½ × inductance × current²), opposes current changes, used in filters/power supplies |
+| **Capacitor** | Yes | Q=CV ([[learning/notes/quick-context/cations-and-reduction|charge]] = [[learning/notes/quick-context/capacitance|capacitance]] × voltage), dielectrics, RC time constants, decoupling |
+| **Resistor** | Yes | Ohm's law (V=IR: voltage = current × resistance), [[learning/notes/quick-context/resistor|power dissipation]] (P=I²R: power = current² × resistance), voltage dividers, pull-up/pull-down |
+| **Inductor** | Yes | Magnetic energy [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool|storage]] (E=½LI²: energy = ½ × inductance × current²), opposes current changes, used in [[learning/notes/quick-context/pupper-lab7-vision-tracking|filters]]/power supplies |
 
 ## 2. Active Components — Amplify and Switch
 
@@ -89,16 +89,16 @@ ACTIVE COMPONENT FAMILY TREE
 
 | Part | Existing Quick-Context? | Key Concept |
 |------|------------------------|-------------|
-| **[[quick-context/transistor\|Transistor (MOSFET)]]** | Yes | Gate-controlled switch, MOS capacitor, NAND gates, CMOS |
-| **[[quick-context/transistor-analog-to-digital\|Transistor: Analog → Digital]]** | Yes | Leakage, noise margins, regenerative logic, clocking |
-| **[[quick-context/transistor-design-history\|Transistor: Design History]]** | Yes | Point-contact → BJT → planar MOSFET → FinFET → GAA |
-| **[[quick-context/diode\|Diode]]** | Yes | PN junction, forward/reverse bias, rectification, LEDs |
-| **[[quick-context/bjt\|BJT (Bipolar Junction Transistor)]]** | Yes | Current-controlled amplifier, NPN/PNP, base/collector/emitter |
-| **[[quick-context/bjt-specifications\|BJT Specifications]]** | Yes | The 5 datasheet numbers to check: type, V_CEO, I_C, P_C, β/hFE |
-| **[[quick-context/op-amp\|Op-Amp]]** | Yes | Differential amplifier IC, negative feedback, gain = Rf/Rin (feedback resistor / input resistor) |
-| **[[quick-context/comparator\|Comparator]]** | Yes | Op-amp's sibling optimized for binary output; bridges analog signals to digital logic |
-| **[[quick-context/differential-pair\|Differential Pair]]** | Yes | Two matched transistors + tail current source; the universal input stage of op-amps, comparators, and ADCs |
-| **[[quick-context/high-gain-amplifier-stage\|High-Gain Amplifier Stage]]** | Yes | Current mirror active load on a differential pair; converts μA current difference into full-rail voltage swing |
+| **Transistor (MOSFET)** | Yes | Gate-controlled switch, [[learning/notes/quick-context/transistor|MOS capacitor]], NAND gates, CMOS |
+| **Transistor: Analog → Digital** | Yes | Leakage, noise margins, [[learning/notes/quick-context/transistor-analog-to-digital|regenerative logic]], clocking |
+| **Transistor: Design History** | Yes | [[learning/notes/quick-context/epson-rc-plus-programming|Point]]-contact → BJT → [[learning/notes/quick-context/transistor-design-history|planar MOSFET]] → FinFET → GAA |
+| **Diode** | Yes | [[learning/notes/quick-context/diode|PN junction]], forward/[[learning/notes/micro-context/reverse-and-forward-bias|reverse bias]], rectification, LEDs |
+| **BJT (Bipolar Junction Transistor)** | Yes | Current-controlled amplifier, NPN/PNP, base/collector/emitter |
+| **BJT Specifications** | Yes | The 5 datasheet numbers to check: type, V_CEO, I_C, P_C, β/hFE |
+| **Op-Amp** | Yes | Differential amplifier IC, [[learning/notes/quick-context/op-amp|negative feedback]], gain = Rf/Rin (feedback resistor / input resistor) |
+| **Comparator** | Yes | Op-amp's sibling optimized for binary output; bridges analog signals to digital logic |
+| **Differential Pair** | Yes | [[learning/notes/micro-context/schmitt-trigger-hysteresis|Two]] matched transistors + [[learning/notes/quick-context/differential-pair|tail current source]]; the universal input stage of op-amps, comparators, and ADCs |
+| **High-Gain Amplifier Stage** | Yes | [[learning/notes/micro-context/current-mirror|Current mirror]] [[learning/notes/quick-context/high-gain-amplifier-stage|active load]] on a differential pair; converts μA current difference into full-rail voltage swing |
 
 ## 3. Semiconductor Materials — What Parts Are Made Of
 
@@ -112,27 +112,27 @@ FROM SAND TO SWITCH
 
 | Topic | Existing Quick-Context? | Key Concept |
 |-------|------------------------|-------------|
-| **[[quick-context/doped-silicon\|Doped Silicon]]** | Yes | N-type/P-type, PN junctions, ion implantation |
-| **[[quick-context/semiconductor-fabrication\|Semiconductor Fabrication]]** | Yes | Photolithography, CVD/PVD/ALD (deposition methods), etching, CMP (chemical-mechanical polishing), EUV (extreme ultraviolet lithography) |
-| **[[quick-context/silicon-die\|Silicon Die]]** | Yes | FEOL (front-end: transistors) + BEOL (back-end: metal wiring layers), wafer dicing, yield |
+| **Doped Silicon** | Yes | N-type/P-type, PN junctions, [[learning/notes/quick-context/semiconductor-fabrication|ion implantation]] |
+| **Semiconductor Fabrication** | Yes | [[learning/notes/quick-context/metal-interconnect-layers|Photolithography]], CVD/PVD/ALD (deposition methods), etching, CMP (chemical-mechanical polishing), EUV (extreme ultraviolet lithography) |
+| **Silicon Die** | Yes | FEOL (front-end: transistors) + BEOL (back-end: metal wiring layers), wafer dicing, yield |
 
 ## 4. Circuit Fundamentals — How Parts Behave Together
 
 | Topic | Existing Quick-Context? | Key Concept |
 |-------|------------------------|-------------|
-| **[[quick-context/electric-current\|Electric Current]]** | Yes | Amperes, coulombs, DC/AC, Faraday's law |
-| **[[quick-context/parallel-vs-series-voltage\|Parallel vs. Series Voltage]]** | Yes | Why billions of transistors share ~0.65V, Kirchhoff's laws |
-| **[[quick-context/thermal-noise-electronics\|Thermal Noise]]** | Yes | Johnson-Nyquist noise, kT energy scale, noise margins |
-| **[[quick-context/impedance-and-reactance\|Impedance and Reactance]]** | Yes | Z = R + jX (impedance = resistance + imaginary unit × reactance), capacitive/inductive reactance, phase angle |
-| **[[quick-context/frequency-and-filtering\|Frequency and Filtering]]** | Yes | Cutoff frequency, dB (decibels), low-pass/high-pass, filter order |
-| **[[quick-context/power-watts-joules\|Electrical Power]]** | Yes | P = VI (power = voltage × current), watts, joules, efficiency, thermal dissipation |
-| **[[quick-context/electromagnetism\|Electromagnetism]]** | Yes | Maxwell's equations, magnetic fields, Faraday's law, EM waves |
-| **[[quick-context/electric-magnetic-field-unification\|Field Unification]]** | Yes | How V, I, E, B connect—the conceptual map |
-| **[[quick-context/grounding-and-return-paths\|Grounding and Return Paths]]** | Yes | Return paths, ground planes, ground loops, star grounding |
+| **Electric Current** | Yes | Amperes, coulombs, DC/AC, [[learning/notes/quick-context/lenzs-law|Faraday's law]] |
+| **Parallel vs. Series Voltage** | Yes | [[learning/notes/quick-context/atoms-molecules-polymers-basics|Why]] billions of transistors share ~[[learning/notes/quick-context/meddpicc-qualification-framework|0]].65V, [[learning/notes/quick-context/voltage-current-causality|Kirchhoff's laws]] |
+| **Thermal Noise** | Yes | Johnson-Nyquist noise, kT energy scale, noise margins |
+| **Impedance and Reactance** | Yes | Z = R + jX (impedance = resistance + imaginary unit × reactance), capacitive/[[learning/notes/quick-context/bjt-specifications|inductive]] reactance, [[learning/notes/quick-context/impedance-and-reactance|phase angle]] |
+| **Frequency and Filtering** | Yes | Cutoff frequency, dB (decibels), low-pass/high-pass, filter [[learning/notes/quick-context/frequency-and-filtering|order]] |
+| **Electrical Power** | Yes | P = VI (power = voltage × current), watts, joules, efficiency, [[learning/notes/quick-context/power-watts-joules|thermal dissipation]] |
+| **Electromagnetism** | Yes | [[learning/notes/quick-context/maxwell-equations|Maxwell's equations]], magnetic [[learning/notes/quick-context/code-to-gates-and-bootstrapping|fields]], Faraday's law, EM waves |
+| **Field Unification** | Yes | How V, I, E, [[learning/notes/quick-context/faraday-tensor|B]] connect—the conceptual map |
+| **Grounding and Return Paths** | Yes | Return paths, ground planes, ground loops, star grounding |
 
 ## 5. IC Packaging Hierarchy — Connecting Nano to Macro
 
-The [[quick-context/pcb-chip-transistor-hierarchy|master hierarchy document]] covers the full chain. Individual files go deep on each level:
+The master hierarchy document covers the full chain. Individual files go deep on each level:
 
 ```
 PACKAGING HIERARCHY (nano → macro)
@@ -162,34 +162,34 @@ PACKAGING HIERARCHY (nano → macro)
 
 | Level | Existing Quick-Context? | Key Concept |
 |-------|------------------------|-------------|
-| **[[quick-context/pcb-chip-transistor-hierarchy\|Full Hierarchy]]** | Yes | 9 orders of magnitude, progressive fan-out |
-| **[[quick-context/metal-interconnect-layers\|Metal Interconnect Layers]]** | Yes | M1-M10+ wiring, vias, signal routing, power delivery |
-| **[[quick-context/bond-pad\|Bond Pads]]** | Yes | ~50 μm connection points, edge vs. area array |
-| **[[quick-context/wire-bonding\|Wire Bonding]]** | Yes | Ball/wedge bond, ultrasonic welding, loop height |
-| **[[quick-context/flip-chip\|Flip-Chip (C4)]]** | Yes | Solder bumps, underfill, CTE mismatch |
-| **[[quick-context/substrate-ic-packaging\|Substrate / IC Packaging]]** | Yes | RDL (redistribution layer), organic vs. ceramic, FOWLP (fan-out wafer-level packaging) |
-| **[[quick-context/bga-ball-grid-array\|BGA (Ball Grid Array)]]** | Yes | Solder balls, pitch, reflow, X-ray inspection |
-| **[[quick-context/pcb-printed-circuit-board\|PCB]]** | Yes | Traces, vias, pads, layers, soldermask |
+| **Full Hierarchy** | Yes | 9 orders of magnitude, progressive [[learning/notes/quick-context/raspberry-pi-5-components|fan]]-[[learning/notes/micro-context/push-pull-vs-open-drain|out]] |
+| **Metal Interconnect Layers** | Yes | M1-M10+ wiring, vias, signal routing, power delivery |
+| **Bond Pads** | Yes | ~50 μm connection points, edge vs. area array |
+| **Wire Bonding** | Yes | Ball/wedge bond, [[learning/notes/quick-context/wire-bonding|ultrasonic welding]], loop height |
+| **Flip-Chip (C4)** | Yes | Solder bumps, underfill, CTE mismatch |
+| **Substrate / IC Packaging** | Yes | RDL (redistribution layer), organic vs. ceramic, FOWLP ([[learning/notes/quick-context/substrate-ic-packaging|fan-out wafer-level packaging]]) |
+| **BGA (Ball Grid Array)** | Yes | Solder balls, pitch, reflow, [[learning/notes/quick-context/bga-ball-grid-array|X-ray inspection]] |
+| **PCB** | Yes | Traces, vias, pads, layers, [[learning/notes/quick-context/pcb-layers|soldermask]] |
 
 ## 6. Failure Modes — How Parts Break
 
 | Topic | Existing Quick-Context? | Key Concept |
 |-------|------------------------|-------------|
-| **[[quick-context/electromigration\|Electromigration]]** | Yes | Electron wind, voids/hillocks, Black's Law |
+| **Electromigration** | Yes | [[learning/notes/quick-context/electromigration|Electron wind]], voids/hillocks, Black's Law |
 
 ## 7. Practical Skills — Tools and Techniques
 
 | Topic | Existing Quick-Context? | Key Concept |
 |-------|------------------------|-------------|
-| **[[quick-context/soldering\|Soldering]]** | Yes | Solder alloys, flux, wetting, reflow, hand vs machine |
-| **[[quick-context/oscilloscope-and-multimeter\|Oscilloscope and Multimeter]]** | Yes | DMM for static values, scope for time-domain waveforms |
-| **[[quick-context/schematic-reading\|Schematic Reading]]** | Yes | Symbols, reference designators, nets, signal tracing |
-| **[[quick-context/common-ic-packages\|Common IC Packages]]** | Yes | DIP, SOIC, QFP, QFN, BGA—size/pin/thermal tradeoffs |
+| **Soldering** | Yes | Solder alloys, flux, [[learning/notes/quick-context/soldering|wetting]], reflow, hand vs machine |
+| **Oscilloscope and Multimeter** | Yes | DMM for static values, scope for time-domain waveforms |
+| **Schematic Reading** | Yes | Symbols, [[learning/notes/quick-context/comparator|reference]] designators, nets, signal tracing |
+| **Common IC Packages** | Yes | DIP, [[learning/notes/quick-context/common-ic-packages|SOIC]], QFP, QFN, BGA—size/pin/thermal tradeoffs |
 
 </details>
 
 <details>
-<summary><strong>The Key Tension: Coverage Map</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]: Coverage Map</strong></summary>
 
 ## Full Coverage
 
@@ -218,7 +218,7 @@ COVERAGE MAP
   ✅ PCB                                           (DIP, QFP, QFN, SOT)
 ```
 
-All fundamental electronic parts now have quick-context files. Total: 34 electronics-related files in the knowledge graph.
+All fundamental electronic parts now have quick-context files. [[learning/notes/quick-context/similarity-transform|Total]]: 34 electronics-related files in the knowledge graph.
 
 </details>
 
@@ -227,7 +227,7 @@ All fundamental electronic parts now have quick-context files. Total: 34 electro
 
 ## Tracing a Signal Through Fundamental Parts
 
-Here's a simplified path from a sensor to a microcontroller, showing which parts you'd encounter and which quick-context files explain them:
+Here's a simplified path from a sensor to a [[learning/notes/micro-context/microcontroller|microcontroller]], showing which parts you'd encounter and which quick-context files explain them:
 
 ```
 SENSOR SIGNAL PATH
@@ -284,28 +284,28 @@ Every signal in every electronic device passes through some combination of these
 
 - **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
 
-- **[[quick-context/transistor]]** — The most important active component. Understanding the MOSFET is the gateway to understanding all digital electronics, from logic gates to CPUs.
+- **transistor** — The most important active component. Understanding the [[learning/notes/micro-context/mosfet|MOSFET]] is the gateway to understanding all digital electronics, from logic gates to CPUs.
 
-- **[[quick-context/capacitor]]** — The most important passive for digital electronics. Decoupling capacitors are on every board; the MOS capacitor is inside every transistor.
+- **capacitor** — The most important passive for digital electronics. Decoupling capacitors are on every board; the MOS [[learning/notes/quick-context/capacitor|capacitor]] is inside every transistor.
 
-- **[[quick-context/electric-current]]** — The foundational concept that connects all components. Current flows through resistors, charges capacitors, creates magnetic fields in inductors, and drives transistor switching.
+- **electric-current** — The foundational concept that connects all components. Current flows through resistors, charges capacitors, creates magnetic fields in inductors, and drives transistor switching.
 
-- **[[quick-context/pcb-chip-transistor-hierarchy]]** — The master document for understanding how components at different scales connect together, from 5 nm transistors to 5 mm connectors.
+- **pcb-chip-transistor-hierarchy** — The [[learning/notes/quick-context/data-bus-and-arbitration|master]] document for understanding how components at different scales connect together, from 5 nm transistors to 5 mm connectors.
 
-- **[[quick-context/doped-silicon]]** — Why silicon is special: not a conductor, not an insulator, but controllable. Doping creates the PN junctions that make transistors and diodes possible.
+- **doped-silicon** — Why silicon is special: [[learning/notes/micro-context/can-bus-termination|not]] a conductor, not an insulator, but controllable. [[learning/notes/quick-context/doped-silicon|Doping]] creates the PN junctions that make transistors and diodes possible.
 
-- **[[quick-context/semiconductor-fabrication]]** — How all of these components get manufactured at nanometer scales on silicon wafers.
+- **semiconductor-fabrication** — How all of these components get manufactured at nanometer scales on silicon wafers.
 
-- **[[quick-context/thermal-noise-electronics]]** — The fundamental physical limit on how small and quiet electronic components can be: thermal energy (kT, where k = Boltzmann's constant and T = temperature in kelvins) sets a noise floor that constrains circuit design.
+- **thermal-noise-electronics** — The fundamental physical limit on how small and quiet electronic components can be: thermal energy (kT, where k = Boltzmann's constant and T = temperature in kelvins) sets a [[learning/notes/quick-context/thermal-noise-electronics|noise floor]] that constrains circuit design.
 
-- **[[quick-context/galvanic-cells-batteries]]** — Batteries and capacitors are both energy storage, but through completely different mechanisms. Understanding the contrast clarifies what capacitors actually do.
+- **galvanic-cells-batteries** — Batteries and capacitors are both energy storage, but through completely different mechanisms. Understanding the contrast clarifies what capacitors actually do.
 
 </details>
 
 <details>
 <summary><strong>Test Your Understanding</strong></summary>
 
-**Q1:** What are the three fundamental passive components, and what form of energy does each store or dissipate?
+**Q1:** What are the three fundamental passive components, and what [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|form]] of energy does each store or dissipate?
 <details>
 <summary>Answer</summary>
 **Resistor** dissipates energy as heat. **Capacitor** stores energy in an electric field (E = ½CV²: energy = ½ × capacitance × voltage²). **Inductor** stores energy in a magnetic field (E = ½LI²: energy = ½ × inductance × current²). Resistors are the only passive that converts electrical energy into a non-electrical form; capacitors and inductors store energy temporarily and can return it to the circuit.
@@ -320,19 +320,19 @@ A **passive component** can only store or dissipate energy—it cannot amplify a
 **Q3:** A capacitor "blocks DC but passes AC" and an inductor "blocks AC but passes DC." Why are these behaviors exactly opposite?
 <details>
 <summary>Answer</summary>
-They store energy in dual forms: capacitors in electric fields (voltage-dependent), inductors in magnetic fields (current-dependent). A capacitor opposes voltage changes (I = C × dV/dt: current = capacitance × rate of voltage change)—DC has no voltage change, so no current passes. An inductor opposes current changes (V = L × dI/dt: voltage = inductance × rate of current change)—DC has no current change, so the inductor acts like a wire. At higher frequencies, voltage and current change faster, amplifying these opposing behaviors. This duality is why LC combinations create resonance and second-order filters.
+They store energy in [[learning/notes/quick-context/comparator-specification|dual]] forms: capacitors in electric fields (voltage-dependent), inductors in magnetic fields (current-dependent). A capacitor opposes voltage changes (I = [[learning/notes/micro-context/cathode|C]] × dV/dt: current = capacitance × rate of voltage change)—DC has [[learning/notes/micro-context/capacitive-voltage-sensing|no]] voltage change, so no current passes. An inductor opposes current changes (V = L × dI/dt: voltage = inductance × rate of current change)—DC has no current change, so the inductor acts like a wire. At higher frequencies, voltage and current change faster, amplifying these opposing behaviors. This duality is why LC combinations create resonance and second-order filters.
 </details>
 
-**Q4:** In the packaging hierarchy, why are there multiple connection technologies (wire bonding vs. flip-chip) rather than just one?
+**Q4:** In the packaging hierarchy, why are there multiple connection technologies ([[learning/notes/quick-context/flip-chip|wire bonding]] vs. flip-chip) rather than just one?
 <details>
 <summary>Answer</summary>
-They serve different tradeoffs. **Wire bonding** is cheap, flexible, and well-understood, but limited in density and adds inductance (wires are long). **Flip-chip** offers higher density and lower inductance (shorter connections), but requires more complex manufacturing and underfill to handle thermal stress. Cost-sensitive, low-pin-count chips use wire bonding; high-performance processors use flip-chip. See [[quick-context/wire-bonding]] and [[quick-context/flip-chip]].
+They serve different tradeoffs. **Wire bonding** is cheap, flexible, and well-understood, but limited in density and adds inductance ([[learning/notes/quick-context/uart|wires]] are long). **Flip-chip** offers higher density and [[learning/notes/quick-context/pcb-printed-circuit-board|lower inductance]] (shorter connections), but requires more complex manufacturing and underfill to handle thermal stress. Cost-sensitive, low-pin-count chips use wire bonding; high-performance processors use flip-chip. See wire-bonding and flip-chip.
 </details>
 
 **Q5:** If you had to explain to someone the purpose of the entire packaging hierarchy in one sentence, what would it be?
 <details>
 <summary>Answer</summary>
-The packaging hierarchy is a chain of progressively coarser "adapters" that bridge nine orders of magnitude in scale—from 5 nm transistors on a silicon die to 5 mm connectors on a PCB—so that nanometer-scale computation can connect to the human-scale world with reliable electrical and thermal paths. See [[quick-context/pcb-chip-transistor-hierarchy]].
+The packaging hierarchy is a chain of progressively coarser "adapters" that bridge nine orders of magnitude in scale—from 5 nm transistors on a [[learning/notes/quick-context/silicon-die|silicon die]] to 5 mm connectors on a PCB—so that nanometer-scale computation can connect to the human-scale world with [[learning/notes/quick-context/ros2-architecture|reliable]] electrical and thermal paths. See pcb-chip-transistor-hierarchy.
 </details>
 
 </details>

@@ -2,26 +2,27 @@
 term: Buck Converter
 created: 2026-01-27
 updated: 2026-03-27
----
+---> **Related:** [[learning/notes/quick-context/pwm-controller-circuit]] | [[learning/notes/micro-context/adc-analog-to-digital-converter]] | [[learning/notes/quick-context/power-watts-joules]]
+
 
 # Buck Converter
 
 ## Human notes
 
-Make the ASCII diagrams clearer, in particular on the relationship between [[quick-context/transistor|MOSFET]] and [[quick-context/diode|diode]] — what is connected to the source, drain, and gate?
+Make the [[learning/notes/quick-context/how-source-code-is-stored|ASCII]] diagrams clearer, in particular on the relationship between MOSFET and diode — what is connected to the [[learning/notes/quick-context/differential-pair|source]], drain, and [[learning/notes/quick-context/transistor|gate]]?
 
-**Why does the [[quick-context/capacitor|output capacitor]] still smooth everything to 5V?** The inductor current has a sawtooth ripple — it ramps up during Phase 1 (switch ON) and ramps down during Phase 2 (switch OFF). The output capacitor acts as a reservoir: when inductor current is above the load's demand, the excess charges the capacitor; when inductor current dips below demand, the capacitor discharges to make up the difference. Because $V = Q/C$ and the capacitor has significant capacitance, these tiny charge/discharge cycles produce only millivolts of ripple around the 5V average. The *average* voltage is set by the [[micro-context/pwm-pulse-width-modulation|duty cycle]] ($V_{OUT} = V_{IN} \times D$) — the capacitor doesn't *create* 5V, it just filters out the switching noise around that average.
+**[[learning/notes/quick-context/atoms-molecules-polymers-basics|Why]] does the output capacitor still smooth everything to 5V?** The inductor current has [[learning/notes/quick-context/anions-and-oxidation|a]] sawtooth ripple — it ramps up during Phase 1 ([[learning/notes/quick-context/switches-to-registers-storing-data|switch]] ON) and ramps down during Phase 2 (switch [[learning/notes/quick-context/bjt-specifications|OFF]]). The output [[learning/notes/quick-context/capacitor|capacitor]] acts as a reservoir: [[learning/notes/quick-context/bare-minimal-data-storage-circuit|when]] inductor current is above the load's demand, the excess charges the capacitor; when inductor current dips below demand, the capacitor discharges to make up the difference. Because $V = Q/C$ and the capacitor has significant [[learning/notes/quick-context/capacitance|capacitance]], these tiny [[learning/notes/quick-context/cations-and-reduction|charge]]/discharge cycles produce [[learning/notes/quick-context/comparator-specification|only]] millivolts of ripple around the 5V average. The *average* [[learning/notes/quick-context/voltage|voltage]] is set by the duty cycle ($V_{[[learning/notes/micro-context/push-pull-vs-open-drain|OUT]]} = V_{IN} \times D$) — the capacitor doesn't *create* 5V, it just [[learning/notes/quick-context/pupper-lab7-vision-tracking|filters]] out the switching noise around that average.
 
-**Who controls the [[micro-context/pwm-pulse-width-modulation|PWM]] and how is it connected?** A dedicated buck converter IC (e.g., TPS54302, LM2596, MP1584) contains the PWM controller — it's not the [[micro-context/stm32-microcontroller|MCU]]. The IC connects to VIN for its own power and to drive the [[micro-context/mosfet|MOSFET]] gate (often the MOSFET is integrated *inside* the IC). A resistor divider from VOUT feeds back to the IC's feedback (FB) pin. The IC compares this to an internal voltage reference (~0.8V) and adjusts the duty cycle: if VOUT drops → longer ON time → more energy → voltage recovers. This closed-loop control runs autonomously at hundreds of kHz — no software involved.
+**Who controls the PWM and how is it connected?** A dedicated buck converter IC (e.g., TPS54302, LM2596, MP1584) contains the PWM controller — it's [[learning/notes/micro-context/can-bus-termination|not]] the MCU. The IC connects to VIN for its own [[learning/notes/quick-context/d-flip-flop|power]] and to drive the MOSFET gate (often the [[learning/notes/micro-context/mosfet|MOSFET]] is [[learning/notes/quick-context/playbook-main|integrated]] *inside* the IC). A [[learning/notes/quick-context/fundamental-electronic-parts-index|resistor]] divider from VOUT feeds back to the IC's feedback (FB) pin. The IC compares this to an internal voltage reference (~[[learning/notes/quick-context/meddpicc-qualification-framework|0]].8V) and adjusts the duty cycle: if VOUT drops → longer ON time → more energy → voltage recovers. This closed[[learning/notes/quick-context/3d-printing-filament-types|-]]loop control runs autonomously at hundreds of kHz — [[learning/notes/micro-context/capacitive-voltage-sensing|no]] [[learning/notes/quick-context/code-to-gates-and-bootstrapping|software]] involved.
 
-> **See also:** [[quick-context/electric-current]] | [[quick-context/parallel-vs-series-voltage]] | [[quick-context/inductor]] | [[quick-context/capacitor]] | [[quick-context/pupper-bom-control-board]] | [[quick-context/pwm-controller-circuit]]
+> **See also:** electric-current | parallel-vs-series-voltage | inductor | capacitor | pupper-bom-control-board | pwm-controller-circuit
 
 **Definition:** A switching power supply that efficiently steps down voltage (e.g., 12V battery → 5V for logic). Unlike linear regulators that waste excess voltage as heat, buck converters use rapid switching (100kHz–2MHz) and an inductor to achieve 85–95% efficiency.
 
 ---
 
 ## Circuit Topology
-![Buck Converter topology](buck-converter.png)
+![Buck Converter [[learning/notes/quick-context/pupper-brain|topology]]](buck-converter.png)
 
 ```
              GATE ◄── PWM controller
@@ -121,7 +122,7 @@ Make the ASCII diagrams clearer, in particular on the relationship between [[qui
   The inductor REFUSES to let current stop suddenly!
   Its collapsing magnetic field drives current through the diode.
 
-  In Phase 2: can you explain why current flows through the diode now? Here's what's happening: during Phase 1, the [[quick-context/inductor|inductor]] was storing energy in its magnetic field while current flowed through it. When the MOSFET switches OFF, the inductor's current can't stop instantly — that's [[quick-context/self-induction|self-induction]] (a consequence of [[quick-context/lenzs-law|Lenz's law]]). The inductor's collapsing magnetic field generates a voltage that *fights* the current decrease, pulling the switch node voltage *below* GND. Once the switch node drops ~0.7V below GND, the [[quick-context/diode|diode]] becomes forward-biased (its cathode is now more negative than its anode at GND), so current flows: GND → diode anode → diode cathode → switch node → inductor → load → back to GND. The diode provides the return path that the inductor *demands*.
+  In Phase 2: can you explain why current flows through the diode now? Here's what's happening: during Phase 1, the inductor was storing energy in its magnetic field while current flowed through it. When the MOSFET switches OFF, the inductor's current can't stop instantly — that's self-induction (a consequence of Lenz's law). The inductor's collapsing magnetic field generates a voltage that *fights* the current decrease, pulling the switch node voltage *below* GND. Once the switch node drops ~0.7V below GND, the diode becomes forward-biased (its cathode is now more negative than its anode at GND), so current flows: GND → diode anode → diode cathode → switch node → inductor → load → back to GND. The diode provides the return path that the inductor *demands*.
 ```
 
 ---
@@ -187,25 +188,25 @@ Example: 12V input, want 5V output → $D = 5/12 = 0.417$ (41.7% duty cycle). At
 
 ---
 
-**Key insight:** The MOSFET's drain connects to VIN and its source connects to the "switch node," where it meets the diode's cathode and the inductor input. This three-way junction is the heart of the converter — it swings between VIN (switch on) and below GND (switch off, diode conducts). The inductor stores energy magnetically when the switch is ON and releases it when OFF, achieving 85–95% efficiency.
+**Key insight:** The MOSFET's drain connects to VIN and its source connects to the "switch [[learning/notes/quick-context/ros2-architecture|node]]," where it meets the diode's [[learning/notes/micro-context/cathode|cathode]] and the inductor input. This three-way junction is the heart of the converter — it swings between VIN (switch on) and below GND (switch off, diode conducts). The inductor stores energy magnetically when the switch is ON and releases it when OFF, achieving 85–95% efficiency.
 
 ---
 
 ## Real Example — Pupper v3 Control Board
 
-The Pupper v3 Control Board Rev 3.5 uses a textbook asynchronous buck. Open [pupper-control-board-interactive.html](pupper-control-board-interactive.html) and hover U8 / D1 / L1 / R5 / R6 to see wiring in-browser.
+The Pupper v3 Control Board Rev 3.5 uses a textbook [[learning/notes/quick-context/uart|asynchronous]] buck. Open [pupper-control-board-interactive.html](pupper-control-board-interactive.html) and hover U8 / D1 / L1 / R5 / R6 to see wiring in-browser.
 
 | Role in topology | Part on board | Value / designator |
 |---|---|---|
-| Buck IC (integrated high-side MOSFET + PWM controller) | TPS54561DPRR | **U8**, WSON-10 |
-| Inductor (energy storage) | Sunlord MWSA1004S-100MT | **L1**, 10µH |
-| Catch / freewheeling diode | SS56 Schottky | **D1**, SMA, 5A/60V, Vf≈0.5V |
+| Buck IC (integrated high-side MOSFET + PWM controller) | [[learning/notes/quick-context/pupper-bom-control-board|TPS54561DPRR]] | **U8**, WSON-10 |
+| Inductor (energy [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool|storage]]) | Sunlord MWSA1004S-100MT | **L1**, 10µH |
+| Catch / freewheeling diode | SS56 [[learning/notes/quick-context/diode|Schottky]] | **D1**, SMA, 5A/60V, Vf≈0.5V |
 | Output caps (ripple filter) | 2× 47µF X5R | **C18, C19**, 0805 |
-| Feedback divider top | 60.4kΩ (E96) | **R5** |
-| Feedback divider bottom | 11.5kΩ (E96) | **R6** |
-| Battery input connector | 2-pin PH | **CN21** (7–24V VBAT) |
+| [[learning/notes/quick-context/pwm-controller-circuit|Feedback divider]] top | 60.4kΩ (E96) | **R5** |
+| Feedback divider [[learning/notes/quick-context/keypress-to-pixel-pipeline|bottom]] | [[learning/notes/quick-context/similarity-transform|11]].5kΩ (E96) | **R6** |
+| Battery input [[learning/notes/quick-context/qwiic-stemma-qt-i2c|connector]] | 2-pin PH | **CN21** (7–24V VBAT) |
 
-**Wiring (correct order — the board uses this exact topology):**
+**Wiring (correct [[learning/notes/quick-context/frequency-and-filtering|order]] — the board uses this exact topology):**
 
 ```
    CN21 (VBAT) ───► U8 VIN                              5V OUTPUT
@@ -225,7 +226,7 @@ The Pupper v3 Control Board Rev 3.5 uses a textbook asynchronous buck. Open [pup
    Feedback:  5V rail ── R5 (60.4k) ── U8 FB pin ── R6 (11.5k) ── GND
 ```
 
-**D1 is NOT a series reverse-polarity diode.** CN21 connects directly to U8's VIN. D1 sits between U8's SW node and GND as the catch diode — it conducts only during the MOSFET off-phase (Phase 2 above), when L1's collapsing field pulls SW below GND.
+**D1 is NOT a [[learning/notes/quick-context/parallel-vs-series-voltage|series]] reverse-polarity diode.** CN21 connects directly to U8's VIN. D1 sits between U8's SW node and GND as the catch diode — it conducts only during the MOSFET off-phase (Phase 2 above), when L1's collapsing field pulls SW below GND.
 
 **Output voltage math:** U8's internal $V_{REF} = 0.8\text{V}$. The feedback pin is regulated to $V_{REF}$, so:
 
@@ -233,4 +234,4 @@ $$V_{OUT} = V_{REF} \times \left(1 + \frac{R5}{R6}\right) = 0.8 \times \left(1 +
 
 E96 values (60.4k, 11.5k) land within ~0.1% of target — using E24 round numbers like 56k/10k would give 5.28V.
 
-**Where is "the PWM"?** It's inside U8. See [[quick-context/pwm-controller-circuit]] for the sawtooth-oscillator + error-amp + comparator chain that generates the gate signal. The STM32s (U1, U5) don't touch it — the buck regulates autonomously at ~500kHz.
+**Where is "the PWM"?** It's inside U8. See pwm-controller-circuit for the sawtooth-oscillator + error-amp + [[learning/notes/quick-context/comparator|comparator]] chain that generates the gate signal. The STM32s (U1, U5) don't touch it — the buck regulates autonomously at ~500kHz.
