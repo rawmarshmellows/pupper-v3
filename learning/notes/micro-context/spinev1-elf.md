@@ -6,7 +6,7 @@ updated: 2026-03-27
 
 # SPIneV1.elf
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** The compiled firmware binary for the Pupper v3's motor control [[micro-context/stm32-microcontroller|STM32F446]] (U5). It receives joint angle targets from the main MCU (U1) over [[micro-context/spi|SPI]], translates them into [[micro-context/can-bus-transceiver|CAN bus]] [[learning/notes/quick-context/ros2-architecture|messages]], [[learning/notes/micro-context/push-pull-vs-open-drain|and]] sends position commands to all 12 servo motors at [[learning/notes/quick-context/meddpicc-qualification-framework|1]] kHz. The name "SPIne" likely reflects [[learning/notes/micro-context/spi|SPI]] + [[learning/notes/quick-context/embedded-communication-protocols|CAN]] interface (the "spine" connecting brain to legs).
+**[[learning/notes/quick-context/capacitance|Definition]]:** The compiled firmware binary for the Pupper v3's motor control STM32F446 (U5). It receives joint angle targets from the main MCU (U1) over SPI, translates them into CAN bus [[learning/notes/quick-context/ros2-architecture|messages]], [[learning/notes/micro-context/push-pull-vs-open-drain|and]] sends position commands to all 12 servo motors at [[learning/notes/quick-context/meddpicc-qualification-framework|1]] kHz. The name "SPIne" likely reflects [[learning/notes/micro-context/spi|SPI]] + [[learning/notes/quick-context/embedded-communication-protocols|CAN]] interface (the "spine" connecting brain to legs).
 
 ## How It Works
 
@@ -28,4 +28,4 @@ SPIneV1 FIRMWARE — WHAT IT DOES ON U5:
                                               12 motors
 ```
 
-**Key insight:** The `.elf` format contains [[learning/notes/quick-context/bjt-specifications|both]] [[learning/notes/quick-context/python-to-machine-code-pipeline|machine code]] and debug symbols — it gets [[quick-context/firmware|flashed]] onto U5's 512KB flash [[learning/notes/quick-context/metal-interconnect-layers|via]] [[micro-context/swd-serial-wire-debug|SWD]], but unlike a stripped `.bin`, you can also use it for step-through [[learning/notes/quick-context/firmware|debugging]] in STM32CubeIDE.
+**Key insight:** The `.elf` format contains [[learning/notes/quick-context/bjt-specifications|both]] [[learning/notes/quick-context/python-to-machine-code-pipeline|machine code]] and debug symbols — it gets flashed onto U5's 512KB flash [[learning/notes/quick-context/metal-interconnect-layers|via]] SWD, but unlike a stripped `.bin`, you can also use it for step-through [[learning/notes/quick-context/firmware|debugging]] in STM32CubeIDE.

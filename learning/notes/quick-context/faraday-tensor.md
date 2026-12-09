@@ -11,7 +11,7 @@ created: 2026-02-20
 
 ## The Core Problem: E and B Transform Weirdly
 
-[[learning/notes/quick-context/bare-minimal-data-storage-circuit|When]] you learn [[quick-context/electromagnetism|electromagnetism]], electric [[learning/notes/micro-context/push-pull-vs-open-drain|and]] magnetic [[learning/notes/quick-context/code-to-gates-and-bootstrapping|fields]] seem like distinct things: **E** [[learning/notes/quick-context/python-to-machine-code-pipeline|pushes]] charges regardless of their motion, **B** only affects moving charges. But there's a puzzle: a stationary [[learning/notes/quick-context/cations-and-reduction|charge]] next to a current-carrying wire sees a magnetic field (from the moving [[learning/notes/quick-context/anions-and-oxidation|electrons]]). If you run alongside those electrons at the same [[learning/notes/quick-context/embedded-communication-protocols|speed]], you now see stationary charges—and stationary charges don't create magnetic fields. Where did the B field go? The answer is that from your moving [[learning/notes/quick-context/comparator|reference]] [[learning/notes/quick-context/can-bus|frame]], what was a magnetic field now appears as an [[learning/notes/quick-context/voltage-current-causality|electric field]]. E and B aren't separate—they're [[learning/notes/quick-context/tensor|components]] of a single entity that rotates into each other when you change velocity. The Faraday tensor is the mathematical object that captures this unity.
+[[learning/notes/quick-context/bare-minimal-data-storage-circuit|When]] you learn electromagnetism, electric [[learning/notes/micro-context/push-pull-vs-open-drain|and]] magnetic [[learning/notes/quick-context/code-to-gates-and-bootstrapping|fields]] seem like distinct things: **E** [[learning/notes/quick-context/python-to-machine-code-pipeline|pushes]] charges regardless of their motion, **B** only affects moving charges. But there's a puzzle: a stationary [[learning/notes/quick-context/cations-and-reduction|charge]] next to a current-carrying wire sees a magnetic field (from the moving [[learning/notes/quick-context/anions-and-oxidation|electrons]]). If you run alongside those electrons at the same [[learning/notes/quick-context/embedded-communication-protocols|speed]], you now see stationary charges—and stationary charges don't create magnetic fields. Where did the B field go? The answer is that from your moving [[learning/notes/quick-context/comparator|reference]] [[learning/notes/quick-context/can-bus|frame]], what was a magnetic field now appears as an [[learning/notes/quick-context/voltage-current-causality|electric field]]. E and B aren't separate—they're [[learning/notes/quick-context/tensor|components]] of a single entity that rotates into each other when you change velocity. The Faraday tensor is the mathematical object that captures this unity.
 
 ## 5 Essential Terms
 
@@ -162,7 +162,7 @@ EXAMPLE: A Moving Charge Near a Wire
 The four Maxwell equations compress into just two tensor equations:
 
 ```
-[[quick-context/maxwell-equations|MAXWELL'S EQUATIONS]] — From Four to Two
+MAXWELL'S EQUATIONS — From Four to Two
 ══════════════════════════════════════════════════════════════════════════════
 
 CLASSICAL FORM (in 3D vectors):
@@ -283,7 +283,7 @@ APPROACH 2: UNIFIED FARADAY TENSOR (relativistic, elegant)
 | When to Use | E/B Separate | Faraday Tensor |
 |-------------|--------------|----------------|
 | Circuit design | [[learning/notes/quick-context/comparator-specification|Better]] | Overkill |
-| [[quick-context/inductor\|Inductor]]/[[quick-context/capacitor\|capacitor]] analysis | Better | Overkill |
+| Inductor/capacitor analysis | Better | Overkill |
 | High-velocity particles | Works but messy | Natural |
 | Particle physics | Awkward | Required |
 | [[learning/notes/quick-context/singular-value-decomposition|General]] relativity + EM | Impossible | Required |
@@ -413,23 +413,23 @@ EXAMPLE: Current-Carrying Wire
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/electromagnetism]]** — The classical treatment with separate E and B fields. The Faraday tensor is the relativistic packaging of these fields into a single geometric object.
+- **electromagnetism** — The classical treatment with separate E and B fields. The Faraday tensor is the relativistic packaging of these fields into a single geometric object.
 
-- **[[quick-context/electric-magnetic-field-unification|Field Unification]]** — Explains from a physical perspective [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] moving charges create magnetic fields and why E and B are really one phenomenon. The Faraday tensor is the mathematical formalization of this unity.
+- **Field Unification** — Explains from a physical perspective [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] moving charges create magnetic fields and why E and B are really one phenomenon. The Faraday tensor is the mathematical formalization of this unity.
 
-- **[[quick-context/coil-magnetic-field]]** — The relativistic explanation section discusses how magnetism is "relativistic electricity"—what the Faraday tensor makes mathematically precise.
+- **coil-magnetic-field** — The relativistic explanation section discusses how magnetism is "relativistic electricity"—what the Faraday tensor makes mathematically precise.
 
-- **[[quick-context/voltage]]** — [[learning/notes/quick-context/voltage|Voltage]] is the line integral of the electric field. In tensor language, this connects to the time-space components of the Faraday tensor.
+- **voltage** — [[learning/notes/quick-context/voltage|Voltage]] is the line integral of the electric field. In tensor language, this connects to the time-space components of the Faraday tensor.
 
-- **[[quick-context/electric-current]]** — Current appears in the [[learning/notes/quick-context/differential-pair|source]] term (4-current $J^\mu$) of Maxwell's equations in tensor form.
+- **electric-current** — Current appears in the [[learning/notes/quick-context/differential-pair|source]] term (4-current $J^\mu$) of Maxwell's equations in tensor form.
 
 - **[[learning/notes/quick-context/electric-magnetic-field-unification|Special Relativity]]** — The Lorentz transformations that mix E and B components come from special relativity. The Faraday tensor is defined to transform correctly under these transformations.
 
-- **[[quick-context/tensor]]** — The general mathematical framework that the Faraday tensor is a specific instance of. Covers what tensors are, why transformation laws matter, and how rank-2 tensors like $F^{\mu\nu}$ fit into the hierarchy from scalars to higher-rank objects.
+- **tensor** — The general mathematical framework that the Faraday tensor is a specific instance of. Covers what tensors are, why transformation laws matter, and how rank-2 tensors like $F^{\mu\nu}$ fit into the hierarchy from scalars to higher-rank objects.
 
 - **Differential Forms** — In advanced mathematics, the Faraday tensor is understood as a 2-form on spacetime. This explains why it has 6 independent components (ways to choose 2 dimensions from 4) and why it's antisymmetric.
 
-- **[[quick-context/maxwell-equations]]** — The four classical Maxwell equations reduce to two tensor equations when written using the Faraday tensor: ∂_μ F^μν = μ₀ J^ν and ∂_μ F̃^μν = 0. This is the most compact form of classical electromagnetism.
+- **maxwell-equations** — The four classical Maxwell equations reduce to two tensor equations when written using the Faraday tensor: ∂_μ F^μν = μ₀ J^ν and ∂_μ F̃^μν = 0. This is the most compact form of classical electromagnetism.
 
 - **General Relativity** — In curved spacetime, the Faraday tensor formulation generalizes naturally. You replace ordinary derivatives with covariant derivatives, and the formalism still works.
 

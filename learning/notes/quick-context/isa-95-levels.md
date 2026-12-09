@@ -73,8 +73,8 @@ When the batch completes, data flows back up: actual temperatures, durations, an
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/oee-overall-equipment-effectiveness]]** - The key metric that Level 3 MES systems calculate from production data
-- **[[quick-context/plc-vs-software-control]]** - Understanding what happens at Level 2 and the tradeoffs in control architectures
+- **oee-overall-equipment-effectiveness** - The key metric that Level 3 MES systems calculate from production data
+- **plc-vs-software-control** - Understanding what happens at Level 2 and the tradeoffs in control architectures
 
 </details>
 

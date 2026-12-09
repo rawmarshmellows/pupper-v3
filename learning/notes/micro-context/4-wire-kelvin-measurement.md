@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # 4-Wire Kelvin Measurement
 
-> **See also:** [[quick-context/electric-current]] | [[quick-context/parallel-vs-series-voltage]]
+> **See also:** electric-current | parallel-vs-series-voltage
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] precision resistance measurement technique using [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] separate wire pairs—[[learning/notes/quick-context/ram-addressing-decoder|one]] pair supplies current through the unknown resistance, while the other pair measures [[learning/notes/quick-context/voltage|voltage]] directly across it. This eliminates lead wire resistance from the measurement.
 

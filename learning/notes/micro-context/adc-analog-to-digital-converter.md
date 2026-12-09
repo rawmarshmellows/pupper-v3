@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # ADC (Analog-to-Digital Converter)
 
-> **See also:** [[quick-context/transistor-analog-to-digital]] | [[quick-context/electric-current]] | [[quick-context/pupper-bom-control-board]] | [[learning/notes/small-context/pull-up-pull-down-resistors]]
+> **See also:** transistor-analog-to-digital | electric-current | pupper-bom-control-board | [[learning/notes/small-context/pull-up-pull-down-resistors]]
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] circuit that converts continuous analog [[learning/notes/quick-context/voltage|voltage]] into [[learning/notes/quick-context/how-passive-and-discrete-components-are-made|discrete]] digital numbers. The ADS1110 in [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] Pupper is a 16[[learning/notes/quick-context/3d-printing-filament-types|-]]bit ADC, meaning it divides its input range into 65,536 levels—if measuring [[learning/notes/quick-context/meddpicc-qualification-framework|0]]–3.3V, each step is ~50 microvolts. Used for precise measurements like battery voltage, current sensing, or analog sensor readings.
 

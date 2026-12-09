@@ -6,14 +6,14 @@ created: 2026-06-07
 
 # Open-Loop Voltage Gain ($A_V$)
 
-> **See also:** [[quick-context/comparator-specification]] | [[quick-context/high-gain-amplifier-stage]] | [[quick-context/comparator]] | [[small-context/decibels-across-domains]]
+> **See also:** comparator-specification | high-gain-amplifier-stage | comparator | decibels-across-domains
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** The enormous gain [[learning/notes/quick-context/anions-and-oxidation|a]] [[learning/notes/quick-context/comparator|comparator]] [[learning/notes/micro-context/push-pull-vs-open-drain|or]] op[[learning/notes/quick-context/3d-printing-filament-types|-]]amp applies to the tiny [[learning/notes/quick-context/voltage|voltage]] difference between its inputs before any feedback — typically 100 dB (100,000×) — which is [[learning/notes/quick-context/bare-minimal-data-storage-circuit|what]] slams the output hard against a supply rail.
 
 ## How It Works
 
-- The [[quick-context/differential-pair|differential pair]] turns an input difference into a small current imbalance.
-- That imbalance drives a very high-impedance [[quick-context/high-gain-amplifier-stage|gain node]] (the current-mirror load), so even microamps create a huge voltage swing.
+- The differential pair turns an input difference into a small current imbalance.
+- That imbalance drives a very high-impedance gain node (the current-mirror load), so even microamps create a huge voltage swing.
 - 100 dB = 100,000×, so a millivolt of input difference would demand a 100 [[learning/notes/quick-context/capacitor|V]] output — far past the rails — so the output simply pins to $V^+$ or $V^-$.
 - This rail-slamming [[learning/notes/quick-context/bjt|saturation]] *is* the clean digital snap a comparator is built to produce.
 

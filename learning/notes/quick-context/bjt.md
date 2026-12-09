@@ -5,13 +5,13 @@ created: 2026-02-06
 
 > **Related:** [[learning/notes/quick-context/bjt-specifications]] | [[learning/notes/quick-context/differential-pair]] | [[learning/notes/quick-context/diode]] | [[learning/notes/quick-context/schematic-reading]] | [[learning/notes/quick-context/comparator-specification]]
 
-> **TL;DR:** A BJT is a current-controlled [[quick-context/transistor|transistor]] made from three layers of [[quick-context/doped-silicon|doped silicon]] (NPN or PNP) where a small base current controls a much larger collector-emitter current—still widely used in analog amplification, power switching, and current mirrors despite MOSFETs dominating digital electronics.
+> **TL;DR:** A BJT is a current-controlled transistor made from three layers of doped silicon (NPN or PNP) where a small base current controls a much larger collector-emitter current—still widely used in analog amplification, power switching, and current mirrors despite MOSFETs dominating digital electronics.
 
 # BJT (Bipolar Junction Transistor)
 
 ## The Core Problem: Amplifying Signals With Current
 
-MOSFETs are [[learning/notes/quick-context/voltage|voltage]]-controlled switches that dominate digital electronics (billions per chip). But BJTs—current-controlled amplifiers—still matter. [[learning/notes/quick-context/bare-minimal-data-storage-circuit|When]] you need to amplify a weak analog signal (microphone, sensor), drive a relay or motor from a [[learning/notes/micro-context/microcontroller|microcontroller]] pin, or build a precise current [[learning/notes/quick-context/comparator|reference]], BJTs are often simpler and cheaper. A tiny current into the base (microamps) controls a much larger current through the collector (milliamps)—that's amplification. The [[quick-context/transistor-design-history|history of transistors]] started with BJTs in the 1950s, and while MOSFETs took over for digital, BJTs remain essential in analog and [[learning/notes/quick-context/how-passive-and-discrete-components-are-made|discrete]] [[learning/notes/quick-context/d-flip-flop|power]] circuits.
+MOSFETs are [[learning/notes/quick-context/voltage|voltage]]-controlled switches that dominate digital electronics (billions per chip). But BJTs—current-controlled amplifiers—still matter. [[learning/notes/quick-context/bare-minimal-data-storage-circuit|When]] you need to amplify a weak analog signal (microphone, sensor), drive a relay or motor from a [[learning/notes/micro-context/microcontroller|microcontroller]] pin, or build a precise current [[learning/notes/quick-context/comparator|reference]], BJTs are often simpler and cheaper. A tiny current into the base (microamps) controls a much larger current through the collector (milliamps)—that's amplification. The history of transistors started with BJTs in the 1950s, and while MOSFETs took over for digital, BJTs remain essential in analog and [[learning/notes/quick-context/how-passive-and-discrete-components-are-made|discrete]] [[learning/notes/quick-context/d-flip-flop|power]] circuits.
 
 ## 5 Essential Terms
 
@@ -20,13 +20,13 @@ MOSFETs are [[learning/notes/quick-context/voltage|voltage]]-controlled switches
 | **NPN / PNP** | The [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] BJT types. NPN: current flows collector→emitter when base current flows in. PNP: current flows emitter→collector when base current flows [[learning/notes/micro-context/push-pull-vs-open-drain|out]]. NPN is more common. |
 | **Base ([[learning/notes/quick-context/faraday-tensor|B]])** | The control [[learning/notes/quick-context/from-vacuum-tubes-to-coding-on-screens|terminal]]. A small current into the base (for NPN) turns the [[learning/notes/quick-context/silicon-die|transistor]] on. Unlike a MOSFET [[learning/notes/quick-context/transistor|gate]], the base draws continuous current. |
 | **Collector ([[learning/notes/micro-context/cathode|C]]) / Emitter (E)** | The high-current terminals. Current flows from collector to emitter (NPN) when the transistor is on. The emitter has the arrow in the [[learning/notes/quick-context/schematic-reading|schematic symbol]]. |
-| **Current Gain (β / hFE)** | Ic = β × Ib. Typical β = 50-300. A BJT with β=100 and Ib=100μA passes Ic=10mA. β varies with temperature and current—[[learning/notes/micro-context/can-bus-termination|not]] a precision parameter, so designs use the *minimum* guaranteed value (see [[quick-context/bjt-specifications|BJT specifications]]). |
+| **Current Gain (β / hFE)** | Ic = β × Ib. Typical β = 50-300. A BJT with β=100 and Ib=100μA passes Ic=10mA. β varies with temperature and current—[[learning/notes/micro-context/can-bus-termination|not]] a precision parameter, so designs use the *minimum* guaranteed value (see BJT specifications). |
 | **Saturation** | When the BJT is fully "on" (both junctions forward biased). Vce drops to ~[[learning/notes/quick-context/meddpicc-qualification-framework|0]].1-0.3V. Used for switching. Contrast with the "active" region used for linear amplification. |
 
 <details>
 <summary><strong>How It Works</strong></summary>
 
-An NPN BJT is a sandwich: N-type collector, thin P-type base, N-type emitter. It contains two PN junctions (like two [[quick-context/diode|diodes]] back-to-back), but the key is that the base [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|layer]] is extremely thin—[[learning/notes/quick-context/anions-and-oxidation|electrons]] injected from the emitter mostly shoot through the base into the collector instead of exiting through the base terminal.
+An NPN BJT is a sandwich: N-type collector, thin P-type base, N-type emitter. It contains two PN junctions (like two diodes back-to-back), but the key is that the base [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|layer]] is extremely thin—[[learning/notes/quick-context/anions-and-oxidation|electrons]] injected from the emitter mostly shoot through the base into the collector instead of exiting through the base terminal.
 
 ```
 NPN BJT STRUCTURE
@@ -130,7 +130,7 @@ USE A BJT WHEN:                        USE A MOSFET WHEN:
 • Low-noise analog front-ends          • Power MOSFETs have lower Rds(on)
 ```
  
-The base current requirement is the BJT's biggest drawback for digital: in TTL logic, every gate draws continuous current from the previous stage. CMOS ([[quick-context/transistor|MOSFET-based]]) gates draw essentially [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|zero]] static current, which is [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] CMOS won the digital war.
+The base current requirement is the BJT's biggest drawback for digital: in TTL logic, every gate draws continuous current from the previous stage. CMOS (MOSFET-based) gates draw essentially [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|zero]] static current, which is [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] CMOS won the digital war.
 
 </details>
 
@@ -195,17 +195,17 @@ MOTOR DRIVER CIRCUIT
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/bjt-specifications]]** — The buyer's checklist: the five datasheet numbers (type, V_CEO, I_C, P_C, β) you verify before dropping a BJT into a circuit, with a worked 2N2222 relay-driver example. This note is the *physics*; that [[learning/notes/quick-context/ram-addressing-decoder|one]] is the *selection*.
+- **bjt-specifications** — The buyer's checklist: the five datasheet numbers (type, V_CEO, I_C, P_C, β) you verify before dropping a BJT into a circuit, with a worked 2N2222 relay-driver example. This note is the *physics*; that [[learning/notes/quick-context/ram-addressing-decoder|one]] is the *selection*.
 
-- **[[quick-context/transistor]]** — The MOSFET is the BJT's sibling. Understanding one helps understand the other. MOSFETs are voltage-controlled; BJTs are current-controlled. Same purpose (switching/amplification), different physics.
+- **transistor** — The MOSFET is the BJT's sibling. Understanding one helps understand the other. MOSFETs are voltage-controlled; BJTs are current-controlled. Same purpose (switching/amplification), different physics.
 
-- **[[quick-context/doped-silicon]]** — BJTs are built from three alternating layers of N-type and [[learning/notes/quick-context/differential-pair|P-type silicon]]. The thin base region is what makes amplification possible.
+- **doped-silicon** — BJTs are built from three alternating layers of N-type and [[learning/notes/quick-context/differential-pair|P-type silicon]]. The thin base region is what makes amplification possible.
 
-- **[[quick-context/transistor-design-history]]** — BJTs were the dominant transistor from the 1950s through 1980s. The shift to CMOS (MOSFET-based) digital logic happened because MOSFETs don't draw static current and scale [[learning/notes/quick-context/comparator-specification|better]].
+- **transistor-design-history** — BJTs were the dominant transistor from the 1950s through 1980s. The shift to CMOS (MOSFET-based) digital logic happened because MOSFETs don't draw static current and scale [[learning/notes/quick-context/comparator-specification|better]].
 
-- **[[quick-context/diode]]** — A BJT contains two PN junctions. The base-emitter junction behaves like a diode (0.7V forward drop). You can even use the B-E junction as a temperature sensor.
+- **diode** — A BJT contains two PN junctions. The base-emitter junction behaves like a diode (0.7V forward drop). You can even use the B-E junction as a temperature sensor.
 
-- **[[quick-context/resistor]]** — Base resistors are essential for BJT circuits. They set the bias current and prevent excessive base current from damaging the transistor or the driving circuit.
+- **resistor** — Base resistors are essential for BJT circuits. They set the bias current and prevent excessive base current from damaging the transistor or the driving circuit.
 
 </details>
 
@@ -221,7 +221,7 @@ MOTOR DRIVER CIRCUIT
 **Q2:** Why does a BJT base always draw current, but a MOSFET gate doesn't?
 <details>
 <summary>Answer</summary>
-**The BJT base-emitter junction is a forward-biased diode.** Current must flow through this junction to inject carriers into the base that get swept to the collector. A MOSFET gate is separated from the [[learning/notes/micro-context/mosfet|channel]] by an insulating oxide layer—it's a [[quick-context/capacitor|capacitor]], not a diode. [[learning/notes/quick-context/cations-and-reduction|Charge]] flows to charge/discharge the gate [[learning/notes/quick-context/capacitance|capacitance]], but [[learning/notes/micro-context/capacitive-voltage-sensing|no]] DC current flows through it.
+**The BJT base-emitter junction is a forward-biased diode.** Current must flow through this junction to inject carriers into the base that get swept to the collector. A MOSFET gate is separated from the [[learning/notes/micro-context/mosfet|channel]] by an insulating oxide layer—it's a capacitor, not a diode. [[learning/notes/quick-context/cations-and-reduction|Charge]] flows to charge/discharge the gate [[learning/notes/quick-context/capacitance|capacitance]], but [[learning/notes/micro-context/capacitive-voltage-sensing|no]] DC current flows through it.
 </details>
 
 **Q3:** What does "saturation" mean for a BJT, and how is it different from MOSFET saturation?

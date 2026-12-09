@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # I2S Audio Amplifier
 
-> **See also:** [[quick-context/electric-current]] | [[quick-context/pcb-printed-circuit-board]] | [[quick-context/pupper-bom-control-board]]
+> **See also:** electric-current | pcb-printed-circuit-board | pupper-bom-control-board
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] chip that receives digital audio over I2S (Inter[[learning/notes/quick-context/3d-printing-filament-types|-]]IC Sound) protocol [[learning/notes/micro-context/push-pull-vs-open-drain|and]] directly drives a speaker—combining DAC and amplifier in [[learning/notes/quick-context/ram-addressing-decoder|one]] [[learning/notes/quick-context/silicon-die|package]]. The MAX98357A in [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] Pupper takes [[learning/notes/quick-context/data-bus-and-arbitration|serial]] digital audio from the MCU and outputs up to [[learning/notes/quick-context/meddpicc-qualification-framework|3]].2W to a speaker, enabling the robot to make sounds without external audio [[learning/notes/quick-context/code-to-gates-and-bootstrapping|hardware]].
 

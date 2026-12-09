@@ -7,9 +7,9 @@ updated: 2026-03-27
 
 # Anode
 
-> **See also:** [[quick-context/electrodes]]
+> **See also:** electrodes
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** The [[learning/notes/quick-context/cations-and-reduction|electrode]] where [[quick-context/anions-and-oxidation|oxidation]] occurs — species lose [[learning/notes/quick-context/anions-and-oxidation|electrons]] here, and those electrons flow [[learning/notes/micro-context/push-pull-vs-open-drain|out]] through the external circuit. In [[learning/notes/quick-context/electrolysis|electrolysis]] the anode is positive (+); in [[quick-context/galvanic-cells-batteries|batteries]] it's negative (−). The name comes from Greek *anodos* ("way up").
+**[[learning/notes/quick-context/capacitance|Definition]]:** The [[learning/notes/quick-context/cations-and-reduction|electrode]] where oxidation occurs — species lose [[learning/notes/quick-context/anions-and-oxidation|electrons]] here, and those electrons flow [[learning/notes/micro-context/push-pull-vs-open-drain|out]] through the external circuit. In [[learning/notes/quick-context/electrolysis|electrolysis]] the anode is positive (+); in batteries it's negative (−). The name comes from Greek *anodos* ("way up").
 
 ## How It Works
 

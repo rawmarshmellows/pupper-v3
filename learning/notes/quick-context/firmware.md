@@ -11,14 +11,14 @@ created: 2026-03-26
 
 ## The Core Problem
 
-Hardware alone does [[learning/notes/quick-context/tlv7211-as-lmc7211-replacement|nothing]]. An [[micro-context/stm32-microcontroller|STM32 microcontroller]] fresh from the factory is [[learning/notes/quick-context/anions-and-oxidation|a]] [[learning/notes/quick-context/singular-value-decomposition|general]]-purpose chip — it could be a motor controller, a thermostat, or a MIDI synthesizer. The firmware is what commits it to a specific job. Without firmware, the Pupper's control board is an [[learning/notes/quick-context/platinum-inertness|inert]] PCB. With `SPIneV1.elf` [[quick-context/firmware|flashed]] onto the STM32s, it becomes a real-time robot controller reading IMU data, computing joint targets, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] driving 12 servos at [[learning/notes/quick-context/meddpicc-qualification-framework|1]] kHz.
+Hardware alone does [[learning/notes/quick-context/tlv7211-as-lmc7211-replacement|nothing]]. An STM32 microcontroller fresh from the factory is [[learning/notes/quick-context/anions-and-oxidation|a]] [[learning/notes/quick-context/singular-value-decomposition|general]]-purpose chip — it could be a motor controller, a thermostat, or a MIDI synthesizer. The firmware is what commits it to a specific job. Without firmware, the Pupper's control board is an [[learning/notes/quick-context/platinum-inertness|inert]] PCB. With `SPIneV1.elf` flashed onto the STM32s, it becomes a real-time robot controller reading IMU data, computing joint targets, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] driving 12 servos at [[learning/notes/quick-context/meddpicc-qualification-framework|1]] kHz.
 
 ## 5 Essential Terms
 
 | Term | [[learning/notes/quick-context/capacitance|Definition]] |
 |------|------------|
-| **Firmware** | Software stored in non-volatile [[learning/notes/quick-context/bare-minimal-data-storage-circuit|memory]] (flash/ROM) that controls hardware directly, typically running [[micro-context/plc-programmable-logic-controller\|bare metal or under an RTOS]] with [[learning/notes/micro-context/capacitive-voltage-sensing|no]] general-purpose OS |
-| **[[quick-context/firmware\|Flashing]]** | Writing compiled firmware into a [[learning/notes/micro-context/microcontroller|microcontroller]]'s flash memory [[learning/notes/quick-context/metal-interconnect-layers|via]] a debug [[learning/notes/quick-context/oscilloscope-and-multimeter|probe]] ([[micro-context/st-link-v2-programmer\|ST-Link]]) and debug protocol ([[micro-context/swd-serial-wire-debug\|SWD]]) — erases old code, writes new code, resets the chip |
+| **Firmware** | Software stored in non-volatile [[learning/notes/quick-context/bare-minimal-data-storage-circuit|memory]] (flash/ROM) that controls hardware directly, typically running bare metal or under an RTOS with [[learning/notes/micro-context/capacitive-voltage-sensing|no]] general-purpose OS |
+| **Flashing** | Writing compiled firmware into a [[learning/notes/micro-context/microcontroller|microcontroller]]'s flash memory [[learning/notes/quick-context/metal-interconnect-layers|via]] a debug [[learning/notes/quick-context/oscilloscope-and-multimeter|probe]] (ST-Link) and debug protocol (SWD) — erases old code, writes new code, resets the chip |
 | **ELF file (.elf)** | Executable and Linkable Format — the compiler's output containing [[learning/notes/quick-context/python-to-machine-code-pipeline|machine code]], memory layout, and debug symbols; the flash [[learning/notes/quick-context/epson-rc-plus-programming|tool]] extracts the code sections and writes them to the chip |
 | **Reset vector** | The hardwired memory [[learning/notes/quick-context/how-source-code-is-stored|address]] the CPU reads its first [[learning/notes/quick-context/cpu-fetch-execute-cycle|instruction]] from at [[learning/notes/quick-context/d-flip-flop|power]]-on — on STM32, this is `0x08000000`, the start of flash memory |
 | **Bootloader** | Optional firmware that runs before the main firmware, typically to check for updates over USB/UART before jumping to the application code; some STM32 projects skip this and flash the application directly |
@@ -194,7 +194,7 @@ The fundamental tension is **control vs. [[learning/notes/quick-context/3d-print
 | **Crash recovery** | [[learning/notes/quick-context/integration-failure-modes-solutions|Watchdog timer]] resets chip | systemd restarts process |
 | **Concurrency** | [[learning/notes/quick-context/keypress-to-pixel-pipeline|Interrupts]], DMA, maybe RTOS tasks | Threads, processes, async |
 
-This is exactly [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] the Pupper uses both — the STM32s run firmware for the 1 kHz motor control loop where a missed [[learning/notes/quick-context/ros2-architecture|deadline]] means the robot falls, and the Raspberry Pi runs Linux for WiFi, ML inference, voice processing, and everything that doesn't need hard real-time guarantees. See [[quick-context/pupper-brain]] for the full architecture.
+This is exactly [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] the Pupper uses both — the STM32s run firmware for the 1 kHz motor control loop where a missed [[learning/notes/quick-context/ros2-architecture|deadline]] means the robot falls, and the Raspberry Pi runs Linux for WiFi, ML inference, voice processing, and everything that doesn't need hard real-time guarantees. See pupper-brain for the full architecture.
 
 ### The Update Problem
 
@@ -279,19 +279,19 @@ FILE FORMAT COMPARISON:
 
 - **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
 
-- **[[quick-context/code-to-gates-and-bootstrapping]]** — The full compilation chain from [[learning/notes/quick-context/differential-pair|source]] code to logic gates. Firmware lives at layers 4-5 of this chain: compiled to machine code, running directly on the CPU's fetch-execute cycle. The [[learning/notes/quick-context/code-to-gates-and-bootstrapping|bootstrapping]] section explains the Reset Vector — the exact [[learning/notes/quick-context/silymarin|mechanism]] firmware uses to begin executing at power-on.
+- **code-to-gates-and-bootstrapping** — The full compilation chain from [[learning/notes/quick-context/differential-pair|source]] code to logic gates. Firmware lives at layers 4-5 of this chain: compiled to machine code, running directly on the CPU's fetch-execute cycle. The [[learning/notes/quick-context/code-to-gates-and-bootstrapping|bootstrapping]] section explains the Reset Vector — the exact [[learning/notes/quick-context/silymarin|mechanism]] firmware uses to begin executing at power-on.
 
-- **[[quick-context/pupper-brain]]** — The dual-MCU + Raspberry Pi architecture. Explains why Pupper needs firmware on the STM32s (real-time motor control) alongside Linux on the Pi (WiFi, ML, voice). Firmware handles the timing-critical 1 kHz loop; the Pi handles everything else.
+- **pupper-brain** — The dual-MCU + Raspberry Pi architecture. Explains why Pupper needs firmware on the STM32s (real-time motor control) alongside Linux on the Pi (WiFi, ML, voice). Firmware handles the timing-critical 1 kHz loop; the Pi handles everything else.
 
-- **[[quick-context/pupper-bom-control-board]]** — Every hardware [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|component]] the firmware interacts with: the STM32F446 MCUs it runs on, the CAN transceivers it drives, the IMU it reads, the audio amplifier it feeds. The BOM is the hardware; the firmware is what makes it move.
+- **pupper-bom-control-board** — Every hardware [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|component]] the firmware interacts with: the STM32F446 MCUs it runs on, the CAN transceivers it drives, the IMU it reads, the audio amplifier it feeds. The BOM is the hardware; the firmware is what makes it move.
 
-- **[[micro-context/stm32-microcontroller]]** — The specific chip this firmware targets. The STM32F446's 512 KB flash, 128 KB SRAM, CAN/[[learning/notes/micro-context/spi|SPI]]/[[learning/notes/micro-context/i2c|I2C]] peripherals, and 180 MHz clock define the firmware's constraints.
+- **stm32-microcontroller** — The specific chip this firmware targets. The STM32F446's 512 KB flash, 128 KB SRAM, CAN/[[learning/notes/micro-context/spi|SPI]]/[[learning/notes/micro-context/i2c|I2C]] peripherals, and 180 MHz clock define the firmware's constraints.
 
-- **[[quick-context/firmware|flashing firmware]]** — The micro-context companion: a concise definition of the flash process itself (erase → write → verify → reset).
+- **flashing firmware** — The micro-context companion: a concise definition of the flash process itself (erase → write → verify → reset).
 
-- **[[micro-context/swd-serial-wire-debug]]** — The 2-wire debug protocol used to flash firmware and set breakpoints. Explains the full SWD transaction format, the DAP architecture, and why a $10 clone programmer works for hobbyist use.
+- **swd-serial-wire-debug** — The 2-wire debug protocol used to flash firmware and set breakpoints. Explains the full SWD transaction format, the DAP architecture, and why a $10 clone programmer works for hobbyist use.
 
-- **[[micro-context/plc-programmable-logic-controller]]** — The spectrum of execution environments firmware can target. The Pupper's STM32s run bare metal (no OS), which gives maximum [[learning/notes/quick-context/embedded-communication-protocols|speed]] but no safety [[learning/notes/quick-context/schematic-reading|net]].
+- **plc-programmable-logic-controller** — The spectrum of execution environments firmware can target. The Pupper's STM32s run bare metal (no OS), which gives maximum [[learning/notes/quick-context/embedded-communication-protocols|speed]] but no safety [[learning/notes/quick-context/schematic-reading|net]].
 
 </details>
 
@@ -313,7 +313,7 @@ The ELF file contains [[learning/notes/micro-context/can-bus-termination|not]] j
 **Q3:** The Pupper has [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] STM32 MCUs (U1 and U5). Do they run the same firmware?
 <details>
 <summary>Answer</summary>
-No — they run different firmware for different roles. U1 (Main MCU) runs firmware that reads the [[learning/notes/quick-context/pupper-bom-control-board|BNO086]] IMU, reads battery [[learning/notes/quick-context/voltage|voltage]], communicates with the Raspberry Pi, and sends audio. U5 (Motor MCU) runs the `SPIneV1` firmware that handles the 1 kHz motor control loop — receiving joint targets from U1 over SPI and commanding all 12 servos via 4 CAN buses. Each MCU is flashed independently. See: [[quick-context/pupper-brain]] and [[quick-context/pupper-bom-control-board]].
+No — they run different firmware for different roles. U1 (Main MCU) runs firmware that reads the [[learning/notes/quick-context/pupper-bom-control-board|BNO086]] IMU, reads battery [[learning/notes/quick-context/voltage|voltage]], communicates with the Raspberry Pi, and sends audio. U5 (Motor MCU) runs the `SPIneV1` firmware that handles the 1 kHz motor control loop — receiving joint targets from U1 over SPI and commanding all 12 servos via 4 CAN buses. Each MCU is flashed independently. See: pupper-brain and pupper-bom-control-board.
 </details>
 
 **Q4:** If firmware runs from flash memory, why does the STM32 also need SRAM?
@@ -325,7 +325,7 @@ Code executes from flash, but runtime data needs RAM. The stack (function call f
 **Q5:** A firmware [[learning/notes/quick-context/ppo-proximal-policy-optimization|update]] fails halfway — power was lost during the flash erase step. What happens when the chip powers back on, and how would you recover?
 <details>
 <summary>Answer</summary>
-The CPU reads the reset vector from `0x08000000`, but that flash sector was erased and now contains `0xFFFFFFFF` (erased flash reads as all-ones). The CPU attempts to execute at address `0xFFFFFFFF`, which is invalid — the chip immediately hard-faults and hangs. However, it is NOT permanently bricked: the SWD debug interface is implemented in hardware, not firmware, so the ST-Link can still connect, erase the corrupted flash, and write fresh firmware. This is why SWD is the recovery mechanism of last resort — it works regardless of what's in flash. Production devices avoid this with dual-bank flash or bootloaders that verify firmware integrity before jumping to application code. See: [[micro-context/swd-serial-wire-debug]] and The Key Tension — The Update Problem.
+The CPU reads the reset vector from `0x08000000`, but that flash sector was erased and now contains `0xFFFFFFFF` (erased flash reads as all-ones). The CPU attempts to execute at address `0xFFFFFFFF`, which is invalid — the chip immediately hard-faults and hangs. However, it is NOT permanently bricked: the SWD debug interface is implemented in hardware, not firmware, so the ST-Link can still connect, erase the corrupted flash, and write fresh firmware. This is why SWD is the recovery mechanism of last resort — it works regardless of what's in flash. Production devices avoid this with dual-bank flash or bootloaders that verify firmware integrity before jumping to application code. See: swd-serial-wire-debug and The Key Tension — The Update Problem.
 </details>
 
 </details>

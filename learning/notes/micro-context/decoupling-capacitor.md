@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # Decoupling Capacitor
 
-> **See also:** [[quick-context/pcb-printed-circuit-board]] | [[quick-context/electric-current]]
+> **See also:** pcb-printed-circuit-board | electric-current
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** Small [[learning/notes/quick-context/voltage|capacitors]] (typically 100nF ceramic) placed near IC [[learning/notes/quick-context/d-flip-flop|power]] pins to provide instant local [[learning/notes/quick-context/cations-and-reduction|charge]] [[learning/notes/quick-context/bare-minimal-data-storage-circuit|when]] the chip switches states. They "decouple" the IC from the power supply by filtering high[[learning/notes/quick-context/3d-printing-filament-types|-]]frequency noise [[learning/notes/micro-context/push-pull-vs-open-drain|and]] supplying transient current faster than the distant power [[learning/notes/quick-context/differential-pair|source]] [[learning/notes/quick-context/embedded-communication-protocols|can]] respond.
 

@@ -5,7 +5,7 @@ created: 2026-02-06
 
 > **Related:** [[learning/notes/quick-context/impedance-and-reactance]] | [[learning/notes/quick-context/capacitance]] | [[learning/notes/quick-context/electric-magnetic-field-unification]] | [[learning/notes/quick-context/electromagnetism]] | [[learning/notes/quick-context/grounding-and-return-paths]]
 
-> **TL;DR:** Real-world signals are mixtures of many frequencies; filters use the frequency-dependent behavior of [[quick-context/capacitor|capacitors]] and [[quick-context/inductor|inductors]] (described by [[quick-context/impedance-and-reactance|impedance]]) to keep desired frequencies and reject unwanted ones—they're essential for separating signals from noise, processing audio, and preventing electromagnetic interference.
+> **TL;DR:** Real-world signals are mixtures of many frequencies; filters use the frequency-dependent behavior of capacitors and inductors (described by impedance) to keep desired frequencies and reject unwanted ones—they're essential for separating signals from noise, processing audio, and preventing electromagnetic interference.
 
 # Frequency and Filtering
 
@@ -130,7 +130,7 @@ FILTER ORDER AND ROLLOFF
 
 A 1st-order filter is simple ([[learning/notes/quick-context/ram-addressing-decoder|one]] [[learning/notes/quick-context/cations-and-reduction|R]] + one C) but its -20 dB/decade slope means unwanted signals only 10× above the cutoff are only attenuated 10×. For many applications, that's [[learning/notes/micro-context/can-bus-termination|not]] enough.
 
-Higher-order filters have sharper rolloff but introduce more phase shift (which distorts waveforms) and need more [[learning/notes/quick-context/tensor|components]]. Active filters (using [[quick-context/op-amp|op-amps]]) [[learning/notes/quick-context/embedded-communication-protocols|can]] achieve sharper rolloff without inductors, but add noise, power consumption, and complexity.
+Higher-order filters have sharper rolloff but introduce more phase shift (which distorts waveforms) and need more [[learning/notes/quick-context/tensor|components]]. Active filters (using op-amps) [[learning/notes/quick-context/embedded-communication-protocols|can]] achieve sharper rolloff without inductors, but add noise, power consumption, and complexity.
 
 ```
 FILTER TOPOLOGY TRADEOFFS
@@ -185,17 +185,17 @@ EMI FILTER
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/impedance-and-reactance]]** — Filters work because capacitive and [[learning/notes/quick-context/bjt-specifications|inductive]] reactance change with frequency. Understanding impedance is prerequisite to understanding filter behavior.
+- **impedance-and-reactance** — Filters work because capacitive and [[learning/notes/quick-context/bjt-specifications|inductive]] reactance change with frequency. Understanding impedance is prerequisite to understanding filter behavior.
 
-- **[[quick-context/capacitor]]** — The primary [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|component]] in most filters. Its reactance (Xc = 1/2πfC) decreasing with frequency is [[learning/notes/quick-context/bare-minimal-data-storage-circuit|what]] makes low-pass filters work.
+- **capacitor** — The primary [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|component]] in most filters. Its reactance (Xc = 1/2πfC) decreasing with frequency is [[learning/notes/quick-context/bare-minimal-data-storage-circuit|what]] makes low-pass filters work.
 
-- **[[quick-context/inductor]]** — Inductors combined with [[learning/notes/quick-context/voltage|capacitors]] [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|form]] second-order filters with -40 dB/decade rolloff and LC resonant circuits at f = 1/(2π√LC).
+- **inductor** — Inductors combined with [[learning/notes/quick-context/voltage|capacitors]] [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|form]] second-order filters with -40 dB/decade rolloff and LC resonant circuits at f = 1/(2π√LC).
 
-- **[[quick-context/resistor]]** — RC filters are the simplest and most common. The R sets the impedance level and, together with C, determines the cutoff frequency.
+- **resistor** — RC filters are the simplest and most common. The R sets the impedance level and, together with C, determines the cutoff frequency.
 
-- **[[quick-context/thermal-noise-electronics]]** — Filtering reduces noise by limiting [[learning/notes/quick-context/oscilloscope-and-multimeter|bandwidth]]. A filter with 1 kHz bandwidth passes 1/1000th the noise power of a 1 MHz bandwidth system.
+- **thermal-noise-electronics** — Filtering reduces noise by limiting [[learning/notes/quick-context/oscilloscope-and-multimeter|bandwidth]]. A filter with 1 kHz bandwidth passes 1/1000th the noise power of a 1 MHz bandwidth system.
 
-- **[[quick-context/wifi-chip-arduino-uno-r4]]** — WiFi chips use bandpass filters extensively in their RF front-end to select the 2.4 GHz band and reject [[learning/notes/micro-context/push-pull-vs-open-drain|out]]-of-band interference. The frequency table above lists WiFi at 2.4 GHz / 12.5 cm wavelength.
+- **wifi-chip-arduino-uno-r4** — WiFi chips use bandpass filters extensively in their RF front-end to select the 2.4 GHz band and reject [[learning/notes/micro-context/push-pull-vs-open-drain|out]]-of-band interference. The frequency table above lists WiFi at 2.4 GHz / 12.5 cm wavelength.
 
 </details>
 

@@ -7,9 +7,9 @@ updated: 2026-03-27
 
 # ADS1110 (Battery Voltage ADC)
 
-> **See also:** [[micro-context/adc-analog-to-digital-converter|ADC fundamentals]]
+> **See also:** ADC fundamentals
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** The [[learning/notes/quick-context/pupper-bom-control-board|ADS1110A0IDBVR]] (U16) is [[learning/notes/quick-context/anions-and-oxidation|a]] delta[[learning/notes/quick-context/3d-printing-filament-types|-]]sigma [[micro-context/adc-analog-to-digital-converter|ADC]] from Texas Instruments in a [[learning/notes/quick-context/common-ic-packages|SOT-23]]-6 [[learning/notes/quick-context/silicon-die|package]] with an [[micro-context/i2c|I2C]] interface, internal 2.048V [[learning/notes/quick-context/comparator|reference]], [[learning/notes/micro-context/push-pull-vs-open-drain|and]] programmable [[learning/notes/quick-context/semiconductor-fabrication|resolution]]: 16-bit at 15 SPS, down to 12-bit at 240 SPS. On the [[quick-context/pupper-bom-control-board|Pupper control board]], it reads battery [[learning/notes/quick-context/voltage|voltage]] through a [[quick-context/resistor|voltage divider]] (scaling ~[[learning/notes/quick-context/similarity-transform|7]]-24V down to the ADC's input range) so the STM32 can warn of low battery.
+**[[learning/notes/quick-context/capacitance|Definition]]:** The [[learning/notes/quick-context/pupper-bom-control-board|ADS1110A0IDBVR]] (U16) is [[learning/notes/quick-context/anions-and-oxidation|a]] delta[[learning/notes/quick-context/3d-printing-filament-types|-]]sigma ADC from Texas Instruments in a [[learning/notes/quick-context/common-ic-packages|SOT-23]]-6 [[learning/notes/quick-context/silicon-die|package]] with an I2C interface, internal 2.048V [[learning/notes/quick-context/comparator|reference]], [[learning/notes/micro-context/push-pull-vs-open-drain|and]] programmable [[learning/notes/quick-context/semiconductor-fabrication|resolution]]: 16-bit at 15 SPS, down to 12-bit at 240 SPS. On the Pupper control board, it reads battery [[learning/notes/quick-context/voltage|voltage]] through a voltage divider (scaling ~[[learning/notes/quick-context/similarity-transform|7]]-24V down to the ADC's input range) so the STM32 can warn of low battery.
 
 ## How It Works
 

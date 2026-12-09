@@ -11,7 +11,7 @@ created: 2026-01-22
 
 ## The Core Problem: Pure Water Does Not Conduct Electricity
 
-Here is a fact that surprises most people: **pure water is almost a perfect insulator**. If you stick [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] [[learning/notes/quick-context/electrodes|electrodes]] into distilled water and apply [[learning/notes/quick-context/voltage|voltage]], almost [[learning/notes/quick-context/tlv7211-as-lmc7211-replacement|nothing]] happens. [[learning/notes/micro-context/capacitive-voltage-sensing|No]] bubbles. No current. Why? Because electricity travels through liquids only [[learning/notes/quick-context/bare-minimal-data-storage-circuit|when]] there are charged particles (called **ions**) free to move around. Pure water has almost [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|none]]—only about [[learning/notes/quick-context/meddpicc-qualification-framework|0]].0000001 moles per liter (written as 10^-[[learning/notes/quick-context/similarity-transform|7]] M), giving it a conductivity of roughly 0.05 microsiemens per centimeter. That is essentially zero. Without ions to carry the electrical charge from [[learning/notes/quick-context/ram-addressing-decoder|one]] electrode to the other, the circuit cannot complete. This is the fundamental reason you must add an **electrolyte**—a substance that creates mobile ions in water—before [[quick-context/electrolysis|electrolysis]] (using electricity to split water or other compounds) [[learning/notes/quick-context/embedded-communication-protocols|can]] work.
+Here is a fact that surprises most people: **pure water is almost a perfect insulator**. If you stick [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] [[learning/notes/quick-context/electrodes|electrodes]] into distilled water and apply [[learning/notes/quick-context/voltage|voltage]], almost [[learning/notes/quick-context/tlv7211-as-lmc7211-replacement|nothing]] happens. [[learning/notes/micro-context/capacitive-voltage-sensing|No]] bubbles. No current. Why? Because electricity travels through liquids only [[learning/notes/quick-context/bare-minimal-data-storage-circuit|when]] there are charged particles (called **ions**) free to move around. Pure water has almost [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|none]]—only about [[learning/notes/quick-context/meddpicc-qualification-framework|0]].0000001 moles per liter (written as 10^-[[learning/notes/quick-context/similarity-transform|7]] M), giving it a conductivity of roughly 0.05 microsiemens per centimeter. That is essentially zero. Without ions to carry the electrical charge from [[learning/notes/quick-context/ram-addressing-decoder|one]] electrode to the other, the circuit cannot complete. This is the fundamental reason you must add an **electrolyte**—a substance that creates mobile ions in water—before electrolysis (using electricity to split water or other compounds) [[learning/notes/quick-context/embedded-communication-protocols|can]] work.
 
 ## 5 Essential Terms
 
@@ -173,7 +173,7 @@ There are three categories of electrolytes that create ions when dissolved in wa
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-When you add salt to water, something remarkable happens at the molecular level (related to [[quick-context/chemical-bonds-spectrum|chemical bonds]]):
+When you add salt to water, something remarkable happens at the molecular level (related to chemical bonds):
 
 ```
 DISSOLVING TABLE SALT (NaCl) IN WATER
@@ -216,7 +216,7 @@ RESULT: Free-floating Na⁺ and Cl⁻ ions can now carry electrical current
 <details>
 <summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
-When choosing an electrolyte, practitioners face a fundamental tradeoff. You want **high conductivity** (lots of ions = [[quick-context/electric-current|electricity flows easily]]), but you also want the electrolyte to **[[learning/notes/micro-context/can-bus-termination|not]] interfere** with the reaction you are trying to achieve. The ions must carry [[quick-context/electric-current|current]] without themselves being the substances that react at the [[quick-context/electrodes|electrodes]].
+When choosing an electrolyte, practitioners face a fundamental tradeoff. You want **high conductivity** (lots of ions = electricity flows easily), but you also want the electrolyte to **[[learning/notes/micro-context/can-bus-termination|not]] interfere** with the reaction you are trying to achieve. The ions must carry current without themselves being the substances that react at the electrodes.
 
 ```
 THE ELECTROLYTE SELECTION TRADEOFF
@@ -332,12 +332,12 @@ Step 4: Ready for electrolysis!
 
 WHAT IS HAPPENING:
 ──────────────────
-• Na⁺ ions migrate toward the negative [[quick-context/electrodes|cathode]] (but don't react)
-• SO₄²⁻ ions migrate toward the positive [[quick-context/electrodes|anode]] (but don't react)
+• Na⁺ ions migrate toward the negative cathode (but don't react)
+• SO₄²⁻ ions migrate toward the positive anode (but don't react)
 • This ion movement completes the electrical circuit
 • At the electrodes, WATER molecules are what actually react:
-  - Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻ ([[quick-context/cations-and-reduction|reduction]])
-  - Anode: 2H₂O → O₂ + 4H⁺ + 4e⁻ ([[quick-context/anions-and-oxidation|oxidation]])
+  - Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻ (reduction)
+  - Anode: 2H₂O → O₂ + 4H⁺ + 4e⁻ (oxidation)
 ```
 
 **Alternative Electrolytes Compared:**
@@ -395,9 +395,9 @@ SOLUTION: Remove the water entirely
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/electrolysis]]** — The process that actually uses these electrolytes. Understanding [[learning/notes/quick-context/electrolysis|electrolysis]] explains WHY you need electrolytes and what happens at the electrodes once current flows.
+- **electrolysis** — The process that actually uses these electrolytes. Understanding [[learning/notes/quick-context/electrolysis|electrolysis]] explains WHY you need electrolytes and what happens at the electrodes once current flows.
 
-- **[[quick-context/chemical-bonds-spectrum]]** — Understanding ionic vs. [[learning/notes/quick-context/covalent-bonds|covalent bonds]] helps explain why salts dissociate into ions (ionic bonds break easily in water) while covalent compounds like sugar do not.
+- **chemical-bonds-spectrum** — Understanding ionic vs. [[learning/notes/quick-context/covalent-bonds|covalent bonds]] helps explain why salts dissociate into ions (ionic bonds break easily in water) while covalent compounds like sugar do not.
 
 - **pH and Acid-Base Chemistry** — Acids and bases are defined by [[learning/notes/quick-context/differential-pair|whether]] they [[learning/notes/micro-context/push-pull-vs-open-drain|release]] H⁺ or OH⁻ ions. The pH scale measures this ion concentration, which directly affects conductivity.
 

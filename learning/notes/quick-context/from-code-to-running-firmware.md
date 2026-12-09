@@ -7,11 +7,11 @@ created: 2026-03-26
 
 > **Related:** [[learning/notes/quick-context/firmware]] | [[learning/notes/quick-context/code-to-gates-and-bootstrapping]] | [[learning/notes/quick-context/from-vacuum-tubes-to-coding-on-screens]] | [[learning/notes/quick-context/uart]] | [[learning/notes/quick-context/d-flip-flop]]
 
-> **TL;DR:** After the compiler produces object files, the **linker** combines them using a **linker script** that maps code and data to physical memory regions (flash at `0x08000000`, RAM at `0x20000000`). The result is an **ELF file** containing machine code, initialized data, and debug symbols. A debug probe [[quick-context/firmware|flashes]] the relevant sections into the MCU's flash memory. On power-up, the CPU loads the stack pointer from address 0x0, jumps to `Reset_Handler`, which copies `.data` from flash to RAM, zeros `.bss`, calls `SystemInit()`, and finally calls `main()`.
+> **TL;DR:** After the compiler produces object files, the **linker** combines them using a **linker script** that maps code and data to physical memory regions (flash at `0x08000000`, RAM at `0x20000000`). The result is an **ELF file** containing machine code, initialized data, and debug symbols. A debug probe flashes the relevant sections into the MCU's flash memory. On power-up, the CPU loads the stack pointer from address 0x0, jumps to `Reset_Handler`, which copies `.data` from flash to RAM, zeros `.bss`, calls `SystemInit()`, and finally calls `main()`.
 
 ## The Core Problem
 
-The [[quick-context/code-to-gates-and-bootstrapping|compilation chain]] explains how [[learning/notes/quick-context/differential-pair|source]] code becomes machine instructions, but it stops at "binary instructions." A real [[micro-context/microcontroller|microcontroller]] has [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] distinct memories (flash [[learning/notes/micro-context/push-pull-vs-open-drain|and]] RAM) at fixed addresses, a vector table the CPU reads on boot, and startup code that must run before your `main()` [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|function]]. The linker, linker script, ELF format, flash programmer, and startup code are the missing layers between "compiled object files" and "robot legs moving."
+The compilation chain explains how [[learning/notes/quick-context/differential-pair|source]] code becomes machine instructions, but it stops at "binary instructions." A real microcontroller has [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] distinct memories (flash [[learning/notes/micro-context/push-pull-vs-open-drain|and]] RAM) at fixed addresses, a vector table the CPU reads on boot, and startup code that must run before your `main()` [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|function]]. The linker, linker script, ELF format, flash programmer, and startup code are the missing layers between "compiled object files" and "robot legs moving."
 
 ## 5 Essential Terms
 
@@ -28,7 +28,7 @@ The [[quick-context/code-to-gates-and-bootstrapping|compilation chain]] explains
 
 ### The Full Pipeline
 
-The [[quick-context/code-to-gates-and-bootstrapping|compilation chain]] gets you from source to object files. This document picks up from there:
+The compilation chain gets you from source to object files. This document picks up from there:
 
 ```
 THE LINK → FLASH → BOOT PIPELINE
@@ -168,7 +168,7 @@ FLASH (0x08000000)                    RAM (0x20000000)
 
 ### The Boot Sequence — What Happens at Power-On
 
-When the [[micro-context/stm32-microcontroller|STM32]] powers on (or resets), the hardware does two things with zero software involvement:
+When the STM32 powers on (or resets), the hardware does two things with zero software involvement:
 
 1. Loads the value at address `0x00000000` into the **Main Stack Pointer** (MSP)
 2. Loads the value at address `0x00000004` into the **Program Counter** ([[learning/notes/quick-context/bambu-p2s-print-quality|PC]]) — this is the `Reset_Handler` address
@@ -247,7 +247,7 @@ The `.bss` optimization is elegant: since all uninitialized globals start at zer
 <details>
 <summary><strong>Concrete Example</strong> — Tracing [[learning/notes/micro-context/spinev1-elf|SPIneV1.elf]] from source to boot</summary>
 
-Here's the exact journey for the Pupper's [[micro-context/spinev1-elf|SPIneV1.elf]] firmware:
+Here's the exact journey for the Pupper's SPIneV1.elf firmware:
 
 ### Step 1: Compilation
 
@@ -291,7 +291,7 @@ SYMBOL RESOLUTION EXAMPLE:
 
 ### Step 3: ELF File Contents
 
-The resulting [[micro-context/spinev1-elf|SPIneV1.elf]] contains:
+The resulting SPIneV1.elf contains:
 
 | Section | Address (VMA) | Size | Contents |
 |---------|--------------|------|----------|
@@ -304,7 +304,7 @@ The resulting [[micro-context/spinev1-elf|SPIneV1.elf]] contains:
 
 ### Step 4: Flashing
 
-OpenOCD reads the ELF, extracts the loadable sections, and writes them to flash [[learning/notes/quick-context/metal-interconnect-layers|via]] the [[micro-context/st-link-v2-programmer|ST-Link]] over [[micro-context/swd-serial-wire-debug|SWD]]:
+OpenOCD reads the ELF, extracts the loadable sections, and writes them to flash [[learning/notes/quick-context/metal-interconnect-layers|via]] the ST-Link over SWD:
 
 ```bash
 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg \
@@ -332,25 +332,25 @@ Your motor control loop starts running. The entire sequence from power-on to `ma
 
 - **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
 
-- **[[quick-context/code-to-gates-and-bootstrapping]]** — The upstream story: how source code compiles to machine instructions, and how the CPU's fetch-execute cycle processes them. This document picks up where that one leaves off.
+- **code-to-gates-and-bootstrapping** — The upstream story: how source code compiles to machine instructions, and how the CPU's fetch-execute cycle processes them. This document picks up where that one leaves off.
 
-- **[[micro-context/spinev1-elf]]** — The specific ELF firmware for the Pupper's motor control MCU. A concrete instance of everything described here.
+- **spinev1-elf** — The specific ELF firmware for the Pupper's motor control MCU. A concrete instance of everything described here.
 
-- **[[quick-context/firmware|flashing firmware]]** — The physical act of writing firmware to flash via SWD. Focuses on the debug [[learning/notes/quick-context/oscilloscope-and-multimeter|probe]] side of the process.
+- **flashing firmware** — The physical act of writing firmware to flash via SWD. Focuses on the debug [[learning/notes/quick-context/oscilloscope-and-multimeter|probe]] side of the process.
 
-- **[[micro-context/swd-serial-wire-debug]]** — The 2-wire debug protocol used to flash firmware and set breakpoints. Explains what happens on the wire when OpenOCD programs the chip.
+- **swd-serial-wire-debug** — The 2-wire debug protocol used to flash firmware and set breakpoints. Explains what happens on the wire when OpenOCD programs the chip.
 
-- **[[micro-context/stm32-microcontroller]]** — The STM32F446 MCU that this whole pipeline targets. Includes the block diagram showing flash, SRAM, and peripherals.
+- **stm32-microcontroller** — The STM32F446 MCU that this whole pipeline targets. Includes the block diagram showing flash, SRAM, and peripherals.
 
-- **[[quick-context/pupper-bom-control-board]]** — The hardware [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|BOM]] showing the [[learning/notes/quick-context/comparator-specification|dual]] STM32s (U1, U5) that each receive their own firmware through this pipeline.
+- **pupper-bom-control-board** — The hardware [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|BOM]] showing the [[learning/notes/quick-context/comparator-specification|dual]] STM32s (U1, U5) that each receive their own firmware through this pipeline.
 
 - **Relocatable vs. Position-Independent Code** — Object files (`.o`) contain relocatable code with placeholder addresses. The linker resolves these. Position-independent code (PIC) can run at any address — useful for bootloaders but rarely needed on bare-metal MCUs with fixed memory maps.
 
 - **Bootloaders** — A [[learning/notes/quick-context/firmware|bootloader]] is a small program that lives at the start of flash and can reprogram the rest of flash (e.g., over [[learning/notes/quick-context/embedded-communication-protocols|UART]] or USB), without needing an external debug probe. The STM32 has a factory-programmed bootloader in system memory that can be activated by setting the BOOT0 pin high.
 
-- **[[quick-context/physics-of-writing-data-to-memory]]** — The physics beneath this pipeline: how the flash programmer's bytes actually become trapped [[learning/notes/quick-context/anions-and-oxidation|electrons]] on floating gates inside the MCU's flash cells, and why flash has erase-before-write constraints and limited P/E cycles.
+- **physics-of-writing-data-to-memory** — The physics beneath this pipeline: how the flash programmer's bytes actually become trapped [[learning/notes/quick-context/anions-and-oxidation|electrons]] on floating gates inside the MCU's flash cells, and why flash has erase-before-write constraints and limited P/E cycles.
 
-- **[[quick-context/from-vacuum-tubes-to-coding-on-screens]]** — The big-picture story: how programming interfaces evolved from plugboards and punch cards to typing code on screens. Explains the historical context for *why* we have compilers, operating systems, and the whole toolchain that produces the ELF files described here.
+- **from-vacuum-tubes-to-coding-on-screens** — The big-picture story: how programming interfaces evolved from plugboards and punch cards to typing code on screens. Explains the historical context for *why* we have compilers, operating systems, and the whole toolchain that produces the ELF files described here.
 
 </details>
 

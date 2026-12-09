@@ -21,10 +21,10 @@ updated: 2026-02-21
 
 | Term | [[learning/notes/quick-context/capacitance|Definition]] |
 |------|------------|
-| **Copper Layer** | The conductive layer where [[quick-context/pcb-printed-circuit-board#traces-and-vias\|traces, pads, and planes]] are etched from a solid copper sheet — this IS the circuit |
-| **Soldermask** | A [[learning/notes/quick-context/atoms-molecules-polymers-basics|polymer]] coating (typically green) applied over copper, with openings only at [[quick-context/soldering\|solder]] pads — prevents shorts and protects traces from [[learning/notes/micro-context/oxidation|oxidation]] |
+| **Copper Layer** | The conductive layer where traces, pads, and planes are etched from a solid copper sheet — this IS the circuit |
+| **Soldermask** | A [[learning/notes/quick-context/atoms-molecules-polymers-basics|polymer]] coating (typically green) applied over copper, with openings only at solder pads — prevents shorts and protects traces from [[learning/notes/micro-context/oxidation|oxidation]] |
 | **Silkscreen (Legend)** | White ink printed [[learning/notes/quick-context/pupper-lab5-neural-controller|on top]] of the soldermask showing component outlines, reference designators (R1, C3, U1), and labels for human readability |
-| **[[learning/notes/quick-context/pcb-assembly-files-bom-cpl|Paste Mask]] (Stencil)** | Defines where [[quick-context/soldering#reflow\|solder paste]] gets deposited during SMD assembly — openings match (or slightly shrink) the pad locations |
+| **[[learning/notes/quick-context/pcb-assembly-files-bom-cpl|Paste Mask]] (Stencil)** | Defines where solder paste gets deposited during SMD assembly — openings match (or slightly shrink) the pad locations |
 | **Drill File** | Instructions for the CNC drill specifying hole locations, diameters, and [[learning/notes/quick-context/differential-pair|whether]] holes are plated (PTH) or non-plated (NPTH) |
 
 <details>
@@ -92,7 +92,7 @@ PCB MANUFACTURING SEQUENCE (2-layer board)
 
 **1. Top Copper** — `Gerber_TopLayer.GTL`
 
-*What it is:* The primary signal and component layer — shown in red on the Pupper board viewer. Contains signal traces, [[micro-context/smd-pad|component pads]] (SMD and [[learning/notes/quick-context/common-ic-packages|through-hole]]), copper pours/fills, and via pads. This is where the actual circuit lives.
+*What it is:* The primary signal and component layer — shown in red on the Pupper board viewer. Contains signal traces, component pads (SMD and [[learning/notes/quick-context/common-ic-packages|through-hole]]), copper pours/fills, and via pads. This is where the actual circuit lives.
 
 *How it's manufactured:* The factory starts with a sheet of FR-4 fiberglass with solid copper foil laminated to both sides (typically 1 oz/ft², ~35 μm thick). The copper pattern from the Gerber file is transferred using **[[learning/notes/quick-context/metal-interconnect-layers|photolithography]]**: a UV-sensitive photoresist is applied over the copper, UV light is shone through a [[learning/notes/quick-context/capacitor|film]] mask of the [[learning/notes/quick-context/pcb-printed-circuit-board|trace]] pattern, then the board is dipped in developer solution to wash away unexposed resist. Finally, a chemical etchant (ferric chloride or cupric chloride) dissolves the unprotected copper, leaving only the traces and pads behind. The remaining photoresist is then stripped off.
 
@@ -137,7 +137,7 @@ On the Pupper board: most IC footprints and the large ground copper pour are on 
 
 **2. [[learning/notes/quick-context/keypress-to-pixel-pipeline|Bottom]] Copper** — `Gerber_BottomLayer.GBL`
 
-*What it is:* The second copper layer — shown in blue on the Pupper board viewer. Used for additional routing that couldn't fit on top, plus ground/[[learning/notes/quick-context/d-flip-flop|power]] distribution. Traces on bottom cross under top traces freely (connected by [[quick-context/pcb-printed-circuit-board#vias|vias]]). May have its own copper pour for [[quick-context/grounding-and-return-paths#ground-plane|ground plane]] coverage.
+*What it is:* The second copper layer — shown in blue on the Pupper board viewer. Used for additional routing that couldn't fit on top, plus ground/[[learning/notes/quick-context/d-flip-flop|power]] distribution. Traces on bottom cross under top traces freely (connected by vias). May have its own copper pour for ground plane coverage.
 
 *How it's manufactured:* Same photolithography + etching process as the top copper, performed [[learning/notes/quick-context/bare-minimal-data-storage-circuit|simultaneously]] on the bottom side. Both sides are imaged and etched in the same manufacturing steps.
 
@@ -175,7 +175,7 @@ DRILL HOLE TYPES
 
 **4. Top Soldermask** — `Gerber_TopSolderMaskLayer.GTS`
 
-*What it is:* A polymer coating (typically green) applied over the top copper. **Negative layer**: the Gerber file defines where soldermask is REMOVED (pad openings), [[learning/notes/micro-context/can-bus-termination|not]] where it's applied. Exposes only [[micro-context/smd-pad|pads]] where [[learning/notes/quick-context/tensor|components]] will be soldered; everything else stays covered. Prevents solder bridges between close traces and protects copper from [[learning/notes/quick-context/rust|corrosion]].
+*What it is:* A polymer coating (typically green) applied over the top copper. **Negative layer**: the Gerber file defines where soldermask is REMOVED (pad openings), [[learning/notes/micro-context/can-bus-termination|not]] where it's applied. Exposes only pads where [[learning/notes/quick-context/tensor|components]] will be soldered; everything else stays covered. Prevents solder bridges between close traces and protects copper from [[learning/notes/quick-context/rust|corrosion]].
 
 *How it's manufactured:* Modern PCBs use **LPI (Liquid Photo-Imageable)** soldermask. The liquid polymer is applied to the entire board surface by curtain coating or [[learning/notes/quick-context/data-bus-and-arbitration|screen]] printing. It's then "tack cured" (partially dried) so it can be handled. Next, the soldermask Gerber film is aligned over the board and UV light is shone through it — the UV **hardens** the mask everywhere EXCEPT where the film blocks light (over pads). The unhardened soldermask over pads is washed away in an alkaline developer bath, exposing the copper pads [[learning/notes/quick-context/bga-ball-grid-array|underneath]]. A final thermal cure (~150°[[learning/notes/micro-context/cathode|C]]) fully hardens the remaining soldermask permanently.
 
@@ -255,9 +255,9 @@ SOLDERMASK (LPI) APPLICATION PROCESS
 
 **10. Top Paste Mask** — `Gerber_TopPasteMaskLayer.GTP`
 
-*What it is:* Defines [[micro-context/paste-mask-and-solder-stencil|stencil]] openings for solder paste application during [[quick-context/soldering#reflow|reflow assembly]]. Paste openings are typically 5-20% smaller than the actual pad (depending on component pitch) to prevent excess solder bridging.
+*What it is:* Defines stencil openings for solder paste application during reflow assembly. Paste openings are typically 5-20% smaller than the actual pad (depending on component pitch) to prevent excess solder bridging.
 
-*How it's used (NOT manufactured on the board):* The paste mask Gerber is sent to a stencil vendor who **laser-cuts** matching apertures in a thin stainless steel sheet (0.1-0.15 mm thick). During assembly, this stencil is aligned over the bare PCB and solder paste (a mixture of tiny solder balls suspended in flux) is squeegeed across the stencil surface. Paste fills the apertures but can't reach areas where the steel blocks it — so only the pads receive paste. The stencil is then lifted straight up off the board, and the paste stays behind on the pads due to adhesion (it's a thick, sticky consistency, like toothpaste). The result is precise rectangular deposits of solder paste sitting on each pad, with the height controlled by stencil thickness and the footprint controlled by aperture size. From here, a pick-and-place machine positions components onto the pasted pads (the paste is tacky enough to hold them), and then the whole board goes through a [[quick-context/soldering#reflow|reflow oven]] that melts the paste into [[learning/notes/quick-context/bambu-p2s-print-quality|permanent]] solder joints.
+*How it's used (NOT manufactured on the board):* The paste mask Gerber is sent to a stencil vendor who **laser-cuts** matching apertures in a thin stainless steel sheet (0.1-0.15 mm thick). During assembly, this stencil is aligned over the bare PCB and solder paste (a mixture of tiny solder balls suspended in flux) is squeegeed across the stencil surface. Paste fills the apertures but can't reach areas where the steel blocks it — so only the pads receive paste. The stencil is then lifted straight up off the board, and the paste stays behind on the pads due to adhesion (it's a thick, sticky consistency, like toothpaste). The result is precise rectangular deposits of solder paste sitting on each pad, with the height controlled by stencil thickness and the footprint controlled by aperture size. From here, a pick-and-place machine positions components onto the pasted pads (the paste is tacky enough to hold them), and then the whole board goes through a reflow oven that melts the paste into [[learning/notes/quick-context/bambu-p2s-print-quality|permanent]] solder joints.
 
 ---
 
@@ -320,7 +320,7 @@ THE THREE-LAYER ALIGNMENT AT EVERY PAD
     Soldermask opening: 0.40 × 1.30 mm  (0.05mm clearance all around)
 ```
 
-For fine-pitch components (0.4-0.5mm pitch [[quick-context/common-ic-packages|QFP or QFN]]), getting paste volume wrong by even 10% causes bridging (too much) or open joints (too little). This is why paste mask design is a separate engineering discipline — and why the paste mask is a distinct Gerber file, not just a copy of the copper layer.
+For fine-pitch components (0.4-0.5mm pitch QFP or QFN), getting paste volume wrong by even 10% causes bridging (too much) or open joints (too little). This is why paste mask design is a separate engineering discipline — and why the paste mask is a distinct Gerber file, not just a copy of the copper layer.
 
 </details>
 
@@ -403,15 +403,15 @@ The Gerber file list maps directly to the layer stack:
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/pcb-printed-circuit-board]]** — The parent [[learning/notes/quick-context/ros2-architecture|topic]] covering PCB fundamentals: what traces, vias, pads, and planes do. This layers file details the individual Gerber files that describe each manufacturing step.
+- **pcb-printed-circuit-board** — The parent [[learning/notes/quick-context/ros2-architecture|topic]] covering PCB fundamentals: what traces, vias, pads, and planes do. This layers file details the individual Gerber files that describe each manufacturing step.
 
-- **[[quick-context/soldering]]** — The paste mask layer is designed specifically for the reflow soldering process. Stencil printing, paste volume, and pad opening ratios directly determine solder joint [[learning/notes/quick-context/oee-overall-equipment-effectiveness|quality]].
+- **soldering** — The paste mask layer is designed specifically for the reflow soldering process. Stencil printing, paste volume, and pad opening ratios directly determine solder joint [[learning/notes/quick-context/oee-overall-equipment-effectiveness|quality]].
 
-- **[[quick-context/grounding-and-return-paths]]** — Ground planes live on copper layers. On a 2-layer board, one copper layer often serves as a partial [[learning/notes/quick-context/grounding-and-return-paths|ground plane]]; on 4+ layer boards, dedicated inner layers provide unbroken ground planes for better return paths.
+- **grounding-and-return-paths** — Ground planes live on copper layers. On a 2-layer board, one copper layer often serves as a partial [[learning/notes/quick-context/grounding-and-return-paths|ground plane]]; on 4+ layer boards, dedicated inner layers provide unbroken ground planes for better return paths.
 
-- **[[quick-context/common-ic-packages]]** — [[learning/notes/quick-context/silicon-die|Package]] type (DIP, QFP, QFN, BGA) determines pad geometry on the copper layer, paste mask openings, and whether the board needs thermal vias under exposed pads.
+- **common-ic-packages** — [[learning/notes/quick-context/silicon-die|Package]] type (DIP, QFP, QFN, BGA) determines pad geometry on the copper layer, paste mask openings, and whether the board needs thermal vias under exposed pads.
 
-- **[[quick-context/schematic-reading]]** — The schematic defines WHAT is connected; the PCB layers define HOW and WHERE those connections are physically implemented as copper traces, pads, and vias.
+- **schematic-reading** — The schematic defines WHAT is connected; the PCB layers define HOW and WHERE those connections are physically implemented as copper traces, pads, and vias.
 
 </details>
 
@@ -439,7 +439,7 @@ The Gerber file list maps directly to the layer stack:
 **Q4:** On the Pupper board, top copper is red and bottom copper is blue. If a trace needs to cross another trace on the same layer, how does it get from red to blue and back?
 <details>
 <summary>Answer</summary>
-**Through vias.** The trace on the top copper (red) reaches a via — a small plated hole that connects to the bottom copper (blue). The trace continues on the bottom layer, passing under the obstruction, then hits another via to return to the top layer. Each via appears in the drill file (PTH-Via) and has a pad on both copper layers. On the Pupper board, the small teal dots scattered across the board are these vias. See [[quick-context/pcb-printed-circuit-board]] for the detailed via cross-section.
+**Through vias.** The trace on the top copper (red) reaches a via — a small plated hole that connects to the bottom copper (blue). The trace continues on the bottom layer, passing under the obstruction, then hits another via to return to the top layer. Each via appears in the drill file (PTH-Via) and has a pad on both copper layers. On the Pupper board, the small teal dots scattered across the board are these vias. See pcb-printed-circuit-board for the detailed via cross-section.
 </details>
 
 **Q5:** A manufacturer receives Gerber files for a board but the paste mask file is missing. Can they still manufacture and assemble the board?

@@ -7,9 +7,9 @@ updated: 2026-03-27
 
 # Microcontroller
 
-> **See also:** [[quick-context/embedded-communication-protocols]]
+> **See also:** embedded-communication-protocols
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] complete computer on a single chip — CPU, [[learning/notes/quick-context/bare-minimal-data-storage-circuit|memory]] (RAM + flash), [[learning/notes/micro-context/push-pull-vs-open-drain|and]] I/O peripherals all [[learning/notes/quick-context/playbook-main|integrated]] into [[learning/notes/quick-context/ram-addressing-decoder|one]] [[learning/notes/quick-context/silicon-die|package]]. Unlike a [[learning/notes/quick-context/singular-value-decomposition|general]]-purpose CPU that needs external RAM, [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool|storage]], and a motherboard, a microcontroller is self[[learning/notes/quick-context/3d-printing-filament-types|-]]contained and runs a single dedicated program. Common families include [[micro-context/stm32-microcontroller|STM32]] (ARM), [[quick-context/esp32|ESP32]] (Xtensa/RISC-[[learning/notes/quick-context/capacitor|V]] + integrated WiFi/BLE radio), ATmega (AVR/Arduino), and PIC.
+**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] complete computer on a single chip — CPU, [[learning/notes/quick-context/bare-minimal-data-storage-circuit|memory]] (RAM + flash), [[learning/notes/micro-context/push-pull-vs-open-drain|and]] I/O peripherals all [[learning/notes/quick-context/playbook-main|integrated]] into [[learning/notes/quick-context/ram-addressing-decoder|one]] [[learning/notes/quick-context/silicon-die|package]]. Unlike a [[learning/notes/quick-context/singular-value-decomposition|general]]-purpose CPU that needs external RAM, [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool|storage]], and a motherboard, a microcontroller is self[[learning/notes/quick-context/3d-printing-filament-types|-]]contained and runs a single dedicated program. Common families include STM32 (ARM), ESP32 (Xtensa/RISC-[[learning/notes/quick-context/capacitor|V]] + integrated WiFi/BLE radio), ATmega (AVR/Arduino), and PIC.
 
 ## How It Works
 
@@ -34,4 +34,4 @@ MICROCONTROLLER vs GENERAL-PURPOSE CPU:
        $0.20 - $15+                     needs a motherboard
 ```
 
-**Key insight:** A microcontroller trades raw power for integration and real-time determinism — it runs [[micro-context/plc-programmable-logic-controller|bare metal or RTOS]] code with microsecond [[learning/notes/quick-context/comparator-specification|timing]], which is [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] robots, cars, and appliances use them instead of full computers for control tasks.
+**Key insight:** A microcontroller trades raw power for integration and real-time determinism — it runs bare metal or RTOS code with microsecond [[learning/notes/quick-context/comparator-specification|timing]], which is [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] robots, cars, and appliances use them instead of full computers for control tasks.

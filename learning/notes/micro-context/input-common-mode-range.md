@@ -6,13 +6,13 @@ created: 2026-06-07
 
 # Input Common-Mode Range ($CMVR$)
 
-> **See also:** [[quick-context/comparator-specification]] | [[quick-context/differential-pair]] | [[quick-context/comparator]]
+> **See also:** comparator-specification | differential-pair | comparator
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** The range of input [[learning/notes/quick-context/voltage|voltage]] (common to [[learning/notes/quick-context/bjt-specifications|both]] pins) over which [[learning/notes/quick-context/anions-and-oxidation|a]] [[learning/notes/quick-context/comparator|comparator]] or op[[learning/notes/quick-context/3d-printing-filament-types|-]]amp still works correctly. "[[learning/notes/quick-context/op-amp|Rail-to-rail]]-[[learning/notes/micro-context/push-pull-vs-open-drain|and]]-beyond" parts accept inputs slightly *past* both supply rails.
 
 ## How It Works
 
-- The input [[quick-context/differential-pair|differential pair]] only senses correctly while its transistors stay in their active region, which requires the input voltage to sit inside a usable window.
+- The input differential pair only senses correctly while its transistors stay in their active region, which requires the input voltage to sit inside a usable window.
 - Outside that window the pair stops steering current properly and the output becomes invalid — regardless of how good the offset or gain is.
 - The [[learning/notes/quick-context/comparator-specification|LMC7211-N]]'s −[[learning/notes/quick-context/meddpicc-qualification-framework|0]].3 to 3.0 [[learning/notes/quick-context/capacitor|V]] range on a 0–2.[[learning/notes/quick-context/similarity-transform|7]] V supply means inputs work slightly below ground and slightly above $V^+$.
 - That extra margin lets you sense a divider [[learning/notes/quick-context/ros2-architecture|node]] sitting right at ground or right at the [[learning/notes/quick-context/keypress-to-pixel-pipeline|top]] rail without a dead zone.

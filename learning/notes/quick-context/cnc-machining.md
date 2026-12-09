@@ -182,14 +182,14 @@ The bracket is a rectangular aluminum plate with bolt [[learning/notes/quick-con
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- [[quick-context/3d-printing-filament-types|3D Printing Filament Types]] -- the additive manufacturing counterpart to CNC's subtractive approach
-- [[quick-context/tensile-strength-materials|Tensile Strength Materials]] -- why CNC parts retain full material strength while 3D printed parts have layer adhesion weaknesses
-- [[quick-context/electrolysis|Electrolysis]] -- the electrochemical principles behind EDM's spark erosion process
-- [[quick-context/electrodes|Electrodes]] -- the shaped tool in EDM that transfers its geometry to the workpiece
-- [[micro-context/cnc-milling|CNC Milling (micro)]] -- concise definition
-- [[micro-context/cnc-turning|CNC Turning (micro)]] -- concise definition
-- [[micro-context/cnc-process-selection|CNC Process Selection (micro)]] -- decision framework
-- [[micro-context/edm-machining|EDM Machining (micro)]] -- concise definition
+- 3D Printing Filament Types -- the additive manufacturing counterpart to CNC's subtractive approach
+- Tensile Strength Materials -- why CNC parts retain full material strength while 3D printed parts have layer adhesion weaknesses
+- Electrolysis -- the electrochemical principles behind EDM's spark erosion process
+- Electrodes -- the shaped tool in EDM that transfers its geometry to the workpiece
+- CNC Milling (micro) -- concise definition
+- CNC Turning (micro) -- concise definition
+- CNC Process Selection (micro) -- decision framework
+- EDM Machining (micro) -- concise definition
 
 </details>
 

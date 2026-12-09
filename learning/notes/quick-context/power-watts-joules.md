@@ -11,7 +11,7 @@ created: 2026-02-06
 
 ## The Core Problem: Where Does the Energy Go?
 
-[[learning/notes/quick-context/anions-and-oxidation|A]] phone charger pulls 10W from the wall but delivers [[learning/notes/quick-context/comparator-specification|only]] 8W to the battery. The missing 2W becomes heat—which is [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] chargers get warm. A CPU runs at 150W, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] every watt [[learning/notes/micro-context/can-bus-termination|not]] doing useful computation heats the chip. If the chip can't dissipate that heat, it throttles or dies. [[quick-context/electric-current|Current]] and voltage alone don't tell you how much work is being done or how much heat is being generated. [[learning/notes/quick-context/d-flip-flop|Power]] (P = V × I) answers [[learning/notes/quick-context/bjt-specifications|both]] questions, and energy (E = P × t) tells you the [[learning/notes/quick-context/similarity-transform|total]] accumulated [[learning/notes/quick-context/bond-pad|cost]]. Every electronic design is ultimately a [[learning/notes/quick-context/bga-ball-grid-array|thermal management]] problem.
+[[learning/notes/quick-context/anions-and-oxidation|A]] phone charger pulls 10W from the wall but delivers [[learning/notes/quick-context/comparator-specification|only]] 8W to the battery. The missing 2W becomes heat—which is [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] chargers get warm. A CPU runs at 150W, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] every watt [[learning/notes/micro-context/can-bus-termination|not]] doing useful computation heats the chip. If the chip can't dissipate that heat, it throttles or dies. Current and voltage alone don't tell you how much work is being done or how much heat is being generated. [[learning/notes/quick-context/d-flip-flop|Power]] (P = V × I) answers [[learning/notes/quick-context/bjt-specifications|both]] questions, and energy (E = P × t) tells you the [[learning/notes/quick-context/similarity-transform|total]] accumulated [[learning/notes/quick-context/bond-pad|cost]]. Every electronic design is ultimately a [[learning/notes/quick-context/bga-ball-grid-array|thermal management]] problem.
 
 ## 5 Essential Terms
 
@@ -170,15 +170,15 @@ POWER FLOW: WALL OUTLET → PHONE BATTERY
 
 - **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
 
-- **[[quick-context/electric-current]]** — Power is the product of voltage and current (P = VI). Understanding current flow is prerequisite to understanding where power is consumed.
+- **electric-current** — Power is the product of voltage and current (P = VI). Understanding current flow is prerequisite to understanding where power is consumed.
 
-- **[[quick-context/resistor]]** — Every [[learning/notes/quick-context/fundamental-electronic-parts-index|resistor]] in a circuit converts power to heat (P = I²R). Power ratings determine how much current a resistor can safely carry.
+- **resistor** — Every [[learning/notes/quick-context/fundamental-electronic-parts-index|resistor]] in a circuit converts power to heat (P = I²R). Power ratings determine how much current a resistor can safely carry.
 
-- **[[quick-context/inductor]]** — Switching power supplies use inductors to convert voltage efficiently. The inductor stores and releases energy each switching cycle, achieving 85-95% efficiency vs. 30-60% for linear regulators.
+- **inductor** — Switching power supplies use inductors to convert voltage efficiently. The inductor stores and releases energy each switching cycle, achieving 85-95% efficiency vs. 30-60% for linear regulators.
 
-- **[[quick-context/capacitor]]** — Energy stored in a [[learning/notes/quick-context/capacitor|capacitor]] is E = ½CV². This is usually very small compared to batteries, but the power (rate of delivery) can be enormous because [[learning/notes/quick-context/voltage|capacitors]] [[learning/notes/quick-context/cations-and-reduction|charge]]/discharge in nanoseconds.
+- **capacitor** — Energy stored in a [[learning/notes/quick-context/capacitor|capacitor]] is E = ½CV². This is usually very small compared to batteries, but the power (rate of delivery) can be enormous because [[learning/notes/quick-context/voltage|capacitors]] [[learning/notes/quick-context/cations-and-reduction|charge]]/discharge in nanoseconds.
 
-- **[[quick-context/transistor]]** — CPU power consumption is dominated by switching power (P = [[learning/notes/micro-context/cathode|C]]×V²×f) and leakage power. Both increase as transistors shrink, driving the "power wall" that ended single-core frequency scaling.
+- **transistor** — CPU power consumption is dominated by switching power (P = [[learning/notes/micro-context/cathode|C]]×V²×f) and leakage power. Both increase as transistors shrink, driving the "power wall" that ended single-core frequency scaling.
 
 </details>
 

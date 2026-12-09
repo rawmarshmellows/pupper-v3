@@ -17,9 +17,9 @@ Every digital circuit needs [[learning/notes/quick-context/anions-and-oxidation|
 
 | Term | Definition |
 |------|------------|
-| **Clock [[learning/notes/quick-context/differential-pair|Source]]** | The [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|component]] that generates the base frequency [[learning/notes/quick-context/comparator|reference]] -- either an on-chip [[quick-context/rc-oscillator|RC oscillator]] (HSI), an external [[micro-context/ceramic-resonator|ceramic resonator]], or a [[micro-context/crystal-oscillator|quartz crystal]] (HSE). The Pupper v3 uses an 8 MHz [[learning/notes/micro-context/ceramic-resonator|ceramic resonator]]. |
+| **Clock [[learning/notes/quick-context/differential-pair|Source]]** | The [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|component]] that generates the base frequency [[learning/notes/quick-context/comparator|reference]] -- either an on-chip RC oscillator (HSI), an external ceramic resonator, or a quartz crystal (HSE). The Pupper v3 uses an 8 MHz [[learning/notes/micro-context/ceramic-resonator|ceramic resonator]]. |
 | **PLL (Phase-Locked Loop)** | An on-chip circuit that multiplies the low base frequency up to operating speed. The Pupper's STM32F446 multiplies 8 MHz $\times$ 22.5 = 180 MHz. The PLL's job is speed; the source's job is stability. |
-| **[[learning/notes/micro-context/clock-edges|Clock Edge]]** | The precise moment when the clock signal transitions between states -- rising ([[learning/notes/quick-context/meddpicc-qualification-framework|0]]->1) or falling (1->0). [[micro-context/clock-edges|Flip-flops and registers]] capture data only at edges, ignoring the messy analog transitions in between. |
+| **[[learning/notes/micro-context/clock-edges|Clock Edge]]** | The precise moment when the clock signal transitions between states -- rising ([[learning/notes/quick-context/meddpicc-qualification-framework|0]]->1) or falling (1->0). Flip-flops and registers capture data only at edges, ignoring the messy analog transitions in between. |
 | **SYSCLK / [[learning/notes/quick-context/data-bus-and-arbitration|Bus]] Dividers** | The PLL output (SYSCLK) is too fast for some peripherals, so it's divided down: APB1 at $\div 4$ (45 MHz max), APB2 at $\div 2$ (90 MHz max) on the STM32F446. |
 | **Dynamic Power ($P = CV^2f$)** | Every clock edge charges and discharges [[learning/notes/quick-context/silicon-die|transistor]] [[learning/notes/quick-context/transistor|gate]] capacitances, converting electrical energy to heat. Power scales linearly with frequency and quadratically with voltage -- the fundamental reason CPUs throttle when hot. |
 
@@ -230,25 +230,25 @@ PUPPER V3 CLOCK CHAIN (per STM32)
 
 **Source micro-context files (glossary stubs consolidated here):**
 
-- **[[micro-context/clock-source|Clock Source]]** -- HSI vs HSE selection, PLL multiplication, the full clock tree from source to peripheral buses.
-- **[[micro-context/crystal-oscillator|Crystal Oscillator]]** -- Quartz crystal mechanics, ±20 ppm accuracy, [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] crystals need external load capacitors.
-- **[[micro-context/ceramic-resonator|Ceramic Resonator]]** -- Piezoelectric ceramic resonance, ±0.5% accuracy, the muRata part on the Pupper v3 BOM.
-- **[[micro-context/clock-speed|Clock Speed]]** -- Frequency as edges per second, signal settling time constraints, why clock speed has a ceiling.
-- **[[micro-context/clock-speed-vs-temperature|Clock Speed vs Temperature]]** -- $P = CV^2f$, thermal throttling, the heat-speed feedback loop.
-- **[[micro-context/clock-edges|Clock Edges]]** -- Rising/falling edges as the atomic unit of digital computation, edge-triggered [[learning/notes/quick-context/d-flip-flop|flip-flop]] discipline.
+- **Clock Source** -- HSI vs HSE selection, PLL multiplication, the full clock tree from source to peripheral buses.
+- **Crystal Oscillator** -- Quartz crystal mechanics, ±20 ppm accuracy, [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] crystals need external load capacitors.
+- **Ceramic Resonator** -- Piezoelectric ceramic resonance, ±0.5% accuracy, the muRata part on the Pupper v3 BOM.
+- **Clock Speed** -- Frequency as edges per second, signal settling time constraints, why clock speed has a ceiling.
+- **Clock Speed vs Temperature** -- $P = CV^2f$, thermal throttling, the heat-speed feedback loop.
+- **Clock Edges** -- Rising/falling edges as the atomic unit of digital computation, edge-triggered [[learning/notes/quick-context/d-flip-flop|flip-flop]] discipline.
 
 **Related quick-context files:**
 
-- **[[quick-context/rc-oscillator|RC Oscillator]]** -- The simplest clock source [[learning/notes/quick-context/bjt-specifications|type]]: [[learning/notes/quick-context/fundamental-electronic-parts-index|resistor]]-[[learning/notes/quick-context/capacitor|capacitor]] charging loops. Covers the HSI internal oscillator and why it's "good enough" for PWM but not for CAN.
-- **[[quick-context/pupper-bom-control-board|Pupper BOM Control Board]]** -- The full BOM including the two muRata CSTNE8M00G55A000R0 ceramic resonators (X1, X2).
-- **[[quick-context/can-bus|CAN Bus]]** -- The communication protocol that drives the Pupper's clock source choice: its ±1.58% [[learning/notes/quick-context/cnc-machining|tolerance]] makes ceramic resonators sufficient.
-- **[[quick-context/firmware|Firmware]]** -- The code that configures the clock tree at startup: selecting HSE, configuring PLL multipliers, switching SYSCLK.
+- **RC Oscillator** -- The simplest clock source [[learning/notes/quick-context/bjt-specifications|type]]: [[learning/notes/quick-context/fundamental-electronic-parts-index|resistor]]-[[learning/notes/quick-context/capacitor|capacitor]] charging loops. Covers the HSI internal oscillator and why it's "good enough" for PWM but not for CAN.
+- **Pupper BOM Control Board** -- The full BOM including the two muRata CSTNE8M00G55A000R0 ceramic resonators (X1, X2).
+- **CAN Bus** -- The communication protocol that drives the Pupper's clock source choice: its ±1.58% [[learning/notes/quick-context/cnc-machining|tolerance]] makes ceramic resonators sufficient.
+- **Firmware** -- The code that configures the clock tree at startup: selecting HSE, configuring PLL multipliers, switching SYSCLK.
 
 **Related micro-context files:**
 
-- **[[micro-context/stm32-microcontroller|STM32 Microcontroller]]** -- The STM32F446 that receives the clock chain's output.
-- **[[micro-context/piezoelectric-effect|Piezoelectric Effect]]** -- The physics underlying both crystal and ceramic resonator operation.
-- **[[micro-context/thermal-runaway|Thermal Runaway]]** -- The extreme case of the heat-speed feedback loop.
+- **STM32 Microcontroller** -- The STM32F446 that receives the clock chain's output.
+- **Piezoelectric Effect** -- The physics underlying both crystal and ceramic resonator operation.
+- **Thermal Runaway** -- The extreme case of the heat-speed feedback loop.
 
 </details>
 

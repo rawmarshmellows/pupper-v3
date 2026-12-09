@@ -96,8 +96,8 @@ Without OEE decomposition, management might have blamed "old equipment" and requ
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/teep]]** - Extends OEE to measure against all calendar time, revealing [[learning/notes/quick-context/teep|hidden capacity]] in unscheduled hours
-- **[[quick-context/isa-95-levels]]** - [[learning/notes/quick-context/isa-95-levels|Level 3]] MES systems are where OEE calculations typically live and get reported
+- **teep** - Extends OEE to measure against all calendar time, revealing [[learning/notes/quick-context/teep|hidden capacity]] in unscheduled hours
+- **isa-95-levels** - [[learning/notes/quick-context/isa-95-levels|Level 3]] MES systems are where OEE calculations typically live and get reported
 
 </details>
 

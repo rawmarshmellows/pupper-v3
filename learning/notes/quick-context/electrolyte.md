@@ -40,13 +40,13 @@ updated: 2026-01-22
 | **Dissolve a salt** | NaCl in water | NaCl → Na⁺ + Cl⁻ |
 | **Melt an ionic compound** | Molten NaCl ([[learning/notes/micro-context/capacitive-voltage-sensing|no]] water) | NaCl(l) → Na⁺ + Cl⁻ |
 
-See [[quick-context/making-electrolytes]] for detailed preparation methods.
+See making-electrolytes for detailed preparation methods.
 
 ---
 
 ## The Core Problem: Making Liquids Conduct Electricity
 
-Pure water is essentially an insulator—it has a conductivity of only ~[[learning/notes/quick-context/meddpicc-qualification-framework|0]].05 μS/cm because water molecules barely split into ions (only 10⁻⁷ M H⁺ [[learning/notes/micro-context/push-pull-vs-open-drain|and]] OH⁻ from autoionization). Without an electrolyte, you cannot run [[quick-context/electrolysis|electrolysis]], batteries cannot [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|function]], and electrochemical processes halt completely. The ions physically move through the liquid—[[quick-context/cations-and-reduction|cations]] toward the [[quick-context/electrodes|cathode]], [[quick-context/anions-and-oxidation|anions]] toward the [[quick-context/electrodes|anode]]—carrying charge and enabling the [[learning/notes/quick-context/cations-and-reduction|electrode]] reactions. No electrolyte means no current flow through the liquid, which means no chemistry happens at the [[learning/notes/quick-context/electrodes|electrodes]].
+Pure water is essentially an insulator—it has a conductivity of only ~[[learning/notes/quick-context/meddpicc-qualification-framework|0]].05 μS/cm because water molecules barely split into ions (only 10⁻⁷ M H⁺ [[learning/notes/micro-context/push-pull-vs-open-drain|and]] OH⁻ from autoionization). Without an electrolyte, you cannot run electrolysis, batteries cannot [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|function]], and electrochemical processes halt completely. The ions physically move through the liquid—cations toward the cathode, anions toward the anode—carrying charge and enabling the [[learning/notes/quick-context/cations-and-reduction|electrode]] reactions. No electrolyte means no current flow through the liquid, which means no chemistry happens at the [[learning/notes/quick-context/electrodes|electrodes]].
 
 ## 5 Essential Terms
 
@@ -213,17 +213,17 @@ Comparison of Common Electrolytes:
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/electrolysis]]** — Electrolytes are essential for electrolysis; they provide the ion pathway that makes electrode reactions possible.
+- **electrolysis** — Electrolytes are essential for electrolysis; they provide the ion pathway that makes electrode reactions possible.
 
-- **[[quick-context/making-electrolytes]]** — Detailed guide on how acids, bases, and salts create electrolytes through dissociation.
+- **making-electrolytes** — Detailed guide on how acids, bases, and salts create electrolytes through dissociation.
 
-- **[[quick-context/electrodes]]** — The cathode and anode where ions exchange electrons; electrolytes deliver ions to these surfaces.
+- **electrodes** — The cathode and anode where ions exchange electrons; electrolytes deliver ions to these surfaces.
 
-- **[[quick-context/cations-and-reduction]]** — Positive ions (cations) in the electrolyte migrate to the cathode and gain electrons.
+- **cations-and-reduction** — Positive ions (cations) in the electrolyte migrate to the cathode and gain electrons.
 
-- **[[quick-context/anions-and-oxidation]]** — Negative ions (anions) in the electrolyte migrate to the anode and lose electrons.
+- **anions-and-oxidation** — Negative ions (anions) in the electrolyte migrate to the anode and lose electrons.
 
-- **[[quick-context/voltage-thermodynamics-electrolysis]]** — The minimum voltage needed relates to which ions in the electrolyte will react first.
+- **voltage-thermodynamics-electrolysis** — The minimum voltage needed relates to which ions in the electrolyte will react first.
 
 </details>
 

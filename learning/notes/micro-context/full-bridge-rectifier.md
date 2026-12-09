@@ -6,9 +6,9 @@ updated: 2026-03-27
 
 # Full-Wave Bridge Rectifier
 
-> **See also:** [[quick-context/diode]] | [[micro-context/diode-rectification]]
+> **See also:** diode | diode-rectification
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] circuit of [[learning/notes/quick-context/ram-addressing-decoder|four]] [[quick-context/diode|diodes]] arranged in a diamond that converts AC to pulsating [[learning/notes/micro-context/mosfet|DC]] by steering [[quick-context/electric-current|current]] through the load in the same direction during [[learning/notes/quick-context/bjt-specifications|both]] halves of the AC cycle.
+**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] circuit of [[learning/notes/quick-context/ram-addressing-decoder|four]] diodes arranged in a diamond that converts AC to pulsating [[learning/notes/micro-context/mosfet|DC]] by steering current through the load in the same direction during [[learning/notes/quick-context/bjt-specifications|both]] halves of the AC cycle.
 
 ## How It Works
 
@@ -54,7 +54,7 @@ WHEN AC SWINGS + ON LEFT:        WHEN AC SWINGS − ON LEFT:
 **Key insight:** Two diodes always conduct at once, so the output is ~1.4V below the AC peak (2 × [[learning/notes/quick-context/meddpicc-qualification-framework|0]].7V drop)—this is [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] [[learning/notes/quick-context/diode|Schottky]] bridges are used in low-[[learning/notes/quick-context/voltage|voltage]] supplies.
 
 ---
-> **See also:** [[quick-context/ac-to-dc-rectification|AC-to-DC Rectification (quick-context)]]
+> **See also:** AC-to-DC Rectification (quick-context)
 
 > **Human notes:**
 > - ElectroBOOM explains it well: https://www.youtube.com/watch?[[learning/notes/quick-context/capacitor|v]]=Fwj_d3uO5g8

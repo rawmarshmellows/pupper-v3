@@ -11,7 +11,7 @@ created: 2026-01-25
 
 ## The Core Problem
 
-In [[quick-context/electrodes|electrolysis]], we need [[learning/notes/quick-context/electrodes|electrodes]] that conduct electricity without participating in the chemical reaction. Cheap metals like iron or copper dissolve at the [[learning/notes/micro-context/anode|anode]] because they readily give up electrons. But platinum just sits there, pristine, letting electrons flow through while refusing to react—its nearly-[[learning/notes/quick-context/singular-value-decomposition|full]] d-orbitals, high ionization energy, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] very positive [[learning/notes/quick-context/cations-and-reduction|reduction]] potential (+1.18V) make it strongly prefer keeping its electrons.
+In electrolysis, we need [[learning/notes/quick-context/electrodes|electrodes]] that conduct electricity without participating in the chemical reaction. Cheap metals like iron or copper dissolve at the [[learning/notes/micro-context/anode|anode]] because they readily give up electrons. But platinum just sits there, pristine, letting electrons flow through while refusing to react—its nearly-[[learning/notes/quick-context/singular-value-decomposition|full]] d-orbitals, high ionization energy, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] very positive [[learning/notes/quick-context/cations-and-reduction|reduction]] potential (+1.18V) make it strongly prefer keeping its electrons.
 
 ## 5 Essential Terms
 
@@ -141,11 +141,11 @@ Platinum's inertness comes at a [[learning/notes/quick-context/bond-pad|cost]]: 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/electrodes]]** - Understanding electrode fundamentals and [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] material [[learning/notes/quick-context/transistor-analog-to-digital|choice]] matters in electrochemistry
-- **[[quick-context/electrolysis]]** - The broader process where platinum electrodes are commonly used
-- **[[quick-context/reduction-oxidation-reactions]]** - Redox chemistry that explains why some metals dissolve and others don't
-- **[[quick-context/noble-metals]]** - Other metals like gold and silver that share platinum's corrosion resistance
-- **[[quick-context/transition-metals-d-orbitals]]** - How d-orbital electron configurations influence metal reactivity
+- **electrodes** - Understanding electrode fundamentals and [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] material [[learning/notes/quick-context/transistor-analog-to-digital|choice]] matters in electrochemistry
+- **electrolysis** - The broader process where platinum electrodes are commonly used
+- **reduction-oxidation-reactions** - Redox chemistry that explains why some metals dissolve and others don't
+- **noble-metals** - Other metals like gold and silver that share platinum's corrosion resistance
+- **transition-metals-d-orbitals** - How d-orbital electron configurations influence metal reactivity
 
 </details>
 

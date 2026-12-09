@@ -33,8 +33,8 @@ Everything around you—your desk, your skin, your 3D printer filament—is made
 
 | Term | [[learning/notes/quick-context/capacitance|Definition]] |
 |------|------------|
-| **[[quick-context/subatomic-particles\|Electron]]** | A tiny negatively-charged [[quick-context/subatomic-particles\|subatomic particle]] that orbits atoms and gets shared in covalent bonds |
-| **[[quick-context/atoms-molecules-polymers-basics\|Polymer]]** | A long chain molecule made of repeating units (monomers) connected by covalent bonds—what your 3D printer filament is made of |
+| **Electron** | A tiny negatively-charged subatomic particle that orbits atoms and gets shared in covalent bonds |
+| **Polymer** | A long chain molecule made of repeating units (monomers) connected by covalent bonds—what your 3D printer filament is made of |
 | **Monomer** | The single repeating unit that links together to form a polymer chain (like a single LEGO brick) |
 | **Cross-linking** | When polymer chains form covalent bonds sideways to neighboring chains, creating a rigid network |
 | **[[learning/notes/quick-context/atoms-molecules-polymers-basics|Thermoplastic]]** | A polymer that softens when heated and [[learning/notes/quick-context/pcb-layers|hardens]] when cooled (reversible)—what FDM 3D printing uses |
@@ -247,7 +247,7 @@ Here's the chemical reality in a simplified molecular view:
     Before heating:
     ========================================
     Chain A: --[*]--[*]--[*]--[*]--[*]--
-                ↕↕↕  ↕↕↕  ↕↕↕  ↕↕↕        ← weak attractions ([[quick-context/van-der-waals-forces|van der Waals]])
+                ↕↕↕  ↕↕↕  ↕↕↕  ↕↕↕        ← weak attractions (van der Waals)
     Chain B: --[*]--[*]--[*]--[*]--[*]--
                 ↕↕↕  ↕↕↕  ↕↕↕  ↕↕↕
     Chain C: --[*]--[*]--[*]--[*]--[*]--
@@ -277,14 +277,14 @@ Here's the chemical reality in a simplified molecular view:
 
 Related concepts that connect to covalent bonds:
 
-- [[quick-context/atoms-molecules-polymers-basics]] — Foundation for understanding what atoms and molecules are and how they build into larger structures like polymers
-- [[quick-context/polymer-chemical-bonds]] — Deeper dive into how covalent bonds specifically work within polymer chains and determine material properties
-- [[quick-context/hydrogen-bonds-beginners]] — A weaker [[learning/notes/quick-context/bjt-specifications|type]] of bond that works alongside covalent bonds to influence material behavior (like water's unique properties)
-- [[quick-context/van-der-waals-forces]] — The weak attractions between polymer chains that you overcome when melting thermoplastics
-- [[quick-context/dipole-dipole-interactions]] — Another type of intermolecular force that affects how polymer chains interact with each other
-- [[quick-context/biology-fundamentals]] — Covalent bonds form the backbone of all biological molecules: peptide bonds in proteins, phosphodiester bonds in DNA, glycosidic bonds in carbohydrates
-- [[quick-context/subatomic-particles]] — Explains what electrons are, why atoms have specific numbers of them in outer shells, and why carbon with 4 outer electrons can form 4 bonds
-- [[small-context/glass-vs-plastic-uv-degradation]] — Bond [[learning/notes/quick-context/electrolyte|dissociation]] energy in [[learning/notes/quick-context/pupper-lab5-neural-controller|action]]: UV photons break [[learning/notes/micro-context/cathode|C]]–C covalent bonds (346 kJ/mol) in plastics but can't reach Si–O bonds (452 kJ/mol) in glass
+- atoms-molecules-polymers-basics — Foundation for understanding what atoms and molecules are and how they build into larger structures like polymers
+- polymer-chemical-bonds — Deeper dive into how covalent bonds specifically work within polymer chains and determine material properties
+- hydrogen-bonds-beginners — A weaker [[learning/notes/quick-context/bjt-specifications|type]] of bond that works alongside covalent bonds to influence material behavior (like water's unique properties)
+- van-der-waals-forces — The weak attractions between polymer chains that you overcome when melting thermoplastics
+- dipole-dipole-interactions — Another type of intermolecular force that affects how polymer chains interact with each other
+- biology-fundamentals — Covalent bonds form the backbone of all biological molecules: peptide bonds in proteins, phosphodiester bonds in DNA, glycosidic bonds in carbohydrates
+- subatomic-particles — Explains what electrons are, why atoms have specific numbers of them in outer shells, and why carbon with 4 outer electrons can form 4 bonds
+- glass-vs-plastic-uv-degradation — Bond [[learning/notes/quick-context/electrolyte|dissociation]] energy in [[learning/notes/quick-context/pupper-lab5-neural-controller|action]]: UV photons break [[learning/notes/micro-context/cathode|C]]–C covalent bonds (346 kJ/mol) in plastics but can't reach Si–O bonds (452 kJ/mol) in glass
 
 </details>
 

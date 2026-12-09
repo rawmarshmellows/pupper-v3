@@ -162,8 +162,8 @@ The Challenger pitch never asked "what are your priorities?"—it *told* the cus
 <details>
 <summary><strong>Peripheral Knowledge</strong> — Related [[learning/notes/quick-context/ros2-architecture|topics]] to explore</summary>
 
-- **[[quick-context/meddpicc-qualification-framework]]** — Use MEDDPICC to qualify [[learning/notes/quick-context/differential-pair|whether]] the deal is worth pursuing; use Challenger to shape how you pursue it
-- **[[quick-context/miller-heiman-strategic-selling-lamp]]** — LAMP identifies stakeholders; Challenger's "Tailor" pillar customizes the insight message per stakeholder
+- **meddpicc-qualification-framework** — Use MEDDPICC to qualify [[learning/notes/quick-context/differential-pair|whether]] the deal is worth pursuing; use Challenger to shape how you pursue it
+- **miller-heiman-strategic-selling-lamp** — LAMP identifies stakeholders; Challenger's "Tailor" pillar customizes the insight message per stakeholder
 - **SPIN Selling** — Neil Rackham's methodology focused on questioning; Challenger shifts from questioning to teaching
 - **The Challenger Customer** — The sequel book applying Challenger principles to mobilizing customer buying groups
 - **Insight Selling** — Broader category that includes Challenger; emphasizes leading with ideas rather than products

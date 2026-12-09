@@ -26,7 +26,7 @@ Imagine you have [[learning/notes/quick-context/anions-and-oxidation|a]] compute
 <details>
 <summary><strong>How It Works</strong></summary>
 
-Think of BGA like a bed of nails, but upside down and made of metal. The chip package has a flat bottom covered with a precise grid of solder balls—hundreds of tiny spheres arranged in rows and columns. The circuit board ([[quick-context/pcb-chip-transistor-hierarchy|PCB]]) has matching copper pads in exactly the same pattern. During assembly, the chip is placed ball-side-down onto the board, and the whole thing goes into a special oven. As temperature rises, the solder balls melt, surface tension pulls them into alignment with the pads, and when cooled, each ball forms a solid electrical bridge. Every ball carries either power, ground, or a data [[learning/notes/quick-context/comparator|signal]] between the chip and the board.
+Think of BGA like a bed of nails, but upside down and made of metal. The chip package has a flat bottom covered with a precise grid of solder balls—hundreds of tiny spheres arranged in rows and columns. The circuit board (PCB) has matching copper pads in exactly the same pattern. During assembly, the chip is placed ball-side-down onto the board, and the whole thing goes into a special oven. As temperature rises, the solder balls melt, surface tension pulls them into alignment with the pads, and when cooled, each ball forms a solid electrical bridge. Every ball carries either power, ground, or a data [[learning/notes/quick-context/comparator|signal]] between the chip and the board.
 
 ```
 WHAT IS A BGA? - Side-by-side Comparison
@@ -221,7 +221,7 @@ X-RAY VIEW: What Inspectors See
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/pcb-chip-transistor-hierarchy|PCB/Chip Packaging Hierarchy]]** — BGAs are one package [[learning/notes/quick-context/bjt-specifications|type]] in the larger system that connects [[learning/notes/quick-context/transistor|silicon]] dies to circuit boards; understanding the [[learning/notes/quick-context/singular-value-decomposition|full]] hierarchy shows where BGA fits in the scale from transistors to systems.
+- **PCB/Chip Packaging Hierarchy** — BGAs are one package [[learning/notes/quick-context/bjt-specifications|type]] in the larger system that connects [[learning/notes/quick-context/transistor|silicon]] dies to circuit boards; understanding the [[learning/notes/quick-context/singular-value-decomposition|full]] hierarchy shows where BGA fits in the scale from transistors to systems.
 
 - **Surface Mount Technology (SMT)** — The broader manufacturing process that includes BGA; covers how pick-and-place machines, stencils, and reflow ovens work together to assemble entire circuit boards.
 

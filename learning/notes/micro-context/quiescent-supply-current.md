@@ -6,13 +6,13 @@ created: 2026-06-07
 
 # Quiescent Supply Current ($I_S$)
 
-> **See also:** [[quick-context/comparator-specification]] | [[micro-context/tail-current]] | [[quick-context/comparator]]
+> **See also:** comparator-specification | tail-current | comparator
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** The standing current [[learning/notes/quick-context/anions-and-oxidation|a]] [[learning/notes/quick-context/comparator|comparator]] or op[[learning/notes/quick-context/3d-printing-filament-types|-]]amp draws from its supply just to stay biased [[learning/notes/micro-context/push-pull-vs-open-drain|and]] ready, even [[learning/notes/quick-context/bare-minimal-data-storage-circuit|when]] its output isn't switching. For micropower parts it is microamps.
 
 ## How It Works
 
-- Internal stages — the [[micro-context/tail-current|tail current source]], the mirror load, the output bias — burn a steady current to [[learning/notes/quick-context/existing-account-management-playbook|keep]] their transistors in the active region.
+- Internal stages — the tail current source, the mirror load, the output bias — burn a steady current to [[learning/notes/quick-context/existing-account-management-playbook|keep]] their transistors in the active region.
 - This quiescent draw exists independent of the signal: it's the [[learning/notes/quick-context/bond-pad|cost]] of being "on" and ready to respond instantly.
 - Micropower parts (LMC7211-N: 7 µA typ) trade [[learning/notes/quick-context/embedded-communication-protocols|speed]] for tiny standing current, enabling battery and coin-cell operation for years.
 - [[learning/notes/quick-context/similarity-transform|Total]] [[learning/notes/quick-context/comparator-specification|supply current]] climbs above $I_S$ only when the output actively drives a load.

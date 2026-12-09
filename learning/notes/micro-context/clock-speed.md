@@ -7,9 +7,9 @@ updated: 2026-03-27
 
 # Clock Speed
 
-> **See also:** [[micro-context/clock-edges]] | [[micro-context/clock-speed-vs-temperature]] | [[quick-context/transistor-analog-to-digital]] | [[quick-context/clock-sources-and-timing|Clock Sources and Timing]]
+> **See also:** clock-edges | clock-speed-vs-temperature | transistor-analog-to-digital | Clock Sources and Timing
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** The frequency at which [[learning/notes/quick-context/anions-and-oxidation|a]] CPU's clock generates edges, measured in GHz (billions of cycles per second). A [[learning/notes/quick-context/meddpicc-qualification-framework|3]] GHz CPU produces 3 billion [[micro-context/clock-edges|clock edges]] per second—each edge triggers [[learning/notes/quick-context/ram-addressing-decoder|one]] step of computation.
+**[[learning/notes/quick-context/capacitance|Definition]]:** The frequency at which [[learning/notes/quick-context/anions-and-oxidation|a]] CPU's clock generates edges, measured in GHz (billions of cycles per second). A [[learning/notes/quick-context/meddpicc-qualification-framework|3]] GHz CPU produces 3 billion clock edges per second—each edge triggers [[learning/notes/quick-context/ram-addressing-decoder|one]] step of computation.
 
 ## How It Works
 

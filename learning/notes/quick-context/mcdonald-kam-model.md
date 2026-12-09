@@ -129,7 +129,7 @@ McDonald's KAM model defines a progression from transactional to strategic:
 | Push Toward Integration | Stay Transactional |
 |------------------------|-------------------|
 | Strategic fit, long-term value | Commodity product, [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool|price]]-driven |
-| High TAM within account | Limited [[quick-context/whitespace-mapping|whitespace]] |
+| High TAM within account | Limited whitespace |
 | Mutual benefit from partnership | [[learning/notes/quick-context/ram-addressing-decoder|One]]-sided dependency risk |
 | Defensible competitive moat | Resources [[learning/notes/quick-context/comparator-specification|better]] spent on new logos |
 | Customer wants partnership | Customer wants arm's-length vendor |
@@ -259,12 +259,12 @@ Next Stage Action: Prevent further regression
 <details>
 <summary><strong>Peripheral Knowledge</strong> — Related [[learning/notes/quick-context/ros2-architecture|topics]] to explore</summary>
 
-- **[[quick-context/miller-heiman-strategic-selling-lamp]]** — LAMP provides the account planning mechanics; McDonald's KAM model diagnoses relationship maturity to inform that planning
-- **[[quick-context/sandler-kare-segmentation]]** — KARE segments the portfolio; McDonald's model goes deeper on relationship [[learning/notes/quick-context/oee-overall-equipment-effectiveness|quality]] within each segment
-- **[[quick-context/meddpicc-qualification-framework]]** — MEDDPICC qualifies deals; McDonald's model qualifies the *relationship* context in which deals occur
+- **miller-heiman-strategic-selling-lamp** — LAMP provides the account planning mechanics; McDonald's KAM model diagnoses relationship maturity to inform that planning
+- **sandler-kare-segmentation** — KARE segments the portfolio; McDonald's model goes deeper on relationship [[learning/notes/quick-context/oee-overall-equipment-effectiveness|quality]] within each segment
+- **meddpicc-qualification-framework** — MEDDPICC qualifies deals; McDonald's model qualifies the *relationship* context in which deals occur
 - **Customer Success** — The [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|function]] most responsible for relationship progression post-sale; KAM model helps CS prioritize accounts
 - **[[learning/notes/quick-context/schematic-reading|Net]] Promoter Score (NPS)** — A quantitative [[learning/notes/quick-context/comparator|signal]] that sometimes correlates with relationship maturity, though imperfect
-- **[[quick-context/whitespace-mapping]]** — [[learning/notes/quick-context/epson-rc-plus-programming|Tool]] for identifying expansion opportunities; relationship maturity affects which [[learning/notes/quick-context/whitespace-mapping|whitespace]] cells are accessible
+- **whitespace-mapping** — [[learning/notes/quick-context/epson-rc-plus-programming|Tool]] for identifying expansion opportunities; relationship maturity affects which [[learning/notes/quick-context/whitespace-mapping|whitespace]] cells are accessible
 
 </details>
 
@@ -289,7 +289,7 @@ Bow-Tie funnels all communication through single contacts on each side. When tha
 Basic—regardless of contact [[learning/notes/quick-context/switches-to-registers-storing-data|count]]. Contact [[learning/notes/quick-context/cnc-machining|volume]] doesn't indicate relationship depth if the buying behavior remains transactional. They may have many tactical contacts (support tickets, implementation) but [[learning/notes/micro-context/capacitive-voltage-sensing|no]] strategic relationship. The diagnostic is behavior: price-shopping means you're a commodity to them.
 </details>
 
-**Q4:** How would you use McDonald's KAM model together with [[quick-context/sandler-kare-segmentation|KARE]]?
+**Q4:** How would you use McDonald's KAM model together with KARE?
 <details>
 <summary>Answer</summary>
 KARE segments your portfolio into Keep/[[learning/notes/quick-context/playbook-main|Attain/Recapture]]/[[learning/notes/quick-context/existing-account-management-playbook|Expand]] buckets. McDonald's model then diagnoses relationship depth within those buckets. Example: a "Keep" account at Basic stage needs different protection tactics than a "Keep" at Interdependent stage. An "Expand" account at Cooperative stage is ready for upsell conversations; an "Expand" at Basic stage needs relationship development first before pitching expansion.

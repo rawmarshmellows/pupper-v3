@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # EDM Machining (Electrical Discharge Machining)
 
-> **See also:** [[quick-context/cnc-machining]] ([[learning/notes/quick-context/singular-value-decomposition|full]] treatment) | [[quick-context/electrolysis]] | [[quick-context/electrodes]]
+> **See also:** cnc-machining ([[learning/notes/quick-context/singular-value-decomposition|full]] treatment) | electrolysis | electrodes
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] subtractive manufacturing process that removes metal by creating rapid electrical sparks between an [[learning/notes/quick-context/cations-and-reduction|electrode]] [[learning/notes/micro-context/push-pull-vs-open-drain|and]] the workpiece, vaporizing tiny amounts of material without mechanical contact. Ideal for cutting hard metals and complex shapes that conventional tools cannot machine.
 

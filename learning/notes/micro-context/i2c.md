@@ -7,9 +7,9 @@ updated: 2026-03-27
 
 # I2C
 
-> **See also:** [[quick-context/pupper-bom-control-board]] | [[quick-context/can-bus]] | [[quick-context/embedded-communication-protocols]] | [[learning/notes/small-context/pull-up-pull-down-resistors]]
+> **See also:** pupper-bom-control-board | can-bus | embedded-communication-protocols | [[learning/notes/small-context/pull-up-pull-down-resistors]]
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** Inter-[[learning/notes/quick-context/playbook-main|Integrated]] Circuit — [[learning/notes/quick-context/anions-and-oxidation|a]] [[learning/notes/quick-context/meddpicc-qualification-framework|2]][[learning/notes/quick-context/3d-printing-filament-types|-]]wire [[learning/notes/quick-context/data-bus-and-arbitration|serial protocol]] ([[learning/notes/quick-context/qwiic-stemma-qt-i2c|SDA]] for data, SCL for [[learning/notes/quick-context/bare-minimal-data-storage-circuit|clock]]) that lets a master chip talk to many peripheral chips on the same bus. Each device has a unique 7-bit [[learning/notes/quick-context/how-source-code-is-stored|address]], so the master selects who to talk to. Runs at 100 kHz (standard) or 400 kHz ([[learning/notes/quick-context/comparator|fast]] mode). Used in [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] Pupper for the [[quick-context/pupper-brain|BNO086 IMU and ADS1110 ADC]] communicating with the main STM32.
+**[[learning/notes/quick-context/capacitance|Definition]]:** Inter-[[learning/notes/quick-context/playbook-main|Integrated]] Circuit — [[learning/notes/quick-context/anions-and-oxidation|a]] [[learning/notes/quick-context/meddpicc-qualification-framework|2]][[learning/notes/quick-context/3d-printing-filament-types|-]]wire [[learning/notes/quick-context/data-bus-and-arbitration|serial protocol]] ([[learning/notes/quick-context/qwiic-stemma-qt-i2c|SDA]] for data, SCL for [[learning/notes/quick-context/bare-minimal-data-storage-circuit|clock]]) that lets a master chip talk to many peripheral chips on the same bus. Each device has a unique 7-bit [[learning/notes/quick-context/how-source-code-is-stored|address]], so the master selects who to talk to. Runs at 100 kHz (standard) or 400 kHz ([[learning/notes/quick-context/comparator|fast]] mode). Used in [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] Pupper for the BNO086 IMU and ADS1110 ADC communicating with the main STM32.
 
 ## How It Works
 
@@ -21,7 +21,7 @@ updated: 2026-03-27
 ```
           VCC
            │          │
-          ┌┴┐        ┌┴┐    ← [[micro-context/smd-resistor|Pull-up resistors]]
+          ┌┴┐        ┌┴┐    ← Pull-up resistors
           │R│        │R│       (typically 4.7kΩ)
           └┬┘        └┬┘
   SDA ─────┼──────────┼─────────┼───
@@ -35,4 +35,4 @@ updated: 2026-03-27
   START → [Address + R/W] → ACK → [Data] → ACK → STOP
 ```
 
-**Key insight:** I2C lines are open-[[learning/notes/quick-context/differential-pair|drain]] — devices can only pull the line LOW, never drive it HIGH. The [[quick-context/resistor|pull-up resistors]] passively hold lines HIGH, which is [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] every I2C bus needs them and why getting the pull-up value wrong causes intermittent failures. The I2C spec limits [[learning/notes/quick-context/similarity-transform|total]] bus [[quick-context/capacitance|capacitance]] to 400 pF because each device adds ~10 pF in [[learning/notes/quick-context/parallel-vs-series-voltage|parallel]] — exceed this and the pull-up can't [[learning/notes/quick-context/cations-and-reduction|charge]] the line fast enough for [[learning/notes/quick-context/ros2-architecture|reliable]] communication.
+**Key insight:** I2C lines are open-[[learning/notes/quick-context/differential-pair|drain]] — devices can only pull the line LOW, never drive it HIGH. The pull-up resistors passively hold lines HIGH, which is [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] every I2C bus needs them and why getting the pull-up value wrong causes intermittent failures. The I2C spec limits [[learning/notes/quick-context/similarity-transform|total]] bus capacitance to 400 pF because each device adds ~10 pF in [[learning/notes/quick-context/parallel-vs-series-voltage|parallel]] — exceed this and the pull-up can't [[learning/notes/quick-context/cations-and-reduction|charge]] the line fast enough for [[learning/notes/quick-context/ros2-architecture|reliable]] communication.

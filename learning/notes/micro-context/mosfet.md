@@ -7,9 +7,9 @@ updated: 2026-06-08
 
 # MOSFET
 
-> **See also:** [[quick-context/transistor]]
+> **See also:** transistor
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** The dominant [[quick-context/transistor|transistor]] [[learning/notes/quick-context/bjt-specifications|type]] in modern electronics. A [[learning/notes/quick-context/transistor|voltage-controlled switch]] where a thin oxide [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|layer]] insulates the gate from the [[quick-context/doped-silicon|doped silicon]] channel, [[learning/notes/quick-context/electrolysis|forming]] a capacitor—applying [[learning/notes/quick-context/voltage|voltage]] creates an [[learning/notes/quick-context/voltage-current-causality|electric field]] that turns the channel on or off without the gate drawing current. NMOS and PMOS variants pair together in CMOS logic.
+**[[learning/notes/quick-context/capacitance|Definition]]:** The dominant transistor [[learning/notes/quick-context/bjt-specifications|type]] in modern electronics. A [[learning/notes/quick-context/transistor|voltage-controlled switch]] where a thin oxide [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|layer]] insulates the gate from the doped silicon channel, [[learning/notes/quick-context/electrolysis|forming]] a capacitor—applying [[learning/notes/quick-context/voltage|voltage]] creates an [[learning/notes/quick-context/voltage-current-causality|electric field]] that turns the channel on or off without the gate drawing current. NMOS and PMOS variants pair together in CMOS logic.
 
 ## How It Works
 
@@ -52,7 +52,7 @@ The gate plate, the thin oxide, and the silicon channel form a **[[learning/note
 - **Only leakage crosses the oxide.** A real gate passes a tiny DC leakage — quantum tunneling through ultra[[learning/notes/quick-context/3d-printing-filament-types|-]]thin oxide, reverse-biased junction / ESD-[[learning/notes/quick-context/diode|diode]] leakage at the pin, and PCB surface leakage — totaling picoamps (and roughly [[learning/notes/quick-context/camera-fundamentals|doubling]] every ~10 °[[learning/notes/micro-context/cathode|C]]).
 - **Switching still costs charge.** "No current" is a *DC* statement: every on→off→on cycle re-charges $C_{gate}$, which is the source of CMOS dynamic power $P = C V^2 f$.
 
-This near-zero **DC** gate current is the root cause of a MOSFET-input part's picoamp [[micro-context/input-bias-current|input bias current]] — e.g. the [[learning/notes/quick-context/comparator-specification|LMC7211-N]]'s ~0.04 pA.
+This near-zero **DC** gate current is the root cause of a MOSFET-input part's picoamp input bias current — e.g. the [[learning/notes/quick-context/comparator-specification|LMC7211-N]]'s ~0.04 pA.
 
 ## What Holds the Charge in Place
 
@@ -89,4 +89,4 @@ You don't need an ever-*larger* voltage to [[learning/notes/quick-context/switch
 
 Knob analogy: gate charge = how far you turn the knob; channel = the valve it opens. *Holding* the knob costs ~[[learning/notes/quick-context/tlv7211-as-lmc7211-replacement|nothing]]; only *moving* it costs a blip.
 
-**Key insight:** The gate is [[learning/notes/micro-context/input-bias-current|one plate of a capacitor]]—it switches by electric field, not current flow—which is [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] MOSFETs are far more power-efficient than [[quick-context/bjt|BJTs]] and dominate digital circuits with billions per chip.
+**Key insight:** The gate is [[learning/notes/micro-context/input-bias-current|one plate of a capacitor]]—it switches by electric field, not current flow—which is [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] MOSFETs are far more power-efficient than BJTs and dominate digital circuits with billions per chip.

@@ -6,9 +6,9 @@ created: 2026-03-27
 
 # Crystal Oscillator
 
-> **See also:** [[micro-context/ceramic-resonator]] | [[micro-context/clock-source]] | [[quick-context/clock-sources-and-timing|Clock Sources and Timing]]
+> **See also:** ceramic-resonator | clock-source | Clock Sources and Timing
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] circuit that uses a quartz crystal's piezoelectric resonance to generate a precise, stable frequency — the universal [[learning/notes/micro-context/clock-source|clock source]] for CPUs. Every digital processor, from a laptop's Intel chip to a Pupper's [[micro-context/stm32-microcontroller|STM32]], derives its [[micro-context/clock-speed|clock]] from some [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|form]] of crystal or resonator oscillator, with PLLs multiplying the base frequency up to operating [[learning/notes/quick-context/embedded-communication-protocols|speed]]. Far more accurate than [[quick-context/rc-oscillator|RC oscillators]] (±20 ppm vs. ±1[[learning/notes/quick-context/3d-printing-filament-types|-]]5%), but requires an external [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|component]].
+**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] circuit that uses a quartz crystal's piezoelectric resonance to generate a precise, stable frequency — the universal [[learning/notes/micro-context/clock-source|clock source]] for CPUs. Every digital processor, from a laptop's Intel chip to a Pupper's STM32, derives its clock from some [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|form]] of crystal or resonator oscillator, with PLLs multiplying the base frequency up to operating [[learning/notes/quick-context/embedded-communication-protocols|speed]]. Far more accurate than RC oscillators (±20 ppm vs. ±1[[learning/notes/quick-context/3d-printing-filament-types|-]]5%), but requires an external [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|component]].
 
 ## How It Works
 

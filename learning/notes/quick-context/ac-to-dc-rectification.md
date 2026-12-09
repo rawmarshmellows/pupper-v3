@@ -186,18 +186,18 @@ outlet         to ~7V AC)       (4 diodes)     (smooth)     (steady 5V)
 
 ### Source Micro-Contexts (Glossary Stubs)
 
-- **[[micro-context/ac-dc-current|AC vs DC Current]]** -- Why the grid uses AC (transformers), why electronics need DC, the war of currents.
-- **[[micro-context/reverse-and-forward-bias|Reverse and Forward Bias]]** -- PN junction mechanics, depletion zone, forward bias (0.7V), reverse bias, breakdown voltage.
-- **[[micro-context/diode-rectification|Diode Rectification]]** -- Half-wave rectification with a single diode, smoothing capacitor basics.
-- **[[micro-context/full-bridge-rectifier|Full-Wave Bridge Rectifier]]** -- Four-diode diamond bridge, both halves used, 1.4V total drop, Schottky bridges for low-voltage.
+- **AC vs DC Current** -- Why the grid uses AC (transformers), why electronics need DC, the war of currents.
+- **Reverse and Forward Bias** -- PN junction mechanics, depletion zone, forward bias (0.7V), reverse bias, breakdown voltage.
+- **Diode Rectification** -- Half-wave rectification with a single diode, smoothing capacitor basics.
+- **Full-Wave Bridge Rectifier** -- Four-diode diamond bridge, both halves used, 1.4V total drop, Schottky bridges for low-voltage.
 
 ### Related Quick-Contexts
 
-- **[[quick-context/diode]]** -- The component itself: PN junction types, forward voltage drop, Schottky vs silicon, LEDs, Zener, freewheeling diodes.
-- **[[quick-context/capacitor]]** -- Smoothing [[learning/notes/quick-context/voltage|capacitors]] fill the ripple dips; RC time constant determines ripple voltage.
-- **[[quick-context/electric-current]]** -- Fundamental concept: what current is, conventional vs [[learning/notes/quick-context/electrodes|electron flow]].
-- **[[quick-context/inductor]]** -- Transformers (coupled inductors) are why AC exists on the grid in the first place.
-- **[[quick-context/voltage]]** -- Voltage drops across diodes, transformer voltage ratios, why stepping voltage up reduces transmission losses.
+- **diode** -- The component itself: PN junction types, forward voltage drop, Schottky vs silicon, LEDs, Zener, freewheeling diodes.
+- **capacitor** -- Smoothing [[learning/notes/quick-context/voltage|capacitors]] fill the ripple dips; RC time constant determines ripple voltage.
+- **electric-current** -- Fundamental concept: what current is, conventional vs [[learning/notes/quick-context/electrodes|electron flow]].
+- **inductor** -- Transformers (coupled inductors) are why AC exists on the grid in the first place.
+- **voltage** -- Voltage drops across diodes, transformer voltage ratios, why stepping voltage up reduces transmission losses.
 
 </details>
 

@@ -11,7 +11,7 @@ created: 2026-01-16
 
 ## The Core Problem: Who Executes the Motion Control Loop?
 
-The robotic arm API stack described in [[quick-context/robotic-arm-api-levels]] glosses over [[learning/notes/quick-context/anions-and-oxidation|a]] critical architectural question: who actually executes the motion control loop? For PLC fundamentals (scan cycle, [[learning/notes/quick-context/plc-vs-software|ladder logic]], fail-safe behavior, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] PLCs exist), see [[quick-context/plc-vs-software]]. This article focuses on how modern robotic systems split work between PLC [[learning/notes/quick-context/code-to-gates-and-bootstrapping|hardware]] and software.
+The robotic arm API stack described in robotic-arm-api-levels glosses over [[learning/notes/quick-context/anions-and-oxidation|a]] critical architectural question: who actually executes the motion control loop? For PLC fundamentals (scan cycle, [[learning/notes/quick-context/plc-vs-software|ladder logic]], fail-safe behavior, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] PLCs exist), see plc-vs-software. This article focuses on how modern robotic systems split work between PLC [[learning/notes/quick-context/code-to-gates-and-bootstrapping|hardware]] and software.
 
 The problem is that manufacturing demands [[learning/notes/quick-context/bjt-specifications|both]]: PLCs excel at [[learning/notes/quick-context/how-passive-and-discrete-components-are-made|discrete]] I/O coordination (conveyors, safety interlocks, sequencing) but are terrible at complex math and high-level logic, while software excels at trajectory planning and integration but can't guarantee hard real-time response. If you put motion control in software without real-time guarantees, a garbage collection pause or kernel [[learning/notes/quick-context/keypress-to-pixel-pipeline|interrupt]] causes the arm to jerk or fault. If you try to do everything in the PLC, you end up writing [[learning/notes/quick-context/pupper-lab3-inverse-kinematics|inverse kinematics]] in Structured [[learning/notes/quick-context/how-source-code-is-stored|Text]] and praying.
 
@@ -19,7 +19,7 @@ The problem is that manufacturing demands [[learning/notes/quick-context/bjt-spe
 
 | Term | [[learning/notes/quick-context/capacitance|Definition]] |
 |------|------------|
-| **Scan Cycle** | See [[quick-context/plc-vs-software]] — the PLC's deterministic read-execute-[[learning/notes/quick-context/d-flip-flop|write]] loop ([[learning/notes/quick-context/meddpicc-qualification-framework|1]]–10ms for motion, 10–50ms for discrete I/O). |
+| **Scan Cycle** | See plc-vs-software — the PLC's deterministic read-execute-[[learning/notes/quick-context/d-flip-flop|write]] loop ([[learning/notes/quick-context/meddpicc-qualification-framework|1]]–10ms for motion, 10–50ms for discrete I/O). |
 | **Structured Text (ST)** | The IEC 61131-3 programming language that looks like Pascal and runs on PLCs—the closest thing to "real programming" in PLC-land. |
 | **PREEMPT_RT** | A Linux kernel patch that makes the kernel preemptible, enabling soft real-time [[learning/notes/quick-context/bond-pad|performance]]—the bridge that lets software pretend to be a PLC. |
 | **Soft PLC** | Software that implements PLC runtime semantics on commodity hardware (Beckhoff TwinCAT, CODESYS)—looks like a PLC to the plant, runs on a [[learning/notes/quick-context/bambu-p2s-print-quality|PC]]. |
@@ -141,11 +141,11 @@ This division means: software does the "thinking" (where to move, what to pick u
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/robotic-arm-api-levels]]** - The [[learning/notes/quick-context/singular-value-decomposition|full]] API stack from high-level task planning down to servo control
-- **[[quick-context/preempt-rt]]** - The Linux kernel patch that enables soft real-time, bridging the gap between software and PLC
-- **[[quick-context/preempt-rt-ros2-plc-replacement]]** — The emerging hardware platforms (Bosch ctrlX, ADLINK ROScube, [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement|Beckhoff TwinCAT on Linux]]) that collapse the PLC/software split onto a single PREEMPT_RT + ROS2 device
-- **[[quick-context/plc-vs-software]]** - Deeper dive into PLC architecture and why it differs fundamentally from software
-- **[[quick-context/sil-rated-safety-functions]]** - Why safety-critical functions still require certified hardware
+- **robotic-arm-api-levels** - The [[learning/notes/quick-context/singular-value-decomposition|full]] API stack from high-level task planning down to servo control
+- **preempt-rt** - The Linux kernel patch that enables soft real-time, bridging the gap between software and PLC
+- **preempt-rt-ros2-plc-replacement** — The emerging hardware platforms (Bosch ctrlX, ADLINK ROScube, [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement|Beckhoff TwinCAT on Linux]]) that collapse the PLC/software split onto a single PREEMPT_RT + ROS2 device
+- **plc-vs-software** - Deeper dive into PLC architecture and why it differs fundamentally from software
+- **sil-rated-safety-functions** - Why safety-critical functions still require certified hardware
 
 </details>
 

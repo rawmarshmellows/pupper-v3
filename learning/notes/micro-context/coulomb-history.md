@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # Coulomb (Unit History)
 
-> **See also:** [[quick-context/electric-current]] | [[micro-context/current-electrons-per-second]]
+> **See also:** electric-current | current-electrons-per-second
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** The coulomb ([[learning/notes/micro-context/cathode|C]]) is the SI unit of electric [[learning/notes/quick-context/cations-and-reduction|charge]], named after French physicist Charles[[learning/notes/quick-context/3d-printing-filament-types|-]]Augustin de Coulomb (1736–1806). Originally defined by electrostatic force experiments, it's now defined as the charge transported by [[learning/notes/quick-context/meddpicc-qualification-framework|1]] ampere in 1 second.
 

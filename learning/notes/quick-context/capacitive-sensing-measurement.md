@@ -7,21 +7,21 @@ created: 2026-03-28
 
 > **Related:** [[learning/notes/micro-context/capacitive-voltage-sensing]] | [[learning/notes/quick-context/rc-oscillator]] | [[learning/notes/quick-context/capacitance]] | [[learning/notes/quick-context/frequency-and-filtering]] | [[learning/notes/quick-context/grounding-and-return-paths]]
 
-> **TL;DR:** Capacitance can't be measured with DC -- a charged [[quick-context/capacitor|capacitor]] is an open circuit -- so every capacitive sensor relies on some form of AC excitation: repeatedly charge/discharge a capacitor and time it, pump charge between a sensor and reference capacitor and count the ratio, or drive an AC signal and measure the impedance. These three families of techniques -- RC timing, charge-balance (sigma-delta), and impedance measurement -- underpin every capacitive sensor from [[small-context/humidity-temperature-sensor|humidity films]] and [[small-context/mems-accelerometer-capacitive-sensing|MEMS accelerometers]] to touchscreens and proximity detectors.
+> **TL;DR:** Capacitance can't be measured with DC -- a charged capacitor is an open circuit -- so every capacitive sensor relies on some form of AC excitation: repeatedly charge/discharge a capacitor and time it, pump charge between a sensor and reference capacitor and count the ratio, or drive an AC signal and measure the impedance. These three families of techniques -- RC timing, charge-balance (sigma-delta), and impedance measurement -- underpin every capacitive sensor from humidity films and MEMS accelerometers to touchscreens and proximity detectors.
 
 ## The Core Problem
 
-Dozens of physical quantities -- humidity, acceleration, pressure, proximity, touch, liquid level -- can be transduced into a [[quick-context/capacitance|capacitance]] change by varying the plate area, gap distance, or [[learning/notes/quick-context/capacitor|dielectric]] constant of a capacitor structure. But capacitance isn't a voltage or a current -- you can't just connect a [[micro-context/adc-analog-to-digital-converter|ADC]] to a capacitor and read a number. You need a measurement circuit that *converts* capacitance into something digital. The [[learning/notes/quick-context/transistor-analog-to-digital|choice]] of conversion technique determines the sensor's [[learning/notes/quick-context/semiconductor-fabrication|resolution]], speed, noise rejection, and cost -- and the same three families of technique [[learning/notes/quick-context/existing-account-management-playbook|keep]] appearing across wildly different sensor types.
+Dozens of physical quantities -- humidity, acceleration, pressure, proximity, touch, liquid level -- can be transduced into a capacitance change by varying the plate area, gap distance, or [[learning/notes/quick-context/capacitor|dielectric]] constant of a capacitor structure. But capacitance isn't a voltage or a current -- you can't just connect a ADC to a capacitor and read a number. You need a measurement circuit that *converts* capacitance into something digital. The [[learning/notes/quick-context/transistor-analog-to-digital|choice]] of conversion technique determines the sensor's [[learning/notes/quick-context/semiconductor-fabrication|resolution]], speed, noise rejection, and cost -- and the same three families of technique [[learning/notes/quick-context/existing-account-management-playbook|keep]] appearing across wildly different sensor types.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
-| **Capacitance-to-Digital Converter (CDC)** | An IC or on-chip block that directly converts a capacitance value to a digital number, typically using a sigma-delta [[learning/notes/quick-context/cations-and-reduction|charge]]-balancing architecture. Found inside sensor ICs like the SHT40 ([[small-context/humidity-temperature-sensor|humidity sensor]]) and MEMS accelerometer readout ASICs. |
+| **Capacitance-to-Digital Converter (CDC)** | An IC or on-chip block that directly converts a capacitance value to a digital number, typically using a sigma-delta [[learning/notes/quick-context/cations-and-reduction|charge]]-balancing architecture. Found inside sensor ICs like the SHT40 (humidity sensor) and MEMS accelerometer readout ASICs. |
 | **Charge Transfer** | A measurement technique where charge is repeatedly shuttled from an unknown capacitor ($C_x$) to a known accumulator capacitor ($C_s$), counting cycles until $C_s$ reaches a [[learning/notes/micro-context/capacitive-voltage-sensing|threshold]]. The [[learning/notes/quick-context/switches-to-registers-storing-data|count]] is proportional to $C_x$. Used in touchscreen controllers (e.g., Microchip QTouch). |
 | **Excitation Signal** | The AC voltage or switched-capacitor [[learning/notes/quick-context/bare-minimal-data-storage-circuit|clock]] applied to the sensor to create measurable current flow. Without excitation, a capacitor at steady state passes [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|zero]] current ($I = [[learning/notes/micro-context/cathode|C]] \cdot dV/dt$, and $dV/dt = [[learning/notes/quick-context/meddpicc-qualification-framework|0]]$ at DC). |
 | **Sigma-Delta [[learning/notes/quick-context/wifi-chip-arduino-uno-r4|Modulation]]** | An [[learning/notes/quick-context/uart|oversampling]] technique that encodes the ratio $C_{\[[learning/notes/quick-context/how-source-code-is-stored|text]]{sensor}} / C_{\text{ref}}$ as the [[learning/notes/quick-context/bond-pad|density]] of 1s in a high-speed bitstream. A digital decimation filter extracts a high-resolution result (16-24 bits) from this noisy 1-bit stream. |
-| **Differential Capacitance** | A sensor architecture with [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] [[learning/notes/quick-context/voltage|capacitors]] ($C_1$, $C_2$) that change in opposite directions when the measurand changes. The readout measures $\Delta C = C_1 - C_2$, which doubles sensitivity and cancels common-mode drift -- the same principle as [[quick-context/can-bus|CAN bus]] [[learning/notes/quick-context/embedded-communication-protocols|differential signaling]]. |
+| **Differential Capacitance** | A sensor architecture with [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] [[learning/notes/quick-context/voltage|capacitors]] ($C_1$, $C_2$) that change in opposite directions when the measurand changes. The readout measures $\Delta C = C_1 - C_2$, which doubles sensitivity and cancels common-mode drift -- the same principle as CAN bus [[learning/notes/quick-context/embedded-communication-protocols|differential signaling]]. |
 
 <details>
 <summary><strong>How It Works</strong> -- Three families of capacitance measurement</summary>
@@ -64,7 +64,7 @@ THREE FAMILIES OF CAPACITANCE MEASUREMENT
 
 ### Family 1: RC Timing
 
-The simplest approach: charge $C_x$ through a known [[quick-context/resistor|resistor]] $R$, and measure how long it takes to reach a threshold voltage. Since $\tau = RC$, the time is directly proportional to capacitance.
+The simplest approach: charge $C_x$ through a known resistor $R$, and measure how long it takes to reach a threshold voltage. Since $\tau = RC$, the time is directly proportional to capacitance.
 
 ```
 RC TIMING — HOW TOUCHSCREEN CONTROLLERS WORK
@@ -96,7 +96,7 @@ RC TIMING — HOW TOUCHSCREEN CONTROLLERS WORK
     The MCU just watches for count changes — no analog circuitry needed.
 ```
 
-This is how the [[quick-context/rc-oscillator|RC oscillator]] principle gets repurposed for sensing: instead of generating a clock, the RC circuit measures an unknown capacitance by [[learning/notes/quick-context/comparator-specification|timing]] the charge curve. Simple enough to implement on a bare [[micro-context/microcontroller|microcontroller]] [[learning/notes/quick-context/raspberry-pi-5-components|GPIO]] pin with no external ICs.
+This is how the RC oscillator principle gets repurposed for sensing: instead of generating a clock, the RC circuit measures an unknown capacitance by [[learning/notes/quick-context/comparator-specification|timing]] the charge curve. Simple enough to implement on a bare microcontroller [[learning/notes/quick-context/raspberry-pi-5-components|GPIO]] pin with no external ICs.
 
 **Where it's used:** Capacitive touch buttons, simple proximity sensors, liquid level probes, some low-cost humidity sensors.
 
@@ -158,13 +158,13 @@ SIGMA-DELTA CAPACITANCE-TO-DIGITAL CONVERTER
 - Works directly with capacitance -- no need to convert to voltage first
 - The same architecture works for resistance (thermistors) and voltage (strain gauges)
 
-**Where it's used:** [[small-context/humidity-temperature-sensor|Humidity sensors]] (SHT40, HDC1080), [[small-context/mems-accelerometer-capacitive-sensing|MEMS accelerometers]] (ADXL345, [[learning/notes/quick-context/pupper-bom-control-board|BNO086]]'s accel), MEMS gyroscopes, capacitive pressure sensors, precision touch interfaces.
+**Where it's used:** Humidity sensors (SHT40, HDC1080), MEMS accelerometers (ADXL345, [[learning/notes/quick-context/pupper-bom-control-board|BNO086]]'s accel), MEMS gyroscopes, capacitive pressure sensors, precision touch interfaces.
 
 ---
 
 ### Family 3: AC Impedance
 
-Drive a known AC signal through $C_x$ and measure the resulting current. Since [[quick-context/impedance-and-reactance|capacitive reactance]] is $X_C = 1/(2\pi f C)$, the current $I = V / X_C = V \cdot 2\pi f C$ is directly proportional to capacitance.
+Drive a known AC signal through $C_x$ and measure the resulting current. Since capacitive reactance is $X_C = 1/(2\pi f C)$, the current $I = V / X_C = V \cdot 2\pi f C$ is directly proportional to capacitance.
 
 ```
 AC IMPEDANCE MEASUREMENT (LCR meter principle)
@@ -237,7 +237,7 @@ Camera photodiode         │ NOT capacitive sensing  │ N/A             │ Ch
                           │ on junction capacitance │                 │
 ```
 
-Note: [[quick-context/camera-fundamentals|Camera photodiodes]] are *not* capacitive sensors -- they exploit the photoelectric effect (photons free [[learning/notes/quick-context/anions-and-oxidation|electrons]] in [[quick-context/doped-silicon|doped silicon]]). But the accumulated charge IS stored on the junction capacitance of the reverse-biased [[quick-context/diode|diode]], and the readout circuit must deal with that capacitance. The underlying physics is photon-to-electron conversion, not geometry-to-capacitance transduction.
+Note: Camera photodiodes are *not* capacitive sensors -- they exploit the photoelectric effect (photons free [[learning/notes/quick-context/anions-and-oxidation|electrons]] in doped silicon). But the accumulated charge IS stored on the junction capacitance of the reverse-biased diode, and the readout circuit must deal with that capacitance. The underlying physics is photon-to-electron conversion, not geometry-to-capacitance transduction.
 
 </details>
 
@@ -291,14 +291,14 @@ THE RESOLUTION-SPEED TRADEOFF
     Smaller C = more noise = harder to measure precisely.
 ```
 
-The dominant trend in modern sensor design is sigma-delta CDC integration: put the converter on the same die as the sensor element, so the tiny analog signals never leave the chip. This is why modern sensor ICs (SHT40, BMP390, ADXL345) output clean digital numbers over [[micro-context/i2c|I2C]] or [[micro-context/spi|SPI]] -- the entire capacitance-to-digital chain is inside the [[learning/notes/quick-context/silicon-die|package]].
+The dominant trend in modern sensor design is sigma-delta CDC integration: put the converter on the same die as the sensor element, so the tiny analog signals never leave the chip. This is why modern sensor ICs (SHT40, BMP390, ADXL345) output clean digital numbers over I2C or SPI -- the entire capacitance-to-digital chain is inside the [[learning/notes/quick-context/silicon-die|package]].
 
 </details>
 
 <details>
 <summary><strong>Concrete Example</strong> -- From [[learning/notes/quick-context/atoms-molecules-polymers-basics|polymer]] film to "%RH" over [[learning/notes/micro-context/i2c|I2C]]</summary>
 
-The [[small-context/humidity-temperature-sensor|SHT40 humidity sensor]] demonstrates the [[learning/notes/quick-context/singular-value-decomposition|full]] capacitive sensing chain. Here's every step from physical stimulus to digital readout:
+The SHT40 humidity sensor demonstrates the [[learning/notes/quick-context/singular-value-decomposition|full]] capacitive sensing chain. Here's every step from physical stimulus to digital readout:
 
 ```
 COMPLETE CAPACITIVE SENSING CHAIN (SHT40 humidity measurement)
@@ -338,7 +338,7 @@ COMPLETE CAPACITIVE SENSING CHAIN (SHT40 humidity measurement)
     Resolution: 0.01% RH (far finer than sensor accuracy of ±1.8% RH)
 ```
 
-The same sigma-delta CDC architecture appears in MEMS accelerometers, but measuring femtofarads (not picofarads) from comb-finger displacement instead of dielectric change. See [[small-context/mems-accelerometer-capacitive-sensing]] for that chain.
+The same sigma-delta CDC architecture appears in MEMS accelerometers, but measuring femtofarads (not picofarads) from comb-finger displacement instead of dielectric change. See mems-accelerometer-capacitive-sensing for that chain.
 
 **The one thing most outsiders get wrong about this is...** thinking that capacitive sensors "measure capacitance" the way a [[learning/notes/quick-context/oscilloscope-and-multimeter|multimeter]] measures resistance -- as a static property you read once. In reality, capacitance measurement is always *dynamic*: the circuit is constantly cycling excitation signals through the sensor at kHz-MHz rates, integrating tiny charge packets, and averaging millions of samples to extract a stable reading. A "single measurement" from an SHT40 actually involves millions of charge-balance cycles executed in 8 milliseconds. The sensor is never at rest -- it's continuously pumping charge to track a moving target.
 
@@ -347,25 +347,25 @@ The same sigma-delta CDC architecture appears in MEMS accelerometers, but measur
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/capacitance]]** -- The physics of $C = \varepsilon A / d$, [[learning/notes/quick-context/capacitance|parasitic capacitance]], and why capacitance shows up everywhere in electronics. This article covers how capacitance is *created*; the current article covers how it's *measured*.
+- **capacitance** -- The physics of $C = \varepsilon A / d$, [[learning/notes/quick-context/capacitance|parasitic capacitance]], and why capacitance shows up everywhere in electronics. This article covers how capacitance is *created*; the current article covers how it's *measured*.
 
-- **[[quick-context/capacitor]]** -- Capacitor types, charge/discharge curves, and RC time constants. The RC charge curve ($V(t) = V_s(1 - e^{-t/RC})$) is the mathematical basis of RC timing measurement.
+- **capacitor** -- Capacitor types, charge/discharge curves, and RC time constants. The RC charge curve ($V(t) = V_s(1 - e^{-t/RC})$) is the mathematical basis of RC timing measurement.
 
-- **[[quick-context/rc-oscillator]]** -- The same RC timing principle used for capacitive measurement also generates clock signals. An [[learning/notes/quick-context/rc-oscillator|RC oscillator]] is essentially a capacitive sensor that measures its own capacitance continuously.
+- **rc-oscillator** -- The same RC timing principle used for capacitive measurement also generates clock signals. An [[learning/notes/quick-context/rc-oscillator|RC oscillator]] is essentially a capacitive sensor that measures its own capacitance continuously.
 
-- **[[quick-context/impedance-and-reactance]]** -- Capacitive reactance $X_C = 1/(2\pi fC)$ is the basis of AC impedance measurement, and explains why capacitive sensors need AC excitation.
+- **impedance-and-reactance** -- Capacitive reactance $X_C = 1/(2\pi fC)$ is the basis of AC impedance measurement, and explains why capacitive sensors need AC excitation.
 
-- **[[small-context/humidity-temperature-sensor]]** -- Full walkthrough of the SHT40 humidity sensor: polymer dielectric, sigma-delta CDC, calibration, and I2C readout.
+- **humidity-temperature-sensor** -- Full walkthrough of the SHT40 humidity sensor: polymer dielectric, sigma-delta CDC, calibration, and I2C readout.
 
-- **[[small-context/mems-accelerometer-capacitive-sensing]]** -- Full walkthrough of MEMS accelerometer comb-finger capacitive sensing with differential readout.
+- **mems-accelerometer-capacitive-sensing** -- Full walkthrough of MEMS accelerometer comb-finger capacitive sensing with differential readout.
 
-- **[[small-context/imu-robot-balance-sensing]]** -- How the capacitive accelerometer fits into the BNO086's sensor fusion for robot balance.
+- **imu-robot-balance-sensing** -- How the capacitive accelerometer fits into the BNO086's sensor fusion for robot balance.
 
-- **[[quick-context/camera-fundamentals]]** -- Photodiode-based image sensors are *not* capacitive sensors, but charge [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool|storage]] on junction capacitance is central to how they work. Contrasts with capacitive transduction.
+- **camera-fundamentals** -- Photodiode-based image sensors are *not* capacitive sensors, but charge [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool|storage]] on junction capacitance is central to how they work. Contrasts with capacitive transduction.
 
-- **[[micro-context/piezoelectric-effect]]** -- Piezoelectric sensors generate charge proportional to force. Their readout circuits (charge amplifiers) share design principles with capacitive sensor readout -- [[learning/notes/quick-context/bjt-specifications|both]] must measure tiny charge quantities.
+- **piezoelectric-effect** -- Piezoelectric sensors generate charge proportional to force. Their readout circuits (charge amplifiers) share design principles with capacitive sensor readout -- [[learning/notes/quick-context/bjt-specifications|both]] must measure tiny charge quantities.
 
-- **[[quick-context/oscilloscope-and-multimeter]]** -- Multimeters often include a capacitance mode that uses RC timing or charge counting. Oscilloscopes can visualize the charge/discharge waveforms directly.
+- **oscilloscope-and-multimeter** -- Multimeters often include a capacitance mode that uses RC timing or charge counting. Oscilloscopes can visualize the charge/discharge waveforms directly.
 
 </details>
 
@@ -381,7 +381,7 @@ A capacitor at steady-state DC is an open circuit -- no current flows, so there'
 **Q2:** A MEMS accelerometer measures femtofarad changes, while a humidity sensor measures picofarad changes. Both use sigma-delta CDCs. Why does the accelerometer need differential sensing but the humidity sensor doesn't?
 <details>
 <summary>Answer</summary>
-The accelerometer's signal ($\Delta C \approx 0.1$ fF) is ~1000x smaller than the humidity sensor's ($\Delta C \approx 0.1$ pF = 100 fF). At femtofarad levels, thermal drift, aging, and manufacturing variation in the base capacitance would swamp the tiny signal. Differential sensing ($C_1 - C_2$) cancels these common-mode effects because both capacitors drift equally. The humidity sensor's signal is large enough relative to drift that single-ended measurement works. See: 5 Essential Terms (Differential Capacitance) and [[small-context/mems-accelerometer-capacitive-sensing]].
+The accelerometer's signal ($\Delta C \approx 0.1$ fF) is ~1000x smaller than the humidity sensor's ($\Delta C \approx 0.1$ pF = 100 fF). At femtofarad levels, thermal drift, aging, and manufacturing variation in the base capacitance would swamp the tiny signal. Differential sensing ($C_1 - C_2$) cancels these common-mode effects because both capacitors drift equally. The humidity sensor's signal is large enough relative to drift that single-ended measurement works. See: 5 Essential Terms (Differential Capacitance) and mems-accelerometer-capacitive-sensing.
 </details>
 
 **Q3:** You're designing a capacitive touch button using an MCU GPIO pin and a 10 k$\Omega$ [[learning/notes/quick-context/fundamental-electronic-parts-index|resistor]]. The [[learning/notes/quick-context/bga-ball-grid-array|pad]] capacitance is ~10 pF untouched and ~15 pF when touched. Your MCU timer runs at 48 MHz. Can you reliably detect a touch?
@@ -399,7 +399,7 @@ Resolution and accuracy are different. The 16-bit sigma-delta CDC can *resolve* 
 **Q5:** The $kT/C$ [[learning/notes/quick-context/thermal-noise-electronics|thermal noise]] limit gives $V_{\text{noise}} = \sqrt{kT/C}$. A MEMS accelerometer has comb-finger capacitance of ~1 pF, while a humidity sensor has ~190 pF. Which has a harder time with thermal noise, and what does this mean for readout circuit design?
 <details>
 <summary>Answer</summary>
-The accelerometer. At 1 pF: $V_{\text{noise}} = \sqrt{1.38 \times 10^{-23} \times 300 / 10^{-12}} \approx 64\ \mu\text{V}$ rms. At 190 pF: $V_{\text{noise}} \approx [[learning/notes/quick-context/similarity-transform|4]].7\ \mu\text{V}$ rms -- about 14x lower. The smaller capacitance means the charge per measurement cycle is tiny and noise is relatively large. This is why MEMS accelerometers use differential sensing (doubles signal, cancels common-mode noise), shielded readout paths, and often correlated double sampling. The humidity sensor's large base capacitance gives it a natural noise advantage, so simpler readout suffices. The $kT/C$ limit also explains why [[learning/notes/quick-context/ram-addressing-decoder|DRAM]] capacitors can't shrink indefinitely -- see [[quick-context/capacitor|capacitor thermal noise discussion]].
+The accelerometer. At 1 pF: $V_{\text{noise}} = \sqrt{1.38 \times 10^{-23} \times 300 / 10^{-12}} \approx 64\ \mu\text{V}$ rms. At 190 pF: $V_{\text{noise}} \approx [[learning/notes/quick-context/similarity-transform|4]].7\ \mu\text{V}$ rms -- about 14x lower. The smaller capacitance means the charge per measurement cycle is tiny and noise is relatively large. This is why MEMS accelerometers use differential sensing (doubles signal, cancels common-mode noise), shielded readout paths, and often correlated double sampling. The humidity sensor's large base capacitance gives it a natural noise advantage, so simpler readout suffices. The $kT/C$ limit also explains why [[learning/notes/quick-context/ram-addressing-decoder|DRAM]] capacitors can't shrink indefinitely -- see capacitor thermal noise discussion.
 </details>
 
 </details>

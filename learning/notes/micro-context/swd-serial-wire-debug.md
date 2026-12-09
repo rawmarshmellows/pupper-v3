@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # SWD (Serial Wire Debug)
 
-> **See also:** [[micro-context/st-link-v2-programmer|ST-Link V2]] | [[micro-context/stm32-microcontroller|STM32]] | [[micro-context/i2c|I2C]] | [[micro-context/spi|SPI]]
+> **See also:** ST-Link V2 | STM32 | I2C | SPI
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] [[learning/notes/quick-context/meddpicc-qualification-framework|2]][[learning/notes/quick-context/3d-printing-filament-types|-]]signal debug protocol designed by ARM for Cortex-M microcontrollers. It replaces the older 4+ wire JTAG interface with just **SWDIO** ([[learning/notes/quick-context/data-bus-and-arbitration|bidirectional]] data) [[learning/notes/micro-context/push-pull-vs-open-drain|and]] **SWCLK** (clock), providing the same core debug features: flash programming, breakpoints, single-stepping, and live [[learning/notes/quick-context/bare-minimal-data-storage-circuit|memory]]/register inspection. A typical SWD cable adds 3.3V [[learning/notes/quick-context/d-flip-flop|power]] and [[learning/notes/quick-context/qwiic-stemma-qt-i2c|GND]] for a 4-wire connection [[learning/notes/quick-context/similarity-transform|total]].
 
@@ -123,7 +123,7 @@ SWD gives the debugger the same bus access as the CPU. Here's what that enables:
 | **Single-stepping** | Set the STEP bit in the Debug Halting Control register (DHCSR). CPU executes one instruction then halts again. |
 | **Register inspection** | Read/write all CPU registers (R0-R15, PSR, etc.) through the DCRSR/DCRDR register pair while the CPU is halted. |
 | **Live memory view** | Read any address in the memory map without halting the CPU. This is how "live watch" works in IDEs — it [[learning/notes/quick-context/keypress-to-pixel-pipeline|polls]] memory via SWD while the program runs. |
-| **SWO [[learning/notes/quick-context/pcb-printed-circuit-board|trace]] (optional)** | A third wire (not part of SWD itself) that streams `printf`-style trace data from the ITM (Instrumentation Trace Macrocell). Requires hardware support — official [[micro-context/st-link-v2-programmer|ST-Link V2]] has it, most clones don't. |
+| **SWO [[learning/notes/quick-context/pcb-printed-circuit-board|trace]] (optional)** | A third wire (not part of SWD itself) that streams `printf`-style trace data from the ITM (Instrumentation Trace Macrocell). Requires hardware support — official ST-Link V2 has it, most clones don't. |
 
 ## SWD vs JTAG: When Each Wins
 
@@ -157,7 +157,7 @@ Use JTAG when: Multiple devices on one debug chain, need boundary
 
 ## SWD in the Pupper
 
-On the Pupper V3 control board, the [[micro-context/stm32-microcontroller|STM32F446]] exposes SWD on a pin header. The workflow:
+On the Pupper V3 control board, the STM32F446 exposes SWD on a pin header. The workflow:
 
 ```
 1. Connect ST-Link clone to SWD header (verify pinout with multimeter!)

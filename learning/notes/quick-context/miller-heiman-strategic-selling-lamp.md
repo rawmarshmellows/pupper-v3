@@ -401,11 +401,11 @@ ACCOUNT HEALTH: YELLOW (Winnable but requires active management)
 <details>
 <summary><strong>Peripheral Knowledge</strong> — Related [[learning/notes/quick-context/ros2-architecture|topics]] to explore</summary>
 
-- **[[quick-context/meddpicc-qualification-framework]]** — MEDDPICC is a qualification complement to LAMP; use MEDDPICC to validate deal viability, LAMP to plan account strategy
-- **[[quick-context/challenger-sale-methodology]]** — Challenger provides the *how* of customer interactions; LAMP provides the *who* and *when*
-- **[[quick-context/mcdonald-kam-model]]** — McDonald's [[learning/notes/quick-context/mcdonald-kam-model|relationship maturity]] model adds a diagnostic [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|layer]] to LAMP's stakeholder mapping
-- **[[quick-context/sandler-kare-segmentation]]** — [[learning/notes/quick-context/playbook-main|KARE]] helps decide which accounts deserve full LAMP treatment vs. lighter touch
-- **[[quick-context/whitespace-mapping]]** — Visual tool for identifying expansion opportunities; feeds into LAMP's situation appraisal
+- **meddpicc-qualification-framework** — MEDDPICC is a qualification complement to LAMP; use MEDDPICC to validate deal viability, LAMP to plan account strategy
+- **challenger-sale-methodology** — Challenger provides the *how* of customer interactions; LAMP provides the *who* and *when*
+- **mcdonald-kam-model** — McDonald's [[learning/notes/quick-context/mcdonald-kam-model|relationship maturity]] model adds a diagnostic [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|layer]] to LAMP's stakeholder mapping
+- **sandler-kare-segmentation** — [[learning/notes/quick-context/playbook-main|KARE]] helps decide which accounts deserve full LAMP treatment vs. lighter touch
+- **whitespace-mapping** — Visual tool for identifying expansion opportunities; feeds into LAMP's situation appraisal
 - **Value Selling** — Complementary methodology for quantifying the business case LAMP identifies
 
 </details>

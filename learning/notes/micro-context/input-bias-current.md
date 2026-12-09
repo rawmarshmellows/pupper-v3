@@ -6,7 +6,7 @@ created: 2026-06-07
 
 # Input Bias Current ($I_B$)
 
-> **See also:** [[quick-context/comparator-specification]] | [[micro-context/mosfet]] | [[quick-context/resistor]]
+> **See also:** comparator-specification | mosfet | resistor
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** The tiny current that flows into (or [[learning/notes/micro-context/push-pull-vs-open-drain|out]] of) [[learning/notes/quick-context/anions-and-oxidation|a]] [[learning/notes/quick-context/comparator|comparator]]'s or op[[learning/notes/quick-context/3d-printing-filament-types|-]]amp's input pin to bias its input transistors. For CMOS-input parts it is essentially [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|zero]] — picoamps.
 
@@ -16,8 +16,8 @@ created: 2026-06-07
 
 - Each input pin connects to a transistor [[learning/notes/quick-context/transistor|gate]] (CMOS) or base (bipolar) that must be held at its DC operating point to stay in the active region.
 - Bipolar (BJT) inputs need a **continuous base current** to stay forward-active, so the part keeps drawing it from your source — real $I_B$ (nanoamps to microamps).
-- CMOS ([[micro-context/mosfet|MOSFET]]-gate) inputs sit behind a thin oxide insulator that makes the gate **[[learning/notes/quick-context/ram-addressing-decoder|one]] plate of a [[learning/notes/quick-context/capacitor|capacitor]]**. Charging it to the bias [[learning/notes/quick-context/voltage|voltage]] takes only a brief transient; at steady DC a capacitor passes no current, so holding the input transistor on costs ~zero. Only tiny leakage — oxide tunneling, ESD-[[learning/notes/quick-context/diode|diode]] and PCB surface leakage — crosses, giving the [[learning/notes/quick-context/comparator-specification|LMC7211-N]] its ~[[learning/notes/quick-context/meddpicc-qualification-framework|0]].04 pA (leakage roughly doubles every ~10 °[[learning/notes/micro-context/cathode|C]]). *[[learning/notes/quick-context/silymarin|Mechanism]]: [[micro-context/mosfet#The Gate as a Capacitor (No DC Gate Current)|MOSFET → the gate as a capacitor]].*
-- Bias current flowing through your source or [[quick-context/resistor|resistor]] divider creates an error voltage $I_B \times [[learning/notes/quick-context/cations-and-reduction|R]]$; near-zero $I_B$ means a high-impedance divider isn't loaded down.
+- CMOS (MOSFET-gate) inputs sit behind a thin oxide insulator that makes the gate **[[learning/notes/quick-context/ram-addressing-decoder|one]] plate of a [[learning/notes/quick-context/capacitor|capacitor]]**. Charging it to the bias [[learning/notes/quick-context/voltage|voltage]] takes only a brief transient; at steady DC a capacitor passes no current, so holding the input transistor on costs ~zero. Only tiny leakage — oxide tunneling, ESD-[[learning/notes/quick-context/diode|diode]] and PCB surface leakage — crosses, giving the [[learning/notes/quick-context/comparator-specification|LMC7211-N]] its ~[[learning/notes/quick-context/meddpicc-qualification-framework|0]].04 pA (leakage roughly doubles every ~10 °[[learning/notes/micro-context/cathode|C]]). *[[learning/notes/quick-context/silymarin|Mechanism]]: MOSFET → the gate as a capacitor.*
+- Bias current flowing through your source or resistor divider creates an error voltage $I_B \times [[learning/notes/quick-context/cations-and-reduction|R]]$; near-zero $I_B$ means a high-impedance divider isn't loaded down.
 
 ```
    high-impedance

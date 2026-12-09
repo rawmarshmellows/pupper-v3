@@ -5,7 +5,7 @@ created: 2026-02-06
 
 > **Related:** [[learning/notes/quick-context/inductor]] | [[learning/notes/quick-context/capacitance]] | [[learning/notes/quick-context/capacitor]] | [[learning/notes/quick-context/frequency-and-filtering]] | [[learning/notes/quick-context/fundamental-electronic-parts-index]]
 
-> **TL;DR:** "Ground" is not a magical electron dump—it's the return path that completes every circuit, and [[quick-context/electric-current|current]] always flows in a loop; getting grounding wrong causes noise, interference, and mysterious failures, making it the single most misunderstood and most important concept in practical electronics.
+> **TL;DR:** "Ground" is not a magical electron dump—it's the return path that completes every circuit, and current always flows in a loop; getting grounding wrong causes noise, interference, and mysterious failures, making it the single most misunderstood and most important concept in practical electronics.
 
 # Grounding and Return Paths
 
@@ -19,7 +19,7 @@ Many beginners think of ground as a place where current "goes to die"—[[learni
 |------|------------|
 | **Ground ([[learning/notes/quick-context/qwiic-stemma-qt-i2c|GND]])** | The common [[learning/notes/quick-context/comparator|reference]] voltage (0V) in a circuit. [[learning/notes/micro-context/can-bus-termination|Not]] earth, not a drain—it's the return path for current. Every signal is measured relative to ground. |
 | **Return Path** | The route current takes back to the source. At [[learning/notes/micro-context/mosfet|DC]] and low frequencies, current follows the path of least resistance. At high frequencies, it follows the path of least inductance (which is directly under the signal [[learning/notes/quick-context/pcb-printed-circuit-board|trace]]). |
-| **Ground Plane** | A solid [[learning/notes/quick-context/pcb-layers|copper layer]] on a [[quick-context/pcb-printed-circuit-board|PCB]] dedicated to ground. Provides a low-impedance return path, reduces noise, and acts as an electromagnetic shield. |
+| **Ground Plane** | A solid [[learning/notes/quick-context/pcb-layers|copper layer]] on a PCB dedicated to ground. Provides a low-impedance return path, reduces noise, and acts as an electromagnetic shield. |
 | **Ground Loop** | [[learning/notes/quick-context/bare-minimal-data-storage-circuit|When]] [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] points that should be at the same potential are connected by multiple paths, creating a loop that acts as an antenna. Picks up magnetic interference and creates noise currents. |
 | **Star Ground** | A grounding [[learning/notes/quick-context/pupper-brain|topology]] where all ground connections meet at a single [[learning/notes/quick-context/epson-rc-plus-programming|point]], preventing shared return paths from coupling signals. Used in audio and mixed-signal designs. |
 
@@ -194,15 +194,15 @@ THE CLASSIC GROUND LOOP PROBLEM
 
 - **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is [[learning/notes/quick-context/ram-addressing-decoder|one]] rung of it.
 
-- **[[quick-context/electric-current]]** — Current flows in loops. The return current through ground is equal in magnitude to the signal current. This is Kirchhoff's current law in [[learning/notes/quick-context/pupper-lab5-neural-controller|action]].
+- **electric-current** — Current flows in loops. The return current through ground is equal in magnitude to the signal current. This is Kirchhoff's current law in [[learning/notes/quick-context/pupper-lab5-neural-controller|action]].
 
-- **[[quick-context/pcb-printed-circuit-board]]** — PCB ground planes are the primary tool for good grounding. Continuous, unbroken copper pours provide low-impedance return paths and electromagnetic shielding. See [[quick-context/pcb-layers]] for how ground planes are implemented on specific copper layers in the board stackup.
+- **pcb-printed-circuit-board** — PCB ground planes are the primary tool for good grounding. Continuous, unbroken copper pours provide low-impedance return paths and electromagnetic shielding. See pcb-layers for how ground planes are implemented on specific copper layers in the board stackup.
 
-- **[[quick-context/capacitor]]** — Decoupling [[learning/notes/quick-context/voltage|capacitors]] connect between [[learning/notes/quick-context/d-flip-flop|power]] and ground, providing a local return path for high-frequency switching currents. They're part of the grounding strategy.
+- **capacitor** — Decoupling [[learning/notes/quick-context/voltage|capacitors]] connect between [[learning/notes/quick-context/d-flip-flop|power]] and ground, providing a local return path for high-frequency switching currents. They're part of the grounding strategy.
 
-- **[[quick-context/impedance-and-reactance]]** — At high frequencies, ground path impedance (not just resistance) matters. A 1cm wire has ~10 nH of inductance, which is 6Ω at 100 MHz—not negligible.
+- **impedance-and-reactance** — At high frequencies, ground path impedance (not just resistance) matters. A 1cm wire has ~10 nH of inductance, which is 6Ω at 100 MHz—not negligible.
 
-- **[[quick-context/thermal-noise-electronics]]** — Ground noise adds directly to signal noise. A noisy ground reference degrades the signal-to-noise ratio of every circuit sharing that ground.
+- **thermal-noise-electronics** — Ground noise adds directly to signal noise. A noisy ground reference degrades the signal-to-noise ratio of every circuit sharing that ground.
 
 </details>
 

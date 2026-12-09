@@ -11,7 +11,7 @@ created: 2026-01-22
 
 Everything in the universe is made of atoms, and atoms [[learning/notes/quick-context/embedded-communication-protocols|can]] gain or lose tiny particles called **electrons** (which carry negative charge). When atoms lose or gain electrons, they become **ions**—charged particles that can move through liquids and conduct electricity. **Anions** are atoms that have *gained* extra electrons, making them negatively charged (think: "**A**nion = **A**dded electrons = negative"). **[[learning/notes/micro-context/oxidation|Oxidation]]** is the process where something *loses* electrons.
 
-Why does this matter? Without understanding anions and oxidation, we couldn't explain how batteries work, how [[quick-context/rust|metals rust]], how we extract aluminum from ore, or how our bodies generate energy. In [[quick-context/electrolysis|electrolysis]] specifically—using electricity to drive [[learning/notes/quick-context/electricity-generation|chemical reactions]]—anions migrate toward the positive [[quick-context/electrodes|electrode]] and undergo oxidation, releasing [[quick-context/electric-current|electrons]] into the circuit. This is how we split water, purify metals, and manufacture chlorine gas. If oxidation didn't happen at the electrode, the electrical circuit would be incomplete and [[learning/notes/quick-context/tlv7211-as-lmc7211-replacement|nothing]] would work.
+Why does this matter? Without understanding anions and oxidation, we couldn't explain how batteries work, how metals rust, how we extract aluminum from ore, or how our bodies generate energy. In electrolysis specifically—using electricity to drive [[learning/notes/quick-context/electricity-generation|chemical reactions]]—anions migrate toward the positive electrode and undergo oxidation, releasing electrons into the circuit. This is how we split water, purify metals, and manufacture chlorine gas. If oxidation didn't happen at the electrode, the electrical circuit would be incomplete and [[learning/notes/quick-context/tlv7211-as-lmc7211-replacement|nothing]] would work.
 
 ## 5 Essential Terms
 
@@ -182,11 +182,11 @@ so they go to the Anode to lose electrons!
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-[[learning/notes/quick-context/meddpicc-qualification-framework|1]]. **[[quick-context/cations-and-reduction|Reduction]]** — The opposite of oxidation; gaining electrons. In electrolysis, while anions get oxidized at the [[quick-context/electrodes|anode]], cations (positive ions) get reduced at the [[quick-context/electrodes|cathode]]. The two processes are always coupled.
+[[learning/notes/quick-context/meddpicc-qualification-framework|1]]. **Reduction** — The opposite of oxidation; gaining electrons. In electrolysis, while anions get oxidized at the anode, cations (positive ions) get reduced at the cathode. The two processes are always coupled.
 
 2. **Electrochemical [[learning/notes/quick-context/parallel-vs-series-voltage|Series]]** — A ranking of how easily different species lose or gain electrons. This determines which anion gets oxidized when multiple are present (the selectivity problem mentioned above).
 
-3. **[[quick-context/making-electrolytes|Electrolytes]]** — Substances that dissolve to form ions in solution, making the liquid conductive. Without electrolytes, anions couldn't exist in solution and electrolysis couldn't occur. See: [[quick-context/electrolysis]]
+3. **Electrolytes** — Substances that dissolve to form ions in solution, making the liquid conductive. Without electrolytes, anions couldn't exist in solution and electrolysis couldn't occur. See: electrolysis
 
 [[learning/notes/quick-context/similarity-transform|4]]. **Electron Configuration** — Understanding *why* atoms gain or lose electrons requires knowing how electrons arrange themselves around atoms. Atoms "want" stable configurations, which drives ion formation.
 

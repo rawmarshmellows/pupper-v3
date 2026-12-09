@@ -5,20 +5,20 @@ created: 2026-02-06
 
 > **Related:** [[learning/notes/quick-context/electromagnetism]] | [[learning/notes/quick-context/capacitor]] | [[learning/notes/quick-context/electric-magnetic-field-unification]] | [[learning/notes/quick-context/electricity-generation]] | [[learning/notes/quick-context/fundamental-electronic-parts-index]]
 
-> **TL;DR:** An inductor stores energy in a magnetic field created by current flowing through a coil of wire, opposing any change in current—it's the magnetic counterpart to a [[quick-context/capacitor|capacitor]] (which stores energy in an electric field) and is essential for power supplies, filters, and energy conversion.
+> **TL;DR:** An inductor stores energy in a magnetic field created by current flowing through a coil of wire, opposing any change in current—it's the magnetic counterpart to a capacitor (which stores energy in an electric field) and is essential for power supplies, filters, and energy conversion.
 
 # Inductor
 
 ## The Core Problem: Smoothing and Converting Power
 
-[[learning/notes/quick-context/anions-and-oxidation|A]] switching [[learning/notes/quick-context/d-flip-flop|power]] supply chops a DC voltage on [[learning/notes/micro-context/push-pull-vs-open-drain|and]] off millions of times per second. Without an inductor, you'd just get violent pulses of current. The inductor smooths these pulses into steady current by storing energy in its magnetic field during the "on" phase and releasing it during the "off" phase. Every phone charger, laptop adapter, and [[learning/notes/quick-context/ac-to-dc-rectification|voltage regulator]] on every [[quick-context/pcb-printed-circuit-board|PCB]] depends on inductors to efficiently convert [[learning/notes/quick-context/ram-addressing-decoder|one]] voltage to another. They're also half of the LC resonant circuits used in radio [[learning/notes/quick-context/how-passive-and-discrete-components-are-made|tuning]], and they [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|form]] [[learning/notes/quick-context/pupper-lab7-vision-tracking|filters]] that block high-frequency noise while passing DC.
+[[learning/notes/quick-context/anions-and-oxidation|A]] switching [[learning/notes/quick-context/d-flip-flop|power]] supply chops a DC voltage on [[learning/notes/micro-context/push-pull-vs-open-drain|and]] off millions of times per second. Without an inductor, you'd just get violent pulses of current. The inductor smooths these pulses into steady current by storing energy in its magnetic field during the "on" phase and releasing it during the "off" phase. Every phone charger, laptop adapter, and [[learning/notes/quick-context/ac-to-dc-rectification|voltage regulator]] on every PCB depends on inductors to efficiently convert [[learning/notes/quick-context/ram-addressing-decoder|one]] voltage to another. They're also half of the LC resonant circuits used in radio [[learning/notes/quick-context/how-passive-and-discrete-components-are-made|tuning]], and they [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|form]] [[learning/notes/quick-context/pupper-lab7-vision-tracking|filters]] that block high-frequency noise while passing DC.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
 | **Inductance (L)** | The ability to store energy in a magnetic field per unit current change, measured in henrys (H). Most practical inductors are microhenrys (μH) to millihenrys (mH). |
-| **Back-EMF** | The voltage an inductor generates to oppose changes in current: V = L × dI/dt ([[quick-context/lenzs-law|Lenz's Law]]). Try to suddenly [[learning/notes/quick-context/camera-fundamentals|stop]] current through an inductor and it generates a voltage spike (potentially destructive). |
+| **Back-EMF** | The voltage an inductor generates to oppose changes in current: V = L × dI/dt (Lenz's Law). Try to suddenly [[learning/notes/quick-context/camera-fundamentals|stop]] current through an inductor and it generates a voltage spike (potentially destructive). |
 | **[[learning/notes/quick-context/bjt|Saturation]] Current** | The current at which the core's magnetic material [[learning/notes/quick-context/embedded-communication-protocols|can]]'t hold any more [[learning/notes/quick-context/soldering|flux]]—inductance drops sharply and the inductor stops working properly. Exceeding this is a common design mistake. |
 | **DCR (DC Resistance)** | The resistance of the wire in the coil. Lower is [[learning/notes/quick-context/comparator-specification|better]]—DCR wastes power as heat. [[learning/notes/micro-context/mosfet|Thicker]] wire = lower DCR but larger inductor. |
 | **Core Material** | What the coil is wound around. Air ([[learning/notes/micro-context/capacitive-voltage-sensing|no]] saturation, low inductance), ferrite (high inductance, saturates), powdered [[learning/notes/quick-context/platinum-inertness|iron]] (good for power, gradual saturation). |
@@ -26,7 +26,7 @@ created: 2026-02-06
 <details>
 <summary><strong>How It Works</strong></summary>
 
-[[learning/notes/quick-context/bare-minimal-data-storage-circuit|When]] [[quick-context/electric-current|current]] flows through a wire, it creates a magnetic field around the wire (see [[quick-context/electromagnetism]] and [[quick-context/coil-magnetic-field|coil magnetic field]]). Coiling the wire concentrates the field. The key behavior: an inductor resists changes to the current flowing through it—the exact opposite of a [[quick-context/capacitor|capacitor]], which resists changes in voltage.
+[[learning/notes/quick-context/bare-minimal-data-storage-circuit|When]] current flows through a wire, it creates a magnetic field around the wire (see electromagnetism and coil magnetic field). Coiling the wire concentrates the field. The key behavior: an inductor resists changes to the current flowing through it—the exact opposite of a capacitor, which resists changes in voltage.
 
 ```
 WHY A COIL, NOT JUST A STRAIGHT WIRE?
@@ -330,7 +330,7 @@ THE PHYSICS SUMMARY:
     │                                                                        │
     └────────────────────────────────────────────────────────────────────────┘
 
-    This is [[quick-context/lenzs-law|Lenz's Law]] in action:
+    This is Lenz's Law in action:
 
     • Inductor opposes CHANGE, not current itself
     • Opposition is proportional to rate of change
@@ -584,7 +584,7 @@ THE CORE TRADEOFFS
 
 ## Buck Converter: Stepping Voltage Down Efficiently
 
-The most common inductor application. A [[learning/notes/micro-context/buck-converter|buck converter]] uses a [[learning/notes/quick-context/switches-to-registers-storing-data|switch]], [[learning/notes/quick-context/diode|diode]], inductor, and [[quick-context/capacitor|capacitor]] to step voltage down (e.g., 12V → 3.3V) at 85-95% efficiency—far better than a [[learning/notes/quick-context/fundamental-electronic-parts-index|resistor]] [[learning/notes/quick-context/pwm-controller-circuit|voltage divider]], which wastes the excess as heat.
+The most common inductor application. A [[learning/notes/micro-context/buck-converter|buck converter]] uses a [[learning/notes/quick-context/switches-to-registers-storing-data|switch]], [[learning/notes/quick-context/diode|diode]], inductor, and capacitor to step voltage down (e.g., 12V → 3.3V) at 85-95% efficiency—far better than a [[learning/notes/quick-context/fundamental-electronic-parts-index|resistor]] [[learning/notes/quick-context/pwm-controller-circuit|voltage divider]], which wastes the excess as heat.
 
 ```
 BUCK CONVERTER OPERATION
@@ -649,25 +649,25 @@ BUCK CONVERTER OPERATION
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/capacitor]]** — Inductors and [[learning/notes/quick-context/voltage|capacitors]] are exact duals: one stores energy in magnetic [[learning/notes/quick-context/code-to-gates-and-bootstrapping|fields]], the other in electric fields. Together they form LC resonant circuits (f = 1/(2π√LC)) and second-[[learning/notes/quick-context/frequency-and-filtering|order]] filters. See [[quick-context/capacitance]] for the underlying property and how [[learning/notes/quick-context/capacitance|parasitic capacitance]] interacts with inductance in real circuits.
+- **capacitor** — Inductors and [[learning/notes/quick-context/voltage|capacitors]] are exact duals: one stores energy in magnetic [[learning/notes/quick-context/code-to-gates-and-bootstrapping|fields]], the other in electric fields. Together they form LC resonant circuits (f = 1/(2π√LC)) and second-[[learning/notes/quick-context/frequency-and-filtering|order]] filters. See capacitance for the underlying property and how [[learning/notes/quick-context/capacitance|parasitic capacitance]] interacts with inductance in real circuits.
 
-- **[[quick-context/electric-current]]** — The inductor equation V = L×dI/dt means inductors care about current changes. Understanding current as [[learning/notes/quick-context/cations-and-reduction|charge]] flow is essential.
+- **electric-current** — The inductor equation V = L×dI/dt means inductors care about current changes. Understanding current as [[learning/notes/quick-context/cations-and-reduction|charge]] flow is essential.
 
-- **[[quick-context/resistor]]** — RL circuits (inductor + resistor) have a time constant τ = L/R, analogous to RC circuits. Real inductors always have parasitic resistance (DCR).
+- **resistor** — RL circuits (inductor + resistor) have a time constant τ = L/R, analogous to RC circuits. Real inductors always have parasitic resistance (DCR).
 
-- **[[quick-context/pcb-printed-circuit-board]]** — Inductor placement matters: magnetic fields can couple into nearby traces. [[learning/notes/micro-context/power-inductor|Power inductor]] layout is critical for switching power supply [[learning/notes/quick-context/bond-pad|performance]].
+- **pcb-printed-circuit-board** — Inductor placement matters: magnetic fields can couple into nearby traces. [[learning/notes/micro-context/power-inductor|Power inductor]] layout is critical for switching power supply [[learning/notes/quick-context/bond-pad|performance]].
 
-- **[[quick-context/thermal-noise-electronics]]** — Inductors don't generate [[learning/notes/quick-context/thermal-noise-electronics|thermal noise]] themselves (only resistive elements do), but their DCR contributes noise in sensitive circuits.
+- **thermal-noise-electronics** — Inductors don't generate [[learning/notes/quick-context/thermal-noise-electronics|thermal noise]] themselves (only resistive elements do), but their DCR contributes noise in sensitive circuits.
 
-- **[[quick-context/electricity-generation]]** — Inductors are fundamental to electromagnetic generators. [[learning/notes/quick-context/lenzs-law|Faraday's law]] (EMF = -N × dΦ/dt) describes how changing magnetic flux through a coil induces voltage—the operating principle of virtually all grid electricity generation.
+- **electricity-generation** — Inductors are fundamental to electromagnetic generators. [[learning/notes/quick-context/lenzs-law|Faraday's law]] (EMF = -N × dΦ/dt) describes how changing magnetic flux through a coil induces voltage—the operating principle of virtually all grid electricity generation.
 
-- **[[quick-context/coil-magnetic-field]]** — [[learning/notes/quick-context/coil-magnetic-field|Why current through a coil creates a magnetic field]], and how to calculate field strength ([[learning/notes/quick-context/faraday-tensor|B]] = μ₀nI). The coil field is what inductors store energy in.
+- **coil-magnetic-field** — [[learning/notes/quick-context/coil-magnetic-field|Why current through a coil creates a magnetic field]], and how to calculate field strength ([[learning/notes/quick-context/faraday-tensor|B]] = μ₀nI). The coil field is what inductors store energy in.
 
-- **[[quick-context/lenzs-law]]** — The physics behind back-EMF: why the induced voltage always opposes current changes. This is conservation of energy enforced electromagnetically.
+- **lenzs-law** — The physics behind back-EMF: why the induced voltage always opposes current changes. This is conservation of energy enforced electromagnetically.
 
-- **[[quick-context/self-induction]]** — The complete cycle: how current creates flux, changing flux creates back-EMF, and what happens when you disconnect the battery (the field collapses, pushing current through the load until all energy is dissipated). Includes voltage across both inductor and load at each phase.
+- **self-induction** — The complete cycle: how current creates flux, changing flux creates back-EMF, and what happens when you disconnect the battery (the field collapses, pushing current through the load until all energy is dissipated). Includes voltage across both inductor and load at each phase.
 
-- **[[small-context/permanent-magnet-creation]]** — A magnetizer is essentially a high-current inductor used to align magnetic domains in ferromagnetic [[learning/notes/quick-context/cnc-machining|materials]]. The same principle (current creates magnetic field) but applied to create [[learning/notes/quick-context/bambu-p2s-print-quality|permanent]] magnets.
+- **permanent-magnet-creation** — A magnetizer is essentially a high-current inductor used to align magnetic domains in ferromagnetic [[learning/notes/quick-context/cnc-machining|materials]]. The same principle (current creates magnetic field) but applied to create [[learning/notes/quick-context/bambu-p2s-print-quality|permanent]] magnets.
 
 </details>
 

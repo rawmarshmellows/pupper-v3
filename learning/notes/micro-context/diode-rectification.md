@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # Diode Rectification (AC → DC)
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** Using [[quick-context/diode|diodes]] as [[learning/notes/quick-context/ram-addressing-decoder|one]]-way valves to convert AC to [[learning/notes/micro-context/mosfet|DC]]. Since diodes [[learning/notes/quick-context/comparator-specification|only]] let current flow in one direction, they block or flip the negative portions of AC, producing output that's always positive.
+**[[learning/notes/quick-context/capacitance|Definition]]:** Using diodes as [[learning/notes/quick-context/ram-addressing-decoder|one]]-way valves to convert AC to [[learning/notes/micro-context/mosfet|DC]]. Since diodes [[learning/notes/quick-context/comparator-specification|only]] let current flow in one direction, they block or flip the negative portions of AC, producing output that's always positive.
 
 ## How It Works
 
@@ -28,6 +28,6 @@ AC input               After diodes            + Capacitor
  and negative         (still bumpy)          into steady DC
 ```
 
-**Key insight:** Every phone charger and [[learning/notes/quick-context/d-flip-flop|power]] supply does this—diodes make the current all-positive, then a [[quick-context/capacitor|capacitor]] smooths [[learning/notes/micro-context/push-pull-vs-open-drain|out]] the bumps into steady DC.
+**Key insight:** Every phone charger and [[learning/notes/quick-context/d-flip-flop|power]] supply does this—diodes make the current all-positive, then a capacitor smooths [[learning/notes/micro-context/push-pull-vs-open-drain|out]] the bumps into steady DC.
 
-> **See also:** [[quick-context/ac-to-dc-rectification|AC-to-DC Rectification (quick-context)]]
+> **See also:** AC-to-DC Rectification (quick-context)

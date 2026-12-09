@@ -7,9 +7,9 @@ updated: 2026-03-27
 
 # Electromagnetic Induction
 
-> **See also:** [[quick-context/electromagnetism]] | [[quick-context/electricity-generation]] | [[quick-context/inductor]]
+> **See also:** electromagnetism | electricity-generation | inductor
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** The phenomenon where [[learning/notes/quick-context/anions-and-oxidation|a]] changing magnetic field through a conductor induces a [[learning/notes/quick-context/voltage|voltage]] ([[learning/notes/micro-context/push-pull-vs-open-drain|and]] thus [[quick-context/electric-current|current]] if the circuit is closed). Discovered by Faraday in 1831, this single principle generates 99%+ of grid electricity—every coal, gas, nuclear, hydro, and wind plant uses it.
+**[[learning/notes/quick-context/capacitance|Definition]]:** The phenomenon where [[learning/notes/quick-context/anions-and-oxidation|a]] changing magnetic field through a conductor induces a [[learning/notes/quick-context/voltage|voltage]] ([[learning/notes/micro-context/push-pull-vs-open-drain|and]] thus current if the circuit is closed). Discovered by Faraday in 1831, this single principle generates 99%+ of grid electricity—every coal, gas, nuclear, hydro, and wind plant uses it.
 
 ## How It Works
 

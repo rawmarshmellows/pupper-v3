@@ -7,11 +7,11 @@ created: 2026-03-13
 
 > **Related:** [[learning/notes/quick-context/preempt-rt]] | [[learning/notes/quick-context/plc-vs-software-control]] | [[learning/notes/quick-context/plc-vs-software]] | [[learning/notes/quick-context/epson-rc-plus-programming]] | [[learning/notes/quick-context/integration-failure-modes-solutions]]
 
-> **TL;DR:** A growing ecosystem of industrial hardware (Bosch ctrlX CORE, Phoenix Contact PLCnext, ADLINK ROScube, Beckhoff TwinCAT on Linux) now runs [[quick-context/preempt-rt|PREEMPT_RT]] Linux with ROS2 to handle motion control, EtherCAT fieldbus communication, and AI/perception on a single platform — replacing the traditional split between [[quick-context/plc-vs-software-control|PLCs and software]]. The remaining hard gap is [[quick-context/sil-rated-safety-functions|SIL-rated safety certification]]: no PREEMPT_RT + ROS2 stack has achieved SIL-2/SIL-3, so safety-critical functions still require dedicated safety PLCs.
+> **TL;DR:** A growing ecosystem of industrial hardware (Bosch ctrlX CORE, Phoenix Contact PLCnext, ADLINK ROScube, Beckhoff TwinCAT on Linux) now runs PREEMPT_RT Linux with ROS2 to handle motion control, EtherCAT fieldbus communication, and AI/perception on a single platform — replacing the traditional split between PLCs and software. The remaining hard gap is SIL-rated safety certification: no PREEMPT_RT + ROS2 stack has achieved SIL-2/SIL-3, so safety-critical functions still require dedicated safety PLCs.
 
 ## The Core Problem
 
-Industrial automation has historically required [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] separate worlds: [[quick-context/plc-vs-software|PLCs]] for deterministic real-time control (motor loops, safety interlocks, fieldbus I/O) and [[learning/notes/quick-context/singular-value-decomposition|general]]-purpose computers for intelligence (vision, path planning, AI). Integrating them means [[learning/notes/quick-context/robot-cell-integration-best-practices|OPC-UA]] bridges, data format translations, and duplicate [[learning/notes/quick-context/code-to-gates-and-bootstrapping|hardware]] — [[learning/notes/quick-context/anions-and-oxidation|a]] tax on every project. The promise of PREEMPT_RT + ROS2 is collapsing these into [[learning/notes/quick-context/ram-addressing-decoder|one]] platform: a Linux system deterministic enough for [[learning/notes/quick-context/meddpicc-qualification-framework|1]] ms servo loops *and* capable enough for neural networks and SLAM. As of 2025-2026, this is [[learning/notes/micro-context/capacitive-voltage-sensing|no]] longer theoretical — production hardware exists and real factories are running it — but the safety certification gap means the PLC isn't dead yet.
+Industrial automation has historically required [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] separate worlds: PLCs for deterministic real-time control (motor loops, safety interlocks, fieldbus I/O) and [[learning/notes/quick-context/singular-value-decomposition|general]]-purpose computers for intelligence (vision, path planning, AI). Integrating them means [[learning/notes/quick-context/robot-cell-integration-best-practices|OPC-UA]] bridges, data format translations, and duplicate [[learning/notes/quick-context/code-to-gates-and-bootstrapping|hardware]] — [[learning/notes/quick-context/anions-and-oxidation|a]] tax on every project. The promise of PREEMPT_RT + ROS2 is collapsing these into [[learning/notes/quick-context/ram-addressing-decoder|one]] platform: a Linux system deterministic enough for [[learning/notes/quick-context/meddpicc-qualification-framework|1]] ms servo loops *and* capable enough for neural networks and SLAM. As of 2025-2026, this is [[learning/notes/micro-context/capacitive-voltage-sensing|no]] longer theoretical — production hardware exists and real factories are running it — but the safety certification gap means the PLC isn't dead yet.
 
 ## 5 Essential Terms
 
@@ -19,7 +19,7 @@ Industrial automation has historically required [[learning/notes/micro-context/s
 |------|------------|
 | **Soft PLC** | Software implementing PLC runtime semantics ([[learning/notes/quick-context/plc-vs-software-control|scan cycle]], IEC 61131-3 [[learning/notes/quick-context/firmware|languages]], fieldbus I/O) on commodity Linux/[[learning/notes/quick-context/bambu-p2s-print-quality|PC]] hardware instead of dedicated PLC hardware — e.g., CODESYS, Beckhoff TwinCAT, Bosch ctrlX. |
 | **Virtual PLC** | A soft PLC running in a container or VM, enabling multiple "PLC instances" on shared server infrastructure — Audi's EC4P runs Siemens S7-1500V in Docker containers replacing floor-level hardware PLCs. |
-| **EtherCAT on ROS2** | Integration of EtherCAT fieldbus (the dominant industrial real-time network) directly into the [[quick-context/ros2-architecture|ROS2]] control stack [[learning/notes/quick-context/metal-interconnect-layers|via]] drivers like `ethercat_driver_ros2` or ADLINK's software-defined EtherCAT — eliminating the need for a separate PLC to talk to servo drives. |
+| **EtherCAT on ROS2** | Integration of EtherCAT fieldbus (the dominant industrial real-time network) directly into the ROS2 control stack [[learning/notes/quick-context/metal-interconnect-layers|via]] drivers like `ethercat_driver_ros2` or ADLINK's software-defined EtherCAT — eliminating the need for a separate PLC to talk to servo drives. |
 | **ros2_control** | The ROS2 framework for real-time hardware abstraction — provides a controller manager that ticks hardware interfaces at fixed rates (up to 2000 Hz demonstrated by PAL Robotics), with pluggable controllers for PD, trajectory tracking, etc. |
 | **Codethink CTRL OS** | The world's first Linux-based OS to receive a baseline safety assessment to SIL-3/ASIL-D (May 2025, validated by exida) — a landmark that opens a path toward safety-certifiable Linux, though [[learning/notes/micro-context/can-bus-termination|not]] yet a full product certification. |
 
@@ -28,7 +28,7 @@ Industrial automation has historically required [[learning/notes/micro-context/s
 
 ### The Traditional Split (What We're Replacing)
 
-The [[quick-context/plc-vs-software-control|traditional architecture]] uses two separate hardware platforms connected by a bridge protocol:
+The traditional architecture uses two separate hardware platforms connected by a bridge protocol:
 
 ```
 TRADITIONAL ARCHITECTURE
@@ -107,7 +107,7 @@ CONVERGING ARCHITECTURE (Bosch ctrlX / PLCnext / ROScube model)
 
 ### Timing Performance: Can It Actually Match a PLC?
 
-[[quick-context/preempt-rt|PREEMPT_RT]] on tuned hardware achieves [[learning/notes/quick-context/embedded-communication-protocols|latency]] that meets most industrial control requirements:
+PREEMPT_RT on tuned hardware achieves [[learning/notes/quick-context/embedded-communication-protocols|latency]] that meets most industrial control requirements:
 
 | Metric | PREEMPT_RT (tuned) | Typical PLC | Verdict |
 |--------|-------------------|-------------|---------|
@@ -146,7 +146,7 @@ For context: industrial robots typically require [[learning/notes/quick-context/
 <details>
 <summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> — Safety certification is the last moat</summary>
 
-The technical capability gap between PREEMPT_RT + ROS2 and PLCs has mostly closed. The remaining gap is institutional: [[quick-context/sil-rated-safety-functions|safety certification]].
+The technical capability gap between PREEMPT_RT + ROS2 and PLCs has mostly closed. The remaining gap is institutional: safety certification.
 
 ### What's Already Achievable
 
@@ -154,7 +154,7 @@ For **non-safety** real-time control — servo loops, motion interpolation, fiel
 
 ### What's Still Blocked
 
-For **safety-critical functions** — e-stops, light curtain interlocks, anything requiring [[quick-context/sil-rated-safety-functions|SIL-2/SIL-3]] certification — dedicated safety PLCs remain mandatory. The reason isn't [[learning/notes/quick-context/bond-pad|performance]]; it's provability:
+For **safety-critical functions** — e-stops, light curtain interlocks, anything requiring SIL-2/SIL-3 certification — dedicated safety PLCs remain mandatory. The reason isn't [[learning/notes/quick-context/bond-pad|performance]]; it's provability:
 
 | Requirement | [[learning/notes/quick-context/sil-rated-safety-functions|Safety PLC]] (Pilz, Siemens F-CPU) | PREEMPT_RT + ROS2 |
 |-------------|----------------------------------|-------------------|
@@ -298,13 +298,13 @@ AFTER: Single ROScube controller
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/preempt-rt]]** — The kernel patches that make this possible. Covers PREEMPT_RT's [[learning/notes/quick-context/silymarin|mechanism]] (threaded [[learning/notes/quick-context/keypress-to-pixel-pipeline|interrupts]], [[learning/notes/quick-context/preempt-rt|preemptible spinlocks]], [[learning/notes/quick-context/data-bus-and-arbitration|priority]] inheritance), cyclictest benchmarking, and the fundamental limitations vs. dual-kernel approaches like Xenomai.
-- **[[quick-context/plc-vs-software-control]]** — The traditional architecture this topic is disrupting. Details the PLC/software responsibility split, OPC-UA bridging, and [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] the "PLC does motion, software does planning" pattern exists.
-- **[[quick-context/plc-vs-software]]** — Why PLCs exist in the first place: deterministic scan cycles, fail-safe behavior, [[learning/notes/quick-context/plc-vs-software|ladder logic]]. Essential context for understanding what "replacing a PLC" actually means.
-- **[[quick-context/sil-rated-safety-functions]]** — The certification framework (IEC 61508, SIL 1-4) that remains the last hard barrier to full PLC replacement. Covers PFD calculations, dual-channel architectures, and why safety certification requires more than good code.
-- **[[quick-context/ros2-architecture]]** — The ROS2 middleware (nodes, topics, DDS) that provides the software framework. The `ros2_control` subsystem described here is the specific ROS2 [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|component]] that enables real-time hardware interfacing.
-- **[[quick-context/isa-95-levels]]** — Where this fits in the automation hierarchy: PREEMPT_RT + ROS2 targets [[learning/notes/quick-context/isa-95-levels|ISA-95 Levels]] 1-2 (sensing/control), while also reaching up to Level 3 (MES integration via ROS2's networking capabilities).
-- **[[quick-context/robotic-arm-api-levels]]** — The API stack from high-level planning to raw servo control. PREEMPT_RT + ROS2 platforms like ctrlX CORE span multiple levels of this stack on a single device.
+- **preempt-rt** — The kernel patches that make this possible. Covers PREEMPT_RT's [[learning/notes/quick-context/silymarin|mechanism]] (threaded [[learning/notes/quick-context/keypress-to-pixel-pipeline|interrupts]], [[learning/notes/quick-context/preempt-rt|preemptible spinlocks]], [[learning/notes/quick-context/data-bus-and-arbitration|priority]] inheritance), cyclictest benchmarking, and the fundamental limitations vs. dual-kernel approaches like Xenomai.
+- **plc-vs-software-control** — The traditional architecture this topic is disrupting. Details the PLC/software responsibility split, OPC-UA bridging, and [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] the "PLC does motion, software does planning" pattern exists.
+- **plc-vs-software** — Why PLCs exist in the first place: deterministic scan cycles, fail-safe behavior, [[learning/notes/quick-context/plc-vs-software|ladder logic]]. Essential context for understanding what "replacing a PLC" actually means.
+- **sil-rated-safety-functions** — The certification framework (IEC 61508, SIL 1-4) that remains the last hard barrier to full PLC replacement. Covers PFD calculations, dual-channel architectures, and why safety certification requires more than good code.
+- **ros2-architecture** — The ROS2 middleware (nodes, topics, DDS) that provides the software framework. The `ros2_control` subsystem described here is the specific ROS2 [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|component]] that enables real-time hardware interfacing.
+- **isa-95-levels** — Where this fits in the automation hierarchy: PREEMPT_RT + ROS2 targets [[learning/notes/quick-context/isa-95-levels|ISA-95 Levels]] 1-2 (sensing/control), while also reaching up to Level 3 (MES integration via ROS2's networking capabilities).
+- **robotic-arm-api-levels** — The API stack from high-level planning to raw servo control. PREEMPT_RT + ROS2 platforms like ctrlX CORE span multiple levels of this stack on a single device.
 - **CODESYS Virtual Control SL** — IEC 61508 SIL-3 certified soft PLC on Linux (June 2024). Proves the soft PLC + Linux model can achieve safety certification, though it's a proprietary runtime, not ROS2.
 - **EtherCAT** — The dominant real-time industrial fieldbus. Direct ROS2 integration (via `ethercat_driver_ros2` or ADLINK's software-defined EtherCAT) is the key enabler that lets ROS2 talk to servo drives without a PLC intermediary.
 - **Xenomai** — Dual-kernel alternative to PREEMPT_RT offering lower worst-case latencies. Still used where sub-10 us jitter is required, but PREEMPT_RT's mainline merge makes it the preferred [[learning/notes/quick-context/transistor-analog-to-digital|choice]] for most new designs.

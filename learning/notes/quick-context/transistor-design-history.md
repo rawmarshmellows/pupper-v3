@@ -3,7 +3,7 @@ topic: Transistor Design History
 created: 2026-01-30
 ---
 
-> **Related:** [[quick-context/transistor]] | [[quick-context/semiconductor-fabrication]] | [[quick-context/doped-silicon]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/quick-context/transistor-analog-to-digital]] | [[learning/notes/quick-context/transistor]] | [[learning/notes/quick-context/pcb-chip-transistor-hierarchy]] | [[learning/notes/quick-context/semiconductor-fabrication]] | [[learning/notes/micro-context/coulomb-history]]
 
 > **TL;DR:** Transistor design has evolved through five major eras—point-contact (1947), bipolar junction (1950s), planar MOSFET (1960-2011), FinFET (2011-2024), and Gate-All-Around (2022+)—with each generation solving the previous one's scaling limits by gaining better control over the channel, ultimately wrapping the gate around the channel from zero sides to all four.
 
@@ -11,16 +11,16 @@ created: 2026-01-30
 
 ## The Core Problem: Keeping Moore's Law Alive
 
-Every few years, transistor designs hit fundamental physical limits. The planar MOSFET that powered computing from 1960-2011 couldn't scale below ~28nm without catastrophic leakage. FinFET saved another decade but struggles below 5nm. Each generation requires reinventing how the gate controls the channel—from sitting on top, to wrapping three sides, to surrounding all four sides. Without these architectural revolutions, Moore's Law would have died decades ago. Understanding this history reveals that "smaller transistors" isn't about shrinking the same thing—it's about fundamentally redesigning the switch itself.
+Every few years, [[learning/notes/quick-context/silicon-die|transistor]] designs hit fundamental physical limits. The planar MOSFET that powered computing from 1960-2011 couldn't scale below ~28nm without catastrophic leakage. FinFET saved another decade but struggles below 5nm. Each generation requires reinventing how the gate controls the [[learning/notes/micro-context/mosfet|channel]]—from sitting [[learning/notes/quick-context/pupper-lab5-neural-controller|on top]], to wrapping three sides, to surrounding all [[learning/notes/quick-context/ram-addressing-decoder|four]] sides. Without these architectural revolutions, Moore's Law would have died decades ago. Understanding this history reveals that "[[learning/notes/quick-context/transistor-analog-to-digital|smaller transistors]]" isn't about shrinking the same thing—it's about fundamentally redesigning the [[learning/notes/quick-context/switches-to-registers-storing-data|switch]] itself.
 
 ## 5 Essential Terms
 
-| Term | Definition |
+| Term | [[learning/notes/quick-context/capacitance|Definition]] |
 |------|------------|
-| **Point-contact transistor** | The first transistor (1947): two metal points touching a germanium crystal; unreliable but proved amplification was possible without vacuum tubes |
+| **[[learning/notes/quick-context/epson-rc-plus-programming|Point]]-contact transistor** | The first transistor (1947): [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] metal points touching a germanium crystal; unreliable but proved amplification was possible without vacuum tubes |
 | **Bipolar Junction Transistor (BJT)** | Current-controlled switch using two PN junctions (NPN or PNP); dominated 1950s-1970s before MOSFETs took over for digital logic |
-| **Planar MOSFET** | Voltage-controlled switch where a flat gate sits atop the channel; the workhorse design from 1960-2011, simple to manufacture but leaked badly at small scales |
-| **FinFET** | 3D transistor (2011+) where the channel is a vertical "fin" with the gate wrapped around three sides; dramatically reduced leakage at 22nm and below |
+| **Planar MOSFET** | [[learning/notes/quick-context/transistor|Voltage-controlled switch]] where a flat gate sits atop the channel; the workhorse design from 1960-2011, simple to manufacture but leaked badly at small scales |
+| **FinFET** | 3D transistor (2011+) where the channel is a vertical "fin" with the gate wrapped around three sides; dramatically reduced leakage at 22nm [[learning/notes/micro-context/push-pull-vs-open-drain|and]] below |
 | **Gate-All-Around (GAA/GAAFET)** | Latest architecture (2022+) using stacked horizontal nanosheets with the gate surrounding the channel on all four sides; enables 3nm and beyond |
 
 <details>
@@ -28,7 +28,7 @@ Every few years, transistor designs hit fundamental physical limits. The planar 
 
 The Evolution of Gate Control
 
-The history of transistor design is fundamentally about one thing: **how much of the channel can the gate control?** More gate coverage = better on/off switching = less leakage = smaller transistors possible.
+The history of transistor design is fundamentally about one thing: **how much of the channel [[learning/notes/quick-context/embedded-communication-protocols|can]] the gate control?** More gate coverage = [[learning/notes/quick-context/comparator-specification|better]] on/off switching = less leakage = smaller transistors possible.
 
 ```
 THE FIVE ERAS OF TRANSISTOR DESIGN
@@ -87,14 +87,14 @@ ERA 3: PLANAR MOSFET (1960-2011)
 ────────────────────────────────────────────────────────────────────────────────
 Invented: Kahng & Atalla at Bell Labs (1960)
 
-    The [[quick-context/transistor|MOSFET]] revolutionized electronics because it's
+    The MOSFET revolutionized electronics because it's
     VOLTAGE-controlled (gate draws almost no current) and easy to manufacture.
 
                     GATE (metal)
                          │
                     ┌────┴────┐
                     │  OXIDE  │  ← Gate oxide (SiO₂) ~1-5nm
-                    └────┬────┘    (this is the [[quick-context/transistor|MOS capacitor]])
+                    └────┬────┘    (this is the MOS capacitor)
     ┌────────────────────┴────────────────────┐
     │                                         │
     │ SOURCE          CHANNEL           DRAIN │
@@ -118,7 +118,7 @@ Invented: Kahng & Atalla at Bell Labs (1960)
 
     THE WALL (2000s): Below ~28nm, the channel became so short that
     the gate couldn't control it—electrons would leak from source to
-    drain even when "off" ([[quick-context/transistor-analog-to-digital|short-channel effects]]).
+    drain even when "off" (short-channel effects).
 
 
 ERA 4: FinFET / Tri-Gate (2011-2024)
@@ -255,7 +255,7 @@ WHY MORE GATE COVERAGE MATTERS:
 
    ┌─────────────────────────────────────────────────────────────────────────┐
    │ • Gate electric field reaches MORE of the channel                       │
-   │ • Better suppression of [[quick-context/transistor-analog-to-digital|leakage current]] when OFF               │
+   │ • Better suppression of leakage current when OFF               │
    │ • More uniform current flow when ON                                     │
    │ • Can make channel SHORTER without losing control                       │
    │ • = Smaller transistors possible!                                       │
@@ -265,9 +265,9 @@ WHY MORE GATE COVERAGE MATTERS:
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
-Performance vs. Manufacturability vs. Cost
+Performance vs. [[learning/notes/quick-context/pcb-printed-circuit-board|Manufacturability]] vs. Cost
 
 Each transistor architecture represents a tradeoff:
 
@@ -294,7 +294,7 @@ CFET (future)│ Theoretical    │ Extremely complex │ Unknown
              │                │ PMOS stacking)    │
 ```
 
-The industry doesn't switch architectures eagerly—each transition costs billions in R&D and new equipment. TSMC used FinFET from 16nm all the way to 3nm before moving to GAA at N2, squeezing every generation possible from each architecture.
+The industry doesn't switch architectures eagerly—each transition costs billions in [[learning/notes/quick-context/cations-and-reduction|R]]&D and new equipment. TSMC used FinFET from 16nm all the way to 3nm before moving to GAA at N2, squeezing every generation possible from each architecture.
 
 ```
 WHY ARCHITECTURE TRANSITIONS ARE DELAYED AS LONG AS POSSIBLE:
@@ -404,7 +404,7 @@ Architecture: Complementary FET (stacked NMOS + PMOS)
     Timeline (per IMEC roadmap): ~2031 at "A7" node
 ```
 
-**The one thing most outsiders get wrong about this is...** thinking "Moore's Law" is about shrinking the same transistor. It's not. The planar MOSFET of 1960 is unrecognizable compared to a 2024 GAA nanosheet. What's really happening is a series of complete architectural reinventions, each buying another decade of scaling. The engineers aren't making smaller versions of the same thing—they're inventing entirely new ways to build switches. A FinFET is as different from a planar MOSFET as a jet engine is from a propeller: same job (make thrust / switch current), completely different physics and manufacturing. Understanding transistor history means understanding that every "nm" number represents a different *kind* of transistor, not just a smaller one.
+**The one thing most outsiders get wrong about this is...** thinking "Moore's Law" is about shrinking the same transistor. It's [[learning/notes/micro-context/can-bus-termination|not]]. The planar MOSFET of 1960 is unrecognizable compared to a 2024 GAA nanosheet. What's really happening is a [[learning/notes/quick-context/parallel-vs-series-voltage|series]] of complete architectural reinventions, each buying another decade of scaling. The engineers aren't making smaller versions of the same thing—they're inventing entirely new ways to build switches. A FinFET is as different from a planar MOSFET as a jet engine is from a propeller: same job (make thrust / switch current), completely different physics and manufacturing. Understanding transistor history means understanding that every "nm" number represents a different *kind* of transistor, not just a smaller one.
 
 </details>
 
@@ -413,17 +413,17 @@ Architecture: Complementary FET (stacked NMOS + PMOS)
 
 - **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
 
-- **[[quick-context/transistor|Transistor Fundamentals]]** — How MOSFETs actually work (gate, source, drain, channel). Essential prerequisite for understanding why architectural changes matter.
+- **Transistor Fundamentals** — How MOSFETs actually work (gate, source, drain, channel). Essential prerequisite for understanding [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] architectural changes matter.
 
-- **[[quick-context/doped-silicon|Doped Silicon]]** — The N-type and P-type regions that form transistor junctions. Both BJT and MOSFET rely on carefully controlled doping.
+- **Doped Silicon** — The N-[[learning/notes/quick-context/bjt-specifications|type]] and P-type regions that [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|form]] transistor junctions. Both BJT and MOSFET rely on carefully controlled [[learning/notes/quick-context/doped-silicon|doping]].
 
-- **[[quick-context/semiconductor-fabrication|Semiconductor Fabrication]]** — How transistors are manufactured. Each architecture requires different [[quick-context/semiconductor-fabrication|photolithography]] and etching processes.
+- **Semiconductor Fabrication** — How transistors are manufactured. Each architecture requires different photolithography and [[learning/notes/quick-context/semiconductor-fabrication|etching]] processes.
 
-- **[[quick-context/transistor-analog-to-digital|Transistor Analog-to-Digital Behavior]]** — Why leakage current matters and how it drives architectural innovation. Covers the "short channel effects" that killed planar MOSFETs.
+- **Transistor Analog-to-Digital Behavior** — Why leakage current matters and how it drives architectural innovation. Covers the "short channel effects" that killed planar MOSFETs.
 
-- **[[quick-context/pcb-chip-transistor-hierarchy|PCB-Chip-Transistor Hierarchy]]** — How transistors fit into the larger packaging system. Transistor architecture affects power delivery and thermal management at every level.
+- **PCB-Chip-Transistor Hierarchy** — How transistors fit into the larger packaging system. Transistor architecture affects [[learning/notes/quick-context/d-flip-flop|power]] delivery and [[learning/notes/quick-context/bga-ball-grid-array|thermal management]] at every level.
 
-- **Moore's Law** — The economic driver behind transistor scaling. Gordon Moore (co-founder of Intel) observed transistor density doubling every ~2 years, creating the pressure that drives architectural innovation.
+- **Moore's Law** — The economic driver behind transistor scaling. Gordon Moore (co-founder of Intel) observed transistor density [[learning/notes/quick-context/camera-fundamentals|doubling]] every ~2 years, creating the pressure that drives architectural innovation.
 
 </details>
 
@@ -433,31 +433,31 @@ Architecture: Complementary FET (stacked NMOS + PMOS)
 **Q1:** What was the key advantage of BJT over point-contact transistors, and why did MOSFET eventually replace BJT for digital logic?
 <details>
 <summary>Answer</summary>
-BJT (junction transistor) was far more reliable and manufacturable than point-contact transistors because it used PN junctions throughout the device rather than finicky metal-to-semiconductor point contacts. However, MOSFET replaced BJT for digital logic because MOSFET is voltage-controlled (gate draws almost no current), while BJT is current-controlled (base needs continuous current when ON). This makes MOSFET far more power-efficient for digital circuits where billions of transistors switch constantly. See: Era 2 and Era 3 in "How It Works"
+BJT (junction transistor) was far more [[learning/notes/quick-context/ros2-architecture|reliable]] and manufacturable than point-contact transistors because it used PN junctions throughout the device rather than finicky metal-to-semiconductor point contacts. However, MOSFET replaced BJT for digital logic because MOSFET is [[learning/notes/quick-context/voltage|voltage]]-controlled (gate draws almost [[learning/notes/micro-context/capacitive-voltage-sensing|no]] current), while BJT is current-controlled (base needs continuous current [[learning/notes/quick-context/bare-minimal-data-storage-circuit|when]] ON). This makes MOSFET far more power-efficient for digital circuits where [[learning/notes/quick-context/bond-pad|billions of transistors]] switch constantly. See: Era 2 and Era 3 in "How It Works"
 </details>
 
 **Q2:** What fundamental limitation of planar MOSFETs made FinFET necessary?
 <details>
 <summary>Answer</summary>
-Below ~28nm, the gate sitting on top of the channel couldn't maintain sufficient electrostatic control. The channel became so short that electrons leaked from source to drain even when the transistor was "off" (short-channel effects). The gate only controlled one surface of the channel, which wasn't enough at small scales. FinFET solved this by wrapping the gate around three sides of a vertical fin, dramatically improving gate control and reducing leakage. See: Era 3 "THE WALL" and Era 4 in "How It Works"
+Below ~28nm, the gate sitting on [[learning/notes/quick-context/keypress-to-pixel-pipeline|top]] of the channel couldn't maintain sufficient electrostatic control. The channel became so short that [[learning/notes/quick-context/anions-and-oxidation|electrons]] leaked from source to drain even when the transistor was "off" (short-channel effects). The gate only controlled one surface of the channel, which wasn't enough at small scales. FinFET solved this by wrapping the gate around three sides of a vertical fin, dramatically improving gate control and reducing leakage. See: Era 3 "THE WALL" and Era [[learning/notes/quick-context/similarity-transform|4]] in "How It Works"
 </details>
 
 **Q3:** If FinFET provides better control than planar, why didn't the industry switch to FinFET earlier (say, at 65nm instead of 22nm)?
 <details>
 <summary>Answer</summary>
-Architectural transitions cost billions in R&D and require completely new manufacturing equipment. Companies delay transitions as long as possible because planar MOSFETs were simpler and cheaper to manufacture. At 65nm, planar worked fine—the leakage problems weren't severe enough to justify the massive investment in FinFET. Only when planar hit its fundamental limits (~28nm) did the cost of the transition become worthwhile. This pattern repeats: FinFET was stretched from 22nm to 3nm before GAA became necessary. See: "The Key Tension"
+Architectural transitions cost billions in R&D and require completely new manufacturing equipment. Companies delay transitions as long as possible because planar MOSFETs were simpler and cheaper to manufacture. At 65nm, planar worked [[learning/notes/micro-context/thread-pitch-screws|fine]]—the leakage problems weren't severe enough to justify the massive investment in FinFET. Only when planar hit its fundamental limits (~28nm) did the cost of the transition become worthwhile. This pattern repeats: FinFET was stretched from 22nm to 3nm before GAA became necessary. See: "The Key Tension"
 </details>
 
 **Q4:** A marketing document claims "our new chip has 3nm transistors." Based on this document, what does that actually tell you about the transistor architecture?
 <details>
 <summary>Answer</summary>
-"3nm" is a marketing node name, not a physical measurement. At 3nm, you're likely looking at either late-generation FinFET (TSMC N3, Apple M3) or early GAA (Samsung 3nm). The actual transistor gate length is probably 12-15nm. The number tells you the approximate generation and transistor density, but says nothing definitive about whether it's FinFET or GAA. You'd need to check the specific manufacturer and process to know the architecture. See: Era 4 and Era 5 timelines, and The Key Tension showing overlap between architectures
+"3nm" is a marketing node name, not a physical measurement. At 3nm, you're likely looking at either late-generation FinFET (TSMC N3, Apple M3) or early GAA (Samsung 3nm). The actual transistor gate length is probably 12-15nm. The number tells you the approximate generation and transistor density, but says [[learning/notes/quick-context/tlv7211-as-lmc7211-replacement|nothing]] definitive about [[learning/notes/quick-context/differential-pair|whether]] it's FinFET or GAA. You'd need to check the specific manufacturer and process to know the architecture. See: Era 4 and Era 5 timelines, and The Key Tension showing overlap between architectures
 </details>
 
-**Q5:** CFET stacks NMOS and PMOS vertically. Considering what you know about transistor evolution and [[quick-context/semiconductor-fabrication|fabrication complexity]], what do you predict will be the main challenges preventing CFET adoption before 2030?
+**Q5:** CFET stacks NMOS and PMOS vertically. Considering what you know about transistor evolution and fabrication complexity, what do you predict will be the main challenges preventing CFET adoption before 2030?
 <details>
 <summary>Answer</summary>
-CFET requires building two complete transistors (NMOS and PMOS) on top of each other with aligned channels and separate gate control. The fabrication challenges include: (1) thermal budget—building the upper transistor without damaging the lower one; (2) achieving perfect vertical alignment between stacked devices; (3) making independent contacts to each transistor layer; (4) managing heat dissipation when transistors are vertically stacked. Each challenge requires new process steps beyond current GAA manufacturing. Given that GAA already costs $20B+ per fab and requires years of yield improvement, CFET will need even longer development. IMEC's ~2031 timeline reflects these immense manufacturing hurdles. See: Future section in Concrete Example, and compare complexity progression in The Key Tension
+CFET requires building two complete transistors (NMOS and PMOS) on top of each other with aligned channels and separate gate control. The fabrication challenges include: ([[learning/notes/quick-context/meddpicc-qualification-framework|1]]) thermal budget—building the upper transistor without damaging the lower one; (2) achieving perfect vertical alignment between stacked devices; (3) making independent contacts to each transistor [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|layer]]; (4) managing heat dissipation when transistors are vertically stacked. Each challenge requires new process steps beyond current GAA manufacturing. Given that GAA already costs $20B+ per fab and requires years of yield improvement, CFET will need even longer development. IMEC's ~2031 timeline reflects these immense manufacturing hurdles. See: Future section in Concrete Example, and compare complexity progression in The Key Tension
 </details>
 
 </details>

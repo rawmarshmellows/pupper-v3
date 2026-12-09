@@ -17,11 +17,11 @@ Students learn voltage, current, electric [[learning/notes/quick-context/code-to
 
 | Term | [[learning/notes/quick-context/capacitance|Definition]] |
 |------|------------|
-| **[[quick-context/electric-current\|Current]] (I)** | Moving charges. Measured in amps (A = coulombs/second). Current is the *flow* of [[learning/notes/quick-context/cations-and-reduction|charge]]—the thing actually doing work in circuits. |
+| **Current (I)** | Moving charges. Measured in amps (A = coulombs/second). Current is the *flow* of [[learning/notes/quick-context/cations-and-reduction|charge]]—the thing actually doing work in circuits. |
 | **Voltage (V)** | Energy per unit charge, measured in volts (V = joules/coulomb). Voltage is the "pressure" that [[learning/notes/quick-context/python-to-machine-code-pipeline|pushes]] charges. It's a difference in electric potential between [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] points. |
 | **[[learning/notes/quick-context/voltage-current-causality|Electric Field]] (E)** | The force per unit charge at each [[learning/notes/quick-context/epson-rc-plus-programming|point]] in space, measured in V/m or N/[[learning/notes/micro-context/cathode|C]]. Created by charges (stationary or moving). Points from + toward -. |
 | **Magnetic Field ([[learning/notes/quick-context/faraday-tensor|B]])** | A force field created by moving charges (current) or changing electric fields, measured in tesla (T). Exerts forces on other moving charges, perpendicular to their velocity. |
-| **[[quick-context/electromagnetism\|Electromagnetic Field]]** | The unified reality: E and B are two aspects of one thing. A stationary observer sees a magnetic field; an observer moving with the charges sees an electric field. Maxwell unified them; Einstein explained [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]]. |
+| **Electromagnetic Field** | The unified reality: E and B are two aspects of one thing. A stationary observer sees a magnetic field; an observer moving with the charges sees an electric field. Maxwell unified them; Einstein explained [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]]. |
 
 <details>
 <summary><strong>How It Works</strong></summary>
@@ -495,27 +495,27 @@ SUMMARY: The Four Quantities in Action
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/electromagnetism]]** — The detailed physics of how electric and magnetic fields interact, including [[learning/notes/quick-context/maxwell-equations|Maxwell's equations]] and electromagnetic waves. Read this for the mathematical relationships.
+- **electromagnetism** — The detailed physics of how electric and magnetic fields interact, including [[learning/notes/quick-context/maxwell-equations|Maxwell's equations]] and electromagnetic waves. Read this for the mathematical relationships.
 
-- **[[quick-context/electric-current]]** — Deep dive into current: what it is, how it's measured, the relationship to charge, and practical applications in [[learning/notes/quick-context/electrolysis|electrolysis]] and circuits.
+- **electric-current** — Deep dive into current: what it is, how it's measured, the relationship to charge, and practical applications in [[learning/notes/quick-context/electrolysis|electrolysis]] and circuits.
 
-- **[[quick-context/capacitor]]** — How electric fields store energy between conductive plates. Understanding [[learning/notes/quick-context/voltage|capacitors]] is understanding electric field energy [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool|storage]] in a practical [[learning/notes/quick-context/silicon-die|package]].
+- **capacitor** — How electric fields store energy between conductive plates. Understanding [[learning/notes/quick-context/voltage|capacitors]] is understanding electric field energy [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool|storage]] in a practical [[learning/notes/quick-context/silicon-die|package]].
 
-- **[[quick-context/inductor]]** — How magnetic fields store energy in coils. Understanding inductors is understanding magnetic field energy storage in a practical package.
+- **inductor** — How magnetic fields store energy in coils. Understanding inductors is understanding magnetic field energy storage in a practical package.
 
-- **[[quick-context/resistor]]** — Where electrical energy becomes heat. The [[learning/notes/quick-context/fundamental-electronic-parts-index|resistor]] shows what happens when current flows but the energy isn't stored—it's dissipated.
+- **resistor** — Where electrical energy becomes heat. The [[learning/notes/quick-context/fundamental-electronic-parts-index|resistor]] shows what happens when current flows but the energy isn't stored—it's dissipated.
 
-- **[[quick-context/power-watts-joules]]** — The rate of energy transfer: P = VI. This connects the abstract concepts (voltage, current, fields) to practical concerns (heat, battery life, electrical cost).
+- **power-watts-joules** — The rate of energy transfer: P = VI. This connects the abstract concepts (voltage, current, fields) to practical concerns (heat, battery life, electrical cost).
 
-- **[[quick-context/voltage]]** — Electric field defines voltage; field strength drives current through [[learning/notes/quick-context/cnc-machining|materials]].
+- **voltage** — Electric field defines voltage; field strength drives current through [[learning/notes/quick-context/cnc-machining|materials]].
 
-- **[[quick-context/coil-magnetic-field]]** — The practical application of the principle that moving charges create magnetic fields. Explains [[learning/notes/quick-context/coil-magnetic-field|solenoid]] field calculations and why coiling concentrates the field.
+- **coil-magnetic-field** — The practical application of the principle that moving charges create magnetic fields. Explains [[learning/notes/quick-context/coil-magnetic-field|solenoid]] field calculations and why coiling concentrates the field.
 
 - **Special Relativity** — Einstein showed that E and B fields are the *same thing* seen from different [[learning/notes/quick-context/comparator|reference]] frames. What looks like a magnetic field to a stationary observer looks like an electric field to a moving observer. This is why "[[learning/notes/quick-context/electromagnetism|electromagnetism]]" is one [[learning/notes/quick-context/ram-addressing-decoder|word]].
 
-- **[[quick-context/faraday-tensor]]** — The mathematical object that makes E/B unification precise: a [[learning/notes/quick-context/similarity-transform|4]]×4 antisymmetric tensor containing all six field [[learning/notes/quick-context/tensor|components]]. Under Lorentz transformations, the tensor components mix E and B together automatically, showing they're aspects of one unified electromagnetic field.
+- **faraday-tensor** — The mathematical object that makes E/B unification precise: a [[learning/notes/quick-context/similarity-transform|4]]×4 antisymmetric tensor containing all six field [[learning/notes/quick-context/tensor|components]]. Under Lorentz transformations, the tensor components mix E and B together automatically, showing they're aspects of one unified electromagnetic field.
 
-- **[[quick-context/maxwell-equations]]** — The four equations that govern all electromagnetic phenomena. They encode the relationships between charges, currents, and the E and B fields discussed here, and predict that changing E creates B and vice versa.
+- **maxwell-equations** — The four equations that govern all electromagnetic phenomena. They encode the relationships between charges, currents, and the E and B fields discussed here, and predict that changing E creates B and vice versa.
 
 </details>
 

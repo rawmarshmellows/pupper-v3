@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # SMD Resistor
 
-> **See also:** [[quick-context/pcb-printed-circuit-board]] | [[quick-context/electric-current]] | [[learning/notes/small-context/pull-up-pull-down-resistors]]
+> **See also:** pcb-printed-circuit-board | electric-current | [[learning/notes/small-context/pull-up-pull-down-resistors]]
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** Surface[[learning/notes/quick-context/3d-printing-filament-types|-]]mount resistors are tiny rectangular [[learning/notes/quick-context/tensor|components]] that limit current flow. The "0402" size (1.0mm × [[learning/notes/quick-context/meddpicc-qualification-framework|0]].5mm) used in [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] Pupper [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|BOM]] is about the size of [[learning/notes/quick-context/anions-and-oxidation|a]] grain of sand. Values like "10kΩ" set [[learning/notes/quick-context/voltage|voltage]] dividers, pull-ups, current limits, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] feedback networks throughout the circuit.
 

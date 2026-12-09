@@ -5,19 +5,19 @@ created: 2026-02-06
 
 > **Related:** [[learning/notes/quick-context/substrate-ic-packaging]] | [[learning/notes/quick-context/pcb-layers]] | [[learning/notes/quick-context/pupper-bom-control-board]] | [[learning/notes/quick-context/schematic-reading]] | [[learning/notes/micro-context/common-mode-rejection-ratio]]
 
-> **TL;DR:** IC packages are the protective housings that connect a microscopic [[quick-context/silicon-die|silicon die]] to the macroscopic world—they range from large, hand-solderable through-hole DIP packages to tiny surface-mount QFN and [[quick-context/bga-ball-grid-array|BGA]] packages, each trading off size, pin count, thermal performance, and ease of assembly.
+> **TL;DR:** IC packages are the protective housings that connect a microscopic silicon die to the macroscopic world—they range from large, hand-solderable through-hole DIP packages to tiny surface-mount QFN and BGA packages, each trading off size, pin count, thermal performance, and ease of assembly.
 
 # Common IC Packages
 
 ## The Core Problem: Bridging Microscopic to Human-Scale
 
-The [[quick-context/silicon-die|silicon die]] inside [[learning/notes/quick-context/anions-and-oxidation|a]] chip is fragile (a few mm across, ~[[learning/notes/quick-context/meddpicc-qualification-framework|0]].5 mm thick), has connection points only ~50 μm apart, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] would be destroyed by handling, moisture, or mechanical stress. The [[learning/notes/quick-context/silicon-die|package]] protects the die and provides connections (pins, leads, or solder balls) at a pitch that humans and machines can work with. The same chip design often comes in multiple package options—choosing the right [[learning/notes/quick-context/ram-addressing-decoder|one]] involves tradeoffs between size, thermal [[learning/notes/quick-context/bond-pad|performance]], pin [[learning/notes/quick-context/switches-to-registers-storing-data|count]], and [[learning/notes/quick-context/differential-pair|whether]] you can actually solder it by hand.
+The silicon die inside [[learning/notes/quick-context/anions-and-oxidation|a]] chip is fragile (a few mm across, ~[[learning/notes/quick-context/meddpicc-qualification-framework|0]].5 mm thick), has connection points only ~50 μm apart, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] would be destroyed by handling, moisture, or mechanical stress. The [[learning/notes/quick-context/silicon-die|package]] protects the die and provides connections (pins, leads, or solder balls) at a pitch that humans and machines can work with. The same chip design often comes in multiple package options—choosing the right [[learning/notes/quick-context/ram-addressing-decoder|one]] involves tradeoffs between size, thermal [[learning/notes/quick-context/bond-pad|performance]], pin [[learning/notes/quick-context/switches-to-registers-storing-data|count]], and [[learning/notes/quick-context/differential-pair|whether]] you can actually solder it by hand.
 
 ## 5 Essential Terms
 
 | Term | [[learning/notes/quick-context/capacitance|Definition]] |
 |------|------------|
-| **Through-hole** | Package with wire leads that go through [[learning/notes/quick-context/bjt-specifications|holes]] in the [[quick-context/pcb-printed-circuit-board|PCB]] and are soldered on the other side. Easy to hand-solder. Being replaced by SMD in production. |
+| **Through-hole** | Package with wire leads that go through [[learning/notes/quick-context/bjt-specifications|holes]] in the PCB and are soldered on the other side. Easy to hand-solder. Being replaced by SMD in production. |
 | **Surface mount (SMD/SMT)** | Package that sits flat on the PCB surface with leads or pads soldered to the top [[learning/notes/quick-context/pcb-layers|copper layer]] only. Smaller, cheaper, machine-friendly. |
 | **Pitch** | The [[learning/notes/quick-context/embedded-communication-protocols|distance]] between adjacent pin centers. Smaller pitch = more pins in less space, but harder to solder. DIP: 2.54 mm. QFP: 0.5-0.8 mm. BGA: 0.4-1.27 mm. |
 | **Pin count** | [[learning/notes/quick-context/similarity-transform|Total]] number of electrical connections. A simple [[learning/notes/quick-context/ac-to-dc-rectification|voltage regulator]]: 3-5 pins. [[learning/notes/micro-context/microcontroller|Microcontroller]]: 20-100 pins. Processor: 500-3000+ pins. |
@@ -198,17 +198,17 @@ CHOOSING A PACKAGE FOR THE ATmega328P
 
 - **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it (the fabrication basement).
 
-- **[[quick-context/pcb-chip-transistor-hierarchy]]** — IC packages are one level in the hierarchy from die to PCB. The package contains the die, connected [[learning/notes/quick-context/metal-interconnect-layers|via]] [[quick-context/wire-bonding|wire bonds]] or [[quick-context/flip-chip|flip-chip]], and connects to the PCB via leads, pads, or [[quick-context/bga-ball-grid-array|BGA balls]].
+- **pcb-chip-transistor-hierarchy** — IC packages are one level in the hierarchy from die to PCB. The package contains the die, connected [[learning/notes/quick-context/metal-interconnect-layers|via]] wire bonds or flip-chip, and connects to the PCB via leads, pads, or BGA balls.
 
-- **[[quick-context/soldering]]** — Package type dictates [[learning/notes/quick-context/soldering|soldering]] method. DIP = through-hole [[learning/notes/quick-context/platinum-inertness|iron]]. SOIC/QFP = SMD iron with flux. QFN = hot air or reflow oven. BGA = reflow oven only.
+- **soldering** — Package type dictates [[learning/notes/quick-context/soldering|soldering]] method. DIP = through-hole [[learning/notes/quick-context/platinum-inertness|iron]]. SOIC/QFP = SMD iron with flux. QFN = hot air or reflow oven. BGA = reflow oven only.
 
-- **[[quick-context/pcb-printed-circuit-board]]** — Package [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|footprint]] (land pattern) must match the PCB pads exactly. A QFN-32 with 0.5mm pitch needs PCB pads accurate to ~0.05mm. The exposed pad needs thermal vias to conduct heat to inner copper layers.
+- **pcb-printed-circuit-board** — Package [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|footprint]] (land pattern) must match the PCB pads exactly. A QFN-32 with 0.5mm pitch needs PCB pads accurate to ~0.05mm. The exposed pad needs thermal vias to conduct heat to inner copper layers.
 
-- **[[quick-context/wire-bonding]]** — Inside most packages (DIP, QFP, QFN), the die is connected to the lead [[learning/notes/quick-context/can-bus|frame]] via wire bonds. BGA packages typically use [[quick-context/flip-chip|flip-chip]] bonding.
+- **wire-bonding** — Inside most packages (DIP, QFP, QFN), the die is connected to the lead [[learning/notes/quick-context/can-bus|frame]] via wire bonds. BGA packages typically use flip-chip bonding.
 
-- **[[quick-context/substrate-ic-packaging]]** — High-pin-count packages (BGA) use a multi-layer [[learning/notes/quick-context/flip-chip|substrate]] between the die and the solder balls, acting as a miniature PCB inside the package.
+- **substrate-ic-packaging** — High-pin-count packages (BGA) use a multi-layer [[learning/notes/quick-context/flip-chip|substrate]] between the die and the solder balls, acting as a miniature PCB inside the package.
 
-- **[[quick-context/pupper-bom-control-board]]** — A real BOM using LQFP-64, SOT-23-8, SOT-23-6, WSON-10, LGA-28, and WLP-9 packages on one board. Shows how package [[learning/notes/quick-context/transistor-analog-to-digital|choice]] affects assembly (the LGA-28 [[learning/notes/quick-context/pupper-bom-control-board|BNO086]] can't be sourced through standard JLCPCB assembly).
+- **pupper-bom-control-board** — A real BOM using LQFP-64, SOT-23-8, SOT-23-6, WSON-10, LGA-28, and WLP-9 packages on one board. Shows how package [[learning/notes/quick-context/transistor-analog-to-digital|choice]] affects assembly (the LGA-28 [[learning/notes/quick-context/pupper-bom-control-board|BNO086]] can't be sourced through standard JLCPCB assembly).
 
 </details>
 

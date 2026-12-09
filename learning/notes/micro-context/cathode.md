@@ -7,9 +7,9 @@ updated: 2026-03-27
 
 # Cathode
 
-> **See also:** [[quick-context/electrodes]]
+> **See also:** electrodes
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** The [[learning/notes/quick-context/from-vacuum-tubes-to-coding-on-screens|terminal]] where [[learning/notes/quick-context/anions-and-oxidation|electrons]] flow IN — regardless of context. In [[quick-context/electrolysis|electrolysis]], it's the negative electrode where [[learning/notes/quick-context/cations-and-reduction|reduction]] (electron gain) occurs. In a [[quick-context/diode|diode]], it's the bar side of the symbol, marked K — where conventional current exits.
+**[[learning/notes/quick-context/capacitance|Definition]]:** The [[learning/notes/quick-context/from-vacuum-tubes-to-coding-on-screens|terminal]] where [[learning/notes/quick-context/anions-and-oxidation|electrons]] flow IN — regardless of context. In electrolysis, it's the negative electrode where [[learning/notes/quick-context/cations-and-reduction|reduction]] (electron gain) occurs. In a diode, it's the bar side of the symbol, marked K — where conventional current exits.
 
 ## How It Works
 
@@ -32,4 +32,4 @@ updated: 2026-03-27
   Common thread: electrons ARRIVE at the cathode
 ```
 
-**Key insight:** "Cathode" always means "where electrons enter and reduction occurs" — in electrolysis it's the negative electrode, but in a [[quick-context/galvanic-cells-batteries|battery]] it's the positive terminal. The polarity flips, but the electron[[learning/notes/quick-context/3d-printing-filament-types|-]]flow rule never does. Mnemonic: **C**athode attracts **C**ations.
+**Key insight:** "Cathode" always means "where electrons enter and reduction occurs" — in electrolysis it's the negative electrode, but in a battery it's the positive terminal. The polarity flips, but the electron[[learning/notes/quick-context/3d-printing-filament-types|-]]flow rule never does. Mnemonic: **C**athode attracts **C**ations.

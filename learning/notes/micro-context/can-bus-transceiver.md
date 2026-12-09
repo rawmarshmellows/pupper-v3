@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # CAN Bus Transceiver
 
-> **See also:** [[quick-context/can-bus]] | [[quick-context/pcb-printed-circuit-board]] | [[quick-context/electric-current]] | [[quick-context/pupper-bom-control-board]] | [[quick-context/embedded-communication-protocols]]
+> **See also:** can-bus | pcb-printed-circuit-board | electric-current | pupper-bom-control-board | embedded-communication-protocols
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] chip that converts the [[learning/notes/micro-context/microcontroller|microcontroller]]'s digital TX/RX signals into differential [[learning/notes/quick-context/voltage|voltage]] signals for the CAN bus ([[learning/notes/micro-context/push-pull-vs-open-drain|and]] vice versa). CAN bus is a robust [[learning/notes/quick-context/meddpicc-qualification-framework|2]][[learning/notes/quick-context/3d-printing-filament-types|-]]wire communication protocol used in cars and robots where multiple devices share the same wire pair. The MAX3051 handles the electrical interface so the MCU only deals with data.
 

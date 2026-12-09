@@ -11,14 +11,14 @@ created: 2026-01-30
 
 ## The Core Problem
 
-Electronics need stable voltage to operate correctly, but power supplies fluctuate, digital circuits draw sudden bursts of [[quick-context/electric-current|current]], and signals contain unwanted noise. [[learning/notes/quick-context/voltage|Capacitors]] solve these problems by acting as tiny, fast-responding energy reservoirs. When voltage rises, capacitors absorb excess [[learning/notes/quick-context/cations-and-reduction|charge]]; when voltage dips, they [[learning/notes/micro-context/push-pull-vs-open-drain|release]] stored charge to fill the gap. This happens in nanoseconds - far faster than any battery or power supply can respond. Without capacitors, your computer's CPU would crash from voltage fluctuations every time millions of [[quick-context/transistor|transistors]] switched [[learning/notes/quick-context/bare-minimal-data-storage-circuit|simultaneously]]. The humble capacitor is what keeps digital circuits from descending into electrical chaos.
+Electronics need stable voltage to operate correctly, but power supplies fluctuate, digital circuits draw sudden bursts of current, and signals contain unwanted noise. [[learning/notes/quick-context/voltage|Capacitors]] solve these problems by acting as tiny, fast-responding energy reservoirs. When voltage rises, capacitors absorb excess [[learning/notes/quick-context/cations-and-reduction|charge]]; when voltage dips, they [[learning/notes/micro-context/push-pull-vs-open-drain|release]] stored charge to fill the gap. This happens in nanoseconds - far faster than any battery or power supply can respond. Without capacitors, your computer's CPU would crash from voltage fluctuations every time millions of transistors switched [[learning/notes/quick-context/bare-minimal-data-storage-circuit|simultaneously]]. The humble capacitor is what keeps digital circuits from descending into electrical chaos.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
-| **[[quick-context/capacitance|Capacitance]] ([[learning/notes/micro-context/cathode|C]])** | The ability to store charge per unit voltage, measured in farads (F). C = Q/V. A 1-farad capacitor stores 1 coulomb of charge at 1 volt. Most capacitors are microfarads (uF) to picofarads (pF). |
-| **Dielectric** | The insulating material between the capacitor's plates that determines capacitance and voltage rating. Common dielectrics: ceramic, tantalum, aluminum oxide, silicon dioxide (in [[quick-context/transistor|transistors]]). |
+| **Capacitance ([[learning/notes/micro-context/cathode|C]])** | The ability to store charge per unit voltage, measured in farads (F). C = Q/V. A 1-farad capacitor stores 1 coulomb of charge at 1 volt. Most capacitors are microfarads (uF) to picofarads (pF). |
+| **Dielectric** | The insulating material between the capacitor's plates that determines capacitance and voltage rating. Common dielectrics: ceramic, tantalum, aluminum oxide, silicon dioxide (in transistors). |
 | **Charge (Q)** | The amount of electrical charge stored, measured in coulombs. Q = C x V. More capacitance or higher voltage means more stored charge. |
 | **Time Constant (RC)** | The product of resistance and capacitance that determines [[learning/notes/quick-context/electric-current|how fast]] a capacitor charges/discharges. After one time constant (tau = RC), a capacitor reaches ~63% of its final voltage. |
 | **Decoupling/Bypass Capacitor** | A capacitor placed near an IC to provide instant current during switching and filter high-frequency noise from the power supply - the most common capacitor application in digital electronics. |
@@ -26,7 +26,7 @@ Electronics need stable voltage to operate correctly, but power supplies fluctua
 <details>
 <summary><strong>How It Works</strong></summary>
 
-A capacitor consists of [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] conductive plates separated by an insulator (dielectric). When you apply voltage across the plates, [[learning/notes/quick-context/anions-and-oxidation|electrons]] accumulate on one plate (making it negative) and are depleted from the other plate (making it positive). This charge separation creates an [[learning/notes/quick-context/voltage-current-causality|electric field]] stored in the dielectric. The field itself holds energy - no chemical reaction needed, unlike [[quick-context/galvanic-cells-batteries|batteries]].
+A capacitor consists of [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] conductive plates separated by an insulator (dielectric). When you apply voltage across the plates, [[learning/notes/quick-context/anions-and-oxidation|electrons]] accumulate on one plate (making it negative) and are depleted from the other plate (making it positive). This charge separation creates an [[learning/notes/quick-context/voltage-current-causality|electric field]] stored in the dielectric. The field itself holds energy - no chemical reaction needed, unlike batteries.
 
 ```
 BASIC CAPACITOR STRUCTURE AND OPERATION
@@ -370,7 +370,7 @@ TYPICAL PCB POWER SUPPLY FILTERING:
 
 ## Decoupling Capacitors: Keeping CPUs from Crashing
 
-Every [[quick-context/pcb-printed-circuit-board|PCB]] with digital ICs is covered in small ceramic capacitors placed next to chip power pins. These "decoupling" or "bypass" capacitors are the unsung heroes preventing circuit chaos.
+Every PCB with digital ICs is covered in small ceramic capacitors placed next to chip power pins. These "decoupling" or "bypass" capacitors are the unsung heroes preventing circuit chaos.
 
 ```
 THE PROBLEM: SUDDEN CURRENT DEMANDS
@@ -488,27 +488,27 @@ DECOUPLING FAILURE - WHAT GOES WRONG:
 
 - **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
 
-- **[[quick-context/transistor]]** - The [[learning/notes/quick-context/silicon-die|transistor]]'s gate-oxide-semiconductor structure forms a [[learning/notes/quick-context/transistor|MOS capacitor]]. Understanding capacitors is essential for understanding how transistors switch: applying gate voltage charges this capacitor, creating the electric field that forms the [[learning/notes/micro-context/mosfet|channel]].
+- **transistor** - The [[learning/notes/quick-context/silicon-die|transistor]]'s gate-oxide-semiconductor structure forms a [[learning/notes/quick-context/transistor|MOS capacitor]]. Understanding capacitors is essential for understanding how transistors switch: applying gate voltage charges this capacitor, creating the electric field that forms the [[learning/notes/micro-context/mosfet|channel]].
 
-- **[[quick-context/electric-current]]** - Current and capacitors are intimately related. Current equals the rate of charge flow: I = dQ/dt = C × dV/dt. A capacitor only "conducts" when voltage is changing.
+- **electric-current** - Current and capacitors are intimately related. Current equals the rate of charge flow: I = dQ/dt = C × dV/dt. A capacitor only "conducts" when voltage is changing.
 
-- **[[quick-context/parallel-vs-series-voltage]]** - Explains [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] decoupling capacitors are critical for CPU power delivery and how they handle sudden current demands that would otherwise cause voltage drops.
+- **parallel-vs-series-voltage** - Explains [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] decoupling capacitors are critical for CPU power delivery and how they handle sudden current demands that would otherwise cause voltage drops.
 
-- **[[quick-context/galvanic-cells-batteries]]** - Both store energy, but through fundamentally different mechanisms. Batteries: chemical energy, high density, slow. Capacitors: electric field energy, low density, instant response.
+- **galvanic-cells-batteries** - Both store energy, but through fundamentally different mechanisms. Batteries: chemical energy, high density, slow. Capacitors: electric field energy, low density, instant response.
 
-- **[[quick-context/pcb-printed-circuit-board]]** - PCB design heavily revolves around capacitor placement. Power planes act as distributed capacitance, and decoupling cap placement is critical for [[learning/notes/quick-context/bga-ball-grid-array|signal integrity]].
+- **pcb-printed-circuit-board** - PCB design heavily revolves around capacitor placement. Power planes act as distributed capacitance, and decoupling cap placement is critical for [[learning/notes/quick-context/bga-ball-grid-array|signal integrity]].
 
-- **[[quick-context/thermal-noise-electronics]]** - Capacitors have a fundamental noise floor: V_noise = sqrt(kT/C). This limits how small DRAM storage capacitors can be, because [[learning/notes/quick-context/thermal-noise-electronics|thermal noise]] would overwhelm the stored [[learning/notes/quick-context/comparator|signal]].
+- **thermal-noise-electronics** - Capacitors have a fundamental noise floor: V_noise = sqrt(kT/C). This limits how small DRAM storage capacitors can be, because [[learning/notes/quick-context/thermal-noise-electronics|thermal noise]] would overwhelm the stored [[learning/notes/quick-context/comparator|signal]].
 
-- **[[quick-context/capacitance]]** — Capacitance as a fundamental property of geometry and [[learning/notes/quick-context/cnc-machining|materials]], including [[learning/notes/quick-context/capacitance|parasitic capacitance]] in PCB traces, transistor gates, and IC packages — the unintended capacitance that limits speed and determines power consumption.
+- **capacitance** — Capacitance as a fundamental property of geometry and [[learning/notes/quick-context/cnc-machining|materials]], including [[learning/notes/quick-context/capacitance|parasitic capacitance]] in PCB traces, transistor gates, and IC packages — the unintended capacitance that limits speed and determines power consumption.
 
-- **[[quick-context/rc-oscillator|RC Oscillator]]** -- [[learning/notes/quick-context/fundamental-electronic-parts-index|Resistor]]-capacitor [[learning/notes/quick-context/comparator-specification|timing]] circuits generate repeating waveforms (sawtooth, square) by charging C through R to a [[learning/notes/micro-context/capacitive-voltage-sensing|threshold]], then resetting. The same RC time constant that governs [[learning/notes/quick-context/pupper-lab7-vision-tracking|filters]] also sets oscillation frequency.
+- **RC Oscillator** -- [[learning/notes/quick-context/fundamental-electronic-parts-index|Resistor]]-capacitor [[learning/notes/quick-context/comparator-specification|timing]] circuits generate repeating waveforms (sawtooth, square) by charging C through R to a [[learning/notes/micro-context/capacitive-voltage-sensing|threshold]], then resetting. The same RC time constant that governs [[learning/notes/quick-context/pupper-lab7-vision-tracking|filters]] also sets oscillation frequency.
 
 - **RC Circuits and Filters** - Resistor-capacitor combinations [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|form]] the basis of analog signal processing: low-pass filters, high-pass filters, integrators, and differentiators.
 
-- **[[small-context/permanent-magnet-creation]]** - Capacitor discharge circuits store energy at high voltage (E = ½CV²) then release it in milliseconds to create 15,000+ amp pulses for magnetizing [[learning/notes/quick-context/platinum-inertness|iron]]. A practical example of how capacitors [[learning/notes/quick-context/d-flip-flop|enable]] high-power applications from low-power sources.
+- **permanent-magnet-creation** - Capacitor discharge circuits store energy at high voltage (E = ½CV²) then release it in milliseconds to create 15,000+ amp pulses for magnetizing [[learning/notes/quick-context/platinum-inertness|iron]]. A practical example of how capacitors [[learning/notes/quick-context/d-flip-flop|enable]] high-power applications from low-power sources.
 
-- **[[quick-context/capacitive-sensing-measurement]]** -- How capacitive sensors (humidity, MEMS accelerometers, touchscreens) measure capacitance changes using RC timing, sigma-delta CDCs, and AC impedance techniques. The RC charge/discharge curve described above is the mathematical basis of the simplest measurement family.
+- **capacitive-sensing-measurement** -- How capacitive sensors (humidity, MEMS accelerometers, touchscreens) measure capacitance changes using RC timing, sigma-delta CDCs, and AC impedance techniques. The RC charge/discharge curve described above is the mathematical basis of the simplest measurement family.
 
 </details>
 
@@ -542,7 +542,7 @@ DECOUPLING FAILURE - WHAT GOES WRONG:
 **Q5:** Why do DRAM chips need to be "[[learning/notes/quick-context/ram-addressing-decoder|refreshed]]" periodically, and how do capacitors relate to this requirement?
 <details>
 <summary>Answer</summary>
-**DRAM stores bits as charge on tiny capacitors (~20 fF), and that charge slowly leaks away.** Each memory cell is just a capacitor and a transistor. The capacitor holds charge (bit = 1) or doesn't (bit = 0). But capacitors aren't perfect insulators - small leakage currents [[learning/notes/quick-context/differential-pair|drain]] the charge over milliseconds. Without periodic refresh (reading and rewriting each cell), the stored data would be lost. This is also why DRAM loses all data when power is removed. The [[quick-context/thermal-noise-electronics|thermal noise]] floor (V = sqrt(kT/C)) also limits how small these capacitors can be - shrink them too much and thermal noise overwhelms the signal. See: Peripheral Knowledge (thermal noise link).
+**DRAM stores bits as charge on tiny capacitors (~20 fF), and that charge slowly leaks away.** Each memory cell is just a capacitor and a transistor. The capacitor holds charge (bit = 1) or doesn't (bit = 0). But capacitors aren't perfect insulators - small leakage currents [[learning/notes/quick-context/differential-pair|drain]] the charge over milliseconds. Without periodic refresh (reading and rewriting each cell), the stored data would be lost. This is also why DRAM loses all data when power is removed. The thermal noise floor (V = sqrt(kT/C)) also limits how small these capacitors can be - shrink them too much and thermal noise overwhelms the signal. See: Peripheral Knowledge (thermal noise link).
 </details>
 
 </details>

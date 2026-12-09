@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # Current Behavior with Inductors vs Capacitors
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** [[quick-context/inductor|Inductors]] [[learning/notes/micro-context/push-pull-vs-open-drain|and]] [[quick-context/capacitor|capacitors]] have opposite relationships with current. Inductors oppose current *changes* (current stays steady, voltage [[learning/notes/quick-context/embedded-communication-protocols|can]] jump). [[learning/notes/quick-context/voltage|Capacitors]] oppose voltage *changes* (voltage stays steady, current can jump). They're exact duals.
+**[[learning/notes/quick-context/capacitance|Definition]]:** Inductors [[learning/notes/micro-context/push-pull-vs-open-drain|and]] capacitors have opposite relationships with current. Inductors oppose current *changes* (current stays steady, voltage [[learning/notes/quick-context/embedded-communication-protocols|can]] jump). [[learning/notes/quick-context/voltage|Capacitors]] oppose voltage *changes* (voltage stays steady, current can jump). They're exact duals.
 
 ## How It Works
 

@@ -6,13 +6,13 @@ created: 2026-06-07
 
 # Offset Voltage Drift ($TCV_{OS}$)
 
-> **See also:** [[quick-context/comparator-specification]] | [[micro-context/input-offset-voltage]] | [[quick-context/differential-pair]]
+> **See also:** comparator-specification | input-offset-voltage | differential-pair
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** The rate at which [[learning/notes/quick-context/anions-and-oxidation|a]] [[learning/notes/quick-context/comparator|comparator]]'s or op[[learning/notes/quick-context/3d-printing-filament-types|-]]amp's [[micro-context/input-offset-voltage|input offset voltage]] changes with temperature, expressed in µV/°[[learning/notes/micro-context/cathode|C]]. It tells you how much the offset wanders as the chip heats or cools.
+**[[learning/notes/quick-context/capacitance|Definition]]:** The rate at which [[learning/notes/quick-context/anions-and-oxidation|a]] [[learning/notes/quick-context/comparator|comparator]]'s or op[[learning/notes/quick-context/3d-printing-filament-types|-]]amp's input offset voltage changes with temperature, expressed in µV/°[[learning/notes/micro-context/cathode|C]]. It tells you how much the offset wanders as the chip heats or cools.
 
 ## How It Works
 
-- Offset comes from [[quick-context/differential-pair|differential-pair]] mismatch, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] that mismatch isn't constant — it shifts as temperature changes the transistors' characteristics.
+- Offset comes from differential-pair mismatch, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] that mismatch isn't constant — it shifts as temperature changes the transistors' characteristics.
 - Multiply drift by [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] temperature span to get the added offset error: [[learning/notes/quick-context/bjt-specifications|e]].[[learning/notes/quick-context/cations-and-reduction|g]]. 1 µV/°C over a 60°C swing adds 60 µV.
 - Drift [[learning/notes/quick-context/embedded-communication-protocols|can]] worsen at higher supply (LMC7211-N: 1.[[learning/notes/quick-context/meddpicc-qualification-framework|0]] µV/°C at 5 [[learning/notes/quick-context/capacitor|V]] → [[learning/notes/quick-context/comparator-specification|4.0 µV/°C at 15 V]]), so read the table for *your* rail.
 - [[learning/notes/quick-context/similarity-transform|Total]] worst-case offset $\approx$ room-temperature offset limit $+$ $TCV_{OS} \times \Delta T$.

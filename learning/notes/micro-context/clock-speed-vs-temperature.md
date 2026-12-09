@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # Clock Speed vs Temperature
 
-> **See also:** [[micro-context/clock-speed]] | [[micro-context/thermal-runaway]] | [[quick-context/transistor-analog-to-digital]] | [[quick-context/thermal-noise-electronics]] | [[quick-context/clock-sources-and-timing|Clock Sources and Timing]]
+> **See also:** clock-speed | thermal-runaway | transistor-analog-to-digital | thermal-noise-electronics | Clock Sources and Timing
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** Every [[learning/notes/micro-context/clock-edges|clock edge]] causes transistors to [[learning/notes/quick-context/switches-to-registers-storing-data|switch]], [[learning/notes/micro-context/push-pull-vs-open-drain|and]] switching dissipates energy as heat. [[learning/notes/quick-context/d-flip-flop|Power]] scales with frequency (P ∝ f) and [[learning/notes/quick-context/voltage|voltage]] squared (P ∝ V²), so higher [[learning/notes/quick-context/bare-minimal-data-storage-circuit|clock]] speeds generate more heat—which is [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] CPUs need cooling and why "turbo boost" is temporary.
 
@@ -38,4 +38,4 @@ THE HEAT-SPEED RELATIONSHIP
   └─────────────────────────────────────────────────────────┘
 ```
 
-**Key insight:** Clock [[learning/notes/quick-context/embedded-communication-protocols|speed]] and temperature are locked in [[learning/notes/quick-context/anions-and-oxidation|a]] feedback loop—faster clocks make more heat, but heat increases [[quick-context/transistor-analog-to-digital|leakage current]] and [[quick-context/thermal-noise-electronics|thermal noise]], degrading [[learning/notes/quick-context/bond-pad|performance]] until the chip must slow down or risk errors.
+**Key insight:** Clock [[learning/notes/quick-context/embedded-communication-protocols|speed]] and temperature are locked in [[learning/notes/quick-context/anions-and-oxidation|a]] feedback loop—faster clocks make more heat, but heat increases leakage current and thermal noise, degrading [[learning/notes/quick-context/bond-pad|performance]] until the chip must slow down or risk errors.

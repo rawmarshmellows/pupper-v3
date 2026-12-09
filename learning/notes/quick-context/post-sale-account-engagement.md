@@ -19,16 +19,16 @@ Most organizations treat post-sale like [[learning/notes/quick-context/anions-an
 |------|------------|
 | **Account Segmentation** | Categorizing accounts by characteristics (revenue potential, strategic value, [[learning/notes/quick-context/mcdonald-kam-model|relationship maturity]]) to determine engagement intensity |
 | **Time-to-Value (TTV)** | How quickly a customer realizes the core benefit of your product; the primary goal of early engagement |
-| **Expansion Revenue** | Additional revenue from existing customers through upsells (higher tiers), cross-sells (new products), and seat expansion—identified [[learning/notes/quick-context/metal-interconnect-layers|via]] [[quick-context/whitespace-mapping|whitespace mapping]] |
+| **Expansion Revenue** | Additional revenue from existing customers through upsells (higher tiers), cross-sells (new products), and seat expansion—identified [[learning/notes/quick-context/metal-interconnect-layers|via]] whitespace mapping |
 | **Customer Health Score** | A composite metric combining usage, engagement, support patterns, and satisfaction signals to predict retention and growth |
-| **Relationship Maturity** | The depth of partnership, from transactional vendor-buyer to strategic business partner (see [[quick-context/mcdonald-kam-model|KAM Model]]) |
+| **Relationship Maturity** | The depth of partnership, from transactional vendor-buyer to strategic business partner (see KAM Model) |
 
 <details>
 <summary><strong>How It Works</strong> — The Account Engagement Model</summary>
 
 Effective post-sale engagement starts with segmentation, then applies appropriate playbooks.
 
-**Note:** This matrix determines *engagement intensity* for existing customers. It layers on top of [[quick-context/sandler-kare-segmentation|KARE]], which determines *portfolio motion*. KEEP accounts typically land in Protect/Maintain; [[learning/notes/quick-context/playbook-main|EXPAND accounts]] in Strategic/Growth. See [[quick-context/playbook-main|Playbook]] section 1.[[learning/notes/quick-context/similarity-transform|4]] for how these frameworks work together.
+**Note:** This matrix determines *engagement intensity* for existing customers. It layers on top of KARE, which determines *portfolio motion*. KEEP accounts typically land in Protect/Maintain; [[learning/notes/quick-context/playbook-main|EXPAND accounts]] in Strategic/Growth. See Playbook section 1.[[learning/notes/quick-context/similarity-transform|4]] for how these frameworks work together.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -488,12 +488,12 @@ FRIDAY — PORTFOLIO REVIEW & PLANNING
 <details>
 <summary><strong>Peripheral Knowledge</strong> — Related [[learning/notes/quick-context/ros2-architecture|topics]] to explore</summary>
 
-- **[[quick-context/sales-methodology-layering]]** — How pre-sale methodology connects to post-sale engagement
-- **[[quick-context/mcdonald-kam-model]]** — Relationship maturity framework for deepening strategic partnerships
-- **[[quick-context/sandler-kare-segmentation]]** — KARE model that informs growth vs. protect designations
-- **[[quick-context/miller-heiman-strategic-selling-lamp]]** — Account planning for strategic accounts continues post-sale
+- **sales-methodology-layering** — How pre-sale methodology connects to post-sale engagement
+- **mcdonald-kam-model** — Relationship maturity framework for deepening strategic partnerships
+- **sandler-kare-segmentation** — KARE model that informs growth vs. protect designations
+- **miller-heiman-strategic-selling-lamp** — Account planning for strategic accounts continues post-sale
 - **Customer Health Scoring** — Building the metrics that [[learning/notes/quick-context/oscilloscope-and-multimeter|trigger]] engagement actions
-- **[[quick-context/whitespace-mapping]]** — The visual [[learning/notes/quick-context/epson-rc-plus-programming|tool]] for identifying which products can be sold to which buying centers
+- **whitespace-mapping** — The visual [[learning/notes/quick-context/epson-rc-plus-programming|tool]] for identifying which products can be sold to which buying centers
 - **Expansion Playbooks** — Structured approaches to upsell and cross-sell within accounts
 - **Renewal Management** — The specialized discipline of protecting existing revenue
 - **Customer Marketing** — Advocacy, references, and community programs that complement CSM work

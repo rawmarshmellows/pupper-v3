@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # JST Connector Families
 
-> **See also:** [[quick-context/pupper-bom-control-board]]
+> **See also:** pupper-bom-control-board
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** JST (Japan Solderless [[learning/notes/quick-context/from-vacuum-tubes-to-coding-on-screens|Terminal]]) makes dozens of wire[[learning/notes/quick-context/3d-printing-filament-types|-]]to-board [[learning/notes/quick-context/qwiic-stemma-qt-i2c|connector]] [[learning/notes/quick-context/parallel-vs-series-voltage|series]], each identified by [[learning/notes/quick-context/anions-and-oxidation|a]] 2-3 letter code. The series determines [[learning/notes/quick-context/bga-ball-grid-array|pitch]], current rating, locking, and mounting style. "MX [[learning/notes/quick-context/meddpicc-qualification-framework|1]].25mm" is **[[learning/notes/micro-context/can-bus-termination|not]]** an official JST series -- it's a misnomer for generic 1.25mm connectors (likely Molex PicoBlade clones). The real JST 1.25mm connector is the **GH** series. **SH** (1.0mm) is official and genuine.
 
@@ -43,4 +43,4 @@ Must press tab to disconnect. Without it, friction alone holds the plug.
        ▼ snaps over ridge
 ```
 
-**Key insight:** "JST" is a manufacturer, not a connector [[learning/notes/quick-context/bjt-specifications|type]] -- saying "JST connector" without the series code is like saying "I need a Molex." The [[quick-context/pupper-bom-control-board|Pupper control board]] uses JST SH (BM07B-SRSS) and PH series connectors.
+**Key insight:** "JST" is a manufacturer, not a connector [[learning/notes/quick-context/bjt-specifications|type]] -- saying "JST connector" without the series code is like saying "I need a Molex." The Pupper control board uses JST SH (BM07B-SRSS) and PH series connectors.

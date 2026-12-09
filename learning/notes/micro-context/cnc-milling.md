@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # CNC Milling
 
-> **See also:** [[quick-context/cnc-machining]] ([[learning/notes/quick-context/singular-value-decomposition|full]] treatment) | [[quick-context/3d-printing-filament-types]] | [[quick-context/tensile-strength-materials]]
+> **See also:** cnc-machining ([[learning/notes/quick-context/singular-value-decomposition|full]] treatment) | 3d-printing-filament-types | tensile-strength-materials
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] subtractive manufacturing process where a computer-controlled rotating cutter removes material from a solid block (workpiece) to create precise parts. The opposite of 3D printing—you start with more material than you need [[learning/notes/micro-context/push-pull-vs-open-drain|and]] carve away the excess.
 

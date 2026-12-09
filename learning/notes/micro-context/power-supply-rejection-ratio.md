@@ -6,7 +6,7 @@ created: 2026-06-07
 
 # Power-Supply Rejection Ratio ($PSRR$)
 
-> **See also:** [[quick-context/comparator-specification]] | [[micro-context/input-offset-voltage]] | [[micro-context/decoupling-capacitor]] | [[small-context/decibels-across-domains]]
+> **See also:** comparator-specification | input-offset-voltage | decoupling-capacitor | decibels-across-domains
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] measure (in dB) of how well a [[learning/notes/quick-context/comparator|comparator]] or op[[learning/notes/quick-context/3d-printing-filament-types|-]]amp ignores wiggle, noise, or ripple on its [[learning/notes/quick-context/d-flip-flop|power]]-supply rails, keeping the output from following the supply.
 
@@ -15,7 +15,7 @@ created: 2026-06-07
 - Internal bias currents [[learning/notes/micro-context/push-pull-vs-open-drain|and]] reference points are derived from the supply rails, so rail variation [[learning/notes/quick-context/embedded-communication-protocols|can]] leak through to the inputs and output.
 - An imperfect design passes some of that variation through; PSRR measures how much is rejected, referred back to the input.
 - Higher dB = [[learning/notes/quick-context/comparator-specification|better]]: 80 dB attenuates supply ripple by about 10,000×.
-- It's [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] a noisy or sagging battery rail doesn't directly move the switching [[learning/notes/micro-context/capacitive-voltage-sensing|threshold]] — though a [[micro-context/decoupling-capacitor|decoupling capacitor]] still helps at high frequency where PSRR falls [[learning/notes/quick-context/bjt-specifications|off]].
+- It's [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] a noisy or sagging battery rail doesn't directly move the switching [[learning/notes/micro-context/capacitive-voltage-sensing|threshold]] — though a decoupling capacitor still helps at high frequency where PSRR falls [[learning/notes/quick-context/bjt-specifications|off]].
 
 ```
    V+ rail (noisy)                output
@@ -29,4 +29,4 @@ created: 2026-06-07
    80 dB ~ 10,000x rejection of supply wiggle.
 ```
 
-**Key insight:** PSRR is the [[micro-context/input-offset-voltage|input-offset]] twin for the supply pin — instead of "how much does an input difference matter," it answers "how much does a wiggle on the [[learning/notes/quick-context/schematic-reading|power rail]] leak in as if it were a real signal."
+**Key insight:** PSRR is the input-offset twin for the supply pin — instead of "how much does an input difference matter," it answers "how much does a wiggle on the [[learning/notes/quick-context/schematic-reading|power rail]] leak in as if it were a real signal."

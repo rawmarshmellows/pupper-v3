@@ -9,7 +9,7 @@ created: 2026-01-22
 
 ## The Core Problem
 
-Imagine you have energy in one place (a battery, a [[learning/notes/quick-context/d-flip-flop|power]] plant) [[learning/notes/micro-context/push-pull-vs-open-drain|and]] you need to do work somewhere else (power a motor, split water molecules, light a bulb). Electric current is the **flow of electric charge**—specifically, electrons moving through a conductor—that carries energy from source to destination. Without current, there's [[learning/notes/micro-context/capacitive-voltage-sensing|no]] way to transmit electrical energy. No current means: no lights, no motors, no electrolysis, no electronics. In [[quick-context/electrolysis|electrolysis]], current is especially critical because it determines **how [[learning/notes/quick-context/comparator|fast]]** chemical reactions happen at the [[quick-context/electrodes|electrodes]]. The equation [[learning/notes/quick-context/capacitor|Q]] = I x t (charge = current x time) from [[learning/notes/quick-context/electrolysis|Faraday's laws]] means that [[learning/notes/quick-context/camera-fundamentals|doubling]] [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] current doubles your reaction rate—you produce twice as much hydrogen, aluminum, or chlorine in the same time. Current is the "[[learning/notes/quick-context/embedded-communication-protocols|speed]] dial" for electrochemistry.
+Imagine you have energy in one place (a battery, a [[learning/notes/quick-context/d-flip-flop|power]] plant) [[learning/notes/micro-context/push-pull-vs-open-drain|and]] you need to do work somewhere else (power a motor, split water molecules, light a bulb). Electric current is the **flow of electric charge**—specifically, electrons moving through a conductor—that carries energy from source to destination. Without current, there's [[learning/notes/micro-context/capacitive-voltage-sensing|no]] way to transmit electrical energy. No current means: no lights, no motors, no electrolysis, no electronics. In electrolysis, current is especially critical because it determines **how [[learning/notes/quick-context/comparator|fast]]** chemical reactions happen at the electrodes. The equation [[learning/notes/quick-context/capacitor|Q]] = I x t (charge = current x time) from [[learning/notes/quick-context/electrolysis|Faraday's laws]] means that [[learning/notes/quick-context/camera-fundamentals|doubling]] [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] current doubles your reaction rate—you produce twice as much hydrogen, aluminum, or chlorine in the same time. Current is the "[[learning/notes/quick-context/embedded-communication-protocols|speed]] dial" for electrochemistry.
 
 ## 5 Essential Terms
 
@@ -17,14 +17,14 @@ Imagine you have energy in one place (a battery, a [[learning/notes/quick-contex
 |------|------------|
 | **Ampere (A)** | The unit of current. 1 ampere = 1 coulomb of charge flowing per second. A typical phone charger: 1-2A. Household circuit: 15-20A. Car starter motor: 200-400A. |
 | **Coulomb (C)** | The unit of electric charge. One coulomb = the charge of about 6.24 x 10^18 electrons. In Q = I x t, charge is what actually does the chemistry in electrolysis. |
-| **Direct Current (DC)** | Current that flows in ONE direction [[learning/notes/quick-context/comparator-specification|only]]—like water flowing downhill. [[quick-context/galvanic-cells-batteries|Batteries]] produce DC. Electrolysis requires DC (electrons must consistently enter at [[quick-context/electrodes|cathode]], exit at [[quick-context/electrodes|anode]]). |
+| **Direct Current (DC)** | Current that flows in ONE direction [[learning/notes/quick-context/comparator-specification|only]]—like water flowing downhill. Batteries produce DC. Electrolysis requires DC (electrons must consistently enter at cathode, exit at anode). |
 | **Alternating Current (AC)** | Current that reverses direction many times per second (60 Hz in US = 60 reversals/second). Wall outlets provide AC. Must convert to DC for electrolysis. |
-| **Current [[learning/notes/quick-context/bond-pad|Density]]** | Current per unit area (A/cm² or A/m²). Critical for electrolysis (too low = slow; too high = electrode damage) and [[quick-context/electromigration|electromigration]] in chip [[learning/notes/quick-context/uart|wires]] (too high = wire failure). |
+| **Current [[learning/notes/quick-context/bond-pad|Density]]** | Current per unit area (A/cm² or A/m²). Critical for electrolysis (too low = slow; too high = electrode damage) and electromigration in chip [[learning/notes/quick-context/uart|wires]] (too high = wire failure). |
 
 <details>
 <summary><strong>How It Works</strong></summary>
 
-Electric current is the organized movement of [[quick-context/subatomic-particles|electrons]] through a conductor. In a metal wire, countless free electrons normally drift randomly in all directions—no [[learning/notes/quick-context/schematic-reading|net]] flow. [[learning/notes/quick-context/bare-minimal-data-storage-circuit|When]] you connect a battery or power supply, it creates an [[learning/notes/quick-context/voltage-current-causality|electric field]] that [[learning/notes/quick-context/python-to-machine-code-pipeline|pushes]] electrons in one direction. Each electron doesn't travel far (they actually move quite slowly, just millimeters per second), but when one electron enters one end of the wire, it immediately pushes on its neighbors, which push on their neighbors, creating a near-instantaneous chain reaction. The effect travels at close to the speed of light even though individual electrons crawl.
+Electric current is the organized movement of electrons through a conductor. In a metal wire, countless free electrons normally drift randomly in all directions—no [[learning/notes/quick-context/schematic-reading|net]] flow. [[learning/notes/quick-context/bare-minimal-data-storage-circuit|When]] you connect a battery or power supply, it creates an [[learning/notes/quick-context/voltage-current-causality|electric field]] that [[learning/notes/quick-context/python-to-machine-code-pipeline|pushes]] electrons in one direction. Each electron doesn't travel far (they actually move quite slowly, just millimeters per second), but when one electron enters one end of the wire, it immediately pushes on its neighbors, which push on their neighbors, creating a near-instantaneous chain reaction. The effect travels at close to the speed of light even though individual electrons crawl.
 
 The amount of current (measured in amperes) tells you how much charge passes a [[learning/notes/quick-context/epson-rc-plus-programming|point]] per second. One ampere means one coulomb of charge (about 6.24 x 10^18 electrons) flows past every second. This rate directly determines how fast work gets done: more electrons flowing means more chemical reactions in electrolysis, more photons from a light bulb, more magnetic force in a motor. The relationship is linear—double the current, double the rate of work.
 
@@ -35,7 +35,7 @@ HOW ELECTRONS ACTUALLY MOVE IN A WIRE
 WITHOUT APPLIED VOLTAGE (no current):
 ─────────────────────────────────────────────────────────────────────────────────
    Electrons drift randomly in all directions. No net flow.
-   (This random motion is the source of [[quick-context/thermal-noise-electronics|thermal noise]])
+   (This random motion is the source of thermal noise)
 
    ┌─────────────────────────────────────────────────────────────────────┐
    │   ←e⁻  e⁻→  ↑e⁻  e⁻↓  ←e⁻  →e⁻  ↓e⁻  e⁻↑  ←e⁻  e⁻→  ↑e⁻  e⁻↓    │
@@ -332,27 +332,27 @@ battery              │ Low voltage          │ HUGE current = dangerous!
 
 - **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
 
-- **[[quick-context/parallel-vs-series-voltage|Why Billions of Transistors Don't Need Billions of Volts]]** — Explains the critical difference between series circuits (voltages add) and parallel circuits (currents add). All transistors in a chip share the same voltage.
+- **Why Billions of Transistors Don't Need Billions of Volts** — Explains the critical difference between series circuits (voltages add) and parallel circuits (currents add). All transistors in a chip share the same voltage.
 
-- **[[quick-context/electrolysis]]** — The application that uses current to drive [[learning/notes/quick-context/voltage-thermodynamics-electrolysis|non-spontaneous]] chemical reactions. Understanding current is essential for Faraday's laws and calculating production rates.
+- **electrolysis** — The application that uses current to drive [[learning/notes/quick-context/voltage-thermodynamics-electrolysis|non-spontaneous]] chemical reactions. Understanding current is essential for Faraday's laws and calculating production rates.
 
-- **[[quick-context/voltage-current-causality]]** — Does voltage "cause" current or vice versa? The answer depends on context: voltage sources make it look like V causes I, but inductors and current sources flip the story. The electric field mediates [[learning/notes/quick-context/bjt-specifications|both]].
+- **voltage-current-causality** — Does voltage "cause" current or vice versa? The answer depends on context: voltage sources make it look like V causes I, but inductors and current sources flip the story. The electric field mediates [[learning/notes/quick-context/bjt-specifications|both]].
 
 - **[[learning/notes/quick-context/resistor|Ohm's Law]] (V = I x R)** — The fundamental relationship connecting voltage, current, and resistance. In electrolysis cells, this helps predict current flow given applied voltage and cell resistance.
 
 - **[[learning/notes/quick-context/power-watts-joules|Electrical Power]] (P = I x V)** — Current multiplied by voltage gives power in watts. Essential for calculating energy costs of electrolysis: running at higher current costs more electricity.
 
-- **[[learning/notes/quick-context/electrolyte|Conductivity]] and Electrolytes** — Why some [[learning/notes/quick-context/cnc-machining|materials]] allow current to flow (conductors, ionic solutions) while others don't (insulators). Pure water has almost no conductivity, which is why electrolysis requires added [[quick-context/making-electrolytes|electrolyte]].
+- **[[learning/notes/quick-context/electrolyte|Conductivity]] and Electrolytes** — Why some [[learning/notes/quick-context/cnc-machining|materials]] allow current to flow (conductors, ionic solutions) while others don't (insulators). Pure water has almost no conductivity, which is why electrolysis requires added electrolyte.
 
 - **[[learning/notes/quick-context/anions-and-oxidation|Electrochemical Series]]** — The ranking of elements by how easily they gain/lose electrons. Combined with current, this determines what reactions happen and at what rates during electrolysis.
 
-- **[[quick-context/electricity-generation]]** — [[learning/notes/quick-context/electricity-generation|How electricity is created]] in the first place: [[learning/notes/micro-context/electromagnetic-induction|electromagnetic induction]] (generators), chemical reactions (batteries), and photovoltaics (solar). Understanding current flow is essential for understanding all generation methods.
+- **electricity-generation** — [[learning/notes/quick-context/electricity-generation|How electricity is created]] in the first place: [[learning/notes/micro-context/electromagnetic-induction|electromagnetic induction]] (generators), chemical reactions (batteries), and photovoltaics (solar). Understanding current flow is essential for understanding all generation methods.
 
-- **[[quick-context/coil-magnetic-field]]** — [[learning/notes/quick-context/coil-magnetic-field|Why current through a coil creates a magnetic field]]. Moving charges create magnetic [[learning/notes/quick-context/code-to-gates-and-bootstrapping|fields]], and coiling the wire concentrates those fields into a powerful electromagnet.
+- **coil-magnetic-field** — [[learning/notes/quick-context/coil-magnetic-field|Why current through a coil creates a magnetic field]]. Moving charges create magnetic [[learning/notes/quick-context/code-to-gates-and-bootstrapping|fields]], and coiling the wire concentrates those fields into a powerful electromagnet.
 
-- **[[quick-context/subatomic-particles]]** — What electrons actually are: negatively charged [[learning/notes/quick-context/subatomic-particles|subatomic particles]] that orbit atomic nuclei and are responsible for all electrical phenomena. Current is literally the flow of these particles.
+- **subatomic-particles** — What electrons actually are: negatively charged [[learning/notes/quick-context/subatomic-particles|subatomic particles]] that orbit atomic nuclei and are responsible for all electrical phenomena. Current is literally the flow of these particles.
 
-- **[[small-context/permanent-magnet-creation]]** — Magnetizers use high current through a coil to create strong magnetic fields that align domains in [[learning/notes/quick-context/platinum-inertness|iron]]. The field strength scales with current: more amps = stronger field = more domain alignment force.
+- **permanent-magnet-creation** — Magnetizers use high current through a coil to create strong magnetic fields that align domains in [[learning/notes/quick-context/platinum-inertness|iron]]. The field strength scales with current: more amps = stronger field = more domain alignment force.
 
 </details>
 

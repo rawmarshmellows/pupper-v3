@@ -7,9 +7,9 @@ updated: 2026-03-27
 
 # Clock Edge
 
-> **See also:** [[quick-context/transistor-analog-to-digital]] | [[micro-context/clock-speed]] | [[quick-context/clock-sources-and-timing|Clock Sources and Timing]]
+> **See also:** transistor-analog-to-digital | clock-speed | Clock Sources and Timing
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** The precise moment when [[learning/notes/quick-context/anions-and-oxidation|a]] clock [[learning/notes/quick-context/comparator|signal]] transitions between states—either rising ([[learning/notes/quick-context/meddpicc-qualification-framework|0]]→1) or falling (1→0). Digital circuits like [[quick-context/d-flip-flop|D flip-flops]] sample data [[learning/notes/quick-context/comparator-specification|only]] at clock edges, avoiding the "forbidden zone" where signals are mid[[learning/notes/quick-context/3d-printing-filament-types|-]]transition [[learning/notes/micro-context/push-pull-vs-open-drain|and]] invalid.
+**[[learning/notes/quick-context/capacitance|Definition]]:** The precise moment when [[learning/notes/quick-context/anions-and-oxidation|a]] clock [[learning/notes/quick-context/comparator|signal]] transitions between states—either rising ([[learning/notes/quick-context/meddpicc-qualification-framework|0]]→1) or falling (1→0). Digital circuits like D flip-flops sample data [[learning/notes/quick-context/comparator-specification|only]] at clock edges, avoiding the "forbidden zone" where signals are mid[[learning/notes/quick-context/3d-printing-filament-types|-]]transition [[learning/notes/micro-context/push-pull-vs-open-drain|and]] invalid.
 
 ## How It Works
 

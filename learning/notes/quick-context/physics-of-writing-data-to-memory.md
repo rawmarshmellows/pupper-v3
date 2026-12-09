@@ -18,7 +18,7 @@ The [[learning/notes/quick-context/code-to-gates-and-bootstrapping|compilation c
 | **[[learning/notes/micro-context/eeprom|Floating Gate]]** | An electrically isolated polysilicon [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|layer]] inside a flash memory [[learning/notes/micro-context/mosfet|MOSFET]], surrounded by oxide insulation. [[learning/notes/quick-context/anions-and-oxidation|Electrons]] trapped here shift the [[learning/notes/quick-context/silicon-die|transistor]]'s [[learning/notes/micro-context/capacitive-voltage-sensing|threshold]] voltage, [[learning/notes/quick-context/how-source-code-is-stored|encoding]] a bit that persists without [[learning/notes/quick-context/d-flip-flop|power]] for 10+ years. |
 | **Fowler-Nordheim Tunneling** | The quantum-mechanical process used to program/erase flash memory. A strong [[learning/notes/quick-context/voltage-current-causality|electric field]] (15-20V) gives electrons enough energy to tunnel through the ~7-10 nm oxide barrier onto or off of the floating gate. |
 | **Sense Amplifier** | A circuit that detects the tiny voltage difference on a bitline during a DRAM/flash read and amplifies it to a [[learning/notes/quick-context/singular-value-decomposition|full]] logic level. In DRAM, the stored charge is so small (~10-30 fF) that reading it requires destroying and rewriting the cell. |
-| **Cross-Coupled Inverters** | The core of an SRAM cell — [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] CMOS inverters connected output-to-input in a loop. Each inverter reinforces the other's state, creating two stable voltage configurations (bit = [[learning/notes/quick-context/meddpicc-qualification-framework|0]] or 1) that persist as long as power is on. This is the same feedback principle that gives [[quick-context/d-flip-flop|D flip-flops]] their memory. |
+| **Cross-Coupled Inverters** | The core of an SRAM cell — [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] CMOS inverters connected output-to-input in a loop. Each inverter reinforces the other's state, creating two stable voltage configurations (bit = [[learning/notes/quick-context/meddpicc-qualification-framework|0]] or 1) that persist as long as power is on. This is the same feedback principle that gives D flip-flops their memory. |
 | **Wordline / Bitline** | The row and column [[learning/notes/quick-context/uart|wires]] in a memory array. The **wordline** activates a row of cells (turns on access transistors), and the **bitline** carries the data in or out. Writing = drive the bitline to the desired voltage, then pulse the wordline to connect the cell. |
 
 <details>
@@ -212,12 +212,10 @@ STEP 1: KEYBOARD → SCAN CODE → USB → PC (mechanical → electrical)
 
   Inside the keyboard is a small MCU (often a CH552 or 8051)
   whose firmware exists as trapped electrons on floating gates
-  in flash — [[learning/notes/quick-context/from-code-to-running-
-  firmware|programmed at the factory]] via the same Fowler-
+  in flash — programmed at the factory via the same Fowler-
   Nordheim tunneling physics described in STEP 5 below.
 
-  The MCU's [[learning/notes/quick-context/code-to-gates-and-
-  bootstrapping|fetch-execute cycle]] runs a scan loop:
+  The MCU's fetch-execute cycle runs a scan loop:
   drive each matrix row LOW, read columns. Row 2, Col 1 reads
   LOW → "x" detected → firmware looks up the USB HID scan
   code (0x1B) from a table in flash → packages an 8-byte HID

@@ -6,9 +6,9 @@ updated: 2026-03-27
 
 # Pick and Place File
 
-> **See also:** [[quick-context/pcb-assembly-files-bom-cpl]] | [[quick-context/pcb-printed-circuit-board]] | [[quick-context/pupper-bom-control-board]]
+> **See also:** pcb-assembly-files-bom-cpl | pcb-printed-circuit-board | pupper-bom-control-board
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] spreadsheet (CSV/Excel) exported from PCB design [[learning/notes/quick-context/code-to-gates-and-bootstrapping|software]] that tells automated assembly machines exactly where to place each component on a [[quick-context/pcb-printed-circuit-board|PCB]]—including XY coordinates, rotation angle, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] which side of the board. Used by contract manufacturers (JLCPCB, PCBWay) to populate [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] bare PCB with [[learning/notes/quick-context/tensor|components]].
+**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] spreadsheet (CSV/Excel) exported from PCB design [[learning/notes/quick-context/code-to-gates-and-bootstrapping|software]] that tells automated assembly machines exactly where to place each component on a PCB—including XY coordinates, rotation angle, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] which side of the board. Used by contract manufacturers (JLCPCB, PCBWay) to populate [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] bare PCB with [[learning/notes/quick-context/tensor|components]].
 
 ## How It Works
 

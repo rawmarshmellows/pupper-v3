@@ -7,9 +7,9 @@ updated: 2026-03-27
 
 # Thermal Runaway
 
-> **See also:** [[quick-context/transistor-analog-to-digital]] | [[quick-context/thermal-noise-electronics]] | [[micro-context/clock-speed-vs-temperature]]
+> **See also:** transistor-analog-to-digital | thermal-noise-electronics | clock-speed-vs-temperature
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] destructive feedback loop where heat increases [[quick-context/transistor-analog-to-digital|leakage current]], which generates more heat, which increases leakage further—until the chip throttles, shuts down, or permanently damages itself.
+**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] destructive feedback loop where heat increases leakage current, which generates more heat, which increases leakage further—until the chip throttles, shuts down, or permanently damages itself.
 
 ## How It Works
 
@@ -38,4 +38,4 @@ THE THERMAL RUNAWAY FEEDBACK LOOP
   └── Thermal design power (TDP): design limit
 ```
 
-**Key insight:** The "[[learning/notes/quick-context/bjt-specifications|off]]" transistors that [[quick-context/transistor-analog-to-digital|leak current even when supposedly off]] leak MORE when hot—this is [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] cooling isn't optional and why chips have thermal limits baked into [[learning/notes/quick-context/firmware|firmware]].
+**Key insight:** The "[[learning/notes/quick-context/bjt-specifications|off]]" transistors that leak current even when supposedly off leak MORE when hot—this is [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] cooling isn't optional and why chips have thermal limits baked into [[learning/notes/quick-context/firmware|firmware]].

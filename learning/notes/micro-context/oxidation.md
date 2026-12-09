@@ -7,9 +7,9 @@ updated: 2026-03-27
 
 # Oxidation
 
-> **See also:** [[quick-context/anions-and-oxidation]]
+> **See also:** anions-and-oxidation
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** The loss of [[learning/notes/quick-context/anions-and-oxidation|electrons]] by an atom, ion, or [[learning/notes/quick-context/atoms-molecules-polymers-basics|molecule]]—always paired with [[quick-context/cations-and-reduction|reduction]] (electron gain) somewhere else, [[learning/notes/quick-context/electrolysis|forming]] a redox reaction. Despite the name, oxygen need [[learning/notes/micro-context/can-bus-termination|not]] be involved.
+**[[learning/notes/quick-context/capacitance|Definition]]:** The loss of [[learning/notes/quick-context/anions-and-oxidation|electrons]] by an atom, ion, or [[learning/notes/quick-context/atoms-molecules-polymers-basics|molecule]]—always paired with reduction (electron gain) somewhere else, [[learning/notes/quick-context/electrolysis|forming]] a redox reaction. Despite the name, oxygen need [[learning/notes/micro-context/can-bus-termination|not]] be involved.
 
 ## How It Works
 
@@ -34,4 +34,4 @@ Oxidation = losing electrons
    2Cl⁻  → Cl₂  + 2e⁻   (electrolysis)
 ```
 
-**Key insight:** Oxidation doesn't require oxygen—it just means losing electrons. [[quick-context/rust|Rusting iron]], a [[quick-context/galvanic-cells-batteries|battery]] discharging, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] chlorine forming during [[quick-context/electrolysis|electrolysis]] are all oxidation because electrons leave, regardless of [[learning/notes/quick-context/differential-pair|whether]] oxygen participates.
+**Key insight:** Oxidation doesn't require oxygen—it just means losing electrons. Rusting iron, a battery discharging, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] chlorine forming during electrolysis are all oxidation because electrons leave, regardless of [[learning/notes/quick-context/differential-pair|whether]] oxygen participates.

@@ -7,9 +7,9 @@ updated: 2026-03-27
 
 # Current and Electrons Per Second
 
-> **See also:** [[quick-context/electric-current]] | [[quick-context/parallel-vs-series-voltage]]
+> **See also:** electric-current | parallel-vs-series-voltage
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** [[quick-context/electric-current|Electric current]] (measured in amperes) is [[learning/notes/quick-context/cations-and-reduction|charge]] flow per second. [[learning/notes/quick-context/ram-addressing-decoder|One]] ampere equals one coulomb per second, which equals 6.24 × 10¹⁸ [[learning/notes/quick-context/anions-and-oxidation|electrons]] per second passing a [[learning/notes/quick-context/epson-rc-plus-programming|point]] in a wire.
+**[[learning/notes/quick-context/capacitance|Definition]]:** Electric current (measured in amperes) is [[learning/notes/quick-context/cations-and-reduction|charge]] flow per second. [[learning/notes/quick-context/ram-addressing-decoder|One]] ampere equals one coulomb per second, which equals 6.24 × 10¹⁸ [[learning/notes/quick-context/anions-and-oxidation|electrons]] per second passing a [[learning/notes/quick-context/epson-rc-plus-programming|point]] in a wire.
 
 ## How It Works
 

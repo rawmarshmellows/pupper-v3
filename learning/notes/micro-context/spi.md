@@ -7,9 +7,9 @@ updated: 2026-03-27
 
 # SPI
 
-> **See also:** [[quick-context/pupper-bom-control-board]] | [[quick-context/can-bus]] | [[quick-context/embedded-communication-protocols]]
+> **See also:** pupper-bom-control-board | can-bus | embedded-communication-protocols
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** Serial Peripheral Interface — [[learning/notes/quick-context/anions-and-oxidation|a]] [[learning/notes/quick-context/similarity-transform|4]][[learning/notes/quick-context/3d-printing-filament-types|-]]wire [[learning/notes/quick-context/singular-value-decomposition|full]]-duplex [[learning/notes/quick-context/data-bus-and-arbitration|serial protocol]] where a master clocks data in and [[learning/notes/micro-context/push-pull-vs-open-drain|out]] of peripherals [[learning/notes/quick-context/bare-minimal-data-storage-circuit|simultaneously]]. Unlike [[micro-context/i2c|I2C]] which uses addresses on a shared bus, SPI selects each device with a dedicated chip-select (CS) line. Runs at [[learning/notes/quick-context/meddpicc-qualification-framework|1]]-50+ MHz — much faster than [[learning/notes/micro-context/i2c|I2C]], but costs an extra pin per device. In [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] [[quick-context/pupper-brain|Pupper]], U1 sends joint targets to U5 over SPI.
+**[[learning/notes/quick-context/capacitance|Definition]]:** Serial Peripheral Interface — [[learning/notes/quick-context/anions-and-oxidation|a]] [[learning/notes/quick-context/similarity-transform|4]][[learning/notes/quick-context/3d-printing-filament-types|-]]wire [[learning/notes/quick-context/singular-value-decomposition|full]]-duplex [[learning/notes/quick-context/data-bus-and-arbitration|serial protocol]] where a master clocks data in and [[learning/notes/micro-context/push-pull-vs-open-drain|out]] of peripherals [[learning/notes/quick-context/bare-minimal-data-storage-circuit|simultaneously]]. Unlike I2C which uses addresses on a shared bus, SPI selects each device with a dedicated chip-select (CS) line. Runs at [[learning/notes/quick-context/meddpicc-qualification-framework|1]]-50+ MHz — much faster than [[learning/notes/micro-context/i2c|I2C]], but costs an extra pin per device. In [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] Pupper, U1 sends joint targets to U5 over SPI.
 
 ## How It Works
 

@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # CNC Process Selection
 
-> **See also:** [[quick-context/cnc-machining]] ([[learning/notes/quick-context/singular-value-decomposition|full]] treatment) | [[micro-context/cnc-milling]] | [[micro-context/cnc-turning]] | [[micro-context/edm-machining]]
+> **See also:** cnc-machining ([[learning/notes/quick-context/singular-value-decomposition|full]] treatment) | cnc-milling | cnc-turning | edm-machining
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] decision framework for [[learning/notes/quick-context/bare-minimal-data-storage-circuit|when]] to use CNC machining over other methods, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] which CNC process to choose. CNC excels at tight tolerances, metal parts, and low[[learning/notes/quick-context/3d-printing-filament-types|-]]to-medium volumes where tooling costs for casting/molding aren't justified.
 

@@ -3,7 +3,7 @@ topic: SIL-Rated Safety Functions
 created: 2026-01-17
 ---
 
-> **Related:** [[quick-context/preempt-rt]] | [[quick-context/plc-vs-software-control]]
+> **Related:** [[learning/notes/quick-context/plc-vs-software]] | [[learning/notes/quick-context/integration-failure-modes-solutions]] | [[learning/notes/quick-context/plc-vs-software-control]] | [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement]] | [[learning/notes/quick-context/preempt-rt]]
 
 > **TL;DR:** Safety Integrity Levels (SIL 1-4) quantify how reliably a safety function will prevent harm when demanded, requiring redundant hardware, certified components, and rigorous process—not just careful code.
 
@@ -11,28 +11,28 @@ created: 2026-01-17
 
 ## The Core Problem
 
-Industrial machinery can maim and kill. A robotic arm moving at speed has the kinetic energy to crush a skull; a valve failing open can cause a chemical release; a conveyor that doesn't stop when someone falls on it will drag them into a pinch point.
+Industrial machinery can maim and kill. [[learning/notes/quick-context/anions-and-oxidation|A]] robotic arm moving at [[learning/notes/quick-context/embedded-communication-protocols|speed]] has the kinetic energy to crush a skull; a valve failing open can cause a chemical [[learning/notes/micro-context/push-pull-vs-open-drain|release]]; a conveyor that doesn't [[learning/notes/quick-context/camera-fundamentals|stop]] [[learning/notes/quick-context/bare-minimal-data-storage-circuit|when]] someone falls on it will drag them into a pinch [[learning/notes/quick-context/epson-rc-plus-programming|point]].
 
-**Safety Integrity Level (SIL)** is a quantified measure of how reliably a safety function will work when demanded—not "will this code crash?" but "what's the probability this emergency stop fails to stop the machine before the operator dies?"
+**Safety Integrity Level (SIL)** is a quantified measure of how reliably a safety [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|function]] will work when demanded—[[learning/notes/micro-context/can-bus-termination|not]] "will this code crash?" but "what's the probability this emergency stop fails to stop the machine before the operator dies?"
 
-The IEC 61508 standard defines four levels (SIL 1-4), each representing an order of magnitude improvement in reliability. SIL 1 requires a probability of failure on demand (PFD) of 10^-1 to 10^-2, meaning the safety function can fail once in 10-100 demands. SIL 3 requires 10^-3 to 10^-4—fail once in 1,000-10,000 demands.
+The IEC 61508 standard defines [[learning/notes/quick-context/ram-addressing-decoder|four]] levels (SIL [[learning/notes/quick-context/meddpicc-qualification-framework|1]]-[[learning/notes/quick-context/similarity-transform|4]]), each representing an [[learning/notes/quick-context/frequency-and-filtering|order]] of magnitude improvement in [[learning/notes/quick-context/bond-pad|reliability]]. SIL 1 requires a probability of failure on demand (PFD) of 10^-1 to 10^-2, meaning the safety function can fail once in 10-100 demands. SIL 3 requires 10^-3 to 10^-4—fail once in 1,000-10,000 demands.
 
-Without this framework, there's no way to systematically design, verify, and certify that a safety system is actually safe. Engineers would just write code and hope; regulators would have no basis to approve equipment; and when failures occurred, there'd be no way to determine if the design was negligent or merely unlucky.
+Without this framework, there's [[learning/notes/micro-context/capacitive-voltage-sensing|no]] way to systematically design, verify, and certify that a safety system is actually safe. Engineers would just [[learning/notes/quick-context/d-flip-flop|write]] code and hope; regulators would have no basis to approve equipment; and when failures occurred, there'd be no way to determine if the design was negligent or merely unlucky.
 
 ## 5 Essential Terms
 
-| Term | Definition |
+| Term | [[learning/notes/quick-context/capacitance|Definition]] |
 |------|------------|
 | **PFD (Probability of Failure on Demand)** | The likelihood the safety function fails to act when triggered—SIL levels are defined by PFD ranges (SIL 3 = 10^-4 to 10^-3). |
-| **Safe Failure Fraction (SFF)** | The proportion of failures that leave the system in a safe state (e.g., valve fails closed)—higher SFF allows higher SIL with less redundancy. |
-| **Dual-Channel Architecture (1oo2)** | Two independent systems that must both agree to allow operation; either can independently trigger shutdown—the standard pattern for SIL 2/3. |
+| **Safe Failure Fraction (SFF)** | The proportion of failures that leave the system in a safe state (e.[[learning/notes/quick-context/cations-and-reduction|g]]., valve fails closed)—higher SFF allows higher SIL with less [[learning/notes/quick-context/pupper-brain|redundancy]]. |
+| **Dual-[[learning/notes/micro-context/mosfet|Channel]] Architecture (1oo2)** | [[learning/notes/micro-context/schmitt-trigger-hysteresis|Two]] independent systems that must [[learning/notes/quick-context/bjt-specifications|both]] agree to allow operation; either can independently [[learning/notes/quick-context/oscilloscope-and-multimeter|trigger]] shutdown—the standard pattern for SIL 2/3. |
 | **Diagnostic Coverage (DC)** | The percentage of dangerous failures detectable by automatic diagnostics—higher DC reduces the "undetected dangerous failure" rate that drives PFD. |
 | **Safety PLC** | A PLC certified to execute safety functions (Siemens F-CPU, Allen-Bradley GuardLogix, Pilz)—internally redundant with self-monitoring, certified to IEC 61508. |
 
 <details>
 <summary><strong>How It Works</strong></summary>
 
-SIL certification requires proving statistical reliability of the entire hardware/software/human system against specific failure modes:
+SIL certification requires proving statistical reliability of the entire [[learning/notes/quick-context/code-to-gates-and-bootstrapping|hardware]]/software/human system against specific failure modes:
 
 ```
                         SIL CERTIFICATION COMPONENTS
@@ -78,17 +78,17 @@ SIL certification requires proving statistical reliability of the entire hardwar
 
 1. **Hardware Architecture**: Redundancy patterns (1oo1, 1oo2, 2oo3) determine base failure rates
 2. **Diagnostic Coverage**: Self-testing detects failures before they're demanded
-3. **Safe Failure Fraction**: Failures should fail-safe, not fail-dangerous
+3. **Safe Failure Fraction**: Failures should [[learning/notes/quick-context/plc-vs-software|fail-safe]], not fail-dangerous
 4. **Process Rigor**: Formal requirements, design reviews, testing, and change control throughout lifecycle
 
-The PFD calculation aggregates all failure rates and diagnostic coverages to prove the system achieves the target SIL level. This data comes from component manufacturers' "safety manuals" with certified MTTF (mean time to failure) values.
+The PFD calculation aggregates all failure rates and diagnostic coverages to prove the system achieves the target SIL level. This data comes from [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|component]] manufacturers' "safety manuals" with certified MTTF (mean time to failure) values.
 
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
-The fundamental tradeoff is **safety assurance vs. development cost and flexibility**. Achieving SIL 2 or SIL 3 certification isn't about writing careful code—it's about proving, through rigorous process, that the entire lifecycle (requirements, design, implementation, testing, operation, modification) meets statistical reliability targets.
+The fundamental tradeoff is **safety assurance vs. [[learning/notes/quick-context/pupper-lab5-neural-controller|development cost]] and flexibility**. Achieving SIL 2 or SIL 3 certification isn't about writing careful code—it's about proving, through rigorous process, that the entire lifecycle (requirements, design, implementation, testing, operation, modification) meets statistical reliability targets.
 
 This means: redundant hardware (dual-channel sensors, cross-monitoring CPUs), diagnostic coverage calculations for every failure mode, formal methods or extensive testing to demonstrate software correctness, third-party audits, and strict change control. A SIL 3 safety PLC costs 10x a standard PLC; the engineering process costs 5-20x normal development.
 
@@ -169,7 +169,7 @@ NETWORK 1: Light Curtain Dual-Channel Evaluation
 
 | Failure Mode | Detection | Safe State? | Mitigation |
 |--------------|-----------|-------------|------------|
-| Input A wire break | Cross-check with B | Yes (stops) | - |
+| Input A wire break | Cross-check with [[learning/notes/quick-context/faraday-tensor|B]] | Yes (stops) | - |
 | Input A shorted high | Cross-check with B | Yes (discrepancy -> stop) | - |
 | Both inputs shorted | OSSD self-test | Yes (curtain detects) | Certified curtain |
 | Output relay welded | K1/K2 feedback monitoring | Yes (PLC detects, prevents restart) | Dual contactors |
@@ -182,10 +182,10 @@ NETWORK 1: Light Curtain Dual-Channel Evaluation
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/plc-vs-software-control]]** - Understanding why safety functions must run on certified PLCs, not general-purpose software
-- **[[quick-context/preempt-rt]]** - Real-time Linux limitations that explain why ROS2 cannot replace safety PLCs
-- **[[quick-context/preempt-rt-ros2-plc-replacement]]** — The 2025-2026 push to replace PLCs with PREEMPT_RT + ROS2, and why SIL certification remains the last hard barrier (Codethink CTRL OS achieved SIL-3 baseline assessment in May 2025, but no full product cert yet)
-- **[[quick-context/integration-failure-modes-solutions]]** - Non-safety failure modes where standard (non-SIL) solutions apply
+- **plc-vs-software-control** - Understanding [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] safety functions must run on certified PLCs, not [[learning/notes/quick-context/singular-value-decomposition|general]]-purpose software
+- **preempt-rt** - Real-time Linux limitations that explain why ROS2 cannot replace safety PLCs
+- **preempt-rt-ros2-plc-replacement** — The 2025-2026 push to replace PLCs with [[learning/notes/quick-context/plc-vs-software-control|PREEMPT_RT]] + ROS2, and why SIL certification remains the last hard barrier ([[learning/notes/quick-context/preempt-rt-ros2-plc-replacement|Codethink CTRL OS]] achieved SIL-3 baseline assessment in May 2025, but no full product cert yet)
+- **integration-failure-modes-solutions** - Non-safety failure modes where standard (non-SIL) solutions apply
 
 </details>
 
@@ -195,16 +195,16 @@ NETWORK 1: Light Curtain Dual-Channel Evaluation
 **Q1:** Why can't you achieve SIL 3 certification through careful coding and extensive testing alone?
 <details>
 <summary>Answer</summary>
-SIL certification requires proving statistical reliability of the entire hardware/software/human system, not just software quality. You need redundant hardware (dual-channel sensors, cross-monitoring CPUs), certified components with known failure rates (MTTF data), diagnostic coverage calculations for every failure mode, and a rigorous lifecycle process with change control. Perfect code running on non-redundant hardware with unknown failure characteristics cannot meet the PFD requirements.
+SIL certification requires proving statistical reliability of the entire hardware/software/human system, not just software [[learning/notes/quick-context/oee-overall-equipment-effectiveness|quality]]. You need redundant hardware (dual-channel sensors, cross-monitoring CPUs), certified [[learning/notes/quick-context/tensor|components]] with known failure rates (MTTF data), diagnostic coverage calculations for every failure mode, and a rigorous lifecycle process with change control. Perfect code running on non-redundant hardware with unknown failure characteristics cannot meet the PFD requirements.
 </details>
 
-**Q2:** What is the purpose of OSSD (Output Signal Switching Device) outputs on safety sensors, and how often do they self-test?
+**Q2:** What is the purpose of OSSD (Output [[learning/notes/quick-context/comparator|Signal]] Switching Device) outputs on safety sensors, and how often do they self-test?
 <details>
 <summary>Answer</summary>
 OSSD outputs are self-testing safety outputs that verify the entire signal path is functioning. They pulse the output and verify the signal propagates correctly, detecting failures like welded contacts or shorted wiring. In the light curtain example, OSSD outputs self-test every 50ms, ensuring that a failure is detected within that window rather than remaining undetected until the safety function is actually demanded.
 </details>
 
-**Q3:** Why does a SIL 2 light curtain implementation use two contactors (K1 and K2) in series rather than just one?
+**Q3:** Why does a SIL 2 light curtain implementation use two contactors (K1 and K2) in [[learning/notes/quick-context/parallel-vs-series-voltage|series]] rather than just one?
 <details>
 <summary>Answer</summary>
 Series dual contactors eliminate single-point failures at the final control element. If K1 welds closed (a common failure mode), K2 can still open to stop the robot. The PLC monitors feedback from both contactors—if one fails to open when commanded, the system detects the fault and prevents restart. This redundancy is essential for achieving the PFD targets required for SIL 2.
@@ -219,7 +219,7 @@ SFF measures what proportion of all possible failures leave the system in a safe
 **Q5:** Why does every change to a SIL-rated safety function trigger revalidation, and what does this mean for "iterate and improve" development approaches?
 <details>
 <summary>Answer</summary>
-SIL certification proves that a specific configuration of hardware, software, and processes meets reliability targets. Any change—even a "minor" software fix—could introduce new failure modes, alter timing characteristics, or invalidate the statistical analysis. Revalidation ensures the modified system still meets the SIL requirements. This fundamentally conflicts with iterative development: you cannot "move fast and break things" when breaking things means someone dies. Requirements must be correct upfront, and changes must go through formal change control with full impact analysis.
+SIL certification proves that a specific configuration of hardware, software, and processes meets reliability targets. Any change—even a "minor" software fix—could introduce new failure modes, alter [[learning/notes/quick-context/comparator-specification|timing]] characteristics, or invalidate the statistical analysis. Revalidation ensures the modified system still meets the SIL requirements. This fundamentally conflicts with iterative development: you cannot "move fast and break things" when [[learning/notes/quick-context/electrolysis|breaking]] things means someone dies. Requirements must be correct upfront, and changes must go through formal change control with full impact analysis.
 </details>
 
 </details>

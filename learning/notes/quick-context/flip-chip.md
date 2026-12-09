@@ -236,7 +236,7 @@ Here's what each layer does:
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/pcb-chip-transistor-hierarchy|PCB-Chip-Transistor Hierarchy]]** — The [[learning/notes/quick-context/singular-value-decomposition|full]] packaging stack from transistors to system board; flip-chip is one option at the die-to-substrate interface level.
+- **PCB-Chip-Transistor Hierarchy** — The [[learning/notes/quick-context/singular-value-decomposition|full]] packaging stack from transistors to system board; flip-chip is one option at the die-to-substrate interface level.
 
 - **Solder Reflow** — The heating process that melts solder to form connections; understanding reflow profiles is essential for flip-chip assembly [[learning/notes/quick-context/oee-overall-equipment-effectiveness|quality]].
 

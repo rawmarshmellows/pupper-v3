@@ -6,14 +6,14 @@ created: 2026-06-07
 
 # Common-Mode Rejection Ratio ($CMRR$)
 
-> **See also:** [[quick-context/comparator-specification]] | [[micro-context/tail-current]] | [[quick-context/differential-pair]] | [[small-context/decibels-across-domains]]
+> **See also:** comparator-specification | tail-current | differential-pair | decibels-across-domains
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] measure (in dB) of how well a differential amplifier or [[learning/notes/quick-context/comparator|comparator]] ignores a [[learning/notes/micro-context/piezoelectric-effect|voltage applied]] *equally* to [[learning/notes/quick-context/bjt-specifications|both]] inputs, responding only to the *difference* between them.
 
 ## How It Works
 
-- An ideal [[quick-context/differential-pair|differential pair]] responds only to $[[learning/notes/quick-context/capacitor|V]](+) - V(-)$ [[learning/notes/micro-context/push-pull-vs-open-drain|and]] is blind to a common [[learning/notes/quick-context/voltage|voltage]] that moves both inputs together.
-- A real [[micro-context/tail-current|tail current source]] (Q5) isn't perfect, so moving both inputs together leaks a little change into the output — CMRR quantifies how little.
+- An ideal differential pair responds only to $[[learning/notes/quick-context/capacitor|V]](+) - V(-)$ [[learning/notes/micro-context/push-pull-vs-open-drain|and]] is blind to a common [[learning/notes/quick-context/voltage|voltage]] that moves both inputs together.
+- A real tail current source (Q5) isn't perfect, so moving both inputs together leaks a little change into the output — CMRR quantifies how little.
 - Higher dB = better rejection: 75 dB attenuates a common[[learning/notes/quick-context/3d-printing-filament-types|-]]mode swing by about 5600× at the output.
 - CMRR usually improves with more supply headroom (LMC7211-N: 75 dB at 5 V → [[learning/notes/quick-context/comparator-specification|82 dB at 15 V]]).
 
@@ -30,4 +30,4 @@ created: 2026-06-07
   75 dB ~ 5600x attenuation.
 ```
 
-**Key insight:** CMRR is really a report card on the [[micro-context/tail-current|tail current source]] — the closer it [[learning/notes/quick-context/pupper-lab7-vision-tracking|holds]] the pair's [[learning/notes/quick-context/similarity-transform|total]] current constant, the more the chip ignores noise riding on both inputs at once.
+**Key insight:** CMRR is really a report card on the tail current source — the closer it [[learning/notes/quick-context/pupper-lab7-vision-tracking|holds]] the pair's [[learning/notes/quick-context/similarity-transform|total]] current constant, the more the chip ignores noise riding on both inputs at once.

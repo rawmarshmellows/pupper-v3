@@ -5,23 +5,23 @@ created: 2026-03-28
 
 # WiFi Chip — How Radio Becomes Data
 
-> **Related:** [[quick-context/electromagnetism]] | [[quick-context/frequency-and-filtering]] | [[quick-context/embedded-communication-protocols]] | [[quick-context/firmware]]
+> **Related:** [[learning/notes/quick-context/capacitance]] | [[learning/notes/quick-context/d-flip-flop]] | [[learning/notes/quick-context/oscilloscope-and-multimeter]] | [[learning/notes/quick-context/rc-oscillator]] | [[learning/notes/quick-context/flip-chip]]
 
-> **TL;DR:** A WiFi chip is a single-chip radio that converts digital data into 2.4 GHz [[quick-context/electromagnetism|electromagnetic waves]] and back again, using modulation (encoding bits onto radio carrier waves), an antenna to radiate/receive those waves, and a protocol stack (802.11) to manage shared airtime. The Arduino Uno R4 WiFi puts an ESP32-S3 WiFi/BLE SoC alongside a Renesas RA4M1 [[micro-context/microcontroller|microcontroller]] — one chip does the radio, the other runs your code.
+> **TL;DR:** A WiFi chip is a single-chip radio that converts digital data into 2.4 GHz electromagnetic waves and back again, using modulation (encoding bits onto radio carrier waves), an antenna to radiate/receive those waves, and a protocol stack (802.11) to manage shared airtime. The Arduino Uno R4 WiFi puts an ESP32-S3 WiFi/BLE SoC alongside a Renesas RA4M1 microcontroller — one chip does the radio, the other runs your code.
 
 ## The Core Problem
 
-You want your [[micro-context/microcontroller|microcontroller]] to talk to the internet — but it has no wires to a router. WiFi solves this by encoding data onto radio waves at 2.4 GHz (or 5 GHz), transmitting them through the air, and decoding them on the other end. This requires an entire radio transceiver, digital signal processor, protocol engine, and antenna — all squeezed onto a single chip costing a few dollars. Without a WiFi chip, your embedded device is an island; with one, it can fetch web APIs, stream sensor data to the cloud, or accept commands from a phone.
+You want your microcontroller to talk to the internet — but it has [[learning/notes/micro-context/capacitive-voltage-sensing|no]] wires to [[learning/notes/quick-context/anions-and-oxidation|a]] router. WiFi solves this by [[learning/notes/quick-context/how-source-code-is-stored|encoding]] data onto radio waves at 2.4 GHz (or 5 GHz), transmitting them through the air, and decoding them on the other end. This requires an entire radio transceiver, digital [[learning/notes/quick-context/comparator|signal]] processor, protocol engine, and antenna — all squeezed onto a single chip costing a few dollars. Without a WiFi chip, your embedded device is an island; with one, it can [[learning/notes/quick-context/cpu-fetch-execute-cycle|fetch]] web APIs, stream sensor data to the cloud, or accept commands from a phone.
 
 ## 5 Essential Terms
 
-| Term | Definition |
+| Term | [[learning/notes/quick-context/capacitance|Definition]] |
 |------|------------|
-| **Radio Transceiver** | The analog RF circuit that transmits and receives electromagnetic waves at 2.4 GHz. "Transceiver" = transmitter + receiver in one. Includes a power amplifier (TX), low-noise amplifier (RX), and mixer. |
-| **Modulation / Demodulation** | Modulation encodes digital bits onto an analog carrier wave by varying its amplitude, frequency, or phase. Demodulation reverses the process to recover the bits. WiFi uses OFDM with QAM — encoding multiple bits per symbol across many subcarriers simultaneously. |
-| **OFDM (Orthogonal Frequency-Division Multiplexing)** | WiFi's core modulation scheme: splits the 20 MHz channel into 48+ narrow subcarriers (each 312.5 kHz wide), transmitting data on all of them in parallel. This resists multipath interference (signals bouncing off walls) because each subcarrier is narrow enough to experience flat fading. |
+| **Radio Transceiver** | The analog RF circuit that transmits and receives electromagnetic waves at 2.4 GHz. "Transceiver" = transmitter + receiver in one. Includes a [[learning/notes/quick-context/d-flip-flop|power]] amplifier (TX), low-noise amplifier (RX), and mixer. |
+| **Modulation / Demodulation** | Modulation encodes digital bits onto an analog carrier wave by varying its amplitude, frequency, or phase. Demodulation reverses the process to recover the bits. WiFi uses OFDM with QAM — encoding multiple bits per symbol across many subcarriers [[learning/notes/quick-context/bare-minimal-data-storage-circuit|simultaneously]]. |
+| **OFDM (Orthogonal Frequency-Division Multiplexing)** | WiFi's core modulation scheme: splits the 20 MHz [[learning/notes/micro-context/mosfet|channel]] into 48+ narrow subcarriers (each 312.5 kHz wide), transmitting data on all of them in [[learning/notes/quick-context/parallel-vs-series-voltage|parallel]]. This resists multipath interference (signals bouncing [[learning/notes/quick-context/bjt-specifications|off]] walls) because each subcarrier is narrow enough to experience flat fading. |
 | **MAC (Media Access Control)** | The protocol layer that manages who gets to transmit and when. WiFi uses CSMA/CA: "listen before you talk." If the channel is busy, wait a random backoff time, then try again. The MAC also handles encryption (WPA), association with access points, and retransmissions. |
-| **PHY (Physical Layer)** | The hardware that converts between digital bits and analog radio signals. Includes the baseband processor (FFT/IFFT for OFDM), DAC/ADC converters, and the RF front-end (mixers, filters, amplifiers). |
+| **PHY ([[learning/notes/quick-context/uart|Physical Layer]])** | The [[learning/notes/quick-context/code-to-gates-and-bootstrapping|hardware]] that converts between digital bits and analog radio signals. Includes the baseband processor (FFT/IFFT for OFDM), DAC/ADC converters, and the RF front-end (mixers, [[learning/notes/quick-context/pupper-lab7-vision-tracking|filters]], amplifiers). |
 
 <details>
 <summary><strong>How It Works</strong> — From bits to radio waves and back</summary>
@@ -157,21 +157,21 @@ RECEIVE: Electromagnetic waves → Digital bits
 
 ### Why 2.4 GHz?
 
-The 2.4 GHz ISM (Industrial, Scientific, Medical) band is globally unlicensed — anyone can transmit there without a radio license. This is the same band as microwave ovens (which is why they can interfere with WiFi). The 12.5 cm wavelength passes through walls reasonably well (unlike 5 GHz or 60 GHz which are absorbed more), making it practical for home/office use. The tradeoff: the band is crowded — WiFi, Bluetooth, Zigbee, cordless phones, and microwave ovens all share it.
+The 2.4 GHz ISM (Industrial, Scientific, Medical) band is globally unlicensed — anyone can transmit there without a radio license. This is the same band as microwave ovens (which is [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] they can interfere with WiFi). The 12.5 cm wavelength passes through walls reasonably well (unlike 5 GHz or 60 GHz which are absorbed more), making it practical for home/office use. The tradeoff: the band is crowded — WiFi, Bluetooth, Zigbee, cordless phones, and microwave ovens all share it.
 
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> — Speed vs. Range vs. Reliability</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> — Speed vs. Range vs. [[learning/notes/quick-context/bond-pad|Reliability]]</summary>
 
 Every WiFi design trades between three axes:
 
-| Decision | Faster | More Reliable |
+| Decision | Faster | More [[learning/notes/quick-context/ros2-architecture|Reliable]] |
 |----------|--------|---------------|
 | **Modulation** | 64-QAM (6 bits/symbol) — fast but needs strong signal | BPSK (1 bit/symbol) — slow but works at -90 dBm |
 | **Channel width** | 40 MHz — double throughput | 20 MHz — less interference, better range |
-| **Frequency band** | 5 GHz — less crowded, more bandwidth | 2.4 GHz — better wall penetration, longer range |
-| **TX power** | Higher power — more range | Lower power — less battery drain, less interference |
+| **Frequency band** | 5 GHz — less crowded, more [[learning/notes/quick-context/oscilloscope-and-multimeter|bandwidth]] | 2.4 GHz — better wall penetration, longer range |
+| **TX power** | Higher power — more range | [[learning/notes/quick-context/high-gain-amplifier-stage|Lower power]] — less battery [[learning/notes/quick-context/differential-pair|drain]], less interference |
 
 WiFi handles this automatically through **rate adaptation**: the chip starts with fast modulation (64-QAM) and drops to slower, more robust schemes (QPSK, BPSK) as signal weakens. You've experienced this — video streams smoothly near the router, then stutters in the far bedroom.
 
@@ -200,14 +200,14 @@ RATE ADAPTATION IN ACTION:
 
 ### WiFi vs. Wired for Embedded Systems
 
-For the [[quick-context/pupper-brain|Pupper robot]], WiFi is used on the Raspberry Pi for high-level tasks (SSH, ROS2 networking, web interfaces) — not for real-time motor control. Why? WiFi has variable latency (1-50+ ms), packet loss, and no deterministic timing. The 1 kHz motor control loop uses [[micro-context/spi|SPI]] and [[quick-context/can-bus|CAN]] — wired protocols with microsecond latency and zero packet loss. WiFi is for convenience; wired protocols are for control.
+For the Pupper robot, WiFi is used on the Raspberry Pi for high-level tasks (SSH, ROS2 networking, web interfaces) — [[learning/notes/micro-context/can-bus-termination|not]] for real-time motor control. Why? WiFi has variable latency (1-50+ ms), packet loss, and no deterministic [[learning/notes/quick-context/comparator-specification|timing]]. The 1 kHz motor control loop uses SPI and CAN — wired [[learning/notes/quick-context/qwiic-stemma-qt-i2c|protocols]] with microsecond latency and zero packet loss. WiFi is for [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool|convenience]]; wired protocols are for control.
 
 </details>
 
 <details>
 <summary><strong>Concrete Example</strong> — The Arduino Uno R4 WiFi's Dual-Chip Architecture</summary>
 
-The Arduino Uno R4 WiFi is a perfect case study because it puts the WiFi problem in plain sight: two separate chips, each doing what they're good at.
+The Arduino Uno R4 WiFi is a perfect case study because it puts the WiFi problem in plain sight: [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] separate chips, each doing what they're good at.
 
 ### The Two Chips
 
@@ -248,7 +248,7 @@ ARDUINO UNO R4 WIFI — DUAL-CHIP ARCHITECTURE
 
 The RA4M1 is the "Arduino-compatible" chip — it runs at 5V (matching classic Arduino shields), has a CAN bus peripheral, a real 12-bit DAC, and an on-chip op-amp. But it has no radio.
 
-The [[quick-context/esp32|ESP32-S3]] IS a capable [[micro-context/microcontroller|microcontroller]] in its own right (dual-core at 240 MHz!), but it runs at 3.3V and wouldn't be backward-compatible with the 5V Arduino ecosystem. So Arduino uses it as a coprocessor: it runs pre-installed [[quick-context/firmware|firmware]] that handles WiFi, Bluetooth, and also acts as the USB-to-serial bridge for programming the RA4M1.
+The ESP32-S3 IS a capable microcontroller in its own right (dual-core at 240 MHz!), but it runs at 3.3V and wouldn't be backward-compatible with the 5V Arduino ecosystem. So Arduino uses it as a coprocessor: it runs pre-installed firmware that handles WiFi, Bluetooth, and also acts as the USB-to-[[learning/notes/quick-context/data-bus-and-arbitration|serial]] bridge for programming the RA4M1.
 
 ### What's Inside the ESP32-S3's WiFi Radio
 
@@ -290,7 +290,7 @@ ESP32-S3 WiFi RADIO SUBSYSTEM (inside the chip):
                                             └─────────┘
 ```
 
-The antenna on the ESP32-S3-MINI-1 module is a printed copper trace on the module's [[quick-context/pcb-printed-circuit-board|PCB]] — not a separate component. It's shaped as a meandered inverted-F antenna (MIFA), tuned to resonate at 2.4 GHz. The entire radio — from digital baseband to RF power amplifier — is integrated on the same [[quick-context/silicon-die|silicon die]], which is why a complete WiFi solution costs under $3.
+The antenna on the [[learning/notes/quick-context/esp32|ESP32-S3]]-MINI-1 module is a printed copper [[learning/notes/quick-context/pcb-printed-circuit-board|trace]] on the module's PCB — not a separate [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|component]]. It's shaped as a meandered inverted-F antenna (MIFA), tuned to resonate at 2.4 GHz. The entire radio — from digital baseband to RF power amplifier — is [[learning/notes/quick-context/playbook-main|integrated]] on the same silicon die, which is why a complete WiFi solution costs under $3.
 
 ### Code Example: Connecting to WiFi on the Uno R4
 
@@ -325,32 +325,32 @@ void setup() {
 }
 ```
 
-**The one thing most outsiders get wrong about this is...** thinking WiFi is simple because `WiFi.begin()` is one line of code. Behind that single function call, the chip performs channel scanning across up to 14 frequencies (11 in the US, 13 in Europe), OFDM modulation/demodulation, a 4-way cryptographic handshake (WPA2), DHCP negotiation, ARP resolution, and rate adaptation — all managed by dedicated hardware (MAC + PHY + RF) and a real-time firmware stack running on the ESP32-S3's dual 240 MHz cores. The "simplicity" is an abstraction hiding one of the most complex pieces of silicon on the board.
+**The one thing most outsiders get wrong about this is...** thinking WiFi is simple because `WiFi.begin()` is one line of code. Behind that single [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|function]] call, the chip performs channel scanning across up to 14 frequencies ([[learning/notes/quick-context/similarity-transform|11]] in the US, 13 in Europe), OFDM modulation/demodulation, a [[learning/notes/quick-context/ram-addressing-decoder|4-way]] cryptographic [[learning/notes/quick-context/robot-cell-integration-best-practices|handshake]] (WPA2), DHCP negotiation, ARP [[learning/notes/quick-context/semiconductor-fabrication|resolution]], and rate adaptation — all managed by dedicated hardware (MAC + PHY + RF) and a real-time [[learning/notes/quick-context/firmware|firmware]] stack running on the ESP32-S3's dual 240 MHz cores. The "[[learning/notes/quick-context/embedded-communication-protocols|simplicity]]" is an abstraction hiding one of the most complex pieces of [[learning/notes/quick-context/transistor|silicon]] on the board.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/electromagnetism]]** — WiFi signals are [[quick-context/electromagnetism|electromagnetic waves]] at 2.4 GHz. Maxwell's equations predict their propagation, and the antenna design relies on resonance at the carrier frequency. The EM wave section explains exactly what a WiFi signal physically is.
+- **electromagnetism** — WiFi signals are electromagnetic waves at 2.4 GHz. [[learning/notes/quick-context/maxwell-equations|Maxwell's equations]] predict their propagation, and the antenna design relies on resonance at the carrier frequency. The EM wave section explains exactly what a WiFi signal physically is.
 
-- **[[quick-context/frequency-and-filtering]]** — The WiFi radio uses bandpass [[quick-context/frequency-and-filtering|filters]] extensively: to select the 2.4 GHz band, reject out-of-band interference, and clean up the transmitted signal. The frequency table in that article lists WiFi at 2.4 GHz with a 12.5 cm wavelength.
+- **frequency-and-filtering** — The WiFi radio uses bandpass filters extensively: to select the 2.4 GHz band, reject [[learning/notes/micro-context/push-pull-vs-open-drain|out]]-of-band interference, and clean up the transmitted signal. The frequency table in that article lists WiFi at 2.4 GHz with a 12.5 cm wavelength.
 
-- **[[quick-context/impedance-and-reactance]]** — The antenna must be [[quick-context/impedance-and-reactance|impedance]]-matched to the RF front-end (typically 50$\Omega$) to maximize power transfer and minimize reflections. A mismatched antenna wastes transmit power and reduces range.
+- **impedance-and-reactance** — The antenna must be impedance-matched to the RF front-end (typically 50$\Omega$) to maximize power transfer and minimize reflections. A mismatched antenna wastes transmit power and reduces range.
 
-- **[[quick-context/embedded-communication-protocols]]** — WiFi complements the wired protocols (SPI, I2C, CAN, UART) used in embedded systems. The Pupper architecture diagram shows WiFi on the Raspberry Pi alongside wired protocols on the STM32s — each chosen for its strengths.
+- **embedded-communication-protocols** — WiFi complements the wired protocols ([[learning/notes/micro-context/spi|SPI]], [[learning/notes/micro-context/i2c|I2C]], CAN, UART) used in embedded systems. The Pupper architecture diagram shows WiFi on the Raspberry Pi alongside wired protocols on the STM32s — each chosen for its strengths.
 
-- **[[quick-context/firmware]]** — The ESP32-S3 runs [[quick-context/firmware|firmware]] that implements the WiFi stack, just like the STM32s run motor control firmware. The difference: the ESP32's firmware includes a TCP/IP stack, TLS encryption, and the 802.11 protocol engine — far more complex than bare-metal motor control code.
+- **firmware** — The ESP32-S3 runs firmware that implements the WiFi stack, just like the STM32s run motor control firmware. The difference: the ESP32's firmware includes a TCP/IP stack, TLS encryption, and the 802.11 protocol engine — far more complex than bare-metal motor control code.
 
-- **[[micro-context/microcontroller]]** — The ESP32-S3 is itself a [[micro-context/microcontroller|microcontroller]] (CPU + memory + peripherals on one chip), but with an integrated radio transceiver — making it a "wireless SoC" (System on Chip).
+- **microcontroller** — The ESP32-S3 is itself a microcontroller (CPU + memory + peripherals on one chip), but with an integrated radio transceiver — making it a "wireless SoC" (System on Chip).
 
-- **[[quick-context/esp32]]** — Full quick-context on the broader ESP32 family: variants (S2/S3/C3/C6/H2/P4), Xtensa vs RISC-V transition, boot sequence, dual-core asymmetry, and when to pick which chip.
+- **esp32** — [[learning/notes/quick-context/singular-value-decomposition|Full]] quick-context on the broader ESP32 family: variants (S2/S3/C3/C6/H2/P4), Xtensa vs RISC-[[learning/notes/quick-context/capacitor|V]] transition, boot sequence, dual-core asymmetry, and when to pick which chip.
 
-- **[[quick-context/pcb-chip-transistor-hierarchy]]** — The ESP32-S3's radio, CPU, and memory are all on one [[quick-context/silicon-die|silicon die]], packaged in a module with a PCB antenna. The packaging hierarchy applies here: transistors → die → module → Arduino board.
+- **pcb-chip-transistor-hierarchy** — The ESP32-S3's radio, CPU, and memory are all on one silicon die, packaged in a module with a PCB antenna. The [[learning/notes/quick-context/fundamental-electronic-parts-index|packaging hierarchy]] applies here: transistors → die → module → Arduino board.
 
-- **802.11ax (WiFi 6) / 802.11be (WiFi 7)** — Newer WiFi standards add OFDMA (dividing subcarriers between users), MU-MIMO (multiple simultaneous streams), and wider channels (160+ MHz). The ESP32-S3 supports 802.11 b/g/n (WiFi 4) — sufficient for IoT but not high-bandwidth streaming.
+- **802.11ax (WiFi 6) / 802.11be (WiFi 7)** — Newer WiFi standards add OFDMA (dividing subcarriers between users), MU-MIMO (multiple simultaneous streams), and wider channels (160+ MHz). The ESP32-S3 supports 802.11 [[learning/notes/quick-context/faraday-tensor|b]]/[[learning/notes/quick-context/cations-and-reduction|g]]/n (WiFi 4) — sufficient for IoT but not high-bandwidth streaming.
 
-- **Bluetooth Low Energy (BLE)** — The ESP32-S3 also includes a BLE 5.0 radio that shares the same 2.4 GHz antenna. BLE uses frequency hopping spread spectrum (FHSS) rather than OFDM, optimized for ultra-low-power short-range communication (sensors, beacons, wearables).
+- **Bluetooth Low Energy (BLE)** — The ESP32-S3 also includes a BLE 5.[[learning/notes/quick-context/meddpicc-qualification-framework|0]] radio that shares the same 2.4 GHz antenna. BLE uses frequency hopping spread spectrum (FHSS) rather than OFDM, optimized for ultra-low-power short-range communication (sensors, beacons, wearables).
 
 </details>
 
@@ -366,7 +366,7 @@ OFDM splits the 20 MHz WiFi channel into 48+ narrow subcarriers (each 312.5 kHz 
 **Q2:** Why does the Arduino Uno R4 WiFi use two separate chips instead of just the ESP32-S3?
 <details>
 <summary>Answer</summary>
-Backward compatibility and voltage levels. The RA4M1 runs at 5V, matching the classic Arduino ecosystem's shields and sensors. The ESP32-S3 runs at 3.3V and isn't 5V-tolerant. Using the RA4M1 as the main MCU preserves compatibility with existing Arduino hardware while the ESP32-S3 handles WiFi/BLE as a coprocessor. The ESP32-S3 also lacks the RA4M1's unique peripherals: CAN bus, a true 12-bit DAC, and an on-chip op-amp. See: Concrete Example — Why Two Chips.
+Backward compatibility and [[learning/notes/quick-context/voltage|voltage]] levels. The RA4M1 runs at 5V, matching the classic Arduino ecosystem's shields and sensors. The ESP32-S3 runs at 3.3V and isn't 5V-tolerant. Using the RA4M1 as the main MCU preserves compatibility with existing Arduino hardware while the ESP32-S3 handles WiFi/BLE as a coprocessor. The ESP32-S3 also lacks the RA4M1's unique peripherals: CAN bus, a true 12-bit DAC, and an on-chip op-amp. See: Concrete Example — Why Two Chips.
 </details>
 
 **Q3:** Your WiFi connection drops when you microwave popcorn. Why?
@@ -384,7 +384,7 @@ Three critical reasons: (1) **Latency** — WiFi has 1-50+ ms variable latency d
 **Q5:** The ESP32-S3 has a "PCB trace antenna." How can a flat copper line on a circuit board receive radio waves?
 <details>
 <summary>Answer</summary>
-An antenna works by having a conductor whose length is a resonant fraction of the signal's wavelength. At 2.4 GHz, λ = 12.5 cm, so a quarter-wave antenna is ~3.1 cm. The PCB trace is a meandered (zigzagged) conductor that fits this electrical length into a small area. When a 2.4 GHz electromagnetic wave passes over the trace, it induces an oscillating current (by Faraday's law — the same principle behind generators and inductors). The RF front-end amplifies this tiny current and feeds it to the demodulator. The antenna must be impedance-matched to 50Ω to maximize power transfer — this is why the trace geometry is carefully calculated, not arbitrary. It works the same in reverse for transmission: the power amplifier drives current through the trace, which radiates electromagnetic waves. See: [[quick-context/electromagnetism]] and [[quick-context/impedance-and-reactance]].
+An antenna works by having a conductor whose length is a resonant fraction of the signal's wavelength. At 2.4 GHz, λ = 12.5 cm, so a quarter-wave antenna is ~3.1 cm. The PCB trace is a meandered (zigzagged) conductor that fits this electrical length into a small area. When a 2.4 GHz [[learning/notes/quick-context/electromagnetism|electromagnetic wave]] passes over the trace, it induces an oscillating current (by [[learning/notes/quick-context/lenzs-law|Faraday's law]] — the same principle behind generators and inductors). The RF front-end amplifies this tiny current and feeds it to the demodulator. The antenna must be impedance-matched to 50Ω to maximize power transfer — this is why the trace geometry is carefully calculated, not arbitrary. It works the same in reverse for transmission: the power amplifier drives current through the trace, which radiates electromagnetic waves. See: electromagnetism and impedance-and-reactance.
 </details>
 
 </details>

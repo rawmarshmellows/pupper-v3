@@ -39,7 +39,7 @@ BEFORE PCBs: Point-to-Point Wiring (1950s)      AFTER PCBs: Clean, Reliable Conn
 | **[[learning/notes/quick-context/metal-interconnect-layers|Via]]** | A tiny hole drilled through the board with copper plating inside, connecting traces on different layers—like an elevator between floors |
 | **Pad** | A copper area where a component's pin or ball gets soldered—the "parking spot" where components attach to the board |
 | **Layer** | [[learning/notes/quick-context/ram-addressing-decoder|One]] level of copper traces; simple boards have 2 layers (top and [[learning/notes/quick-context/keypress-to-pixel-pipeline|bottom]]), complex ones can have 16+ layers sandwiched together |
-| **Soldermask** | The colored coating (usually green) that covers most of the copper, leaving only pads exposed—prevents accidental short circuits. See [[quick-context/pcb-layers]] for all layer types. |
+| **Soldermask** | The colored coating (usually green) that covers most of the copper, leaving only pads exposed—prevents accidental short circuits. See pcb-layers for all layer types. |
 
 ```
 ANATOMY OF A PCB (Side View Cross-Section)
@@ -130,7 +130,7 @@ A REAL 4-LAYER PCB STACK-UP
     ├─────────────────────────────────────────────────────────────────────────┤
     │ LAYER 4 (BOTTOM): More signal traces and component pads                │
     │         ═══════════════════════════════════════════                    │
-    │    ●    ●    ●    ●    ●    ●    ●    ●    ●    ●   ← [[quick-context/capacitor|decoupling caps]]  │
+    │    ●    ●    ●    ●    ●    ●    ●    ●    ●    ●   ← decoupling caps  │
     └─────────────────────────────────────────────────────────────────────────┘
 
     Why planes instead of traces for power/ground?
@@ -252,15 +252,15 @@ CROSS-SECTION (side view, showing how a via might connect layers):
 
 - **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it (the fabrication basement).
 
-- **[[quick-context/pcb-chip-transistor-hierarchy|The Packaging Hierarchy]]** — PCBs are one level in the hierarchy from transistors to complete systems. Understanding how chips, substrates, and PCBs connect gives context for [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] PCBs exist at the 100-400mm scale.
+- **The Packaging Hierarchy** — PCBs are one level in the hierarchy from transistors to complete systems. Understanding how chips, substrates, and PCBs connect gives context for [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] PCBs exist at the 100-400mm scale.
 
-- **[[quick-context/electric-current|Electric Current]]** — PCB traces must carry current without overheating. Wider traces carry more current; trace width calculators help designers size traces for their expected current loads.
+- **Electric Current** — PCB traces must carry current without overheating. Wider traces carry more current; trace width calculators help designers size traces for their expected current loads.
 
 - **Signal Integrity** — At high speeds (MHz to GHz), traces act like transmission lines and signals can reflect, ring, or crosstalk. This drives many PCB design choices like controlled impedance traces and [[learning/notes/quick-context/grounding-and-return-paths|ground plane]] placement.
 
 - **[[learning/notes/quick-context/soldering|Soldering]] and SMT (Surface Mount Technology)** — How components actually attach to PCB pads. Understanding reflow soldering explains why pad design matters for manufacturing reliability.
 
-- **[[quick-context/pcb-layers|PCB Layers]]** — Detailed breakdown of every layer in a PCB (copper, soldermask, silkscreen, [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|paste mask]], drill files, board outline) and their corresponding Gerber files. Essential for understanding what the manufacturer actually receives.
+- **PCB Layers** — Detailed breakdown of every layer in a PCB (copper, soldermask, silkscreen, [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|paste mask]], drill files, board outline) and their corresponding Gerber files. Essential for understanding what the manufacturer actually receives.
 
 - **EDA (Electronic Design Automation) [[learning/notes/quick-context/code-to-gates-and-bootstrapping|Software]]** — Tools like KiCad, Altium, or Eagle where designers draw schematics and lay out PCBs. The software enforces design rules and generates the files sent to PCB manufacturers.
 
@@ -296,7 +296,7 @@ Several factors favor the 6-layer board despite higher cost: (1) **Manufacturabi
 **Q5:** The quick-context on the [[learning/notes/quick-context/fundamental-electronic-parts-index|packaging hierarchy]] shows that chips connect to PCBs via [[learning/notes/quick-context/common-ic-packages|BGA]] (Ball Grid Array) solder balls at ~[[learning/notes/quick-context/meddpicc-qualification-framework|0]].8mm pitch. How does this relate to PCB design, and why can't you just use a 2-layer board for a modern CPU?
 <details>
 <summary>Answer</summary>
-A modern CPU might have 1,500+ BGA balls in a 45mm x 45mm area. Each ball needs its own pad on the PCB, and each pad needs a trace routed away to somewhere else on the board. With balls only 0.8mm apart, there's [[learning/notes/micro-context/capacitive-voltage-sensing|no]] room to route traces between the balls on a single layer—you can only fit traces on the outer edges. The solution is **via-in-pad**: each inner ball has a via that drops the signal to an inner layer, where it can route freely without colliding with neighboring balls. This fundamentally requires multiple layers. High-end CPUs might need 8-12 layers just to "escape" all the signals from under the [[learning/notes/quick-context/silicon-die|package]], plus additional layers for power planes and other routing. The 100-400mm PCB scale mentioned in the hierarchy accommodates this complex layer stack. See: [[quick-context/pcb-chip-transistor-hierarchy]] for how the [[learning/notes/quick-context/flip-chip|substrate]] fans out to ~800um pitch, and The Key Tension for why layer count correlates with complexity.
+A modern CPU might have 1,500+ BGA balls in a 45mm x 45mm area. Each ball needs its own pad on the PCB, and each pad needs a trace routed away to somewhere else on the board. With balls only 0.8mm apart, there's [[learning/notes/micro-context/capacitive-voltage-sensing|no]] room to route traces between the balls on a single layer—you can only fit traces on the outer edges. The solution is **via-in-pad**: each inner ball has a via that drops the signal to an inner layer, where it can route freely without colliding with neighboring balls. This fundamentally requires multiple layers. High-end CPUs might need 8-12 layers just to "escape" all the signals from under the [[learning/notes/quick-context/silicon-die|package]], plus additional layers for power planes and other routing. The 100-400mm PCB scale mentioned in the hierarchy accommodates this complex layer stack. See: pcb-chip-transistor-hierarchy for how the [[learning/notes/quick-context/flip-chip|substrate]] fans out to ~800um pitch, and The Key Tension for why layer count correlates with complexity.
 </details>
 
 </details>

@@ -6,9 +6,9 @@ updated: 2026-03-27
 
 # ST-Link V2 Programmer
 
-> **See also:** [[micro-context/swd-serial-wire-debug|SWD]] | [[quick-context/firmware|Flashing Firmware]] | [[micro-context/stm32-microcontroller|STM32]] | [[micro-context/spinev1-elf|SPIneV1.elf]]
+> **See also:** SWD | Flashing Firmware | STM32 | SPIneV1.elf
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] debug probe — a [[learning/notes/quick-context/embedded-communication-protocols|USB device]] that acts as a translator between [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] [[learning/notes/quick-context/bambu-p2s-print-quality|PC]] and an [[micro-context/stm32-microcontroller|STM32]] [[micro-context/microcontroller|microcontroller]]. It speaks USB on one side and the [[micro-context/swd-serial-wire-debug|SWD]] protocol (2 wires: SWDIO + SWCLK) on the other. Its primary role is [[quick-context/firmware|flashing firmware]] — getting compiled code like [[micro-context/spinev1-elf|SPIneV1.elf]] from your computer into the STM32's flash [[learning/notes/quick-context/bare-minimal-data-storage-circuit|memory]]. It also enables live [[learning/notes/quick-context/firmware|debugging]] [[learning/notes/quick-context/metal-interconnect-layers|via]] GDB: [[learning/notes/micro-context/swd-serial-wire-debug|hardware breakpoints]] (Cortex[[learning/notes/quick-context/3d-printing-filament-types|-]]M4 has 6), single-stepping, and real-time register/memory inspection — all through the same 2-wire connection. The official ST-LINK/V2 (~$22-25) supports SWD + JTAG + SWO [[learning/notes/quick-context/pcb-printed-circuit-board|trace]]. Cheap $7-13 clones like the **HiLetgo [[learning/notes/micro-context/stm32-microcontroller|ST-Link V2]]** (aluminum USB stick) use an STM32F103C8T6 internally and support SWD only. "Emulator" in clone listings is a [[learning/notes/quick-context/pupper-lab2-forward-kinematics|translation]] artifact from Chinese 仿真器 (historically meant in-circuit emulator, now means any debug probe).
+**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] debug probe — a [[learning/notes/quick-context/embedded-communication-protocols|USB device]] that acts as a translator between [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] [[learning/notes/quick-context/bambu-p2s-print-quality|PC]] and an STM32 microcontroller. It speaks USB on one side and the SWD protocol (2 wires: SWDIO + SWCLK) on the other. Its primary role is flashing firmware — getting compiled code like SPIneV1.elf from your computer into the STM32's flash [[learning/notes/quick-context/bare-minimal-data-storage-circuit|memory]]. It also enables live [[learning/notes/quick-context/firmware|debugging]] [[learning/notes/quick-context/metal-interconnect-layers|via]] GDB: [[learning/notes/micro-context/swd-serial-wire-debug|hardware breakpoints]] (Cortex[[learning/notes/quick-context/3d-printing-filament-types|-]]M4 has 6), single-stepping, and real-time register/memory inspection — all through the same 2-wire connection. The official ST-LINK/V2 (~$22-25) supports SWD + JTAG + SWO [[learning/notes/quick-context/pcb-printed-circuit-board|trace]]. Cheap $7-13 clones like the **HiLetgo [[learning/notes/micro-context/stm32-microcontroller|ST-Link V2]]** (aluminum USB stick) use an STM32F103C8T6 internally and support SWD only. "Emulator" in clone listings is a [[learning/notes/quick-context/pupper-lab2-forward-kinematics|translation]] artifact from Chinese 仿真器 (historically meant in-circuit emulator, now means any debug probe).
 
 ## How It Works
 
@@ -43,7 +43,7 @@ updated: 2026-03-27
 
 ## What's Inside the ST-Link
 
-The ST-Link isn't magic — it's just another [[micro-context/microcontroller|microcontroller]] acting as a middleman. Crack open a clone and you'll find an **STM32F103C8T6** (a cheaper, smaller STM32) running proprietary firmware. That internal MCU does [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] jobs: speak USB to your PC and bit-bang the [[micro-context/swd-serial-wire-debug|SWD]] protocol out its GPIO pins to the target chip.
+The ST-Link isn't magic — it's just another microcontroller acting as a middleman. Crack open a clone and you'll find an **STM32F103C8T6** (a cheaper, smaller STM32) running proprietary firmware. That internal MCU does [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] jobs: speak USB to your PC and bit-bang the SWD protocol out its GPIO pins to the target chip.
 
 ```
 INSIDE THE ST-LINK CLONE (HiLetgo):
@@ -74,7 +74,7 @@ OpenOCD sends commands over USB **bulk transfers** ([[learning/notes/micro-conte
 
 The STM32F103's firmware receives the USB packet, parses the command, and translates it into GPIO operations. For an SWD write, the firmware must:
 - Drive SWCLK low/high in sequence (the clock)
-- Set SWDIO high/low to send each bit of the [[micro-context/swd-serial-wire-debug|SWD packet]] (request phase: 8 bits)
+- Set SWDIO high/low to send each bit of the SWD packet (request phase: 8 bits)
 - [[learning/notes/micro-context/push-pull-vs-open-drain|Release]] SWDIO and read back the target's ACK (3 bits)
 - Drive SWDIO again to send the 32-bit data + parity
 
@@ -104,7 +104,7 @@ The firmware runs at 72MHz, which is [[learning/notes/quick-context/comparator|f
 
 **3. Wire layer — ST-Link to target**
 
-The GPIO toggles appear as [[micro-context/swd-serial-wire-debug|SWD]] signals on the [[learning/notes/quick-context/similarity-transform|4]]-pin cable. The target STM32F446's Debug Port (DP) receives these, [[learning/notes/quick-context/python-to-machine-code-pipeline|interprets]] the SWD packet, and performs the requested operation — writing to flash controller registers, reading memory, setting breakpoints, etc. The response travels back the same way: target drives SWDIO → ST-Link firmware reads GPIO → firmware packages USB response → OpenOCD gets the result.
+The GPIO toggles appear as SWD signals on the [[learning/notes/quick-context/similarity-transform|4]]-pin cable. The target STM32F446's Debug Port (DP) receives these, [[learning/notes/quick-context/python-to-machine-code-pipeline|interprets]] the SWD packet, and performs the requested operation — writing to flash controller registers, reading memory, setting breakpoints, etc. The response travels back the same way: target drives SWDIO → ST-Link firmware reads GPIO → firmware packages USB response → OpenOCD gets the result.
 
 ```
 COMPLETE ROUND-TRIP (e.g., "write 0xDEADBEEF to address 0x20000000"):

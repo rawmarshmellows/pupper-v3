@@ -6,9 +6,9 @@ created: 2026-03-27
 
 # CAN Bus Termination
 
-> **See also:** [[quick-context/can-bus]] | [[quick-context/embedded-communication-protocols]]
+> **See also:** can-bus | embedded-communication-protocols
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] 120Ω [[quick-context/resistor|resistor]] placed at each end of a [[quick-context/can-bus|CAN bus]] to match the cable's characteristic [[quick-context/impedance-and-reactance|impedance]] [[learning/notes/micro-context/push-pull-vs-open-drain|and]] prevent [[learning/notes/quick-context/comparator|signal]] reflections. On the Pupper v3 control board, R1–R4 are the termination resistors for the [[learning/notes/quick-context/similarity-transform|4]] [[learning/notes/quick-context/embedded-communication-protocols|CAN]] buses connecting to 12 servo motors.
+**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] 120Ω resistor placed at each end of a CAN bus to match the cable's characteristic impedance [[learning/notes/micro-context/push-pull-vs-open-drain|and]] prevent [[learning/notes/quick-context/comparator|signal]] reflections. On the Pupper v3 control board, R1–R4 are the termination resistors for the [[learning/notes/quick-context/similarity-transform|4]] [[learning/notes/quick-context/embedded-communication-protocols|CAN]] buses connecting to 12 servo motors.
 
 ## How It Works
 

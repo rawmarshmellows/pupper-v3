@@ -266,7 +266,7 @@ This is called the "interconnect bottleneck." Engineers spend enormous effort on
 
 - **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it (the fabrication basement).
 
-- **[[quick-context/pcb-chip-transistor-hierarchy|PCB-Chip-Transistor Hierarchy]]** — The broader context of how metal interconnects fit into the [[learning/notes/quick-context/singular-value-decomposition|full]] packaging stack from transistors to PCB; metal interconnects are the first level of "fanning out" connections from billions of transistors to thousands of bond pads.
+- **PCB-Chip-Transistor Hierarchy** — The broader context of how metal interconnects fit into the [[learning/notes/quick-context/singular-value-decomposition|full]] packaging stack from transistors to PCB; metal interconnects are the first level of "fanning out" connections from billions of transistors to thousands of bond pads.
 
 - **Photolithography** — The process used to pattern each metal layer; understanding lithography explains [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] wire pitch has physical limits and why each new "nm [[learning/notes/quick-context/ros2-architecture|node]]" is a manufacturing breakthrough.
 
@@ -274,7 +274,7 @@ This is called the "interconnect bottleneck." Engineers spend enormous effort on
 
 - **Power Delivery Network (PDN)** — The top metal layers [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|form]] a grid delivering power to transistors; poor PDN design causes [[learning/notes/quick-context/voltage|voltage]] droop and chip failure.
 
-- **[[quick-context/electromigration|Electromigration]]** — The phenomenon where current flowing through thin wires physically moves metal atoms, eventually [[learning/notes/quick-context/electrolysis|breaking]] the wire; this limits how much current each wire can safely carry and becomes more critical as wire cross-sections shrink.
+- **Electromigration** — The phenomenon where current flowing through thin wires physically moves metal atoms, eventually [[learning/notes/quick-context/electrolysis|breaking]] the wire; this limits how much current each wire can safely carry and becomes more critical as wire cross-sections shrink.
 
 </details>
 
@@ -308,7 +308,7 @@ More metal layers don't automatically mean faster. While extra layers provide mo
 **Q5:** How does the interconnect bottleneck relate to the broader trend of "More than Moore" packaging innovations like chiplets and 3D stacking mentioned in the PCB-chip hierarchy?
 <details>
 <summary>Answer</summary>
-As interconnects within a single die hit scaling limits, designers are moving communication *between* dies (chiplets connected via interposers or stacked vertically) rather than trying to cram everything onto one die with impossibly long wires. This "More than Moore" approach uses packaging innovation (multiple dies with shorter interconnects each) rather than fighting physics by making wires ever thinner. The interconnect bottleneck on a single die directly motivates splitting designs across multiple dies. See: What Outsiders Get Wrong and [[quick-context/pcb-chip-transistor-hierarchy]] (The Key Tension section)
+As interconnects within a single die hit scaling limits, designers are moving communication *between* dies (chiplets connected via interposers or stacked vertically) rather than trying to cram everything onto one die with impossibly long wires. This "More than Moore" approach uses packaging innovation (multiple dies with shorter interconnects each) rather than fighting physics by making wires ever thinner. The interconnect bottleneck on a single die directly motivates splitting designs across multiple dies. See: What Outsiders Get Wrong and pcb-chip-transistor-hierarchy (The Key Tension section)
 </details>
 
 </details>

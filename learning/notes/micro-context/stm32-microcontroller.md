@@ -7,9 +7,9 @@ updated: 2026-04-05
 
 # STM32 Microcontroller
 
-> **See also:** [[quick-context/transistor]] | [[quick-context/pcb-chip-transistor-hierarchy]] | [[quick-context/silicon-die]] | [[quick-context/raspberry-pi-5-components]] | [[quick-context/esp32]]
+> **See also:** transistor | pcb-chip-transistor-hierarchy | silicon-die | raspberry-pi-5-components | esp32
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] family of 32[[learning/notes/quick-context/3d-printing-filament-types|-]]bit ARM Cortex-M microcontrollers made by STMicroelectronics. They're the "brain" of embedded systems—running code, reading sensors, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] controlling outputs. The Pupper v3 uses [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] STM32 MCUs in LQFP64 packages (64-pin, low-profile quad flat [[learning/notes/quick-context/silicon-die|package]]) on its custom PCB. They run at up to 180MHz with [[learning/notes/quick-context/code-to-gates-and-bootstrapping|hardware]] support for [[quick-context/can-bus|CAN bus]], [[micro-context/i2c|I2C]], [[micro-context/spi|SPI]], USART, and USB.
+**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] family of 32[[learning/notes/quick-context/3d-printing-filament-types|-]]bit ARM Cortex-M microcontrollers made by STMicroelectronics. They're the "brain" of embedded systems—running code, reading sensors, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] controlling outputs. The Pupper v3 uses [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] STM32 MCUs in LQFP64 packages (64-pin, low-profile quad flat [[learning/notes/quick-context/silicon-die|package]]) on its custom PCB. They run at up to 180MHz with [[learning/notes/quick-context/code-to-gates-and-bootstrapping|hardware]] support for CAN bus, I2C, SPI, USART, and USB.
 
 ## How It Works
 
@@ -77,4 +77,4 @@ To flash firmware, only **4 [[learning/notes/quick-context/uart|wires]]** are ne
 
 The remaining pins (NRST, USART TX, USART RX) are [[learning/notes/micro-context/can-bus-termination|not]] required for [[learning/notes/quick-context/playbook-main|basic]] SWD programming but are useful for resetting the chip and serial [[learning/notes/quick-context/firmware|debugging]].
 
-**Key insight:** Unlike a Raspberry Pi (which runs Linux), microcontrollers run [[micro-context/plc-programmable-logic-controller|"bare metal" or RTOS]] code with microsecond-level [[learning/notes/quick-context/comparator-specification|timing]] precision—essential for real-time motor control in robots.
+**Key insight:** Unlike a Raspberry Pi (which runs Linux), microcontrollers run "bare metal" or RTOS code with microsecond-level [[learning/notes/quick-context/comparator-specification|timing]] precision—essential for real-time motor control in robots.

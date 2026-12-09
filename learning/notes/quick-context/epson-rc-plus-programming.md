@@ -104,10 +104,10 @@ The `Jump` command is doing the heavy lifting here—it automatically retracts i
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/robotic-arm-api-levels]]** - Understanding where EPSON RC+ fits in the hierarchy from low-level servo control to high-level task planning
-- **[[quick-context/robot-cell-integration-best-practices]]** - How to integrate EPSON robots with PLCs, vision systems, and other cell equipment
-- **[[quick-context/plc-vs-software-control]]** - [[learning/notes/quick-context/bare-minimal-data-storage-circuit|When]] to use PLC logic vs. robot-native programming for cell coordination
-- **[[quick-context/sil-rated-safety-functions]]** - Safety considerations for industrial robot programming
+- **robotic-arm-api-levels** - Understanding where EPSON RC+ fits in the hierarchy from low-level servo control to high-level task planning
+- **robot-cell-integration-best-practices** - How to integrate EPSON robots with PLCs, vision systems, and other cell equipment
+- **plc-vs-software-control** - [[learning/notes/quick-context/bare-minimal-data-storage-circuit|When]] to use PLC logic vs. robot-native programming for cell coordination
+- **sil-rated-safety-functions** - Safety considerations for industrial robot programming
 
 </details>
 

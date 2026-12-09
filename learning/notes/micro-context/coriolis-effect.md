@@ -6,7 +6,7 @@ created: 2026-03-28
 
 # Coriolis Effect
 
-> **See also:** [[small-context/mems-gyroscope-vibration-drift]] | [[small-context/imu-robot-balance-sensing]] | [[quick-context/pupper-bom-control-board]]
+> **See also:** mems-gyroscope-vibration-drift | imu-robot-balance-sensing | pupper-bom-control-board
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] pseudo[[learning/notes/quick-context/3d-printing-filament-types|-]]force that acts on objects moving within a rotating [[learning/notes/quick-context/comparator|reference]] [[learning/notes/quick-context/can-bus|frame]], deflecting them perpendicular to their velocity. The force is $F_{\[[learning/notes/quick-context/how-source-code-is-stored|text]]{Coriolis}} = -2m(\vec{\omega} \times \vec{[[learning/notes/quick-context/capacitor|v]]})$ — proportional to [[learning/notes/quick-context/bjt-specifications|both]] the [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|rotation]] rate $\omega$ [[learning/notes/micro-context/push-pull-vs-open-drain|and]] the object's velocity $v$, and always at right angles to the motion. It's called a "pseudo-force" because it vanishes in a non-rotating frame — [[learning/notes/quick-context/tlv7211-as-lmc7211-replacement|nothing]] is actually pushing the object; it just *appears* to curve because the frame itself is rotating [[learning/notes/quick-context/bga-ball-grid-array|underneath]] it.
 

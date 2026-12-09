@@ -6,7 +6,7 @@ created: 2026-03-29
 
 # PLC (Programmable Logic Controller)
 
-> **See also:** [[quick-context/plc-vs-software]] | [[quick-context/preempt-rt-ros2-plc-replacement]] | [[quick-context/pcb-printed-circuit-board]]
+> **See also:** plc-vs-software | preempt-rt-ros2-plc-replacement | pcb-printed-circuit-board
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] PLC is a ruggedized industrial computer purpose[[learning/notes/quick-context/3d-printing-filament-types|-]]built to control factory machinery in real time. It contains a CPU, I/O modules for sensors [[learning/notes/micro-context/push-pull-vs-open-drain|and]] actuators, [[learning/notes/quick-context/d-flip-flop|power]] conditioning, watchdog timers, and a scan-cycle engine that reads inputs, executes user logic ([[learning/notes/quick-context/plc-vs-software|ladder logic]] or structured [[learning/notes/quick-context/how-source-code-is-stored|text]]), and writes outputs in a deterministic [[learning/notes/quick-context/meddpicc-qualification-framework|1]]-50ms loop — all housed in an electrically isolated, vibration-tolerant enclosure with safety certification.
 

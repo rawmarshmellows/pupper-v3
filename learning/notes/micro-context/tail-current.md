@@ -10,7 +10,7 @@ created: 2026-04-02
 
 ## How It Works
 
-- A current source (typically a [[micro-context/current-mirror|current mirror]]) forces a constant total current $I_{tail}$ through the shared source node — e.[[learning/notes/quick-context/cations-and-reduction|g]]., 100 $\mu$A.
+- A current source (typically a current mirror) forces a constant total current $I_{tail}$ through the shared source node — e.[[learning/notes/quick-context/cations-and-reduction|g]]., 100 $\mu$A.
 - The differential input [[learning/notes/quick-context/voltage|voltage]] $[[learning/notes/quick-context/capacitor|V]](+) - V(-)$ steers this fixed current left or right: if $V(+)$ is slightly higher, more current flows through the left [[learning/notes/quick-context/silicon-die|transistor]] [[learning/notes/micro-context/push-pull-vs-open-drain|and]] less through the right.
 - Because $I_{tail}$ is constant, the two drain currents always sum to $I_{tail}$ — [[learning/notes/quick-context/ram-addressing-decoder|one]] side's gain is the other side's loss.
 - This constant-sum constraint is [[learning/notes/quick-context/bare-minimal-data-storage-circuit|what]] converts a voltage difference into a differential current [[learning/notes/quick-context/comparator|signal]], which is the core [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|function]] of the differential pair.

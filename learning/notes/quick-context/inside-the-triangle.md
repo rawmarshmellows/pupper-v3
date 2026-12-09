@@ -7,7 +7,7 @@ created: 2026-04-01
 
 > **Related:** [[learning/notes/quick-context/op-amp]] | [[learning/notes/quick-context/high-gain-amplifier-stage]] | [[learning/notes/quick-context/comparator-specification]] | [[learning/notes/quick-context/comparator]] | [[learning/notes/quick-context/differential-pair]]
 
-> **TL;DR:** The triangle symbol on a schematic hides 5--20 [[quick-context/transistor|transistors]] wired in three stages: a [[quick-context/differential-pair|differential pair]] that senses the input difference, a [[quick-context/high-gain-amplifier-stage|current-mirror gain stage]] that amplifies it to a full-rail swing, and an output stage that drives the load. The same three stages appear in both [[quick-context/op-amp|op-amps]] and [[quick-context/comparator|comparators]]---the only difference is whether a compensation capacitor is added between stages 2 and 3.
+> **TL;DR:** The triangle symbol on a schematic hides 5--20 transistors wired in three stages: a differential pair that senses the input difference, a current-mirror gain stage that amplifies it to a full-rail swing, and an output stage that drives the load. The same three stages appear in both op-amps and comparators---the only difference is whether a compensation capacitor is added between stages 2 and 3.
 
 ## The Core Problem: The Triangle Is a Black Box
 
@@ -22,14 +22,14 @@ You see this symbol everywhere in schematics:
        │  ╱
 ```
 
-Datasheets tell you the gain is 100,000x, input impedance is infinite, and output impedance is zero. But what's actually *inside*? How does [[learning/notes/quick-context/anions-and-oxidation|a]] [[learning/notes/quick-context/voltage|voltage]] difference of 1 mV become a 3.3V output swing? [[learning/notes/quick-context/atoms-molecules-polymers-basics|Why]] do [[quick-context/op-amp|op-amps]] need [[learning/notes/quick-context/op-amp|negative feedback]] to be stable but [[quick-context/comparator|comparators]] don't? The answers come from understanding the three-stage signal path that every op-amp and [[learning/notes/quick-context/comparator|comparator]] shares.
+Datasheets tell you the gain is 100,000x, input impedance is infinite, and output impedance is zero. But what's actually *inside*? How does [[learning/notes/quick-context/anions-and-oxidation|a]] [[learning/notes/quick-context/voltage|voltage]] difference of 1 mV become a 3.3V output swing? [[learning/notes/quick-context/atoms-molecules-polymers-basics|Why]] do op-amps need [[learning/notes/quick-context/op-amp|negative feedback]] to be stable but comparators don't? The answers come from understanding the three-stage signal path that every op-amp and [[learning/notes/quick-context/comparator|comparator]] shares.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
-| **Stage 1: [[quick-context/differential-pair\|Differential pair]]** | Two matched transistors + [[learning/notes/quick-context/differential-pair|tail current source]]. Converts a voltage difference ($V_+ - V_-$) into a current difference. Rejects common-mode signals. |
-| **Stage 2: [[quick-context/high-gain-amplifier-stage\|High-gain amplifier]]** | [[learning/notes/micro-context/current-mirror|Current mirror]] active load on the differential pair. Converts the $\mu$A current difference into a [[learning/notes/quick-context/singular-value-decomposition|full]]-rail voltage swing by exploiting the high impedance at the mirror output node. |
+| **Stage 1: Differential pair** | Two matched transistors + [[learning/notes/quick-context/differential-pair|tail current source]]. Converts a voltage difference ($V_+ - V_-$) into a current difference. Rejects common-mode signals. |
+| **Stage 2: High-gain amplifier** | [[learning/notes/micro-context/current-mirror|Current mirror]] active load on the differential pair. Converts the $\mu$A current difference into a [[learning/notes/quick-context/singular-value-decomposition|full]]-rail voltage swing by exploiting the high impedance at the mirror output node. |
 | **Stage 3: Output buffer** | Drives the external load. Push-pull (op-amp) or open-drain/[[learning/notes/micro-context/push-pull-vs-open-drain|open-collector]] (comparator). Provides low output impedance so the signal doesn't droop under load. |
 | **[[learning/notes/quick-context/high-gain-amplifier-stage|Compensation capacitor]] ($C_c$)** | A small [[learning/notes/quick-context/capacitor|capacitor]] (~10--30 pF) at the Stage 2 output node. Present in op-amps (limits [[learning/notes/quick-context/embedded-communication-protocols|speed]], ensures stability). Absent in comparators (maximum speed, [[learning/notes/micro-context/capacitive-voltage-sensing|no]] feedback to stabilize). **This is the single [[learning/notes/quick-context/pcb-assembly-files-bom-cpl|component]] that separates an op-amp from a comparator.** |
 | **Bias network** | Current mirrors and voltage references that set the [[learning/notes/micro-context/mosfet|DC]] operating [[learning/notes/quick-context/epson-rc-plus-programming|point]] for every [[learning/notes/quick-context/silicon-die|transistor]]. Ensures all transistors sit in [[learning/notes/quick-context/bjt|saturation]], ready to amplify. Typically adds 3--5 more transistors beyond the 5 in the core signal path. |
@@ -39,7 +39,7 @@ Datasheets tell you the gain is 100,000x, input impedance is infinite, and outpu
 
 ### The Full Circuit: All Three Stages Connected
 
-This is the simplest complete op-amp/comparator---7 transistors that do everything. Q1--Q5 form the core amplifier (Stages 1+2 combined in the [[quick-context/high-gain-amplifier-stage|5-transistor OTA]]). Q6--Q7 form the output buffer (Stage 3).
+This is the simplest complete op-amp/comparator---7 transistors that do everything. Q1--Q5 form the core amplifier (Stages 1+2 combined in the 5-transistor OTA). Q6--Q7 form the output buffer (Stage 3).
 
 ```
 COMPLETE OP-AMP / COMPARATOR (7 transistors)
@@ -192,7 +192,7 @@ THE ONE DIFFERENCE: Compensation Capacitor
 
 ### Why the Golden Rules Work (Now You Can See Why)
 
-The [[quick-context/op-amp|op-amp's]] "golden rules" (no input current, V+ = V-) are direct consequences of this circuit:
+The op-amp's "golden rules" (no input current, V+ = V-) are direct consequences of this circuit:
 
 ```
 GOLDEN RULES EXPLAINED BY THE CIRCUIT
@@ -333,17 +333,17 @@ WHAT HAPPENS WHEN YOU SWAP THEM
 <details>
 <summary><strong>Peripheral Knowledge</strong> --- Related [[learning/notes/quick-context/ros2-architecture|topics]] to explore</summary>
 
-- **[[quick-context/differential-pair]]** --- Stage 1 in detail. How matched transistors steer current, why the tail [[learning/notes/quick-context/voltage-current-causality|current source]] is essential, and how common-mode rejection works.
+- **differential-pair** --- Stage 1 in detail. How matched transistors steer current, why the tail [[learning/notes/quick-context/voltage-current-causality|current source]] is essential, and how common-mode rejection works.
 
-- **[[quick-context/high-gain-amplifier-stage]]** --- Stage 2 in detail. How current mirrors create high impedance, why $V = I \times R$ with a 2 M$\Omega$ impedance produces huge gain, and the gain-vs-headroom tradeoff with cascodes.
+- **high-gain-amplifier-stage** --- Stage 2 in detail. How current mirrors create high impedance, why $V = I \times R$ with a 2 M$\Omega$ impedance produces huge gain, and the gain-vs-headroom tradeoff with cascodes.
 
-- **[[quick-context/op-amp]]** --- The [[quick-context/op-amp|op-amp]] as a user-facing component: golden rules, inverting/non-inverting configurations, gain-[[learning/notes/quick-context/oscilloscope-and-multimeter|bandwidth]] product. This file explains what the triangle *does*; the current file explains what's *inside* it.
+- **op-amp** --- The op-amp as a user-facing component: golden rules, inverting/non-inverting configurations, gain-[[learning/notes/quick-context/oscilloscope-and-multimeter|bandwidth]] product. This file explains what the triangle *does*; the current file explains what's *inside* it.
 
-- **[[quick-context/comparator]]** --- The [[quick-context/comparator|comparator]] as a user-facing component: [[learning/notes/micro-context/schmitt-trigger-hysteresis|hysteresis]], [[learning/notes/quick-context/comparator-specification|propagation delay]], open-drain outputs. Same internal circuit but optimized for binary output instead of linear amplification.
+- **comparator** --- The comparator as a user-facing component: [[learning/notes/micro-context/schmitt-trigger-hysteresis|hysteresis]], [[learning/notes/quick-context/comparator-specification|propagation delay]], open-drain outputs. Same internal circuit but optimized for binary output instead of linear amplification.
 
-- **[[quick-context/transistor]]** --- Every element in all three stages is a [[quick-context/transistor|MOSFET or BJT]]. The [[learning/notes/quick-context/transistor|gate]]-oxide capacitor structure explains Rule 1 (no input current); saturation-mode output impedance explains the gain [[learning/notes/quick-context/silymarin|mechanism]].
+- **transistor** --- Every element in all three stages is a MOSFET or BJT. The [[learning/notes/quick-context/transistor|gate]]-oxide capacitor structure explains Rule 1 (no input current); saturation-mode output impedance explains the gain [[learning/notes/quick-context/silymarin|mechanism]].
 
-- **[[quick-context/pwm-controller-circuit]]** --- A real-world system where both an op-amp (error amplifier) and a comparator (PWM [[learning/notes/quick-context/electricity-generation|generator]]) work together inside the same IC, each using the same three-stage topology.
+- **pwm-controller-circuit** --- A real-world system where both an op-amp (error amplifier) and a comparator (PWM [[learning/notes/quick-context/electricity-generation|generator]]) work together inside the same IC, each using the same three-stage topology.
 
 </details>
 

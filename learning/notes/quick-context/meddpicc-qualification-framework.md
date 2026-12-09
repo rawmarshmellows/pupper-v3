@@ -178,9 +178,9 @@ NEXT ACTIONS:
 <details>
 <summary><strong>Peripheral Knowledge</strong> — Related [[learning/notes/quick-context/ros2-architecture|topics]] to explore</summary>
 
-- **[[quick-context/miller-heiman-strategic-selling-lamp]]** — LAMP provides account-level strategy; MEDDPICC validates deal-level viability. They're complementary.
-- **[[quick-context/challenger-sale-methodology]]** — Once MEDDPICC confirms a deal is qualified, Challenger informs how to engage stakeholders
-- **[[quick-context/sandler-kare-segmentation]]** — [[learning/notes/quick-context/playbook-main|KARE]] decides which accounts to pursue; MEDDPICC qualifies specific opportunities within those accounts
+- **miller-heiman-strategic-selling-lamp** — LAMP provides account-level strategy; MEDDPICC validates deal-level viability. They're complementary.
+- **challenger-sale-methodology** — Once MEDDPICC confirms a deal is qualified, Challenger informs how to engage stakeholders
+- **sandler-kare-segmentation** — [[learning/notes/quick-context/playbook-main|KARE]] decides which accounts to pursue; MEDDPICC qualifies specific opportunities within those accounts
 - **BANT** — The predecessor qualification framework (Budget, Authority, Need, Timeline); MEDDPICC is its enterprise evolution
 - **Force Management** — The consulting firm that popularized MEDDPICC and trains Fortune 500 sales teams
 
@@ -210,7 +210,7 @@ Competition includes "do [[learning/notes/quick-context/tlv7211-as-lmc7211-repla
 **Q4:** Why would a company using MEDDPICC still lose winnable deals?
 <details>
 <summary>Answer</summary>
-MEDDPICC qualifies deals but doesn't teach you how to sell. You might have perfect information about the Decision Process but execute poorly in meetings. MEDDPICC pairs with selling methodologies like [[quick-context/challenger-sale-methodology|Challenger]] or SPIN that guide customer interactions.
+MEDDPICC qualifies deals but doesn't teach you how to sell. You might have perfect information about the Decision Process but execute poorly in meetings. MEDDPICC pairs with selling methodologies like Challenger or SPIN that guide customer interactions.
 </details>
 
 **Q5:** A [[learning/notes/quick-context/firmware|startup]] founder says "MEDDPICC is overhead we can't afford at our stage." When would you agree vs. disagree?

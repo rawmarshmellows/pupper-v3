@@ -12,7 +12,7 @@ updated: 2026-01-21
 
 ## The Core Problem
 
-3D printing [[quick-context/3d-printing-filament-types|filament]] comes either wound on [[learning/notes/quick-context/anions-and-oxidation|a]] disposable plastic spool (~$25-30/kg) or as a bare coil you load onto a reusable "[[learning/notes/quick-context/data-bus-and-arbitration|master]] spool" (~$18-22/kg). The refill option saves 15-25% [[learning/notes/quick-context/bond-pad|cost]] and eliminates 150-200g of plastic waste per roll, but requires slightly more handling and careful storage to prevent tangling.
+3D printing filament comes either wound on [[learning/notes/quick-context/anions-and-oxidation|a]] disposable plastic spool (~$25-30/kg) or as a bare coil you load onto a reusable "[[learning/notes/quick-context/data-bus-and-arbitration|master]] spool" (~$18-22/kg). The refill option saves 15-25% [[learning/notes/quick-context/bond-pad|cost]] and eliminates 150-200g of plastic waste per roll, but requires slightly more handling and careful storage to prevent tangling.
 
 ## 5 Essential Terms
 
@@ -177,9 +177,9 @@ Once mounted, it works exactly like a regular spool.
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- [[quick-context/3d-printing-filament-types]] — Different filament [[learning/notes/quick-context/cnc-machining|materials]] (PLA, [[learning/notes/quick-context/bambu-p2s-print-quality|PETG]], ABS, etc.) have different moisture sensitivity and storage requirements, which matters more for refills since they lack protective spool packaging
-- [[quick-context/melt-index]] — Understanding [[quick-context/melt-index|melt flow rate]] helps explain [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] some filaments are more prone to tangling or brittleness when stored improperly as refills
-- [[quick-context/3d-printer-hotends]] — [[quick-context/3d-printer-hotends|Hotend]] compatibility varies by filament [[learning/notes/quick-context/bjt-specifications|type]]; knowing your hotend's capabilities helps when choosing refill options for specialty materials
+- 3d-printing-filament-types — Different filament [[learning/notes/quick-context/cnc-machining|materials]] (PLA, [[learning/notes/quick-context/bambu-p2s-print-quality|PETG]], ABS, etc.) have different moisture sensitivity and storage requirements, which matters more for refills since they lack protective spool packaging
+- melt-index — Understanding melt flow rate helps explain [[learning/notes/quick-context/atoms-molecules-polymers-basics|why]] some filaments are more prone to tangling or brittleness when stored improperly as refills
+- 3d-printer-hotends — Hotend compatibility varies by filament [[learning/notes/quick-context/bjt-specifications|type]]; knowing your hotend's capabilities helps when choosing refill options for specialty materials
 
 </details>
 

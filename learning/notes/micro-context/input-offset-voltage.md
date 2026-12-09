@@ -6,9 +6,9 @@ created: 2026-06-07
 
 # Input Offset Voltage ($V_{OS}$)
 
-> **See also:** [[quick-context/comparator-specification]] | [[quick-context/differential-pair]] | [[quick-context/comparator]]
+> **See also:** comparator-specification | differential-pair | comparator
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] small built[[learning/notes/quick-context/3d-printing-filament-types|-]]in [[learning/notes/quick-context/voltage|voltage]] error between a [[learning/notes/quick-context/comparator|comparator]]'s (or op-amp's) [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] inputs, caused by [[learning/notes/quick-context/silicon-die|transistor]] mismatch in the [[quick-context/differential-pair|differential input pair]]. It shifts the real switching [[learning/notes/quick-context/epson-rc-plus-programming|point]] to $V_{REF} \pm V_{OS}$ instead of exactly $V_{REF}$, so it sets [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] [[learning/notes/micro-context/capacitive-voltage-sensing|threshold]] [[learning/notes/quick-context/rc-oscillator|accuracy]].
+**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] small built[[learning/notes/quick-context/3d-printing-filament-types|-]]in [[learning/notes/quick-context/voltage|voltage]] error between a [[learning/notes/quick-context/comparator|comparator]]'s (or op-amp's) [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] inputs, caused by [[learning/notes/quick-context/silicon-die|transistor]] mismatch in the differential input pair. It shifts the real switching [[learning/notes/quick-context/epson-rc-plus-programming|point]] to $V_{REF} \pm V_{OS}$ instead of exactly $V_{REF}$, so it sets [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement|your]] [[learning/notes/micro-context/capacitive-voltage-sensing|threshold]] [[learning/notes/quick-context/rc-oscillator|accuracy]].
 
 ## How It Works
 

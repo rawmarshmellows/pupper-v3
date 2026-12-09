@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # AC vs DC Current
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/micro-context/mosfet|DC]] (direct current) flows in [[learning/notes/quick-context/ram-addressing-decoder|one]] direction constantly—[[quick-context/galvanic-cells-batteries|batteries]] produce DC. AC (alternating current) reverses direction periodically, typically 50[[learning/notes/quick-context/3d-printing-filament-types|-]]60 times per second—wall outlets provide AC. Most electronics need DC internally but the grid uses AC because it's easily transformed to different voltages.
+**[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/micro-context/mosfet|DC]] (direct current) flows in [[learning/notes/quick-context/ram-addressing-decoder|one]] direction constantly—batteries produce DC. AC (alternating current) reverses direction periodically, typically 50[[learning/notes/quick-context/3d-printing-filament-types|-]]60 times per second—wall outlets provide AC. Most electronics need DC internally but the grid uses AC because it's easily transformed to different voltages.
 
 ## How It Works
 
@@ -28,6 +28,6 @@ DC (Direct Current)            AC (Alternating Current)
   USB ports, electronics         motors, generators
 ```
 
-**Key insight:** AC won the "war of currents" because [[quick-context/inductor|transformers]] (which only work with AC) allow stepping voltage up for efficient long-distance transmission, then down for safe household use—something DC couldn't do cheaply until modern power electronics.
+**Key insight:** AC won the "war of currents" because transformers (which only work with AC) allow stepping voltage up for efficient long-distance transmission, then down for safe household use—something DC couldn't do cheaply until modern power electronics.
 
-> **See also:** [[quick-context/ac-to-dc-rectification|AC-to-DC Rectification (quick-context)]]
+> **See also:** AC-to-DC Rectification (quick-context)

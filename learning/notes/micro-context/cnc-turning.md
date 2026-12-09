@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # CNC Turning
 
-> **See also:** [[quick-context/cnc-machining]] (full treatment) | [[micro-context/cnc-milling]]
+> **See also:** cnc-machining (full treatment) | cnc-milling
 
 **[[learning/notes/quick-context/capacitance|Definition]]:** [[learning/notes/quick-context/anions-and-oxidation|A]] subtractive manufacturing process where a computer[[learning/notes/quick-context/3d-printing-filament-types|-]]controlled lathe spins the workpiece while a stationary cutting [[learning/notes/quick-context/epson-rc-plus-programming|tool]] removes material. The inverse of milling—here the part rotates, [[learning/notes/micro-context/can-bus-termination|not]] the tool. Used to create cylindrical or rotationally [[learning/notes/quick-context/singular-value-decomposition|symmetric]] parts like shafts, bolts, [[learning/notes/micro-context/push-pull-vs-open-drain|and]] bushings.
 

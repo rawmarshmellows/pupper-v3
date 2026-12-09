@@ -7,7 +7,7 @@ updated: 2026-03-27
 
 # Reverse and Forward Bias
 
-**[[learning/notes/quick-context/capacitance|Definition]]:** The [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] ways to apply [[learning/notes/quick-context/voltage|voltage]] across [[learning/notes/quick-context/anions-and-oxidation|a]] [[quick-context/diode|PN junction]]. **Forward bias** (positive to P[[learning/notes/quick-context/3d-printing-filament-types|-]]side, negative to N-side) shrinks the [[quick-context/doped-silicon|depletion zone]] [[learning/notes/micro-context/push-pull-vs-open-drain|and]] lets current flow. **Reverse bias** (flipped polarity) widens the depletion zone and blocks current. This is [[learning/notes/quick-context/bare-minimal-data-storage-circuit|what]] makes diodes [[learning/notes/quick-context/ram-addressing-decoder|one]]-way valves.
+**[[learning/notes/quick-context/capacitance|Definition]]:** The [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] ways to apply [[learning/notes/quick-context/voltage|voltage]] across [[learning/notes/quick-context/anions-and-oxidation|a]] PN junction. **Forward bias** (positive to P[[learning/notes/quick-context/3d-printing-filament-types|-]]side, negative to N-side) shrinks the depletion zone [[learning/notes/micro-context/push-pull-vs-open-drain|and]] lets current flow. **Reverse bias** (flipped polarity) widens the depletion zone and blocks current. This is [[learning/notes/quick-context/bare-minimal-data-storage-circuit|what]] makes diodes [[learning/notes/quick-context/ram-addressing-decoder|one]]-way valves.
 
 ## How It Works
 
@@ -29,6 +29,6 @@ Forward bias:  current flows          Reverse bias:  current blocked
   → current flows (Vf ≈ 0.7V Si)       → no current (until breakdown)
 ```
 
-**Key insight:** The same PN junction does [[learning/notes/quick-context/bjt-specifications|both]] jobs—forward bias is how diodes conduct, reverse bias is how they block, and every [[quick-context/transistor|transistor]] relies on biasing junctions in specific combinations to [[learning/notes/quick-context/switches-to-registers-storing-data|switch]] on and off.
+**Key insight:** The same PN junction does [[learning/notes/quick-context/bjt-specifications|both]] jobs—forward bias is how diodes conduct, reverse bias is how they block, and every transistor relies on biasing junctions in specific combinations to [[learning/notes/quick-context/switches-to-registers-storing-data|switch]] on and off.
 
-> **See also:** [[quick-context/ac-to-dc-rectification|AC-to-DC Rectification (quick-context)]]
+> **See also:** AC-to-DC Rectification (quick-context)
