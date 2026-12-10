@@ -5,7 +5,7 @@ created: 2026-02-13
 
 # Voltage
 
-> **Related:** [[quick-context/electric-current]] | [[quick-context/electromagnetism]] | [[quick-context/resistor]] | [[quick-context/parallel-vs-series-voltage]]
+> **Related:** [[learning/notes/quick-context/electric-magnetic-field-unification]] | [[learning/notes/quick-context/inductor]] | [[learning/notes/quick-context/resistor]] | [[learning/notes/quick-context/voltage-current-causality]] | [[learning/notes/quick-context/diode]]
 
 > **TL;DR:** Voltage is the electric potential difference between two points—defined by the electric field between them. The field exerts force on charges, and in a conductive material, a stronger field drives more current (with the exact relationship depending on the material's resistance).
 
