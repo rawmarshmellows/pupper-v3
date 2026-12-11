@@ -3,7 +3,7 @@ topic: Chemical Bonds - The Full Spectrum
 created: 2026-01-21
 ---
 
-> **Related:** [[quick-context/covalent-bonds]] | [[quick-context/hydrogen-bonds-beginners]] | [[quick-context/van-der-waals-forces]] | [[quick-context/dipole-dipole-interactions]] | [[quick-context/pi-pi-stacking-aromatic-interactions]] | [[quick-context/polymer-chemical-bonds]]
+> **Related:** [[learning/notes/quick-context/atoms-molecules-polymers-basics]] | [[learning/notes/quick-context/covalent-bonds]] | [[learning/notes/quick-context/hydrogen-bonds-beginners]] | [[learning/notes/quick-context/van-der-waals-forces]] | [[learning/notes/quick-context/dipole-dipole-interactions]]
 
 > **TL;DR:** All material properties (melting point, strength, flexibility) come from a spectrum of bond strengths—from strong covalent bonds (~350 kJ/mol) that hold molecules together, down to weak van der Waals forces (~2 kJ/mol) between molecules; heating overcomes intermolecular forces (melting) without breaking intramolecular bonds (decomposition).
 
@@ -344,7 +344,7 @@ EXAMPLE 3: Where does π-π stacking fit?
 
 - **[[quick-context/melt-index]]** — Practical measure of polymer flow that reflects intermolecular force strength—easier flow = weaker intermolecular forces.
 
-- **[[quick-context/3d-printing-filament-types]]** — How different bond profiles in PLA, ABS, PETG, TPU translate to different printing requirements.
+- **[[quick-context/3d-printing-filament-types]]** — How different bond profiles in PLA, ABS, [[learning/notes/quick-context/3d-printing-filament-types|PETG]], TPU translate to different printing requirements.
 
 - **[[small-context/glass-vs-plastic-uv-degradation]]** — Why sunlight destroys plastic but not glass: UV photon energy (3.1–4.2 eV) exceeds C–C bond energy (3.59 eV) but falls short of Si–O (4.69 eV), triggering a radical chain reaction in polymers.
 

@@ -3,9 +3,9 @@ topic: Electrodes (Cathode and Anode)
 created: 2026-01-22
 ---
 
-> **Related:** [[quick-context/electrolysis]]
+> **Related:** [[learning/notes/quick-context/electrolysis]] | [[learning/notes/quick-context/electrolyte]] | [[learning/notes/quick-context/galvanic-cells-batteries]] | [[learning/notes/quick-context/making-electrolytes]] | [[learning/notes/quick-context/voltage-thermodynamics-electrolysis]]
 
-> **TL;DR:** Electrodes are conductive surfaces where electrons enter or leave a liquid to drive chemical reactions—the cathode (negative) is where reduction happens, the anode (positive) is where oxidation happens.
+> **TL;DR:** Electrodes are conductive surfaces where electrons enter or leave a liquid to drive chemical reactions—the [[learning/notes/micro-context/cathode|cathode]] (negative) is where reduction happens, the [[learning/notes/micro-context/anode|anode]] (positive) is where [[learning/notes/micro-context/oxidation|oxidation]] happens.
 
 # Electrodes (Cathode and Anode)
 
@@ -20,8 +20,8 @@ Without electrodes, you couldn't run any electrical process through a liquid. No
 | Term | Definition |
 |------|------------|
 | **Electrode** | Any conductive solid surface where electrons enter or leave a liquid/solution to make chemistry happen—the "meeting point" of electricity and chemistry |
-| **Cathode** | The NEGATIVE electrode where electrons flow IN. Positive ions (cations) travel here. [[quick-context/cations-and-reduction|Reduction]] (gaining electrons) happens here. Memory trick: **C**athode attracts **C**ations |
-| **Anode** | The POSITIVE electrode where electrons flow OUT. Negative ions (anions) travel here. [[quick-context/anions-and-oxidation|Oxidation]] (losing electrons) happens here. Memory trick: **A**node attracts **A**nions |
+| **Cathode** | The NEGATIVE electrode where electrons flow IN. Positive ions ([[learning/notes/quick-context/cations-and-reduction|cations]]) travel here. [[quick-context/cations-and-reduction|Reduction]] (gaining electrons) happens here. Memory trick: **C**athode attracts **C**ations |
+| **Anode** | The POSITIVE electrode where electrons flow OUT. Negative ions ([[learning/notes/quick-context/anions-and-oxidation|anions]]) travel here. [[quick-context/anions-and-oxidation|Oxidation]] (losing electrons) happens here. Memory trick: **A**node attracts **A**nions |
 | **Reduction** | A chemical reaction where something GAINS electrons. Happens at the cathode. (Think: the charge is "reduced"—becomes less positive or more negative) |
 | **Oxidation** | A chemical reaction where something LOSES electrons. Happens at the anode. Originally named because oxygen was often involved, but it's really about electron loss |
 
@@ -43,7 +43,7 @@ Without electrodes, you couldn't run any electrical process through a liquid. No
 <details>
 <summary><strong>How It Works</strong></summary>
 
-The electrode system operates through a coordinated dance between the external circuit (wires and power supply) and the internal circuit (ions moving through the liquid). The power supply acts like a pump, pushing electrons out one terminal and pulling them in the other. Electrons cannot travel through the liquid itself—liquids don't conduct electrons the way metals do. Instead, electrons enter the liquid phase by reacting with chemicals at one electrode (the cathode), and leave by taking electrons from chemicals at the other electrode (the anode). The circuit is completed inside the liquid by ions—charged atoms or molecules—that drift through the solution carrying charge between electrodes.
+The electrode system operates through a coordinated dance between the external circuit (wires and power supply) and the internal circuit (ions moving through the liquid). The power supply acts like a pump, pushing electrons out one terminal and pulling them in the other. Electrons cannot travel through the liquid itself—liquids don't conduct electrons the way metals do. Instead, electrons enter the liquid phase by reacting with chemicals at one electrode (the cathode), and leave by taking electrons from chemicals at the other electrode (the anode). The circuit is completed inside the liquid by ions—charged atoms or [[learning/notes/quick-context/atoms-molecules-polymers-basics|molecules]]—that drift through the solution carrying charge between electrodes.
 
 At the cathode, electrons arriving from the power supply need somewhere to go. They transfer to nearby ions or molecules, causing **reduction** (electron gain). Positive ions like H+ or Cu2+ are attracted here, grab the electrons, and transform—hydrogen ions become hydrogen gas, copper ions become solid copper metal. Meanwhile, at the anode, the opposite occurs: chemicals give up electrons to the electrode surface, undergoing **oxidation** (electron loss). Negative ions like OH- or Cl- migrate here and surrender electrons, becoming oxygen gas, chlorine gas, or other products.
 
@@ -267,7 +267,7 @@ STEP 4: THE CIRCUIT COMPLETES
 **Q3:** A student uses iron nails as electrodes for water electrolysis. After an hour, the anode nail looks rusty and pitted while the cathode nail looks unchanged. Explain why.
 <details>
 <summary>Answer</summary>
-**The iron anode is dissolving/oxidizing.** At the anode, oxidation happens—electrons leave. The iron itself can lose electrons and become Fe²⁺ or Fe³⁺ ions that dissolve into the solution (or react with oxygen/water to form rust). The anode is participating in the reaction rather than staying inert. The cathode nail is protected because it's gaining electrons, not losing them—reduction protects metals from [[quick-context/rust|corrosion]]. This is why industrial electrolysis often uses inert electrodes like platinum. See: The Key Tension (active vs. inert electrodes).
+**The iron anode is dissolving/oxidizing.** At the anode, oxidation happens—electrons leave. The iron itself can lose electrons and become Fe²⁺ or Fe³⁺ ions that dissolve into the solution (or react with oxygen/water to form [[learning/notes/quick-context/rust|rust]]). The anode is participating in the reaction rather than staying inert. The cathode nail is protected because it's gaining electrons, not losing them—reduction protects metals from [[quick-context/rust|corrosion]]. This is why industrial electrolysis often uses inert electrodes like platinum. See: The Key Tension (active vs. inert electrodes).
 
 **Why do iron ions dissolve in water?** Iron ions (Fe²⁺ and Fe³⁺) dissolve because they become [[quick-context/rust|hydrated]]—water molecules surround each ion with their partially negative oxygen atoms pointing toward the positive iron ion. This ion-dipole attraction releases enough energy (called hydration energy) to stabilize the ions in solution. Once dissolved, these ions can drift away from the electrode surface, migrate through the solution, and eventually react with dissolved oxygen and hydroxide ions to form rust (iron oxides/hydroxides) that precipitates out. The pitting occurs because iron atoms are literally leaving the solid metal surface atom by atom, creating microscopic craters.
 </details>

@@ -214,7 +214,7 @@ PRIORITY ACTIONS:
 <summary><strong>Peripheral Knowledge</strong> — Related topics to explore</summary>
 
 - **[[quick-context/miller-heiman-strategic-selling-lamp]]** — The broader account planning framework where these buyer roles originate
-- **[[quick-context/meddpicc-qualification-framework]]** — MEDDPICC's Economic Buyer and Champion overlap with these roles; they're complementary views
+- **[[quick-context/meddpicc-qualification-framework]]** — [[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]]'s Economic Buyer and Champion overlap with these roles; they're complementary views
 - **[[quick-context/challenger-sale-methodology]]** — Challenger's "Tailor" pillar requires adjusting your message for each buyer role
 - **Org Chart Analysis** — The practical skill of mapping formal and informal power structures
 - **Multi-threading** — Sales tactic of building relationships across multiple stakeholders to avoid single-point-of-failure

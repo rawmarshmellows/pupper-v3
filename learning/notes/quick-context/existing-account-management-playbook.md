@@ -532,7 +532,7 @@ When you're stuck, remember which framework to consult:
 | "Who should I be talking to?" | Miller Heiman LAMP | Step 3 |
 | "What are we trying to achieve?" | LAMP Charter Statement | Step 4 |
 | "How should I structure this conversation?" | Challenger | Step 6 |
-| "Is this expansion deal real?" | MEDDPICC | (separate qualification framework) |
+| "Is this expansion deal real?" | [[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]] | (separate qualification framework) |
 
 ---
 
@@ -570,4 +570,4 @@ Rate 1-5 for each dimension quarterly:
 
 ---
 
-*This playbook synthesizes frameworks from: Miller Heiman (LAMP/Strategic Selling), Malcolm McDonald (KAM Model), Sandler (KARE), CEB/Gartner (Challenger Sale), and post-sale engagement best practices.*
+*This playbook synthesizes frameworks from: Miller Heiman (LAMP/Strategic Selling), Malcolm McDonald (KAM Model), Sandler (KARE), CEB/Gartner ([[learning/notes/quick-context/challenger-sale-methodology|Challenger Sale]]), and post-sale engagement best practices.*
