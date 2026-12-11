@@ -5,7 +5,7 @@ created: 2026-03-10
 
 # Pupper v3 Labs — CS123 Robotics Curriculum (Labs 1-7)
 
-> **Related:** [[quick-context/pupper-brain]] | [[quick-context/pupper-bom-control-board]] | [[quick-context/ros2-architecture]]
+> **Related:** [[learning/notes/quick-context/pupper-lab1-pid-control]] | [[learning/notes/quick-context/pupper-lab2-forward-kinematics]] | [[learning/notes/quick-context/pupper-lab3-inverse-kinematics]] | [[learning/notes/quick-context/pupper-lab4-gait-control]] | [[learning/notes/quick-context/pupper-lab5-neural-controller]]
 >
 > **Individual Labs:** [[quick-context/pupper-lab1-pid-control]] | [[quick-context/pupper-lab2-forward-kinematics]] | [[quick-context/pupper-lab3-inverse-kinematics]] | [[quick-context/pupper-lab4-gait-control]] | [[quick-context/pupper-lab5-neural-controller]] | [[quick-context/pupper-lab6-llm-voice-control]] | [[quick-context/pupper-lab7-vision-tracking]]
 
@@ -22,7 +22,7 @@ Building a walking, seeing, talking robot requires knowledge spanning control th
 | **PD Control** | Proportional-Derivative controller that computes torque as $\tau = K_p(q_{target} - q) + K_d(\dot{q}_{target} - \dot{q})$ — the foundation of Labs 1, 3, and 4 |
 | **Forward Kinematics (FK)** | Computing end-effector (foot) position from joint angles using chained 4x4 homogeneous transformation matrices — Lab 2's core concept, reused in every subsequent lab |
 | **Inverse Kinematics (IK)** | Finding joint angles that place the foot at a desired position — Lab 3 solves this via gradient descent on the FK cost function |
-| **Karel** | The `KarelPupper` class (Labs 6-7) that wraps ROS2 Twist commands into simple actions (`move_forward`, `bark`, `begin_tracking`) so an LLM can control the robot through function calls |
+| **Karel** | The `KarelPupper` class (Labs 6-7) that wraps [[learning/notes/quick-context/ros2-architecture|ROS2]] Twist commands into simple actions (`move_forward`, `bark`, `begin_tracking`) so an LLM can control the robot through function calls |
 | **State Machine** | Lab 7's IDLE/SEARCH/TRACK controller that transitions between rotating to find a target, and using proportional control to follow it based on camera detections |
 
 <details>
@@ -267,7 +267,7 @@ $520 / 10 = 52$ Hz (the config intentionally runs slightly above 500 Hz to land 
 **Q4:** In Lab 7's state machine, why use a timeout-based transition to SEARCH instead of immediately switching when no detection is found in a single frame?
 <details>
 <summary>Answer</summary>
-Object detection is noisy — the detector can miss the target for a few frames even when it's clearly visible (occlusion, motion blur, inference latency). Immediately switching to SEARCH on a single missed frame would cause erratic behavior: the robot would start spinning every time the detector blinks. The timeout (typically 1-2 seconds) provides hysteresis, keeping the robot in TRACK mode through brief detection dropouts and only switching to SEARCH when the target is genuinely lost.
+Object detection is noisy — the detector can miss the target for a few frames even when it's clearly visible (occlusion, motion blur, inference latency). Immediately switching to SEARCH on a single missed frame would cause erratic behavior: the robot would start spinning every time the detector blinks. The timeout (typically 1-2 seconds) provides [[learning/notes/micro-context/schmitt-trigger-hysteresis|hysteresis]], keeping the robot in TRACK mode through brief detection dropouts and only switching to SEARCH when the target is genuinely lost.
 </details>
 
 **Q5:** The system prompt in Lab 6's `realtime_voice.py` must instruct the LLM to output specific action phrases that match Karel's command parser. Why is this prompt engineering critical, and what happens if the LLM outputs free-form text instead?

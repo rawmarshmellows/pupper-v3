@@ -4,7 +4,7 @@ created: 2026-01-20
 updated: 2026-01-21
 ---
 
-> **Related:** [[quick-context/polymer-chemical-bonds]], [[quick-context/3d-printing-filament-types]]
+> **Related:** [[learning/notes/quick-context/atoms-molecules-polymers-basics]] | [[learning/notes/quick-context/chemical-bonds-spectrum]] | [[learning/notes/quick-context/hydrogen-bonds-beginners]] | [[learning/notes/quick-context/van-der-waals-forces]] | [[learning/notes/quick-context/dipole-dipole-interactions]]
 
 > **TL;DR:** Covalent bonds form when atoms share electrons to complete their outer shells, creating the strong intra-molecular connections that hold polymer chains together—these bonds never break during normal 3D printing.
 
@@ -176,7 +176,7 @@ Carbon has 4 outer electrons, needs 4 more → forms 4 bonds
 <details>
 <summary><strong>The Key Tension</strong></summary>
 
-Practitioners in materials science and polymer chemistry constantly wrestle with the tradeoff between **bond strength and material flexibility**. Stronger covalent bonds (like triple bonds) or more cross-linking between polymer chains creates harder, more rigid, more heat-resistant materials—but also more brittle ones that crack under stress. Fewer bonds or single bonds create flexible, stretchy materials—but they melt easier and can deform permanently. In 3D printing, this shows up directly: **PLA** (polylactic acid) has relatively simple polymer chains with limited cross-linking, making it easy to print at low temperatures but brittle. **ABS** has a more complex structure that's tougher but needs higher temps and tends to warp. The holy grail is engineering polymers that balance these properties—strong where needed, flexible where needed, printable at reasonable temperatures.
+Practitioners in materials science and polymer chemistry constantly wrestle with the tradeoff between **bond strength and material flexibility**. Stronger covalent bonds (like triple bonds) or more cross-linking between polymer chains creates harder, more rigid, more heat-resistant materials—but also more brittle ones that crack under stress. Fewer bonds or single bonds create flexible, stretchy materials—but they melt easier and can deform permanently. In 3D printing, this shows up directly: **[[learning/notes/quick-context/3d-printing-filament-types|PLA]]** (polylactic acid) has relatively simple polymer chains with limited cross-linking, making it easy to print at low temperatures but brittle. **ABS** has a more complex structure that's tougher but needs higher temps and tends to warp. The holy grail is engineering polymers that balance these properties—strong where needed, flexible where needed, printable at reasonable temperatures.
 
 ```
     LINEAR POLYMER (more flexible, lower melting point)

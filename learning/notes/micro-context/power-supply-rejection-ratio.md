@@ -2,6 +2,8 @@
 term: Power-Supply Rejection Ratio (PSRR)
 created: 2026-06-07
 ---
+> **Related:** [[learning/notes/quick-context/op-amp]] | [[learning/notes/quick-context/comparator]] | [[learning/notes/quick-context/comparator-specification]] | [[learning/notes/micro-context/input-bias-current]] | [[learning/notes/micro-context/input-offset-voltage]]
+
 
 # Power-Supply Rejection Ratio ($PSRR$)
 
@@ -14,7 +16,7 @@ created: 2026-06-07
 - Internal bias currents and reference points are derived from the supply rails, so rail variation can leak through to the inputs and output.
 - An imperfect design passes some of that variation through; PSRR measures how much is rejected, referred back to the input.
 - Higher dB = better: 80 dB attenuates supply ripple by about 10,000×.
-- It's why a noisy or sagging battery rail doesn't directly move the switching threshold — though a [[micro-context/decoupling-capacitor|decoupling capacitor]] still helps at high frequency where PSRR falls off.
+- It's why a noisy or sagging [[learning/notes/quick-context/galvanic-cells-batteries|battery]] rail doesn't directly move the switching threshold — though a [[micro-context/decoupling-capacitor|decoupling capacitor]] still helps at high frequency where PSRR falls off.
 
 ```
    V+ rail (noisy)                output

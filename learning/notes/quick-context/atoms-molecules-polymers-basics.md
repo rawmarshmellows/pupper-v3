@@ -4,13 +4,13 @@ created: 2026-01-20
 updated: 2026-01-21
 ---
 
-> **Related:** [[quick-context/covalent-bonds]] | [[quick-context/polymer-crystallinity-vs-amorphous]] | [[quick-context/3d-printing-filament-types]]
+> **Related:** [[learning/notes/quick-context/chemical-bonds-spectrum]] | [[learning/notes/quick-context/covalent-bonds]] | [[learning/notes/quick-context/hydrogen-bonds-beginners]] | [[learning/notes/quick-context/van-der-waals-forces]] | [[learning/notes/quick-context/dipole-dipole-interactions]]
 
 > **TL;DR:** Matter builds up in layers (atoms -> molecules -> monomers -> polymers), and 3D printing works by heating thermoplastics enough to let polymer chains slide past each other without breaking them, then cooling to re-lock chains in new positions.
 
 ## The Core Problem
 
-Everything physical you touch—including the plastic [[quick-context/3d-printing-filament-types|filament]] feeding into a 3D printer—is made of atoms bonded into increasingly complex structures. Understanding this hierarchy (atoms → molecules → monomers → polymers) explains **why** different filaments behave differently: why PLA melts at 180°C but ABS needs 240°C, why some prints are brittle and others flexible, why layer adhesion fails or succeeds. Without this foundation, you're just memorizing temperature settings without understanding the "why." If polymers didn't exist, we'd have no plastics, no rubber, no nylon—essentially no modern manufacturing. The entire 3D printing industry depends on our ability to melt polymer chains, extrude them through a nozzle, and have them re-solidify into a solid object.
+Everything physical you touch—including the plastic [[quick-context/3d-printing-filament-types|filament]] feeding into a 3D printer—is made of atoms bonded into increasingly complex structures. Understanding this hierarchy (atoms → molecules → monomers → polymers) explains **why** different filaments behave differently: why [[learning/notes/quick-context/3d-printing-filament-types|PLA]] melts at 180°C but ABS needs 240°C, why some prints are brittle and others flexible, why layer adhesion fails or succeeds. Without this foundation, you're just memorizing temperature settings without understanding the "why." If polymers didn't exist, we'd have no plastics, no rubber, no nylon—essentially no modern manufacturing. The entire 3D printing industry depends on our ability to melt polymer chains, extrude them through a nozzle, and have them re-solidify into a solid object.
 
 ## 5 Essential Terms
 

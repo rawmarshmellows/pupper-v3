@@ -4,7 +4,7 @@ created: 2026-01-20
 updated: 2026-01-21
 ---
 
-> **Related:** [[quick-context/3d-printing-filament-types]] | [[quick-context/tensile-strength-materials]]
+> **Related:** [[learning/notes/quick-context/3d-printer-hotends]] | [[learning/notes/quick-context/3d-printing-filament-types]] | [[learning/notes/quick-context/3d-printing-slicer-settings]] | [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool]] | [[learning/notes/quick-context/bambu-ams-automatic-material-system]]
 
 > **TL;DR:** Breaking elongation rate measures how far a material can stretch before snapping (as a percentage of original length)—TPU with ">650%" can stretch to 7.5x its original length, making it ideal for impact-absorbing applications where flexibility matters more than rigidity.
 
@@ -42,7 +42,7 @@ Stretched before breaking:
 
 Elongation at break is fundamentally about polymer chain behavior under stress. When you pull on a material, you're forcing the tangled, coiled polymer chains to straighten out and slide past each other. In high-elongation materials like TPU, the chains are long, flexible, and loosely entangled—they can uncoil extensively before the bonds within the chains themselves start breaking. In low-elongation materials like PLA, the chains are either shorter, more rigidly structured, or locked together by crystalline regions that resist chain movement. When those chains can't slip past each other, the stress concentrates and bonds break—the material snaps.
 
-The stretching process happens in stages. First, loosely organized (amorphous) regions allow chains to straighten with relatively little force. As stretching continues, chains begin sliding past each other, overcoming weak intermolecular attractions like van der Waals forces. In highly elastic materials, this sliding can continue for a long time because the chains are flexible and the intermolecular forces re-form as chains move, preventing catastrophic failure. Eventually, if you keep pulling, the chains either run out of slack, pull apart from each other completely, or the covalent bonds in the polymer backbone itself break—that's the breaking point.
+The stretching process happens in stages. First, loosely organized (amorphous) regions allow chains to straighten with relatively little force. As stretching continues, chains begin sliding past each other, overcoming weak intermolecular attractions like [[learning/notes/quick-context/van-der-waals-forces|van der Waals]] forces. In highly elastic materials, this sliding can continue for a long time because the chains are flexible and the intermolecular forces re-form as chains move, preventing catastrophic failure. Eventually, if you keep pulling, the chains either run out of slack, pull apart from each other completely, or the [[learning/notes/quick-context/covalent-bonds|covalent bonds]] in the polymer backbone itself break—that's the breaking point.
 
 ```
 WHAT HAPPENS WHEN YOU STRETCH A POLYMER
@@ -155,7 +155,7 @@ Print Temp: 220-240°C
 ```
 
 This tells you:
-- **45 MPa tensile strength**: Moderately strong (won't tear easily)
+- **45 MPa [[learning/notes/quick-context/tensile-strength-materials|tensile strength]]**: Moderately strong (won't tear easily)
 - **> 650% elongation**: Extremely stretchy/flexible
 - **Shore 95A**: Firm but flexible (like a car tire, not a gummy bear)
 
@@ -168,7 +168,7 @@ This tells you:
 
 - [[quick-context/tensile-strength-materials]] — The "how much force" counterpart to elongation; together they define a material's mechanical behavior under stress
 - [[quick-context/polymer-crystallinity-vs-amorphous|Crystallinity]] — Crystalline vs. [[quick-context/polymer-crystallinity-vs-amorphous|amorphous]] structure directly affects elongation; amorphous regions allow [[quick-context/atoms-molecules-polymers-basics|polymer]] chains to uncoil and stretch
-- [[quick-context/glass-transition-temperature|Glass transition temperature]] — Below [[quick-context/glass-transition-temperature|Tg]], polymers become brittle with low elongation; above Tg, they're rubbery with high elongation
+- [[quick-context/glass-transition-temperature|Glass transition temperature]] — Below [[quick-context/glass-transition-temperature|Tg]], [[learning/notes/quick-context/atoms-molecules-polymers-basics|polymers]] become brittle with low elongation; above Tg, they're rubbery with high elongation
 - [[quick-context/polymer-chemical-bonds|Chemical bonds]] — The backbone chemistry (ester, urethane, ether) determines chain flexibility and ultimate elongation capability
 
 </details>
@@ -199,7 +199,7 @@ TPU. Despite lower tensile strength, the 650% elongation means the bumper absorb
 <details>
 <summary>Answer</summary>
 
-The freezer temperature may be below the polymer's glass transition temperature (Tg). Above Tg, polymer chains can move and uncoil, allowing large elongation. Below Tg, the amorphous regions "freeze" into a glassy state where chains can't move—the material becomes rigid and brittle with drastically reduced elongation at break.
+The freezer temperature may be below the polymer's [[learning/notes/quick-context/glass-transition-temperature|glass transition temperature]] (Tg). Above Tg, polymer chains can move and uncoil, allowing large elongation. Below Tg, the amorphous regions "freeze" into a glassy state where chains can't move—the material becomes rigid and brittle with drastically reduced elongation at break.
 
 </details>
 
