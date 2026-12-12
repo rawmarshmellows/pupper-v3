@@ -4,7 +4,7 @@ created: 2026-01-20
 updated: 2026-01-21
 ---
 
-> **Related:** [[quick-context/3d-printing-slicer-settings]] | [[quick-context/3d-printer-hotends]] | [[quick-context/polymer-chemical-bonds]] | [[quick-context/glass-transition-temperature]] | [[quick-context/bambu-p2s-print-quality]]
+> **Related:** [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool]] | [[learning/notes/quick-context/3d-printing-slicer-settings]] | [[learning/notes/quick-context/3d-printer-hotends]] | [[learning/notes/quick-context/playbook-main]] | [[learning/notes/quick-context/existing-account-management-playbook]]
 
 > **TL;DR:** Different 3D printing filaments (PLA, PETG, ABS, TPU) offer distinct tradeoffs between printability and performance—PLA prints easily but fails under heat/stress, while ABS and TPU offer better performance at the cost of printing difficulty.
 
@@ -27,7 +27,7 @@ updated: 2026-01-21
 <details>
 <summary><strong>How It Works</strong></summary>
 
-Filament printing is fundamentally a controlled melting and re-solidification process. Solid plastic enters the hotend as a rigid rod, gets heated past its [[quick-context/glass-transition-temperature|glass transition temperature]] (Tg) where the polymer chains gain enough energy to slide past each other, and exits the nozzle as a viscous fluid that immediately begins cooling. The cooling rate and ambient temperature determine how the material re-solidifies—too fast and you get internal stresses (warping), too slow and the part sags before setting. Each filament type has different molecular structures that dictate how much energy is needed to achieve flow and how the material behaves during cooling.
+Filament printing is fundamentally a controlled melting and re-solidification process. Solid plastic enters the [[learning/notes/quick-context/3d-printer-hotends|hotend]] as a rigid rod, gets heated past its [[quick-context/glass-transition-temperature|glass transition temperature]] (Tg) where the polymer chains gain enough energy to slide past each other, and exits the nozzle as a viscous fluid that immediately begins cooling. The cooling rate and ambient temperature determine how the material re-solidifies—too fast and you get internal stresses (warping), too slow and the part sags before setting. Each filament type has different molecular structures that dictate how much energy is needed to achieve flow and how the material behaves during cooling.
 
 The key to understanding filament differences lies in their polymer chain architecture and intermolecular forces. PLA has short, relatively simple chains with weak intermolecular attractions—easy to melt, quick to solidify, minimal shrinkage. ABS contains aromatic styrene rings that engage in [[quick-context/pi-pi-stacking-aromatic-interactions|pi-pi stacking]], creating stronger inter-chain attractions that require more heat to overcome and cause significant shrinkage when those attractions reform during cooling. PETG has a balance of chain flexibility and polar groups that make it sticky when molten (hence stringing) but dimensionally stable. TPU's elasticity comes from alternating hard and soft polymer segments—the soft segments stay flexible while hard segments provide structure.
 
@@ -97,7 +97,7 @@ WHY TEMPERATURE MATTERS:
 <details>
 <summary><strong>Concrete Example</strong></summary>
 
-**Concrete example—typical slicer settings comparison:**
+**Concrete example—typical [[learning/notes/quick-context/3d-printing-slicer-settings|slicer]] settings comparison:**
 
 ```
 Material        | Nozzle Temp | Bed Temp | Enclosure | Part Cooling | Print Speed
@@ -135,7 +135,7 @@ Related concepts that deepen understanding of filament types:
 - [[quick-context/glass-transition-temperature]] — Why PLA fails in hot cars and ABS survives; the critical temperature threshold for each material
 - [[quick-context/polymer-crystallinity-vs-amorphous]] — Explains warping behavior differences between materials and why some filaments shrink more than others
 - [[quick-context/melt-index]] — How filament flow characteristics affect printability and why PETG HF exists
-- [[quick-context/3d-printer-hotends]] — Hardware requirements for different filaments; why all-metal hotends matter for PETG/ABS temps
+- [[quick-context/3d-printer-hotends]] — Hardware requirements for different filaments; why all-metal [[learning/notes/quick-context/3d-printer-hotends|hotend]]s matter for PETG/ABS temps
 - [[quick-context/3d-printing-slicer-settings]] — Translating filament properties into actual print profiles
 
 </details>
@@ -146,13 +146,13 @@ Related concepts that deepen understanding of filament types:
 **Q1:** You need to print a bracket that will be mounted inside a car dashboard in summer. Which filament should you use and why?
 <details>
 <summary>Answer</summary>
-ABS or PETG, but ABS is preferred. Car interiors can reach 60-80°C in summer sun, which exceeds PLA's glass transition temperature (~55°C) and approaches PETG's limit (~75°C). ABS with its ~100°C Tg is the safest choice. See the **glass transition temperature** definition in "5 Essential Terms" and the temperature comparison in the settings table.
+ABS or PETG, but ABS is preferred. Car interiors can reach 60-80°C in summer sun, which exceeds PLA's [[learning/notes/quick-context/glass-transition-temperature|glass transition temperature]] (~55°C) and approaches PETG's limit (~75°C). ABS with its ~100°C Tg is the safest choice. See the **[[learning/notes/quick-context/glass-transition-temperature|glass transition temperature]]** definition in "5 Essential Terms" and the temperature comparison in the settings table.
 </details>
 
 **Q2:** Your PETG prints have thin wisps of plastic connecting different parts of the model. What's happening and how do you fix it?
 <details>
 <summary>Answer</summary>
-This is stringing, PETG's most common problem. The material doesn't cleanly retract during travel moves due to its sticky, viscous nature when melted. Fix by increasing retraction distance/speed, lowering nozzle temperature slightly (within recommended range), and enabling "wipe" or "coasting" in your slicer. See "stringing" in the "5 Essential Terms" section.
+This is stringing, PETG's most common problem. The material doesn't cleanly retract during travel moves due to its sticky, viscous nature when melted. Fix by increasing retraction distance/speed, lowering nozzle temperature slightly (within recommended range), and enabling "wipe" or "coasting" in your [[learning/notes/quick-context/3d-printing-slicer-settings|slicer]]. See "stringing" in the "5 Essential Terms" section.
 </details>
 
 **Q3:** Why would someone choose PLA Matte over PLA Basic for a visible functional part?
@@ -164,7 +164,7 @@ PLA Matte hides layer lines without requiring post-processing like sanding or pa
 **Q4:** You want to print flexible phone bumpers but your printer has a Bowden tube setup. What problems will you encounter?
 <details>
 <summary>Answer</summary>
-TPU will likely jam. Bowden setups have a long, flexible path between the extruder motor and hotend, and soft TPU compresses and buckles in this tube instead of being pushed forward. You need a direct drive extruder where the motor sits directly on the hotend. See the TPU row in the settings table (footnote **) and the final paragraph about hardware requirements.
+TPU will likely jam. Bowden setups have a long, flexible path between the extruder motor and [[learning/notes/quick-context/3d-printer-hotends|hotend]], and soft TPU compresses and buckles in this tube instead of being pushed forward. You need a direct drive extruder where the motor sits directly on the [[learning/notes/quick-context/3d-printer-hotends|hotend]]. See the TPU row in the settings table (footnote **) and the final paragraph about hardware requirements.
 </details>
 
 **Q5:** A friend claims ABS is "better" than PLA because it's stronger. How would you respond?

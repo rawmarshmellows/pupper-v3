@@ -5,7 +5,7 @@ created: 2026-03-13
 
 # PPO (Proximal Policy Optimization)
 
-> **Related:** [[quick-context/pupper-lab5-neural-controller]] | [[quick-context/pupper-lab4-gait-control]]
+> **Related:** [[learning/notes/quick-context/tensor]] | [[learning/notes/quick-context/singular-value-decomposition]] | [[learning/notes/quick-context/similarity-transform]] | [[learning/notes/quick-context/pupper-v3-labs]] | [[learning/notes/quick-context/pupper-lab7-vision-tracking]]
 
 > **TL;DR:** PPO is a reinforcement learning algorithm that trains a neural network policy by collecting batches of experience in the environment, estimating which actions were better than average (advantage), and updating the policy weights — but with a clipping mechanism that prevents any single update from changing the policy too drastically, making training stable enough to work reliably on continuous control tasks like robot locomotion.
 
@@ -17,7 +17,7 @@ Policy gradient methods learn by trial and error: try actions, measure how good 
 
 | Term | Definition |
 |------|------------|
-| **Policy $\pi_\theta(a \mid s)$** | The neural network being trained — maps an observation (state) $s$ to a probability distribution over actions $a$. In [[quick-context/pupper-lab5-neural-controller\|Pupper Lab 5]], this is a small MLP that outputs 12 joint position targets. |
+| **Policy $\pi_\theta(a \mid s)$** | The neural network being trained — maps an observation (state) $s$ to a probability distribution over actions $a$. In [[quick-context/pupper-lab5-neural-controller|Pupper Lab 5]], this is a small MLP that outputs 12 joint position targets. |
 | **Advantage $\hat{A}_t$** | A scalar estimate of "how much better was the action I took compared to what I usually do in this state?" Positive advantage means the action was above average; negative means below. |
 | **Clipped Surrogate Objective** | PPO's core innovation: the loss function that limits how much $\pi_\theta$ can change per update by clipping the probability ratio $r_t(\theta)$ to $[1 - \epsilon, 1 + \epsilon]$. |
 | **Probability Ratio $r_t(\theta)$** | $\frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{old}}(a_t \mid s_t)}$ — how much more or less likely the new policy is to take the same action as the old policy. A ratio of 1.0 means no change; 1.3 means 30% more likely. |
@@ -217,13 +217,13 @@ PPO's second major application — beyond robotics — is Reinforcement Learning
 </details>
 
 <details>
-<summary><strong>Concrete Example</strong> — One PPO update step for Pupper locomotion</summary>
+<summary><strong>Concrete Example</strong> — One PPO update step for [[learning/notes/quick-context/pupper-v3-labs|Pupper]] locomotion</summary>
 
 Here's a concrete walkthrough of one PPO update cycle during [[quick-context/pupper-lab5-neural-controller|Pupper Lab 5]] training in MuJoCo simulation.
 
 ### Setup
 
-- 4096 parallel simulated Puppers (via MJX on GPU)
+- 4096 parallel simulated [[learning/notes/quick-context/pupper-v3-labs|Pupper]]s (via MJX on GPU)
 - Rollout length: 24 timesteps per environment
 - Total batch: $4096 \times 24 = 98{,}304$ transitions
 - $\epsilon = 0.2$, $\gamma = 0.99$, $\lambda = 0.95$
@@ -232,7 +232,7 @@ Here's a concrete walkthrough of one PPO update cycle during [[quick-context/pup
 
 ### Phase 1: Rollout Collection
 
-All 4096 simulated Puppers take 24 steps using the current policy $\pi_{\theta_{old}}$. For each step $t$ and each environment $n$, we record:
+All 4096 simulated [[learning/notes/quick-context/pupper-v3-labs|Pupper]]s take 24 steps using the current policy $\pi_{\theta_{old}}$. For each step $t$ and each environment $n$, we record:
 
 ```
 STORED PER TRANSITION:
@@ -352,14 +352,14 @@ TRAINING PROGRESS (typical Pupper locomotion run)
   Late: small advantages, clipping rarely triggers, fine-tuning.
 ```
 
-**The one thing most outsiders get wrong about this is...** thinking PPO is sample-efficient. It is not — PPO throws away all experience after every update and recollects from scratch. It succeeds in robotics not because it uses data wisely, but because GPU-parallel simulation generates data so cheaply that inefficiency doesn't matter. If you tried to train a Pupper policy with PPO on a physical robot (collecting experience one step at a time), it would take years. The algorithm only works because MuJoCo or Isaac Lab can simulate thousands of Puppers simultaneously at millions of steps per second.
+**The one thing most outsiders get wrong about this is...** thinking PPO is sample-efficient. It is not — PPO throws away all experience after every update and recollects from scratch. It succeeds in robotics not because it uses data wisely, but because GPU-parallel simulation generates data so cheaply that inefficiency doesn't matter. If you tried to train a [[learning/notes/quick-context/pupper-v3-labs|Pupper]] policy with PPO on a physical robot (collecting experience one step at a time), it would take years. The algorithm only works because MuJoCo or Isaac Lab can simulate thousands of [[learning/notes/quick-context/pupper-v3-labs|Pupper]]s simultaneously at millions of steps per second.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/pupper-lab5-neural-controller]]** — The primary consumer of PPO in this project. Lab 5 trains locomotion policies with PPO in MuJoCo, then deploys them to the real Pupper at ~52 Hz. The observation space, action space, and reward shaping are all detailed there.
+- **[[quick-context/pupper-lab5-neural-controller]]** — The primary consumer of PPO in this project. Lab 5 trains locomotion policies with PPO in MuJoCo, then deploys them to the real [[learning/notes/quick-context/pupper-v3-labs|Pupper]] at ~52 Hz. The observation space, action space, and reward shaping are all detailed there.
 - **TRPO (Trust Region Policy Optimization)** — PPO's predecessor by Schulman et al. (2015). TRPO enforces a hard KL-divergence constraint between old and new policies using conjugate gradient optimization — theoretically principled but complex to implement. PPO achieves similar stability with a simple clip, making it the practical successor.
 - **GAE (Generalized Advantage Estimation)** — The advantage estimator used by PPO. Introduced by Schulman et al. (2016), GAE interpolates between 1-step TD estimates (high bias, low variance) and full Monte Carlo returns (low bias, high variance) via the $\lambda$ parameter. Almost always used with $\lambda = 0.95$, $\gamma = 0.99$.
 - **SAC (Soft Actor-Critic)** — The main alternative to PPO for continuous control. SAC is off-policy (uses a replay buffer), maximizes entropy alongside reward, and is more sample-efficient. Preferred when environment interactions are expensive (real robots), but less stable and harder to tune than PPO.

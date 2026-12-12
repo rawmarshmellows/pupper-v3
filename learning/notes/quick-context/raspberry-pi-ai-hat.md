@@ -5,19 +5,19 @@ created: 2026-04-07
 
 # Raspberry Pi AI HAT+ — Edge AI Acceleration
 
-> **Related:** [[quick-context/raspberry-pi-5-components]] | [[quick-context/pupper-lab7-vision-tracking]] | [[quick-context/camera-fundamentals]]
+> **Related:** [[learning/notes/quick-context/raspberry-pi-5-components]] | [[learning/notes/quick-context/switches-to-registers-storing-data]] | [[learning/notes/quick-context/ros2-architecture]] | [[learning/notes/quick-context/python-to-machine-code-pipeline]] | [[learning/notes/quick-context/physics-of-writing-data-to-memory]]
 
-> **TL;DR:** The Raspberry Pi AI HAT+ is a family of add-on boards that snap onto a [[quick-context/raspberry-pi-5-components|Raspberry Pi 5]] and provide a dedicated NPU (Neural Processing Unit) for running AI inference locally — 10-40x faster than the CPU alone at a fraction of the power. The lineup ranges from a 13 TOPS vision-focused board ($70) to the AI HAT+ 2 with 40 TOPS and its own 8GB RAM for running small LLMs on-device ($180).
+> **TL;DR:** The [[learning/notes/quick-context/raspberry-pi-5-components|Raspberry Pi]] AI HAT+ is a family of add-on boards that snap onto a [[quick-context/raspberry-pi-5-components|Raspberry Pi 5]] and provide a dedicated NPU (Neural Processing Unit) for running AI inference locally — 10-40x faster than the CPU alone at a fraction of the power. The lineup ranges from a 13 TOPS vision-focused board ($70) to the AI HAT+ 2 with 40 TOPS and its own 8GB RAM for running small LLMs on-device ($180).
 
 ## The Core Problem
 
-Running AI models (object detection, pose estimation, image classification) on a Raspberry Pi's CPU is slow (~2 FPS for YOLOv8) and pegs all four cores at 100%, leaving nothing for the rest of your application. The AI HAT+ offloads neural network math to a purpose-built Hailo NPU over [[quick-context/raspberry-pi-5-components|PCIe]], freeing the CPU while delivering real-time inference at low power (2.5-3W). This also enables fully local, cloud-free AI — critical for privacy, latency, cost, and offline operation in applications like [[quick-context/pupper-lab7-vision-tracking|Pupper's autonomous tracking]].
+Running AI models (object detection, pose estimation, image classification) on a [[learning/notes/quick-context/raspberry-pi-5-components|Raspberry Pi]]'s CPU is slow (~2 FPS for YOLOv8) and pegs all four cores at 100%, leaving nothing for the rest of your application. The AI HAT+ offloads neural network math to a purpose-built Hailo NPU over [[quick-context/raspberry-pi-5-components|PCIe]], freeing the CPU while delivering real-time inference at low power (2.5-3W). This also enables fully local, cloud-free AI — critical for privacy, latency, cost, and offline operation in applications like [[quick-context/pupper-lab7-vision-tracking|Pupper's autonomous tracking]].
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
-| **HAT (Hardware Attached on Top)** | Official Raspberry Pi spec for add-on boards: 65 x 56 mm, 40-pin GPIO header, I2C EEPROM for auto-configuration — the mechanical and electrical standard that makes boards plug-and-play |
+| **HAT (Hardware Attached on Top)** | Official [[learning/notes/quick-context/raspberry-pi-5-components|Raspberry Pi]] spec for add-on boards: 65 x 56 mm, 40-pin GPIO header, [[learning/notes/micro-context/i2c|I2C]] [[learning/notes/micro-context/eeprom|EEPROM]] for auto-configuration — the mechanical and electrical standard that makes boards plug-and-play |
 | **NPU (Neural Processing Unit)** | A chip designed specifically for the multiply-accumulate operations that dominate neural networks, with massively parallel datapaths that a general-purpose CPU cannot match |
 | **TOPS (Tera Operations Per Second)** | NPU throughput metric — how many trillion math operations per second the chip can perform. Caveat: TOPS depends on precision (INT4 vs INT8) and does not capture memory bandwidth or software efficiency |
 | **Hailo** | Israeli semiconductor company that manufactures the NPU chips used in all Pi AI HATs: Hailo-8L (13 TOPS), Hailo-8 (26 TOPS), and Hailo-10H (40 TOPS) |
@@ -102,7 +102,7 @@ DATA FLOW — LLM INFERENCE (AI HAT+ 2)
 
 ### Software Stack
 
-The Raspberry Pi OS auto-detects the Hailo NPU at boot. The software ecosystem includes:
+The [[learning/notes/quick-context/raspberry-pi-5-components|Raspberry Pi]] OS auto-detects the Hailo NPU at boot. The software ecosystem includes:
 
 - **`rpicam-apps` / `picamera2`** — Camera frameworks with native Hailo integration. Adding `--post-process-file detect.json` to a camera command runs YOLO inference automatically.
 - **HailoRT** — Low-level runtime and API for loading compiled models (`.hef` files) and running inference.
@@ -125,7 +125,7 @@ The official AI HAT+ mounts on top of the Pi 5 via the 40-pin GPIO stacking head
 |----------|-----------|----------------------|
 | Mechanical mounting / alignment | All 40 | No |
 | Power delivery (5V from Pi) | 5V + GND pins | No (FPC carries 5V too) |
-| HAT ID EEPROM (auto-detect at boot) | GPIO 0 & 1 (I2C0) | No (manual config.txt works) |
+| HAT ID [[learning/notes/micro-context/eeprom|EEPROM]] (auto-detect at boot) | GPIO 0 & 1 ([[learning/notes/micro-context/i2c|I2C]]0) | No (manual config.txt works) |
 | PCIe data transfer | None — uses FPC cable | N/A |
 
 **Bottom line:** Zero GPIO pins carry inference data. The FPC connector (J20) on the Pi 5 provides PCIe (1 lane, Gen 2/3), 5V power (1A / 5W max), and control signals — everything needed to run a Hailo module.
@@ -165,7 +165,7 @@ These boards connect ONLY via the FPC ribbon cable — zero GPIO contact, all 40
 - ~$15-20, M.2 M-Key slot (2230/2242/2260/2280)
 - Connects via FPC cable only, mounts on top without touching GPIO
 - Explicitly tested with Hailo-8 and Hailo-8L
-- No EEPROM → manually set `dtparam=pciex1_gen=3` in config.txt
+- No [[learning/notes/micro-context/eeprom|EEPROM]] → manually set `dtparam=pciex1_gen=3` in config.txt
 - Power: 5W from FPC only — fine for Hailo-8L (~1.5W typ, ~4W peak), tight for Hailo-8 (~8.25W peak)
 
 **Pineboards HatDrive! Bottom**
@@ -221,7 +221,7 @@ PINEBOARDS BOTTOM-MOUNT:
 
 ### Option 2: Stacking Header Workaround (If You Already Own the AI HAT+)
 
-If you already have the official AI HAT+, you can use extra-tall stacking headers (15mm pin length) so GPIO pins protrude above the HAT board. The HAT only electrically uses GPIO 0 & 1 (I2C EEPROM) — the other ~36 pins pass through and are fully usable. Physical access with jumper wires is the main challenge, not electrical incompatibility.
+If you already have the official AI HAT+, you can use extra-tall stacking headers (15mm pin length) so GPIO pins protrude above the HAT board. The HAT only electrically uses GPIO 0 & 1 ([[learning/notes/micro-context/i2c|I2C]] [[learning/notes/micro-context/eeprom|EEPROM]]) — the other ~36 pins pass through and are fully usable. Physical access with jumper wires is the main challenge, not electrical incompatibility.
 
 ### Option 3: USB-Based (Not Recommended for Pi 5)
 
@@ -244,11 +244,11 @@ For FPC-only adapters with no supplemental power, the **Hailo-8L is the safe cho
 
 **Geekworm M901 + Hailo-8L (M-key)** is the simplest path:
 - ~$15-20 for the adapter + ~$45-55 for the Hailo-8L M.2 module
-- FPC-only: all 40 GPIO pins free for motor control, IMU, CAN bus
+- FPC-only: all 40 GPIO pins free for motor control, IMU, [[learning/notes/quick-context/can-bus|CAN bus]]
 - 13 TOPS is sufficient for real-time YOLOv8 at ~15 FPS
 - Power draw stays well within FPC's 5W budget
 - One line in config.txt: `dtparam=pciex1_gen=3`
-- Trade-off: no auto-detect EEPROM (trivial) and the official AI HAT+ has slightly better thermal design (the soldered Hailo chip has a heatsink integrated into the PCB)
+- Trade-off: no auto-detect [[learning/notes/micro-context/eeprom|EEPROM]] (trivial) and the official AI HAT+ has slightly better thermal design (the soldered Hailo chip has a heatsink integrated into the PCB)
 
 </details>
 
@@ -264,7 +264,7 @@ For FPC-only adapters with no supplemental power, the **Hailo-8L is the safe cho
 | AI HAT+ 26T | Oct 2024 | Hailo-8 (soldered) | 26 | INT8 | None | ~$110 | High-perf vision |
 | AI HAT+ 2 | Apr 2026 | Hailo-10H (soldered) | 40 | INT4 | 8GB DDR | $180 | LLMs + vision |
 
-The progression from AI Kit to AI HAT+ eliminated the M.2 module in favor of soldering the Hailo chip directly to the PCB — better thermals, simpler assembly, and a thinner stack.
+The progression from AI Kit to AI HAT+ eliminated the M.2 module in favor of [[learning/notes/quick-context/soldering|soldering]] the Hailo chip directly to the PCB — better thermals, simpler assembly, and a thinner stack.
 
 ### Which One to Buy?
 
@@ -291,7 +291,7 @@ DECISION TREE
 
 | Component | Cost |
 |-----------|------|
-| Raspberry Pi 5 (4GB) | $60 |
+| [[learning/notes/quick-context/raspberry-pi-5-components|Raspberry Pi]] 5 (4GB) | $60 |
 | AI HAT+ 26T | $110 |
 | Camera Module 3 | $25 |
 | Power supply + SD card | $20 |
@@ -330,7 +330,7 @@ Paradoxically, the Pi 5's CPU can sometimes match or beat the Hailo-10H in raw L
 | Pi 5 CPU (llama.cpp) | ~10W | ~8-10 |
 | AI HAT+ 2 (Hailo Ollama) | ~3W | ~6-8 |
 
-The NPU is power-limited (3W thermal budget) while the CPU can burst up to 10W. The NPU's real advantage is **concurrency** — it runs inference without consuming any CPU cycles, so the Pi can simultaneously handle other tasks (camera capture, ROS 2 nodes, network I/O).
+The NPU is power-limited (3W thermal budget) while the CPU can burst up to 10W. The NPU's real advantage is **concurrency** — it runs inference without consuming any CPU cycles, so the Pi can simultaneously handle other tasks (camera capture, [[learning/notes/quick-context/ros2-architecture|ROS 2]] nodes, network I/O).
 
 ### The PCIe Exclusivity Problem
 
@@ -411,7 +411,7 @@ while True:
 
 ### In Pupper's Vision Stack
 
-[[quick-context/pupper-lab7-vision-tracking|Lab 7]] uses the Hailo accelerator (26 TOPS variant) to run YOLOv5 at ~5 FPS on the robot. The detection results feed into a ROS 2 node that publishes `Detection2DArray` messages, which drive the IDLE → SEARCH → TRACK state machine for autonomous object following. The NPU handles inference while the Pi simultaneously runs ROS 2, the LLM voice interface from Lab 6, and the neural locomotion controller from Lab 5.
+[[quick-context/pupper-lab7-vision-tracking|Lab 7]] uses the Hailo accelerator (26 TOPS variant) to run YOLOv5 at ~5 FPS on the robot. The detection results feed into a [[learning/notes/quick-context/ros2-architecture|ROS 2]] node that publishes `Detection2DArray` messages, which drive the IDLE → SEARCH → TRACK state machine for autonomous object following. The NPU handles inference while the Pi simultaneously runs [[learning/notes/quick-context/ros2-architecture|ROS 2]], the LLM voice interface from Lab 6, and the neural locomotion controller from Lab 5.
 
 ### Custom Model Pipeline
 
@@ -451,7 +451,7 @@ The compilation step is the main friction point — it requires an x86 Linux mac
 | **NVIDIA Jetson Orin Nano Super** | 67 (INT8) | 7-15W | $249 | CUDA, full PyTorch | Production vision/LLM |
 | **Pi AI Camera (IMX500)** | ~3 (INT8) | ~1W | $70 | Camera-only | Single-camera detection |
 
-The Pi AI HAT occupies a sweet spot: cheaper than Jetson, vastly more capable than Coral, and integrated into the massive Raspberry Pi ecosystem. The tradeoff is vendor lock-in to Hailo's model compiler and `.hef` format — you can't run arbitrary PyTorch models directly.
+The Pi AI HAT occupies a sweet spot: cheaper than Jetson, vastly more capable than Coral, and integrated into the massive [[learning/notes/quick-context/raspberry-pi-5-components|Raspberry Pi]] ecosystem. The tradeoff is vendor lock-in to Hailo's model compiler and `.hef` format — you can't run arbitrary PyTorch models directly.
 
 </details>
 
@@ -459,11 +459,11 @@ The Pi AI HAT occupies a sweet spot: cheaper than Jetson, vastly more capable th
 <summary><strong>Peripheral Knowledge</strong> — Related topics to explore</summary>
 
 - **[[quick-context/raspberry-pi-5-components]]** — The host board: PCIe connector, GPIO header, BCM2712 SoC, LPDDR4X RAM — everything the AI HAT connects to
-- **[[quick-context/pupper-lab7-vision-tracking]]** — Real-world use: Hailo 26T running YOLOv5 for autonomous object tracking on the Pupper robot
+- **[[quick-context/pupper-lab7-vision-tracking]]** — Real-world use: Hailo 26T running YOLOv5 for autonomous object tracking on the [[learning/notes/quick-context/pupper-v3-labs|Pupper]] robot
 - **[[quick-context/camera-fundamentals]]** — How cameras capture the frames that the AI HAT processes — sensors, lenses, intrinsics
 - **[[quick-context/pupper-lab5-neural-controller]]** — Neural network inference for locomotion — a different kind of on-device AI (policy networks vs. vision models)
 - **[[quick-context/embedded-communication-protocols]]** — PCIe is one of many protocols; understanding the communication layer between Pi and NPU
-- **[[quick-context/common-ic-packages]]** — The Hailo chips use BGA packages soldered to the HAT PCB
+- **[[quick-context/common-ic-packages]]** — The Hailo chips use [[learning/notes/quick-context/bga-ball-grid-array|BGA]] packages soldered to the HAT PCB
 - **[[quick-context/silicon-die]]** — What's inside the Hailo chip at the transistor level
 - **Model quantization** — The process of converting FP32 weights to INT8/INT4 for NPU deployment — a deep topic in its own right
 - **ONNX (Open Neural Network Exchange)** — The intermediate model format used as input to Hailo's compiler

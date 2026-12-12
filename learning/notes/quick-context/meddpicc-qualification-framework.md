@@ -5,7 +5,7 @@ created: 2026-02-10
 
 # MEDDPICC Qualification Framework
 
-> **Related:** [[quick-context/miller-heiman-strategic-selling-lamp]] | [[quick-context/challenger-sale-methodology]] | [[quick-context/sandler-kare-segmentation]] | [[quick-context/e2e-sales-process-skand-80-20]]
+> **Related:** [[learning/notes/quick-context/van-der-waals-forces]] | [[learning/notes/quick-context/tensile-strength-materials]] | [[learning/notes/quick-context/subatomic-particles]] | [[learning/notes/quick-context/silymarin]] | [[learning/notes/quick-context/polymer-chemical-bonds]]
 
 > **TL;DR:** MEDDPICC is an 8-element deal qualification checklist (Metrics, Economic Buyer, Decision Criteria, Decision Process, Paper Process, Identify Pain, Champion, Competition) used by enterprise SaaS companies to rigorously assess whether a deal is winnable before investing significant sales resources.
 
@@ -210,7 +210,7 @@ Competition includes "do nothing"—if you don't know what alternatives they're 
 **Q4:** Why would a company using MEDDPICC still lose winnable deals?
 <details>
 <summary>Answer</summary>
-MEDDPICC qualifies deals but doesn't teach you how to sell. You might have perfect information about the Decision Process but execute poorly in meetings. MEDDPICC pairs with selling methodologies like [[quick-context/challenger-sale-methodology|Challenger]] or SPIN that guide customer interactions.
+MEDDPICC qualifies deals but doesn't teach you how to sell. You might have perfect information about the Decision Process but execute poorly in meetings. MEDDPICC pairs with selling methodologies like [[quick-context/challenger-sale-methodology|Challenger]] or [[learning/notes/micro-context/spi|SPI]]N that guide customer interactions.
 </details>
 
 **Q5:** A startup founder says "MEDDPICC is overhead we can't afford at our stage." When would you agree vs. disagree?

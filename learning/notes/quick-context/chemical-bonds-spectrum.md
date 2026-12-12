@@ -3,22 +3,22 @@ topic: Chemical Bonds - The Full Spectrum
 created: 2026-01-21
 ---
 
-> **Related:** [[quick-context/covalent-bonds]] | [[quick-context/hydrogen-bonds-beginners]] | [[quick-context/van-der-waals-forces]] | [[quick-context/dipole-dipole-interactions]] | [[quick-context/pi-pi-stacking-aromatic-interactions]] | [[quick-context/polymer-chemical-bonds]]
+> **Related:** [[learning/notes/quick-context/polymer-chemical-bonds]] | [[learning/notes/quick-context/hydrogen-bonds-beginners]] | [[learning/notes/quick-context/covalent-bonds]] | [[learning/notes/quick-context/van-der-waals-forces]] | [[learning/notes/quick-context/tensile-strength-materials]]
 
-> **TL;DR:** All material properties (melting point, strength, flexibility) come from a spectrum of bond strengths—from strong covalent bonds (~350 kJ/mol) that hold molecules together, down to weak van der Waals forces (~2 kJ/mol) between molecules; heating overcomes intermolecular forces (melting) without breaking intramolecular bonds (decomposition).
+> **TL;DR:** All material properties (melting point, strength, flexibility) come from a spectrum of bond strengths—from strong [[learning/notes/quick-context/covalent-bonds|covalent bonds]] (~350 kJ/mol) that hold molecules together, down to weak [[learning/notes/quick-context/van-der-waals-forces|van der Waals]] forces (~2 kJ/mol) between molecules; heating overcomes intermolecular forces (melting) without breaking intramolecular bonds (decomposition).
 
 # Chemical Bonds: The Full Spectrum
 
 ## The Core Problem: Why Do Things Stick Together?
 
-Every material property you care about—melting point, strength, flexibility, whether your 3D print survives in a hot car—comes down to one question: **how strongly are the atoms and molecules holding onto each other?** The answer isn't binary ("bonded" or "not bonded") but a *spectrum* of interaction strengths spanning three orders of magnitude. At one end: [[quick-context/covalent-bonds|covalent bonds]] (~350 kJ/mol) that share electrons and literally hold atoms together into molecules—break these and you've destroyed the material. At the other end: [[quick-context/van-der-waals-forces|van der Waals forces]] (~0.5-5 kJ/mol) so weak they exist between *everything*, even noble gases that refuse to bond chemically. In between: ionic bonds, [[quick-context/hydrogen-bonds-beginners|hydrogen bonds]], [[quick-context/dipole-dipole-interactions|dipole-dipole interactions]], and [[quick-context/pi-pi-stacking-aromatic-interactions|π-π stacking]]—each with distinct strengths and behaviors. Understanding this spectrum explains why water is liquid at room temperature (hydrogen bonds), why geckos climb walls (accumulated van der Waals), why PLA melts at 180°C but ABS needs 240°C (different intermolecular force profiles), and why diamonds are forever (covalent network).
+Every material property you care about—melting point, strength, flexibility, whether your 3D print survives in a hot car—comes down to one question: **how strongly are the atoms and molecules holding onto each other?** The answer isn't binary ("bonded" or "not bonded") but a *spectrum* of interaction strengths spanning three orders of magnitude. At one end: [[quick-context/covalent-bonds|covalent bonds]] (~350 kJ/mol) that share electrons and literally hold atoms together into molecules—break these and you've destroyed the material. At the other end: [[quick-context/van-der-waals-forces|van der Waals forces]] (~0.5-5 kJ/mol) so weak they exist between *everything*, even noble gases that refuse to bond chemically. In between: ionic bonds, [[quick-context/hydrogen-bonds-beginners|hydrogen bonds]], [[quick-context/dipole-dipole-interactions|dipole-dipole interactions]], and [[quick-context/pi-pi-stacking-aromatic-interactions|π-π stacking]]—each with distinct strengths and behaviors. Understanding this spectrum explains why water is liquid at room temperature ([[learning/notes/quick-context/hydrogen-bonds-beginners|hydrogen bonds]]), why geckos climb walls (accumulated [[learning/notes/quick-context/van-der-waals-forces|van der Waals]]), why PLA melts at 180°C but ABS needs 240°C (different intermolecular force profiles), and why diamonds are forever (covalent network).
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
-| **Intermolecular force** | Any attraction *between* molecules—van der Waals, dipole-dipole, hydrogen bonds—these determine melting/boiling points, solubility, and material flexibility. |
-| **Intramolecular bond** | The [[quick-context/covalent-bonds\|covalent bonds]] holding atoms together *within* a molecule—breaking these means chemical decomposition, not melting. |
+| **Intermolecular force** | Any attraction *between* molecules—[[learning/notes/quick-context/van-der-waals-forces|van der Waals]], dipole-dipole, [[learning/notes/quick-context/hydrogen-bonds-beginners|hydrogen bonds]]—these determine melting/boiling points, solubility, and material flexibility. |
+| **Intramolecular bond** | The [[quick-context/covalent-bonds|covalent bonds]] holding atoms together *within* a molecule—breaking these means chemical decomposition, not melting. |
 | **Electronegativity** | An atom's "greed" for electrons—oxygen and fluorine are greedy (high EN), carbon and hydrogen share more equally—determines bond polarity. |
 | **Partial charge (δ+/δ-)** | When electrons aren't shared equally, one atom becomes slightly positive, the other slightly negative—the basis for dipole-dipole and hydrogen bonding. |
 | **Non-covalent interaction** | Umbrella term for all intermolecular forces—emphasizes that these aren't "real" bonds in the electron-sharing sense, but still profoundly affect material behavior. |
@@ -26,9 +26,9 @@ Every material property you care about—melting point, strength, flexibility, w
 <details>
 <summary><strong>How It Works</strong></summary>
 
-All chemical bonds and intermolecular forces arise from the same fundamental phenomenon: the electromagnetic attraction between positive and negative charges. The difference lies in how electrons are distributed. In covalent bonds, two atoms share electrons so intimately that neither can claim full ownership—the shared electron cloud holds them together. In ionic bonds, one atom completely surrenders electrons to another, creating opposite charges that attract. In intermolecular forces, the electrons stay on their respective molecules but create local charge imbalances (partial charges) that attract neighboring molecules.
+All chemical bonds and intermolecular forces arise from the same fundamental phenomenon: the electromagnetic attraction between positive and negative charges. The difference lies in how electrons are distributed. In [[learning/notes/quick-context/covalent-bonds|covalent bonds]], two atoms share electrons so intimately that neither can claim full ownership—the shared electron cloud holds them together. In ionic bonds, one atom completely surrenders electrons to another, creating opposite charges that attract. In intermolecular forces, the electrons stay on their respective molecules but create local charge imbalances (partial charges) that attract neighboring molecules.
 
-The strength of any attraction depends on three factors: the magnitude of the charges involved, the distance between them, and how permanent versus temporary those charges are. Covalent bonds involve electrons sitting directly between nuclei—strong, permanent, and close. Ionic bonds involve full +/- charges but at slightly larger distances. Hydrogen bonds involve partial charges (delta+ and delta-) held in fixed orientations. Van der Waals forces involve fleeting, randomly appearing partial charges. The energy required to overcome each type scales accordingly: ~350 kJ/mol for covalent, ~20 kJ/mol for hydrogen bonds, ~2 kJ/mol for van der Waals.
+The strength of any attraction depends on three factors: the magnitude of the charges involved, the distance between them, and how permanent versus temporary those charges are. Covalent bonds involve electrons sitting directly between nuclei—strong, permanent, and close. Ionic bonds involve full +/- charges but at slightly larger distances. Hydrogen bonds involve partial charges (delta+ and delta-) held in fixed orientations. Van der Waals forces involve fleeting, randomly appearing partial charges. The energy required to overcome each type scales accordingly: ~350 kJ/mol for covalent, ~20 kJ/mol for [[learning/notes/quick-context/hydrogen-bonds-beginners|hydrogen bonds]], ~2 kJ/mol for [[learning/notes/quick-context/van-der-waals-forces|van der Waals]].
 
 ```
 WHAT MAKES BONDS STRONGER OR WEAKER
@@ -93,12 +93,12 @@ HOW TEMPERATURE OVERCOMES EACH LEVEL:
 <details>
 <summary><strong>The Key Tension</strong></summary>
 
-The most important distinction practitioners make is between **intramolecular forces** (bonds *within* a molecule—the covalent bonds holding atoms together) and **intermolecular forces** (attractions *between* molecules—everything else). This matters because:
+The most important distinction practitioners make is between **intramolecular forces** (bonds *within* a molecule—the [[learning/notes/quick-context/covalent-bonds|covalent bonds]] holding atoms together) and **intermolecular forces** (attractions *between* molecules—everything else). This matters because:
 
 - **Melting** = overcoming intermolecular forces (molecules separate but stay intact)
 - **Decomposition** = breaking intramolecular bonds (molecules destroyed)
 
-When you heat PLA in your 3D printer, you're overcoming the weak forces *between* polymer chains so they slide past each other. The strong covalent bonds *within* each chain never break—that's why you can melt and re-solidify thermoplastics repeatedly. Heat too much (>300°C) and you start breaking covalent bonds—now you're burning the plastic, not melting it. The spectrum debate centers on where to draw lines: Is a hydrogen bond "just" a strong dipole-dipole interaction, or is it fundamentally different? Are ionic bonds really "bonds" or just electrostatic attraction? Does π-π stacking belong with van der Waals or deserve its own category? These aren't just academic questions—they determine how you model materials and predict behavior.
+When you heat PLA in your 3D printer, you're overcoming the weak forces *between* polymer chains so they slide past each other. The strong [[learning/notes/quick-context/covalent-bonds|covalent bonds]] *within* each chain never break—that's why you can melt and re-solidify thermoplastics repeatedly. Heat too much (>300°C) and you start breaking [[learning/notes/quick-context/covalent-bonds|covalent bonds]]—now you're burning the plastic, not melting it. The spectrum debate centers on where to draw lines: Is a hydrogen bond "just" a strong dipole-dipole interaction, or is it fundamentally different? Are ionic bonds really "bonds" or just electrostatic attraction? Does π-π stacking belong with [[learning/notes/quick-context/van-der-waals-forces|van der Waals]] or deserve its own category? These aren't just academic questions—they determine how you model materials and predict behavior.
 
 </details>
 
@@ -348,23 +348,23 @@ EXAMPLE 3: Where does π-π stacking fit?
 
 - **[[small-context/glass-vs-plastic-uv-degradation]]** — Why sunlight destroys plastic but not glass: UV photon energy (3.1–4.2 eV) exceeds C–C bond energy (3.59 eV) but falls short of Si–O (4.69 eV), triggering a radical chain reaction in polymers.
 
-- **[[quick-context/biology-fundamentals]]** — The full bond spectrum operates in biology: covalent bonds form molecular backbones, hydrogen bonds stabilize DNA and protein structures, van der Waals forces enable molecular recognition.
+- **Biology Fundamentals** — The full bond spectrum operates in biology: [[learning/notes/quick-context/covalent-bonds|covalent bonds]] form molecular backbones, [[learning/notes/quick-context/hydrogen-bonds-beginners|hydrogen bonds]] stabilize DNA and protein structures, [[learning/notes/quick-context/van-der-waals-forces|van der Waals]] forces enable molecular recognition.
 
 </details>
 
 <details>
 <summary><strong>Test Your Understanding</strong></summary>
 
-**Q1:** You're heating PLA filament in your 3D printer. Which bonds are you breaking—covalent or intermolecular? What would happen if you broke the other type?
+**Q1:** You're heating PLA [[learning/notes/quick-context/3d-printing-filament-types|filament]] in your 3D printer. Which bonds are you breaking—covalent or intermolecular? What would happen if you broke the other type?
 <details>
 <summary>Answer</summary>
-You're breaking **intermolecular** forces (hydrogen bonds, van der Waals) between polymer chains, allowing them to slide past each other and flow. The covalent bonds within each PLA chain remain intact. If you broke the covalent bonds, you'd be decomposing the polymer—breaking the chain into smaller pieces, releasing gases, and turning your filament into char. This happens around 300°C+ for PLA, which is why you print at ~200°C. See: The Key Tension
+You're breaking **intermolecular** forces ([[learning/notes/quick-context/hydrogen-bonds-beginners|hydrogen bonds]], van der Waals) between polymer chains, allowing them to slide past each other and flow. The covalent bonds within each PLA chain remain intact. If you broke the covalent bonds, you'd be decomposing the polymer—breaking the chain into smaller pieces, releasing gases, and turning your [[learning/notes/quick-context/3d-printing-filament-types|filament]] into char. This happens around 300°C+ for PLA, which is why you print at ~200°C. See: The Key Tension
 </details>
 
 **Q2:** Water (H₂O, MW=18) boils at 100°C. Methane (CH₄, MW=16) boils at -161°C. Both have similar molecular weights. What explains the 261°C difference?
 <details>
 <summary>Answer</summary>
-Water has strong hydrogen bonds (~20 kJ/mol each) plus dipole-dipole and van der Waals forces, totaling ~23-27 kJ/mol per intermolecular interaction. Methane is nonpolar—it only has weak van der Waals forces (~2 kJ/mol). It takes far more energy (higher temperature) to separate water molecules from each other than methane molecules. The hydrogen bonds in water are the dominant factor. See: Concrete Example - BETWEEN WATER MOLECULES
+Water has strong [[learning/notes/quick-context/hydrogen-bonds-beginners|hydrogen bonds]] (~20 kJ/mol each) plus dipole-dipole and van der Waals forces, totaling ~23-27 kJ/mol per intermolecular interaction. Methane is nonpolar—it only has weak van der Waals forces (~2 kJ/mol). It takes far more energy (higher temperature) to separate water molecules from each other than methane molecules. The hydrogen bonds in water are the dominant factor. See: Concrete Example - BETWEEN WATER MOLECULES
 </details>
 
 **Q3:** Is HCl an ionic or covalent compound? Why is this question somewhat misleading?

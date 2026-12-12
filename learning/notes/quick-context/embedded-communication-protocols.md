@@ -6,22 +6,22 @@ updated: 2026-04-06
 
 # Embedded Communication Protocols
 
-> **Related:** [[quick-context/can-bus]] | [[quick-context/pupper-brain]] | [[quick-context/pupper-bom-control-board]]
+> **Related:** [[learning/notes/quick-context/uart]] | [[learning/notes/quick-context/qwiic-stemma-qt-i2c]] | [[learning/notes/quick-context/wire-bonding]] | [[learning/notes/quick-context/pcb-assembly-files-bom-cpl]] | [[learning/notes/quick-context/how-passive-and-discrete-components-are-made]]
 
-> **TL;DR:** Embedded systems choose between a family of serial protocols — UART, [[micro-context/i2c|I2C]], [[micro-context/spi|SPI]], [[quick-context/can-bus|CAN]], RS-232, RS-485, 1-Wire, USB, I3C, and Ethernet — each optimizing a different point in the tradeoff space of speed, distance, wire count, noise immunity, and complexity. The Pupper v3 uses four simultaneously: SPI between MCUs, I2C for sensors, CAN for motors, and UART for debug — because no single protocol is best at everything. https://www.youtube.com/watch?v=0rlpwVNyBO8
+> **TL;DR:** Embedded systems choose between a family of serial protocols — [[learning/notes/quick-context/uart|UART]], [[micro-context/i2c|I2C]], [[micro-context/spi|SPI]], [[quick-context/can-bus|CAN]], RS-232, RS-485, 1-Wire, USB, I3C, and Ethernet — each optimizing a different point in the tradeoff space of speed, distance, wire count, noise immunity, and complexity. The [[learning/notes/quick-context/pupper-v3-labs|Pupper]] v3 uses four simultaneously: [[learning/notes/micro-context/spi|SPI]] between MCUs, [[learning/notes/micro-context/i2c|I2C]] for sensors, CAN for motors, and [[learning/notes/quick-context/uart|UART]] for debug — because no single protocol is best at everything. https://www.youtube.com/watch?v=0rlpwVNyBO8
 
 ## The Core Problem
 
-A microcontroller needs to talk to other chips — sensors, motors, displays, other MCUs, a host computer. But a typical [[micro-context/stm32-microcontroller|STM32]] only has 100 or so pins, and dedicating one pin per data bit (parallel communication) wastes pins and board space. Serial protocols solve this by sending data one bit at a time over just 1-4 wires, using a clock signal or agreed-upon timing to keep sender and receiver synchronized. The challenge is that different peripherals have wildly different needs: a temperature sensor sends 2 bytes every second (I2C is fine), but a motor controller needs 8 bytes every millisecond over a 1-meter cable with motors generating EMI (only CAN will do). And sometimes you need to talk to a PC (USB), reach industrial equipment 1200 m away (RS-485), or wire dozens of sensors on a single wire through a building (1-Wire).
+A microcontroller needs to talk to other chips — sensors, motors, displays, other MCUs, a host computer. But a typical [[micro-context/stm32-microcontroller|STM32]] only has 100 or so pins, and dedicating one pin per data bit (parallel communication) wastes pins and board space. Serial protocols solve this by sending data one bit at a time over just 1-4 wires, using a clock signal or agreed-upon timing to keep sender and receiver synchronized. The challenge is that different peripherals have wildly different needs: a temperature sensor sends 2 bytes every second ([[learning/notes/micro-context/i2c|I2C]] is fine), but a motor controller needs 8 bytes every millisecond over a 1-meter cable with motors generating EMI (only CAN will do). And sometimes you need to talk to a PC (USB), reach industrial equipment 1200 m away (RS-485), or wire dozens of sensors on a single wire through a building (1-Wire).
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
-| **Synchronous vs. Asynchronous** | Synchronous protocols (SPI, I2C, I3C) send a clock signal alongside data so both sides stay in lockstep. Asynchronous protocols (UART, RS-232, RS-485, CAN) pre-agree on a baud rate and each side runs its own clock — simpler wiring but requires matched clock accuracy. |
-| **Full-duplex vs. Half-duplex** | Full-duplex (SPI, UART, RS-232, USB 3.x) can send and receive simultaneously on separate wires. Half-duplex (I2C, I3C, CAN, RS-485, 1-Wire) shares the same wire(s) for both directions, taking turns. |
-| **Differential signaling** | Encoding data as the voltage *difference* between two wires rather than voltage relative to ground. Electromagnetic noise affects both wires equally and cancels when the receiver subtracts them, enabling long noisy cable runs. CAN, RS-485, USB, and Ethernet use this; UART, I2C, SPI, and 1-Wire don't. |
-| **Bus topology** | How multiple devices connect. Point-to-point (UART, RS-232, USB): one sender, one receiver. Multi-drop bus (I2C, I3C, CAN, RS-485, 1-Wire): many devices on shared wires. Star (SPI): one master with a dedicated select line per device. |
+| **Synchronous vs. Asynchronous** | Synchronous protocols ([[learning/notes/micro-context/spi|SPI]], [[learning/notes/micro-context/i2c|I2C]], I3C) send a clock signal alongside data so both sides stay in lockstep. Asynchronous protocols ([[learning/notes/quick-context/uart|UART]], RS-232, RS-485, CAN) pre-agree on a baud rate and each side runs its own clock — simpler wiring but requires matched clock accuracy. |
+| **Full-duplex vs. Half-duplex** | Full-duplex ([[learning/notes/micro-context/spi|SPI]], [[learning/notes/quick-context/uart|UART]], RS-232, USB 3.x) can send and receive simultaneously on separate wires. Half-duplex ([[learning/notes/micro-context/i2c|I2C]], I3C, CAN, RS-485, 1-Wire) shares the same wire(s) for both directions, taking turns. |
+| **Differential signaling** | Encoding data as the voltage *difference* between two wires rather than voltage relative to ground. Electromagnetic noise affects both wires equally and cancels when the receiver subtracts them, enabling long noisy cable runs. CAN, RS-485, USB, and Ethernet use this; [[learning/notes/quick-context/uart|UART]], [[learning/notes/micro-context/i2c|I2C]], [[learning/notes/micro-context/spi|SPI]], and 1-Wire don't. |
+| **Bus topology** | How multiple devices connect. Point-to-point ([[learning/notes/quick-context/uart|UART]], RS-232, USB): one sender, one receiver. Multi-drop bus ([[learning/notes/micro-context/i2c|I2C]], I3C, CAN, RS-485, 1-Wire): many devices on shared wires. Star ([[learning/notes/micro-context/spi|SPI]]): one master with a dedicated select line per device. |
 | **Baud rate / Bit rate** | The number of signal transitions (baud) or data bits (bit rate) per second. For most embedded protocols these are equal. UART's 115200 baud = 115.2 kbps; CAN's 1 Mbps means each bit is 1 $\mu$s wide. USB uses encoding schemes where baud and bit rate differ. |
 
 <details>
@@ -110,12 +110,12 @@ RS-232 — UART with bipolar voltage levels:
 
 The DE-9 connector (often incorrectly called "DB-9") has 9 pins, but most embedded use only needs 3: TXD, RXD, and GND. The extra pins (RTS, CTS, DTR, DSR, DCD, RI) provide hardware flow control and modem signaling — remnants of the dial-up era, but still used in industrial equipment.
 
-**Strengths:** Better noise margin than TTL UART (wider voltage swing), standardized connector (DE-9), hardware flow control pins, huge legacy ecosystem (industrial PLCs, lab instruments, CNC machines).
+**Strengths:** Better noise margin than TTL UART (wider voltage swing), standardized connector (DE-9), hardware flow control pins, huge legacy ecosystem (industrial [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]]s, lab instruments, CNC machines).
 **Weaknesses:** Still single-ended and point-to-point, max ~15 m at 115200 baud, requires level-shifting IC, bulky connectors, largely obsolete for new designs (replaced by USB or RS-485).
 
 ### RS-485 — The Industrial Long-Haul Bus
 
-RS-485 takes the UART data frame and transmits it over differential signaling — similar conceptually to CAN but without CAN's built-in arbitration and framing. Two wires (A and B) carry the differential signal, enabling multi-drop networks of up to 32 devices (or 256 with high-impedance receivers) over cables up to 1200 m.
+RS-485 takes the UART data frame and transmits it over differential signaling — similar conceptually to CAN but without CAN's built-in arbitration and framing. Two wires (A and B) carry the differential signal, enabling multi-drop networks of up to 32 devices (or 256 with high-[[learning/notes/quick-context/impedance-and-reactance|impedance]] receivers) over cables up to 1200 m.
 
 ```
 RS-485 — Differential, multi-drop:
@@ -141,7 +141,7 @@ RS-485 — Differential, multi-drop:
   Receiver needs only 200 mV differential → very noise-immune
 ```
 
-RS-485 is **half-duplex** on 2 wires — a direction-control pin (DE/RE) on the transceiver switches between transmit and receive. Full-duplex requires 4 wires (two differential pairs). Note: RS-422 (TIA-422) is a related but separate standard that specifies one driver with up to 10 receivers — similar physical layer but different topology than multi-driver RS-485. Unlike CAN, RS-485 has **no built-in arbitration or framing** — if two nodes transmit simultaneously, the data collides. Software protocols (Modbus RTU, PROFIBUS) layer addressing and collision avoidance on top.
+RS-485 is **half-duplex** on 2 wires — a direction-control pin (DE/RE) on the transceiver switches between transmit and receive. Full-duplex requires 4 wires (two [[learning/notes/quick-context/differential-pair|differential pair]]s). Note: RS-422 (TIA-422) is a related but separate standard that specifies one driver with up to 10 receivers — similar physical layer but different topology than multi-driver RS-485. Unlike CAN, RS-485 has **no built-in arbitration or framing** — if two nodes transmit simultaneously, the data collides. Software protocols (Modbus RTU, PROFIBUS) layer addressing and collision avoidance on top.
 
 **Strengths:** 1200 m range (at lower speeds), differential noise immunity, up to 10 Mbps, multi-drop (32+ nodes), simple transceivers (~$0.30), well-established in industrial automation.
 **Weaknesses:** Half-duplex (need software turn-around), no hardware arbitration (collisions possible), no standardized framing (need Modbus/PROFIBUS on top), software must manage bus access, 120 $\Omega$ termination required at both ends.
@@ -251,7 +251,7 @@ I3C — Backward-compatible with I2C, much faster:
 I3C's **in-band interrupts (IBI)** let a sensor signal the controller on the same SDA/SCL lines — no extra IRQ wire needed. **Dynamic addressing** means the controller assigns addresses at runtime, eliminating address conflicts. HDR (High Data Rate) modes reach 25-100+ Mbps using multi-lane or ternary encoding.
 
 **Strengths:** Backward-compatible with I2C devices, 12.5 Mbps in standard mode (vs I2C's 3.4 Mbps max), in-band interrupts, dynamic addressing, lower power (push-pull), hot-join support.
-**Weaknesses:** Still new — limited device availability as of 2026 (growing in mobile/IoT), more complex controller IP, short range (~30 cm, same as I2C/SPI), specification is managed by MIPI Alliance (membership required for full spec access).
+**Weaknesses:** Still new — limited device availability as of 2026 (growing in mobile/IoT), more complex controller IP, short range (~30 cm, same as I2C/[[learning/notes/micro-context/spi|SPI]]), specification is managed by MIPI Alliance (membership required for full spec access).
 
 ### SPI — The Fast On-Board Bus
 
@@ -348,14 +348,14 @@ USB — Host-controlled, differential, tiered star:
   ──────────────────────────────────────────
 ```
 
-In embedded systems, USB appears in two roles: (1) the MCU acts as a **USB device** (presenting as a serial port, HID, mass storage, etc. to a host PC), or (2) the MCU acts as a **USB host** (reading a flash drive, controlling a camera). Most STM32s have USB 2.0 Full Speed (12 Mbps) built in; some have High Speed (480 Mbps) with an external PHY.
+In embedded systems, USB appears in two roles: (1) the MCU acts as a **USB device** (presenting as a serial port, HID, mass storage, etc. to a host PC), or (2) the MCU acts as a **USB host** (reading a flash drive, controlling a camera). Most [[learning/notes/micro-context/stm32-microcontroller|STM32]]s have USB 2.0 Full Speed (12 Mbps) built in; some have High Speed (480 Mbps) with an external PHY.
 
 **Strengths:** Universal PC connectivity, plug-and-play, powers devices (5 V / 500 mA–3 A), extremely high bandwidth, standardized device classes (CDC serial, HID, MSC).
 **Weaknesses:** Host-device model (not peer-to-peer), complex protocol stack (descriptors, endpoints, enumeration), 5 m max cable length (USB 2.0), requires USB-capable hardware on the MCU, high latency for real-time control (1 ms frame period on USB 2.0).
 
 ### Ethernet — The High-Bandwidth Option
 
-Ethernet (typically 100BASE-TX or 1000BASE-T) uses differential pairs over Cat5/6 cable with a full TCP/IP or UDP stack. Massive bandwidth but significant complexity and latency for embedded use.
+Ethernet (typically 100BASE-TX or 1000BASE-T) uses [[learning/notes/quick-context/differential-pair|differential pair]]s over Cat5/6 cable with a full TCP/IP or UDP stack. Massive bandwidth but significant complexity and latency for embedded use.
 
 **Strengths:** 100 Mbps+, 100 m range, standard networking stack, switches enable complex topologies.
 **Weaknesses:** High latency (milliseconds for TCP), large software stack (lwIP or Linux), per-node PHY chip + magnetics, power-hungry, overkill for simple sensor data.
@@ -518,7 +518,7 @@ Total: ~5.6 μs at 10 MHz for 6 bytes
        (1 command byte + 6 data bytes = 56 bits at 10 MHz)
 ```
 
-SPI is ~32x faster for this read — but it uses 4 wires vs I2C's 2, and can't share the bus with other sensors without extra CS lines. On the Pupper, the BNO086 uses I2C because the board already has I2C pull-ups and other I2C devices sharing the bus, and the IMU only sends data at ~100 Hz — 180 $\mu$s per read is negligible.
+SPI is ~32x faster for this read — but it uses 4 wires vs I2C's 2, and can't share the bus with other sensors without extra CS lines. On the [[learning/notes/quick-context/pupper-v3-labs|Pupper]], the BNO086 uses I2C because the board already has I2C pull-ups and other I2C devices sharing the bus, and the IMU only sends data at ~100 Hz — 180 $\mu$s per read is negligible.
 
 **The one thing most outsiders get wrong about this is...** assuming faster protocols are always better. SPI at 50 MHz sounds impressive, but if your sensor only produces 100 bytes/second, the 400 kbps I2C bus is utilizing 0.2% of its bandwidth — the "slow" protocol is more than fast enough, and you saved 2 PCB traces and a CS pin. Protocol selection is about matching the *minimum viable protocol* to the actual data requirements, not picking the fastest option.
 
@@ -531,37 +531,37 @@ SPI is ~32x faster for this read — but it uses 4 wires vs I2C's 2, and can't s
 
 - **[[quick-context/uart]]** — Deep dive into UART internals: the receive shift register (chain of D flip-flops), 16× oversampling, parallel latch to data register, baud rate generation. The simplest protocol in the comparison, with its own article covering the hardware mechanics.
 
-- **[[quick-context/can-bus]]** — Deep dive into CAN: arbitration, frame format, differential signaling, error detection, and the Pupper's 4-bus motor architecture. This is the most complex protocol in the comparison and gets its own article.
+- **[[quick-context/can-bus]]** — Deep dive into CAN: arbitration, frame format, differential signaling, error detection, and the [[learning/notes/quick-context/pupper-v3-labs|Pupper]]'s 4-bus motor architecture. This is the most complex protocol in the comparison and gets its own article.
 
 - **[[micro-context/i2c]]** — I2C protocol details: addressing, open-drain signaling, pull-up resistors, clock stretching. The standard sensor bus on embedded boards.
 
 - **[[micro-context/spi]]** — SPI protocol details: clock polarity/phase modes (CPOL/CPHA), full-duplex data shifting, chip select. The fastest on-board bus.
 
-- **[[micro-context/i2s]]** — I2S (Inter-IC Sound): a specialized SPI variant for streaming digital audio. Used on the Pupper between U1 and the MAX98357A amplifier.
+- **[[micro-context/i2s]]** — [[learning/notes/micro-context/i2s|I2S]] (Inter-IC Sound): a specialized SPI variant for streaming digital audio. Used on the [[learning/notes/quick-context/pupper-v3-labs|Pupper]] between U1 and the MAX98357A amplifier.
 
-- **[[micro-context/can-bus-transceiver]]** — The MAX3051 chip that converts single-ended MCU signals to differential CAN bus voltages. Every CAN node needs one.
+- **[[micro-context/can-bus-transceiver]]** — The MAX3051 chip that converts single-ended MCU signals to differential [[learning/notes/quick-context/can-bus|CAN bus]] voltages. Every CAN node needs one.
 
-- **[[micro-context/can-bus-termination]]** — The 120$\Omega$ termination resistors required at both ends of a CAN bus to prevent signal reflections.
+- **[[micro-context/can-bus-termination]]** — The 120$\Omega$ termination resistors required at both ends of a [[learning/notes/quick-context/can-bus|CAN bus]] to prevent signal reflections.
 
-- **[[quick-context/pupper-brain]]** — The full dual-MCU + Raspberry Pi architecture showing all four protocols in action: SPI between MCUs, I2C to sensors, CAN to motors, UART for debug.
+- **[[quick-context/pupper-brain]]** — The full dual-MCU + [[learning/notes/quick-context/raspberry-pi-5-components|Raspberry Pi]] architecture showing all four protocols in action: SPI between MCUs, I2C to sensors, CAN to motors, UART for debug.
 
-- **[[quick-context/pupper-bom-control-board]]** — The physical components implementing these protocols: STM32s with hardware CAN/SPI/I2C peripherals, MAX3051 transceivers, pull-up resistors, connectors.
+- **[[quick-context/pupper-bom-control-board]]** — The physical components implementing these protocols: [[learning/notes/micro-context/stm32-microcontroller|STM32]]s with hardware CAN/SPI/I2C peripherals, MAX3051 transceivers, pull-up resistors, connectors.
 
-- **[[quick-context/oscilloscope-and-multimeter]]** — How to debug protocol issues: oscilloscope shows signal integrity (rise times, reflections, noise), logic analyzer decodes the actual data frames.
+- **[[quick-context/oscilloscope-and-multimeter]]** — How to debug protocol issues: [[learning/notes/quick-context/oscilloscope-and-multimeter|oscilloscope]] shows signal integrity (rise times, reflections, noise), logic analyzer decodes the actual data frames.
 
 - **[[quick-context/wifi-chip-arduino-uno-r4]]** — How WiFi works at the chip level: radio transceiver, OFDM modulation, MAC/PHY layers, and antenna design. WiFi complements the wired protocols here — great for internet connectivity but too unreliable and high-latency for real-time control.
 
-- **[[quick-context/usb-peripheral-hardware]]** — Deep dive into how the USB peripheral inside an MCU works at the hardware level: the Serial Interface Engine (SIE), NRZI encoding, bit stuffing, CRC generation, and the MOSFET output drivers that create voltage transitions on D+/D- at 12 MHz. Covers the bridge between "firmware writes to a buffer" and "voltage appears on the wire."
+- **[[quick-context/usb-peripheral-hardware]]** — Deep dive into how the USB peripheral inside an MCU works at the hardware level: the Serial Interface Engine (SIE), NRZI encoding, bit stuffing, CRC generation, and the [[learning/notes/micro-context/mosfet|MOSFET]] output drivers that create voltage transitions on D+/D- at 12 MHz. Covers the bridge between "firmware writes to a buffer" and "voltage appears on the wire."
 
 </details>
 
 <details>
 <summary><strong>Test Your Understanding</strong></summary>
 
-**Q1:** Why does the Pupper use I2C instead of SPI for the BNO086 IMU, even though SPI is ~32x faster?
+**Q1:** Why does the [[learning/notes/quick-context/pupper-v3-labs|Pupper]] use I2C instead of SPI for the BNO086 IMU, even though SPI is ~32x faster?
 <details>
 <summary>Answer</summary>
-The IMU only outputs data at ~100 Hz — roughly 600 bytes/second. I2C at 400 kbps has 50 kB/s of bandwidth, using ~1.2% capacity. The "slow" protocol is more than sufficient. Meanwhile, I2C saves pins (2 shared wires vs. 4 + CS), shares the bus with the ADS1110 ADC, and the board already has pull-up resistors. Speed only matters when data volume demands it.
+The IMU only outputs data at ~100 Hz — roughly 600 bytes/second. I2C at 400 kbps has 50 kB/s of bandwidth, using ~1.2% capacity. The "slow" protocol is more than sufficient. Meanwhile, I2C saves pins (2 shared wires vs. 4 + CS), shares the bus with the ADS1110 [[learning/notes/micro-context/adc-analog-to-digital-converter|ADC]], and the board already has pull-up resistors. Speed only matters when data volume demands it.
 </details>
 
 **Q2:** You need to read temperature from 50 sensors spread across a large building (cable runs up to 80 m). Which protocol and why?
@@ -570,7 +570,7 @@ The IMU only outputs data at ~100 Hz — roughly 600 bytes/second. I2C at 400 kb
 **1-Wire.** Each DS18B20 temperature sensor has a unique 64-bit ROM code, so all 50 can share a single data wire + ground — just 2 conductors running through the building. 1-Wire supports up to 100 m cable runs. The data rate (~16 kbps) is more than sufficient: 50 sensors × 2 bytes × once per second = 100 bytes/sec. I2C can't reach 80 m (limited to ~1 m). CAN could do the distance but requires transceivers at every node ($0.50-1 × 50 = $25-50 in transceivers alone) and each sensor would need an MCU to speak CAN. 1-Wire sensors cost ~$1 each and need no additional hardware.
 </details>
 
-**Q3:** An engineer wants to replace the Pupper's CAN motor bus with RS-485 to save money on transceivers. What problems would they face?
+**Q3:** An engineer wants to replace the [[learning/notes/quick-context/pupper-v3-labs|Pupper]]'s CAN motor bus with RS-485 to save money on transceivers. What problems would they face?
 <details>
 <summary>Answer</summary>
 Two critical problems: (1) **No hardware arbitration** — RS-485 is a raw differential bus with no collision detection. If the MCU sends a command while a motor driver is responding, both signals collide and corrupt each other. The engineer would need to implement software turn-around timing and a master-slave polling protocol (like Modbus), adding latency. CAN's hardware arbitration handles this automatically with zero data loss. (2) **No built-in error detection** — CAN has 5-layer error detection (CRC, frame check, ACK, bit monitoring, bit stuffing) with automatic retransmission. RS-485 has none — the software protocol must add checksums and retry logic. At 1 kHz motor control with 12 servos, any missed or corrupted frame could cause the robot to stumble. The ~$6 saved on transceivers isn't worth the reliability loss.

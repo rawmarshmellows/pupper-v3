@@ -3,19 +3,21 @@ topic: DuPont Jumper Wires
 created: 2026-04-03
 ---
 
+
+> **Related:** [[learning/notes/quick-context/data-bus-and-arbitration]] | [[learning/notes/quick-context/wire-bonding]] | [[learning/notes/quick-context/voltage-thermodynamics-electrolysis]] | [[learning/notes/quick-context/voltage-current-causality]] | [[learning/notes/quick-context/voltage]]
 # DuPont Jumper Wires
 
 > **TL;DR:** DuPont jumper wires are cheap, solder-free cables with 2.54mm-pitch crimp connectors used to quickly wire up breadboard and microcontroller circuits. They're the universal prototyping cable of hobbyist electronics -- indispensable for experimentation, unreliable for anything permanent.
 
 ## The Core Problem
 
-Electronics prototyping requires connecting dozens of components -- sensors, microcontrollers, displays, motors -- without soldering. You need connections you can make in seconds, rearrange freely, and discard when the design changes. DuPont jumper wires solve this by providing plug-and-play cables that mate with the 0.1" pin headers found on virtually every dev board. Without them, every breadboard experiment would require soldering or expensive connector systems.
+Electronics prototyping requires connecting dozens of components -- sensors, microcontrollers, displays, motors -- without [[learning/notes/quick-context/soldering|soldering]]. You need connections you can make in seconds, rearrange freely, and discard when the design changes. DuPont jumper wires solve this by providing plug-and-play cables that mate with the 0.1" pin headers found on virtually every dev board. Without them, every breadboard experiment would require [[learning/notes/quick-context/soldering|soldering]] or expensive connector systems.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
-| **2.54mm pitch** | The 0.1" (100 mil) spacing between adjacent pins -- the universal standard for breadboards, Arduino headers, and Raspberry Pi GPIO |
+| **2.54mm pitch** | The 0.1" (100 mil) spacing between adjacent pins -- the universal standard for breadboards, Arduino headers, and [[learning/notes/quick-context/raspberry-pi-5-components|Raspberry Pi]] GPIO |
 | **Crimp contact** | The stamped metal pin or socket inside the plastic housing, mechanically squeezed onto the wire rather than soldered |
 | **Housing** | The small rectangular plastic shell (nylon 66) that holds crimp contacts; comes in 1P through 20P sizes for single or multi-pin groupings |
 | **Gender** | Male (pin) vs female (socket); jumper wires come in M-M, M-F, and F-F combinations depending on what endpoints you're connecting |
@@ -109,7 +111,7 @@ The fundamental tradeoff with DuPont jumper wires is **speed of connection vs qu
 
 **The practitioner debate:** When should you graduate from DuPont wires to proper connectors?
 
-- **"Prototype only" camp:** DuPont wires should never leave the bench. Any project that moves past breadboard should use JST, Molex, or soldered connections.
+- **"Prototype only" camp:** DuPont wires should never leave the bench. Any project that moves past breadboard should use [[learning/notes/micro-context/jst-connector-families|JST]], Molex, or soldered connections.
 - **"Good enough" camp:** For low-current, low-vibration applications (desktop sensor stations, display projects), DuPont connections with hot glue strain relief work fine permanently.
 - **The middle ground:** Use DuPont for signal-level connections (<100mA) in static environments, but always use rated connectors for power delivery and anything that moves.
 
@@ -198,7 +200,7 @@ The name persists because the clones flooded the hobbyist market during the 1990
 
 3. **Exceeding current limits** -- Using a single 26 AWG jumper to power a servo motor (stall current 1-2A). The wire heats up, contact resistance increases, and the housing can melt.
 
-4. **Trusting loose connections** -- Intermittent contact from weak spring tension causes phantom bugs: sensors returning random values, I2C failures, serial corruption. When debugging, suspect the physical layer first.
+4. **Trusting loose connections** -- Intermittent contact from weak spring tension causes phantom bugs: sensors returning random values, [[learning/notes/micro-context/i2c|I2C]] failures, serial corruption. When debugging, suspect the physical layer first.
 
 5. **Using pliers to crimp** -- A proper ratcheting crimp tool ($20-30) is essential for reliable DIY cables. Pliers produce inconsistent crimps that fail under load.
 
@@ -213,11 +215,11 @@ The name persists because the clones flooded the hobbyist market during the 1990
 
 - **Breadboards** -- The solderless prototyping boards that DuPont jumpers are designed to connect to; share the 2.54mm pitch standard
 - **Pin headers** -- The male 0.1" pitch headers on PCBs that DuPont female connectors mate with
-- **JST connectors** -- The keyed, latched alternative for semi-permanent connections (XH, PH, SH families)
+- **[[learning/notes/micro-context/jst-connector-families|JST connector]]s** -- The keyed, latched alternative for semi-permanent connections (XH, PH, SH families)
 - **Wire gauge (AWG)** -- Understanding current capacity vs wire thickness; critical for knowing when DuPont jumpers are adequate
 - **Crimping** -- The mechanical process of attaching contacts to wire; the skill needed to make custom DuPont cables
 - **RC servo connectors** -- 3-pin DuPont-compatible connectors used throughout hobby robotics and RC models
-- **I2C / Qwiic / STEMMA QT** -- Modern standardized connector ecosystems (JST SH 4-pin) replacing ad-hoc DuPont wiring for sensor buses
+- **[[learning/notes/micro-context/i2c|I2C]] / [[learning/notes/quick-context/qwiic-stemma-qt-i2c|Qwiic]] / [[learning/notes/quick-context/qwiic-stemma-qt-i2c|STEMMA QT]]** -- Modern standardized connector ecosystems ([[learning/notes/micro-context/jst-connector-families|JST]] SH 4-pin) replacing ad-hoc DuPont wiring for sensor buses
 
 </details>
 
@@ -227,9 +229,9 @@ The name persists because the clones flooded the hobbyist market during the 1990
 | Connector | Pitch | Latching? | Current | Best For |
 |-----------|-------|-----------|---------|----------|
 | **DuPont** | 2.54mm | No | ~1A practical | Breadboard prototyping |
-| **JST XH** | 2.5mm | Friction tab | 3A | Semi-permanent wire-to-board |
-| **JST PH** | 2.0mm | Yes | 2A | Compact connections, LiPo batteries |
-| **JST SH** | 1.0mm | Yes | 1A | Qwiic/STEMMA QT I2C bus |
+| **[[learning/notes/micro-context/jst-connector-families|JST]] XH** | 2.5mm | Friction tab | 3A | Semi-permanent wire-to-board |
+| **[[learning/notes/micro-context/jst-connector-families|JST]] PH** | 2.0mm | Yes | 2A | Compact connections, LiPo batteries |
+| **[[learning/notes/micro-context/jst-connector-families|JST]] SH** | 1.0mm | Yes | 1A | [[learning/notes/quick-context/qwiic-stemma-qt-i2c|Qwiic]]/[[learning/notes/quick-context/qwiic-stemma-qt-i2c|STEMMA QT]] [[learning/notes/micro-context/i2c|I2C]] bus |
 | **Molex KK 254** | 2.54mm | Polarized | 4A | Keyed 0.1" connections |
 | **Screw terminals** | Various | Clamped | 10-30A | Power connections, field wiring |
 | **XT30 / XT60** | N/A | Friction | 30A / 60A | Battery and high-current DC |
@@ -267,7 +269,7 @@ The 3A rating applies to genuine-spec connectors with properly crimped 22 AWG wi
 **Q5:** You're designing a robot that uses DuPont jumpers for sensor connections during prototyping. The robot will eventually be deployed in a school classroom where students will handle it daily. What's your connector migration strategy, and what criteria determine when each connection type gets upgraded?
 <details>
 <summary>Answer</summary>
-Migration strategy: (1) Keep DuPont for bench prototyping and iterating on sensor placement. (2) Once sensor positions are finalized, migrate signal-level connections (<100mA, static) to JST XH or PH connectors for keying and retention. (3) All power connections (servos, motor drivers) should use screw terminals or XT30 connectors from the start of integration testing. (4) For the I2C sensor bus, adopt Qwiic/STEMMA QT (JST SH 4-pin) for standardized, keyed, daisy-chainable connections. Upgrade criteria: any connection that (a) carries >500mA, (b) will be subject to vibration or movement, (c) could be reversed with damaging consequences, or (d) needs to survive repeated student handling should be upgraded to a keyed/latched connector before deployment. See: The Key Tension, Alternatives Comparison.
+Migration strategy: (1) Keep DuPont for bench prototyping and iterating on sensor placement. (2) Once sensor positions are finalized, migrate signal-level connections (<100mA, static) to JST XH or PH connectors for keying and retention. (3) All power connections (servos, motor drivers) should use screw terminals or XT30 connectors from the start of integration testing. (4) For the [[learning/notes/micro-context/i2c|I2C]] sensor bus, adopt [[learning/notes/quick-context/qwiic-stemma-qt-i2c|Qwiic]]/[[learning/notes/quick-context/qwiic-stemma-qt-i2c|STEMMA QT]] (JST SH 4-pin) for standardized, keyed, daisy-chainable connections. Upgrade criteria: any connection that (a) carries >500mA, (b) will be subject to vibration or movement, (c) could be reversed with damaging consequences, or (d) needs to survive repeated student handling should be upgraded to a keyed/latched connector before deployment. See: The Key Tension, Alternatives Comparison.
 </details>
 
 </details>

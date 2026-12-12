@@ -3,7 +3,7 @@ topic: Wire Bonding
 created: 2026-01-25
 ---
 
-> **Related:** [[quick-context/pcb-chip-transistor-hierarchy]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/micro-context/4-wire-kelvin-measurement]] | [[learning/notes/micro-context/swd-serial-wire-debug]] | [[learning/notes/quick-context/embedded-communication-protocols]] | [[learning/notes/quick-context/voltage-thermodynamics-electrolysis]] | [[learning/notes/quick-context/voltage-current-causality]]
 
 > **TL;DR:** Wire bonding solves the problem of connecting impossibly small chip connection points (~50 micrometers) to the outside world by using specialized machines to attach extremely thin wires between the chip and its protective housing, making it the cheapest and most common chip connection method for billions of chips annually.
 
@@ -11,7 +11,7 @@ created: 2026-01-25
 
 ## The Core Problem
 
-Inside every computer chip is a tiny silicon die with connection points only about 50 micrometers wide—thinner than a human hair—that need to connect to the outside world for power and data. Wire bonding solves this by using specialized machines to attach extremely thin wires (about 25 micrometers) between the chip and its protective housing, making it possible for chips to actually function in devices.
+Inside every computer chip is a tiny [[learning/notes/quick-context/silicon-die|silicon die]] with connection points only about 50 micrometers wide—thinner than a human hair—that need to connect to the outside world for power and data. Wire bonding solves this by using specialized machines to attach extremely thin wires (about 25 micrometers) between the chip and its protective housing, making it possible for chips to actually function in devices.
 
 ## 5 Essential Terms
 
@@ -30,11 +30,11 @@ Wire bonding is essentially robotic micro-sewing. A machine called a "wire bonde
 
 **Step 1: Ball Formation** — An electrical spark melts the tip of the gold or copper wire, forming a tiny ball (like a match head, but microscopic). Surface tension makes it perfectly round.
 
-**Step 2: Ball Bond** — The machine presses this ball onto the chip's bond pad while applying ultrasonic vibration. The vibration creates friction heat that welds the ball to the pad in milliseconds. This is the first attachment point.
+**Step 2: Ball Bond** — The machine presses this ball onto the chip's [[learning/notes/quick-context/bond-pad|bond pad]] while applying ultrasonic vibration. The vibration creates friction heat that welds the ball to the pad in milliseconds. This is the first attachment point.
 
-**Step 3: Looping** — The machine lifts up and arcs the wire over to the substrate's landing pad, creating a curved bridge. The loop shape is precisely controlled.
+**Step 3: Looping** — The machine lifts up and arcs the wire over to the [[learning/notes/quick-context/substrate-ic-packaging|substrate]]'s landing pad, creating a curved bridge. The loop shape is precisely controlled.
 
-**Step 4: Wedge Bond** — At the destination, the machine presses the wire flat against the substrate pad (no ball this time) and uses ultrasonic welding again. Then it breaks the wire and moves to the next connection.
+**Step 4: Wedge Bond** — At the destination, the machine presses the wire flat against the [[learning/notes/quick-context/substrate-ic-packaging|substrate]] pad (no ball this time) and uses ultrasonic welding again. Then it breaks the wire and moves to the next connection.
 
 ```
 THE WIRE BONDING PROCESS (Step by Step)
@@ -321,7 +321,7 @@ DRAM MEMORY PACKAGE (Wire-Bonded)
 
 - **Flip-Chip (C4) Bonding** — The main alternative to wire bonding; uses solder bumps under the chip for higher density and performance.
 
-- **Die Attach** — How the silicon chip is physically glued to the substrate before wire bonding; affects thermal performance.
+- **Die Attach** — How the silicon chip is physically glued to the [[learning/notes/quick-context/substrate-ic-packaging|substrate]] before wire bonding; affects thermal performance.
 
 - **Ultrasonic Welding** — The core joining technology behind wire bonding; uses vibration instead of heat to fuse metals.
 
@@ -335,7 +335,7 @@ DRAM MEMORY PACKAGE (Wire-Bonded)
 **Q1:** What are the two types of bonds at each end of a wire bond, and how do they differ?
 <details>
 <summary>Answer</summary>
-The "ball bond" at the start is formed by melting the wire into a sphere and pressing it flat onto the chip's bond pad. The "wedge bond" at the end is made by pressing the wire flat against the substrate pad without forming a ball first. Both use ultrasonic welding to create the connection. See: How It Works (Steps 2 and 4)
+The "ball bond" at the start is formed by melting the wire into a sphere and pressing it flat onto the chip's [[learning/notes/quick-context/bond-pad|bond pad]]. The "wedge bond" at the end is made by pressing the wire flat against the [[learning/notes/quick-context/substrate-ic-packaging|substrate]] pad without forming a ball first. Both use ultrasonic welding to create the connection. See: How It Works (Steps 2 and 4)
 </details>
 
 **Q2:** Approximately how thin is a typical bond wire compared to a human hair?
@@ -353,7 +353,7 @@ Wire bonds are 1-3 mm long, and longer wires have higher inductance. Inductance 
 **Q4:** A chip designer says "we need more than 800 I/O connections." Why would this statement make wire bonding impractical?
 <details>
 <summary>Answer</summary>
-Wire bonds can only connect around the edges of the chip (perimeter bonding), limiting the total number of connections to roughly 500-700 per chip. With 800+ connections needed, there's physically not enough edge space for all the bond pads and wires. This chip would require flip-chip technology, which uses the entire bottom surface of the chip for connections. See: The Key Tension (connection locations comparison)
+Wire bonds can only connect around the edges of the chip (perimeter bonding), limiting the total number of connections to roughly 500-700 per chip. With 800+ connections needed, there's physically not enough edge space for all the [[learning/notes/quick-context/bond-pad|bond pad]]s and wires. This chip would require flip-chip technology, which uses the entire bottom surface of the chip for connections. See: The Key Tension (connection locations comparison)
 </details>
 
 **Q5:** Given what you know about the chip packaging hierarchy, why might a memory chip (DRAM) use wire bonding while the CPU that accesses it uses flip-chip?

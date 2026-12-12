@@ -5,7 +5,7 @@ created: 2026-04-04
 
 # N-Dimensional Similarity Transform
 
-> **Related:** [[quick-context/helmert-transform|Helmert Transform]] | [[quick-context/absolute-orientation|Absolute Orientation]] | [[quick-context/singular-value-decomposition|Singular Value Decomposition]] | [[quick-context/covariance-matrix|Covariance Matrix]]
+> **Related:** [[learning/notes/quick-context/helmert-transform]] | [[learning/notes/quick-context/tensor]] | [[learning/notes/quick-context/singular-value-decomposition]] | [[learning/notes/quick-context/pupper-v3-labs]] | [[learning/notes/quick-context/pupper-lab7-vision-tracking]]
 
 > **TL;DR:** A similarity transform preserves shape (angles and ratios of distances) while allowing uniform scaling, rotation, and translation -- it is the most general transform that keeps "similar" figures similar, in any number of dimensions.
 
@@ -133,7 +133,7 @@ Umeyama's algorithm (1991) solves this in closed form:
 6. **Scale:** $s = \frac{\text{tr}(\Sigma S)}{\sigma_p^2}$, where $\sigma_p^2 = \frac{1}{m}\sum \|\mathbf{p}_i - \bar{\mathbf{p}}\|^2$
 7. **Translation:** $\mathbf{t} = \bar{\mathbf{q}} - sR\bar{\mathbf{p}}$
 
-The reflection-correction step (step 4) is Umeyama's key contribution -- earlier SVD-based methods (Arun et al., 1987) could produce improper rotations (reflections) when point data was noisy or nearly coplanar.
+The reflection-correction step (step 4) is Umeyama's key contribution -- earlier [[learning/notes/quick-context/singular-value-decomposition|SVD]]-based methods (Arun et al., 1987) could produce improper rotations (reflections) when point data was noisy or nearly coplanar.
 
 </details>
 
@@ -297,9 +297,9 @@ print(f"Translation error: {np.linalg.norm(t_hat - t_3d):.2e}")
 
 - **[[quick-context/helmert-transform|Helmert Transform]]** -- The 7-parameter 3D similarity transform used in geodesy to convert between coordinate datums (WGS 84, NAD 83, etc.)
 - **[[quick-context/absolute-orientation|Absolute Orientation]]** -- The problem of recovering a similarity (or rigid) transform from matched 3D point pairs; Umeyama's method is a standard solution
-- **[[quick-context/singular-value-decomposition|Singular Value Decomposition]]** -- The computational engine behind Umeyama's method; decomposes the cross-covariance matrix to extract rotation
-- **[[quick-context/covariance-matrix|Covariance Matrix]]** -- The cross-covariance between source and destination points encodes the rotation and scale information that SVD extracts
-- **Quaternion methods** -- Unit quaternions offer an alternative parameterization of 3D rotations; Horn's method (1987) solves absolute orientation via a quaternion eigenproblem instead of SVD
+- **[[quick-context/singular-value-decomposition|Singular Value Decomposition]]** -- The computational engine behind Umeyama's method; decomposes the cross-[[learning/notes/quick-context/covariance-matrix|covariance matrix]] to extract rotation
+- **[[quick-context/covariance-matrix|Covariance Matrix]]** -- The cross-covariance between source and destination points encodes the rotation and scale information that [[learning/notes/quick-context/singular-value-decomposition|SVD]] extracts
+- **Quaternion methods** -- Unit quaternions offer an alternative parameterization of 3D rotations; Horn's method (1987) solves absolute orientation via a quaternion eigenproblem instead of [[learning/notes/quick-context/singular-value-decomposition|SVD]]
 - **Lie groups** -- The similarity group $\text{Sim}(n)$ is a Lie group; its Lie algebra $\mathfrak{sim}(n)$ parameterizes infinitesimal similarities, useful for optimization on the group manifold
 - **RANSAC** -- When point correspondences contain outliers, RANSAC wraps around Umeyama to robustly estimate the similarity transform from a minimal sample
 
@@ -335,7 +335,7 @@ Two points in 3D define a line segment, which constrains 6 of the 7 DOF: 3 trans
 **Q5:** In Umeyama's method, step 4 checks $\det(UV^T)$ and potentially flips the sign of the last diagonal entry. What would happen if you skipped this step, and under what geometric conditions does it matter?
 <details>
 <summary>Answer</summary>
-Without the reflection correction, the SVD solution minimizes the least-squares cost but may return an improper rotation (a reflection, $\det(R) = -1$) instead of a proper rotation ($\det(R) = +1$). This happens when the point data is nearly coplanar (or nearly collinear in 2D), heavily noisy, or when the smallest singular value of $H$ is close to zero -- the SVD "flips" the weakest axis because the cost function barely distinguishes the two orientations. In practice this would produce a mirror-image alignment that is geometrically nonsensical. Umeyama's correction guarantees a proper rotation by absorbing the sign flip into the scale computation. See: How It Works, "Estimating a Similarity Transform: Umeyama's Method."
+Without the reflection correction, the [[learning/notes/quick-context/singular-value-decomposition|SVD]] solution minimizes the least-squares cost but may return an improper rotation (a reflection, $\det(R) = -1$) instead of a proper rotation ($\det(R) = +1$). This happens when the point data is nearly coplanar (or nearly collinear in 2D), heavily noisy, or when the smallest singular value of $H$ is close to zero -- the [[learning/notes/quick-context/singular-value-decomposition|SVD]] "flips" the weakest axis because the cost function barely distinguishes the two orientations. In practice this would produce a mirror-image alignment that is geometrically nonsensical. Umeyama's correction guarantees a proper rotation by absorbing the sign flip into the scale computation. See: How It Works, "Estimating a Similarity Transform: Umeyama's Method."
 </details>
 
 </details>

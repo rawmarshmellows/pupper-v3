@@ -3,9 +3,9 @@ topic: Voltage and Thermodynamic Relationship in Electrolysis
 created: 2026-01-22
 ---
 
-> **Related:** [[quick-context/electrolysis]]
+> **Related:** [[learning/notes/quick-context/voltage-current-causality]] | [[learning/notes/quick-context/voltage]] | [[learning/notes/micro-context/output-voltage-swing]] | [[learning/notes/micro-context/open-loop-voltage-gain]] | [[learning/notes/micro-context/offset-voltage-drift]]
 
-> **TL;DR:** The equation dG = -nFE links the energy requirement of a reaction (Gibbs free energy) to the minimum voltage needed for electrolysis, with water splitting requiring at least 1.23V theoretically but 1.8-2.5V in practice due to overpotential losses.
+> **TL;DR:** The equation dG = -nFE links the energy requirement of a reaction (Gibbs free energy) to the minimum voltage needed for [[learning/notes/quick-context/electrolysis|electrolysis]], with water splitting requiring at least 1.23V theoretically but 1.8-2.5V in practice due to overpotential losses.
 
 # Voltage and Thermodynamic Relationship in Electrolysis
 
@@ -50,9 +50,9 @@ Water splitting has **ΔG = +237 kJ/mol**. The "+" sign is crucial—it means yo
 <details>
 <summary><strong>How It Works</strong></summary>
 
-The voltage-thermodynamics relationship operates through a straightforward energy conversion: electrical work (voltage times charge) must equal or exceed the chemical energy requirement (Gibbs free energy). When you apply voltage to an electrolysis cell, you're providing electrical potential energy that gets converted into chemical potential energy stored in the products. The equation ΔG = -nFE bridges these two energy forms, where n electrons each carrying charge F (the Faraday constant) are pushed through potential E. For the reaction to proceed, the electrical energy supplied (nFE) must at least match what the chemistry demands (ΔG).
+The voltage-thermodynamics relationship operates through a straightforward energy conversion: electrical work (voltage times charge) must equal or exceed the chemical energy requirement (Gibbs free energy). When you apply voltage to an [[learning/notes/quick-context/electrolysis|electrolysis]] cell, you're providing electrical potential energy that gets converted into chemical potential energy stored in the products. The equation ΔG = -nFE bridges these two energy forms, where n electrons each carrying charge F (the Faraday constant) are pushed through potential E. For the reaction to proceed, the electrical energy supplied (nFE) must at least match what the chemistry demands (ΔG).
 
-The process unfolds at two electrodes immersed in an electrolyte. At the cathode (negative electrode), electrons arrive and force a reduction reaction—in water splitting, hydrogen ions grab electrons to become hydrogen gas. At the anode (positive electrode), electrons are pulled away, forcing oxidation—water molecules lose electrons to become oxygen gas. The electrolyte provides a path for ions to migrate between electrodes, completing the circuit internally while electrons flow through the external circuit. The minimum voltage (1.23V for water) represents the thermodynamic floor: the absolute minimum electrical "push" needed to make both electrode reactions energetically possible.
+The process unfolds at two electrodes immersed in an [[learning/notes/quick-context/electrolyte|electrolyte]]. At the cathode (negative electrode), electrons arrive and force a reduction reaction—in water splitting, hydrogen ions grab electrons to become hydrogen gas. At the anode (positive electrode), electrons are pulled away, forcing oxidation—water molecules lose electrons to become oxygen gas. The [[learning/notes/quick-context/electrolyte|electrolyte]] provides a path for ions to migrate between electrodes, completing the circuit internally while electrons flow through the external circuit. The minimum voltage (1.23V for water) represents the thermodynamic floor: the absolute minimum electrical "push" needed to make both electrode reactions energetically possible.
 
 ```
 ENERGY FLOW IN ELECTROLYSIS
@@ -140,14 +140,14 @@ VOLTAGE BREAKDOWN IN REAL ELECTROLYSIS
 |--------|---------|---------------------|
 | Activation overpotential | Electrode surfaces resist reaction | Better catalysts (platinum, iridium) |
 | Concentration overpotential | Reactants can't reach electrode fast enough | Better flow design, stirring |
-| Ohmic losses | Resistance in wires, electrolyte, membranes | Shorter distances, better conductors |
+| Ohmic losses | Resistance in wires, [[learning/notes/quick-context/electrolyte|electrolyte]], membranes | Shorter distances, better conductors |
 
 </details>
 
 <details>
 <summary><strong>Concrete Example</strong></summary>
 
-Let's walk through the actual calculation for water electrolysis:
+Let's walk through the actual calculation for water [[learning/notes/quick-context/electrolysis|electrolysis]]:
 
 **The Reaction:**
 ```
@@ -240,7 +240,7 @@ Worst case: (1.23 / 2.5) × 100% = 49% efficient
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/electrolysis]]** — The broader process that this voltage relationship enables; understanding the full electrolysis cell setup ([[quick-context/electrodes|anode]], [[quick-context/electrodes|cathode]], [[quick-context/making-electrolytes|electrolyte]]) provides essential context for where these voltages are applied.
+- **[[quick-context/electrolysis]]** — The broader process that this voltage relationship enables; understanding the full [[learning/notes/quick-context/electrolysis|electrolysis]] cell setup ([[quick-context/electrodes|anode]], [[quick-context/electrodes|cathode]], [[quick-context/making-electrolytes|electrolyte]]) provides essential context for where these voltages are applied.
 
 - **Electrochemistry fundamentals** — The study of chemical reactions that produce or consume electricity; this relationship is one specific application of broader electrochemical principles like the Nernst equation.
 
@@ -248,7 +248,7 @@ Worst case: (1.23 / 2.5) × 100% = 49% efficient
 
 - **Thermodynamics (entropy and enthalpy)** — Gibbs free energy combines enthalpy (heat content) and entropy (disorder); understanding these components explains *why* ΔG has the value it does.
 
-- **Hydrogen economy** — The vision of using hydrogen as a clean fuel; the efficiency of electrolysis (determined by overpotential) is a key bottleneck in making "green hydrogen" economically viable.
+- **Hydrogen economy** — The vision of using hydrogen as a clean fuel; the efficiency of [[learning/notes/quick-context/electrolysis|electrolysis]] (determined by overpotential) is a key bottleneck in making "green hydrogen" economically viable.
 
 </details>
 

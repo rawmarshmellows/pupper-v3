@@ -5,20 +5,20 @@ created: 2026-02-10
 
 # Sales Methodology Layering
 
-> **Related:** [[quick-context/meddpicc-qualification-framework]] | [[quick-context/challenger-sale-methodology]] | [[quick-context/miller-heiman-strategic-selling-lamp]] | [[quick-context/sandler-kare-segmentation]] | [[quick-context/mcdonald-kam-model]] | [[quick-context/e2e-sales-process-skand-80-20]]
+> **Related:** [[learning/notes/quick-context/challenger-sale-methodology]] | [[learning/notes/quick-context/whitespace-mapping]] | [[learning/notes/quick-context/strategic-selling-buyer-roles]] | [[learning/notes/quick-context/sandler-kare-segmentation]] | [[learning/notes/quick-context/post-sale-account-engagement]]
 
 > **TL;DR:** No single sales methodology covers the entire account management lifecycle—the most effective organizations layer three types: a qualification framework (deal viability), a selling methodology (how to engage), and an account planning framework (long-term strategy), combining strengths while avoiding redundancy.
 
 ## The Core Problem
 
-Sales leaders often pick one methodology and expect it to solve all problems. But MEDDPICC doesn't teach you how to sell, Challenger doesn't tell you who to sell to, and LAMP doesn't help you qualify deals. Using just one framework leaves gaps; using too many creates overhead and confusion. Without intentional layering, teams either under-process (missing deals they should win) or over-process (bureaucracy that slows momentum).
+Sales leaders often pick one methodology and expect it to solve all problems. But [[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]] doesn't teach you how to sell, Challenger doesn't tell you who to sell to, and LAMP doesn't help you qualify deals. Using just one framework leaves gaps; using too many creates overhead and confusion. Without intentional layering, teams either under-process (missing deals they should win) or over-process (bureaucracy that slows momentum).
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
 | **Qualification Framework** | A checklist-based system for assessing whether a deal is worth pursuing based on validated criteria (e.g., [[quick-context/meddpicc-qualification-framework|MEDDPICC]]) |
-| **Selling Methodology** | A philosophy and set of tactics for how to engage buyers and conduct sales conversations (e.g., [[quick-context/challenger-sale-methodology|Challenger]], SPIN) |
+| **Selling Methodology** | A philosophy and set of tactics for how to engage buyers and conduct sales conversations (e.g., [[quick-context/challenger-sale-methodology|Challenger]], [[learning/notes/micro-context/spi|SPI]]N) |
 | **Account Planning Framework** | A strategic system for managing key relationships over 1-3 year horizons (e.g., [[quick-context/miller-heiman-strategic-selling-lamp|LAMP]], [[quick-context/mcdonald-kam-model|KAM]]) |
 | **Segmentation Framework** | A portfolio-level tool for deciding where to invest limited time across accounts (e.g., [[quick-context/sandler-kare-segmentation|KARE]]) |
 | **Framework Collision** | When multiple methodologies create conflicting guidance, duplicated documentation, or overhead that exceeds value |
@@ -139,7 +139,7 @@ Every framework adds cognitive load and documentation. The tension:
 | Over-Processed | Under-Processed |
 |----------------|-----------------|
 | Gold Sheets for 50 accounts | No account plans at all |
-| Full MEDDPICC for $5K deals | Gut-feel pipeline, fiction forecasts |
+| Full [[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]] for $5K deals | Gut-feel pipeline, fiction forecasts |
 | Challenger scripts for every meeting | Relationship-selling everything |
 | Methodology becomes the goal | Chaos, inconsistent results |
 
@@ -152,9 +152,9 @@ Every framework adds cognitive load and documentation. The tension:
 
 | ACV Range | Recommended Stack |
 |-----------|-------------------|
-| <$10K | Light MEDDPICC (4 elements), Challenger mindset, no formal LAMP |
-| $10-50K | Full MEDDPICC, abbreviated LAMP (1-pager), Challenger |
-| $50K+ | Full MEDDPICC, Full LAMP, Challenger, KARE segmentation |
+| <$10K | Light [[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]] (4 elements), Challenger mindset, no formal LAMP |
+| $10-50K | Full [[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]], abbreviated LAMP (1-pager), Challenger |
+| $50K+ | Full [[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]], Full LAMP, Challenger, KARE segmentation |
 | Strategic | All of above + KAM relationship diagnostics, exec alignment |
 
 </details>
@@ -243,7 +243,7 @@ Time: 60 minutes
 Time: 20 minutes
 ```
 
-**The one thing most outsiders get wrong about this is...** they think more frameworks means more overhead. Actually, layered frameworks *reduce* work by giving clear answers for common questions. "Is this deal real?" → MEDDPICC. "Who do I call?" → LAMP stakeholder map. "What do I say?" → Challenger insight. Without layers, reps reinvent these decisions every time.
+**The one thing most outsiders get wrong about this is...** they think more frameworks means more overhead. Actually, layered frameworks *reduce* work by giving clear answers for common questions. "Is this deal real?" → [[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]]. "Who do I call?" → LAMP stakeholder map. "What do I say?" → Challenger insight. Without layers, reps reinvent these decisions every time.
 
 </details>
 

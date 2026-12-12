@@ -98,11 +98,11 @@ address = 5 (binary 101)        load = 1
 <details>
 <summary><strong>The Key Tension</strong> — What practitioners argue about</summary>
 
-The central design tension in real RAM is **speed vs. density vs. cost**, and it shows up as the SRAM-vs-DRAM split.
+The central design tension in real RAM is **speed vs. density vs. cost**, and it shows up as the [[learning/notes/micro-context/sram|SRAM]]-vs-DRAM split.
 
-The Nand-to-Tetris model in this note treats each cell as a full register (a bundle of flip-flops). That is essentially **SRAM**: fast, holds its value as long as power is on, but expensive because every bit costs roughly six transistors. Real **DRAM** stores each bit as a tiny charge on a capacitor — one transistor plus one capacitor — so it is far denser and cheaper per bit, but the charge leaks and must be **refreshed** thousands of times per second, and reads are destructive (you have to write the value back). DRAM is also slower to access.
+The Nand-to-Tetris model in this note treats each cell as a full register (a bundle of flip-flops). That is essentially **[[learning/notes/micro-context/sram|SRAM]]**: fast, holds its value as long as power is on, but expensive because every bit costs roughly six transistors. Real **DRAM** stores each bit as a tiny charge on a capacitor — one transistor plus one capacitor — so it is far denser and cheaper per bit, but the charge leaks and must be **refreshed** thousands of times per second, and reads are destructive (you have to write the value back). DRAM is also slower to access.
 
-| | SRAM (register-like) | DRAM (capacitor) |
+| | [[learning/notes/micro-context/sram|SRAM]] (register-like) | DRAM (capacitor) |
 |---|---|---|
 | Cell | ~6 transistors (flip-flop) | 1 transistor + 1 capacitor |
 | Speed | Fastest (<1 ns) | Slower |
@@ -110,7 +110,7 @@ The Nand-to-Tetris model in this note treats each cell as a full register (a bun
 | Needs refresh? | No (static while powered) | Yes (charge leaks) |
 | Typical use | CPU registers, cache | Main memory (the GBs of "RAM") |
 
-So a machine uses **both**: a little fast SRAM right next to the CPU (registers and cache) and a lot of cheap DRAM as main memory. See [[learning/notes/micro-context/sram|SRAM]] for the cross-coupled-inverter cell and [[learning/notes/quick-context/physics-of-writing-data-to-memory|the physics of writing data to memory]] for why the capacitor approach leaks. The decoder/MUX/DMUX addressing logic in this note is **identical** for both — it is independent of how each cell physically stores its bit.
+So a machine uses **both**: a little fast [[learning/notes/micro-context/sram|SRAM]] right next to the CPU (registers and cache) and a lot of cheap DRAM as main memory. See [[learning/notes/micro-context/sram|SRAM]] for the cross-coupled-inverter cell and [[learning/notes/quick-context/physics-of-writing-data-to-memory|the physics of writing data to memory]] for why the capacitor approach leaks. The decoder/MUX/DMUX addressing logic in this note is **identical** for both — it is independent of how each cell physically stores its bit.
 
 The other recurring argument is **decoder cost as $n$ grows**. A flat decoder for $2^n$ words needs a fan-out that grows exponentially, which is why real chips (and the recursive build below) decompose the address into stages — a few bits per level — rather than one giant decoder.
 
@@ -223,8 +223,8 @@ def __call__(self, in_bits: Bits16, load: Bit, address: Bits6) -> Bits16:
 
 - **[[learning/notes/quick-context/switches-to-registers-storing-data]]** — The rung below this one: how a single register (one word) is built from switches, a clock, and flip-flops. RAM is just an array of these.
 - **[[learning/notes/quick-context/d-flip-flop]]** — The 1-bit storage element underneath every register; the `load`/clock-edge behavior of a whole register comes straight from the DFF.
-- **[[learning/notes/micro-context/sram]]** — How a real fast memory cell stores a bit with six cross-coupled transistors. The "register per word" model in this note is essentially SRAM.
-- **[[learning/notes/quick-context/physics-of-writing-data-to-memory]]** — The other side of the SRAM-vs-DRAM split: why a capacitor-based cell is dense and cheap but leaks and needs refresh.
+- **[[learning/notes/micro-context/sram]]** — How a real fast memory cell stores a bit with six cross-coupled transistors. The "register per word" model in this note is essentially [[learning/notes/micro-context/sram|SRAM]].
+- **[[learning/notes/quick-context/physics-of-writing-data-to-memory]]** — The other side of the [[learning/notes/micro-context/sram|SRAM]]-vs-DRAM split: why a capacitor-based cell is dense and cheap but leaks and needs refresh.
 - **[[learning/notes/quick-context/cpu-fetch-execute-cycle]]** — The rung above this one: the CPU repeatedly reads instructions and data from RAM by address, then writes results back — it is the main "customer" of this addressing machinery.
 - **[[learning/notes/index/how-a-computer-works-index]]** — The spine hub: the full ladder from electricity up to running code. RAM is rung L7, sitting above the register and below the CPU.
 

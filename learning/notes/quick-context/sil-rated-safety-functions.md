@@ -3,7 +3,7 @@ topic: SIL-Rated Safety Functions
 created: 2026-01-17
 ---
 
-> **Related:** [[quick-context/preempt-rt]] | [[quick-context/plc-vs-software-control]]
+> **Related:** [[learning/notes/quick-context/teep]] | [[learning/notes/quick-context/robot-cell-integration-best-practices]] | [[learning/notes/quick-context/oee-overall-equipment-effectiveness]] | [[learning/notes/quick-context/integration-failure-modes-solutions]]
 
 > **TL;DR:** Safety Integrity Levels (SIL 1-4) quantify how reliably a safety function will prevent harm when demanded, requiring redundant hardware, certified components, and rigorous process—not just careful code.
 
@@ -27,7 +27,7 @@ Without this framework, there's no way to systematically design, verify, and cer
 | **Safe Failure Fraction (SFF)** | The proportion of failures that leave the system in a safe state (e.g., valve fails closed)—higher SFF allows higher SIL with less redundancy. |
 | **Dual-Channel Architecture (1oo2)** | Two independent systems that must both agree to allow operation; either can independently trigger shutdown—the standard pattern for SIL 2/3. |
 | **Diagnostic Coverage (DC)** | The percentage of dangerous failures detectable by automatic diagnostics—higher DC reduces the "undetected dangerous failure" rate that drives PFD. |
-| **Safety PLC** | A PLC certified to execute safety functions (Siemens F-CPU, Allen-Bradley GuardLogix, Pilz)—internally redundant with self-monitoring, certified to IEC 61508. |
+| **Safety [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]]** | A [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]] certified to execute safety functions (Siemens F-CPU, Allen-Bradley GuardLogix, Pilz)—internally redundant with self-monitoring, certified to IEC 61508. |
 
 <details>
 <summary><strong>How It Works</strong></summary>
@@ -90,7 +90,7 @@ The PFD calculation aggregates all failure rates and diagnostic coverages to pro
 
 The fundamental tradeoff is **safety assurance vs. development cost and flexibility**. Achieving SIL 2 or SIL 3 certification isn't about writing careful code—it's about proving, through rigorous process, that the entire lifecycle (requirements, design, implementation, testing, operation, modification) meets statistical reliability targets.
 
-This means: redundant hardware (dual-channel sensors, cross-monitoring CPUs), diagnostic coverage calculations for every failure mode, formal methods or extensive testing to demonstrate software correctness, third-party audits, and strict change control. A SIL 3 safety PLC costs 10x a standard PLC; the engineering process costs 5-20x normal development.
+This means: redundant hardware (dual-channel sensors, cross-monitoring CPUs), diagnostic coverage calculations for every failure mode, formal methods or extensive testing to demonstrate software correctness, third-party audits, and strict change control. A SIL 3 safety [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]] costs 10x a standard [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]]; the engineering process costs 5-20x normal development.
 
 Practitioners constantly argue about where to draw the safety boundary—what functions genuinely need SIL rating vs. what can be "standard" with operational controls? There's also tension between the functional safety world (IEC 61508 and sector standards like 62443 for cybersecurity, 61511 for process, 62061 for machinery) and the software world's move-fast culture. You cannot iterate your way to SIL 3; you must specify correctly upfront, because every change triggers revalidation.
 
@@ -107,7 +107,7 @@ A light curtain protects a robot cell: break the beam, robot stops. Here's what 
 ```
 Light Curtain -> Single Input -> Standard PLC -> Robot Stop Command
 ```
-Problem: Single-point failures everywhere. PLC input fails shorted? Robot doesn't stop. Output relay welds closed? Robot doesn't stop. No certification, no reliability data.
+Problem: Single-point failures everywhere. [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]] input fails shorted? Robot doesn't stop. Output relay welds closed? Robot doesn't stop. No certification, no reliability data.
 
 **SIL 2 Architecture:**
 ```
@@ -139,7 +139,7 @@ Problem: Single-point failures everywhere. PLC input fails shorted? Robot doesn'
 +------------------------------------------------------------------+
 ```
 
-**Safety PLC Program (Siemens F-CPU, Safety LAD):**
+**Safety [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]] Program (Siemens F-CPU, Safety LAD):**
 ```
 // SAFETY PROGRAM - Certified logic, change triggers re-validation
 // This runs in the F-CPU's isolated safety partition
@@ -183,8 +183,8 @@ NETWORK 1: Light Curtain Dual-Channel Evaluation
 <summary><strong>Peripheral Knowledge</strong></summary>
 
 - **[[quick-context/plc-vs-software-control]]** - Understanding why safety functions must run on certified PLCs, not general-purpose software
-- **[[quick-context/preempt-rt]]** - Real-time Linux limitations that explain why ROS2 cannot replace safety PLCs
-- **[[quick-context/preempt-rt-ros2-plc-replacement]]** — The 2025-2026 push to replace PLCs with PREEMPT_RT + ROS2, and why SIL certification remains the last hard barrier (Codethink CTRL OS achieved SIL-3 baseline assessment in May 2025, but no full product cert yet)
+- **[[quick-context/preempt-rt]]** - Real-time Linux limitations that explain why [[learning/notes/quick-context/ros2-architecture|ROS2]] cannot replace safety PLCs
+- **[[quick-context/preempt-rt-ros2-plc-replacement]]** — The 2025-2026 push to replace PLCs with [[learning/notes/quick-context/preempt-rt|PREEMPT_RT]] + [[learning/notes/quick-context/ros2-architecture|ROS2]], and why SIL certification remains the last hard barrier (Codethink CTRL OS achieved SIL-3 baseline assessment in May 2025, but no full product cert yet)
 - **[[quick-context/integration-failure-modes-solutions]]** - Non-safety failure modes where standard (non-SIL) solutions apply
 
 </details>

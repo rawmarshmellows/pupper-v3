@@ -5,7 +5,7 @@ created: 2026-06-07
 
 # BJT Specifications — The 5 Numbers That Decide If a Transistor Survives
 
-> **Related:** [[quick-context/bjt]] | [[quick-context/transistor]] | [[quick-context/power-watts-joules]] | [[quick-context/resistor]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/quick-context/bjt]] | [[learning/notes/micro-context/bjt-mosfet-igbt]] | [[learning/notes/quick-context/comparator-specification]] | [[learning/notes/quick-context/wire-bonding]] | [[learning/notes/quick-context/voltage-thermodynamics-electrolysis]]
 >
 > **Companion note:** [[quick-context/bjt|BJT (how it works)]] explains the physics and operating regions. *This* note is the buyer's checklist — the datasheet numbers you check before you drop a part into a circuit.
 
@@ -13,16 +13,16 @@ created: 2026-06-07
 
 ## The Core Problem: A Transistor That Works on the Bench Can Still Burn Up
 
-A BJT that switches your LED perfectly at 5 V can be destroyed instantly by a 30 V inductive spike, cooked by a motor that pulls more current than rated, or simply fail to turn fully on because you starved its base. Every one of those failures is predicted by a number printed in the datasheet. Reading those numbers *before* you solder is the difference between a circuit that ships and one that releases [the magic smoke](https://en.wikipedia.org/wiki/Magic_smoke). This note is the five-item checklist.
+A [[learning/notes/micro-context/bjt-mosfet-igbt|BJT]] that switches your LED perfectly at 5 V can be destroyed instantly by a 30 V inductive spike, cooked by a motor that pulls more current than rated, or simply fail to turn fully on because you starved its base. Every one of those failures is predicted by a number printed in the datasheet. Reading those numbers *before* you solder is the difference between a circuit that ships and one that releases [the magic smoke](https://en.wikipedia.org/wiki/Magic_smoke). This note is the five-item checklist.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
 | **Type (NPN / PNP)** | The polarity of the part. NPN turns on with the base *above* the emitter and is wired emitter-to-ground; PNP turns on with the base *below* the emitter and is wired emitter-to-supply. Both need ~0.7 V across the base–emitter junction to conduct — NPN does **not** need "less voltage." NPN is simply preferred because electrons move ~2–3× faster than holes, giving it more gain and speed for the same size. |
-| **$V_{CEO}$ (Collector–Emitter Breakdown, base Open)** | The maximum voltage the transistor can hold across collector→emitter while **off** before it avalanche-breaks-down. When the BJT is off, nearly the full supply $V_{CC}$ appears across it, so you need $V_{CEO} > V_{CC}$ (with margin). |
+| **$V_{CEO}$ (Collector–Emitter Breakdown, base Open)** | The maximum voltage the transistor can hold across collector→emitter while **off** before it avalanche-breaks-down. When the [[learning/notes/micro-context/bjt-mosfet-igbt|BJT]] is off, nearly the full supply $V_{CC}$ appears across it, so you need $V_{CEO} > V_{CC}$ (with margin). |
 | **$I_C$ (Max Collector Current)** | The largest continuous current the collector can carry without the bond wires or silicon failing. Your load current must stay below this. |
-| **$P_C$ / $P_D$ (Power Dissipation)** | The most heat the package can shed before the junction overheats. The heat made *inside* the BJT is $P = V_{CE}\cdot I_C$. This rating shrinks as the part gets hotter (thermal derating). |
+| **$P_C$ / $P_D$ (Power Dissipation)** | The most heat the package can shed before the junction overheats. The heat made *inside* the [[learning/notes/micro-context/bjt-mosfet-igbt|BJT]] is $P = V_{CE}\cdot I_C$. This rating shrinks as the part gets hotter (thermal derating). |
 | **$\beta$ / $h_{FE}$ (DC Current Gain)** | The amplification factor: $I_C = \beta \cdot I_B$. Typically 50–300. It tells you the **minimum base current** you must inject to support a given collector current: $I_B \ge I_C / \beta_{min}$. It drifts with current and temperature — never a precision number. |
 
 <details>
@@ -112,7 +112,7 @@ That power becomes heat in the junction. $P_C$ (often called $P_D$, total device
 - **Saturated switch (good):** $V_{CE}\approx 0.2$ V, $I_C = 0.5$ A → $P = 0.1$ W. Cool.
 - **Half-on linear (bad):** $V_{CE}= 6$ V, $I_C = 0.5$ A → $P = 3$ W. Likely smoke.
 
-This is why you drive a switching BJT *hard* into saturation — to keep $V_{CE}$ tiny so $P = V_{CE}\cdot I_C$ stays small. The datasheet's **Safe Operating Area (SOA)** graph plots $I_C$ vs $V_{CE}$ and draws the $P_C$ limit as a diagonal hyperbola ($I_C = P_C / V_{CE}$): you must stay *under* all the boundaries at once.
+This is why you drive a switching [[learning/notes/micro-context/bjt-mosfet-igbt|BJT]] *hard* into saturation — to keep $V_{CE}$ tiny so $P = V_{CE}\cdot I_C$ stays small. The datasheet's **Safe Operating Area (SOA)** graph plots $I_C$ vs $V_{CE}$ and draws the $P_C$ limit as a diagonal hyperbola ($I_C = P_C / V_{CE}$): you must stay *under* all the boundaries at once.
 
 ```
 SAFE OPERATING AREA (log-log, conceptual)
@@ -155,7 +155,7 @@ Read that as: "to push $I_C$ through the part, the base must be fed at least $I_
 <details>
 <summary><strong>The Key Tension</strong> — Survival fences vs. design inputs, and where they fight</summary>
 
-The five specs pull against each other; choosing a BJT is balancing them.
+The five specs pull against each other; choosing a [[learning/notes/micro-context/bjt-mosfet-igbt|BJT]] is balancing them.
 
 | Spec | What raising it costs you | The tension |
 |------|---------------------------|-------------|
@@ -164,7 +164,7 @@ The five specs pull against each other; choosing a BJT is balancing them.
 | **$P_C$** | Bigger package or a heatsink — board area, cost | Heat capacity vs. size/cost |
 | **$\beta$** | High-$\beta$ parts trade off voltage and ruggedness | Easy drive vs. robustness |
 
-**The central design tension is saturation vs. speed vs. drive.** Overdriving the base (forced $\beta$ much smaller than the rated $\beta$) guarantees a low $V_{CE(sat)}$ — which *minimizes* $P_C$ heating — but stuffing the base full of charge makes the transistor **slow to turn off** (stored charge has to drain out, the "storage time"). So: more base drive → lower conduction loss but slower switching. This exact tradeoff is one reason [[quick-context/transistor|MOSFETs]] displaced BJTs for high-speed switching — a MOSFET gate is a [[quick-context/capacitor|capacitor]], not a current-hungry, charge-storing junction.
+**The central design tension is saturation vs. speed vs. drive.** Overdriving the base (forced $\beta$ much smaller than the rated $\beta$) guarantees a low $V_{CE(sat)}$ — which *minimizes* $P_C$ heating — but stuffing the base full of charge makes the transistor **slow to turn off** (stored charge has to drain out, the "storage time"). So: more base drive → lower conduction loss but slower switching. This exact tradeoff is one reason [[quick-context/transistor|MOSFETs]] displaced [[learning/notes/micro-context/bjt-mosfet-igbt|BJT]]s for high-speed switching — a [[learning/notes/micro-context/mosfet|MOSFET]] gate is a [[quick-context/capacitor|capacitor]], not a current-hungry, charge-storing junction.
 
 ```
 PICKING THE PART — the decision order
@@ -194,7 +194,7 @@ PN2222A / TO-92 plastic  (ON Semi limits)  YOUR CIRCUIT NEEDS
   h_FE     : 100 (min @ I_C=150mA) ... 300 use 100 (min) for the switch
 ```
 
-> **Watch the variant.** These are the values for the **TO-92 plastic PN2222A**. The original **metal-can TO-18 "2N2222A"** differs — typically $I_C = 800$ mA and $P_D = 500$ mW (it sheds heat differently). Same family name, different limits: always read the *specific* datasheet for the package you're soldering. Also note $h_{FE,min}=100$ is quoted at a test current of $I_C = 150$ mA; the guaranteed minimum *falls* at higher $I_C$ (e.g. ≥40 at 500 mA) — another reason to overdrive the base.
+> **Watch the variant.** These are the values for the **TO-92 plastic PN2222A**. The original **metal-can TO-18 "2N2222A"** differs — typically $I_C = 800$ mA and $P_D = 500$ mW (it sheds heat differently). Same family name, different limits: always read the *specific* datasheet for the package you're [[learning/notes/quick-context/soldering|soldering]]. Also note $h_{FE,min}=100$ is quoted at a test current of $I_C = 150$ mA; the guaranteed minimum *falls* at higher $I_C$ (e.g. ≥40 at 500 mA) — another reason to overdrive the base.
 
 **Step 1 — Voltage fence.** Off-state, the relay coil pulls the collector to ~12 V, so $V_{CE}\approx 12$ V $< 40$ V $V_{CEO}$. Plus margin for the coil's inductive turn-off spike → add a flyback diode and you're safe. PASS.
 
@@ -226,9 +226,9 @@ Check the pin can source 9 mA (most MCU pins do ~20 mA). Done — all five specs
 - **[[quick-context/bjt]]** — The companion note: the physics (NPN/PNP structure, the three operating regions, why the base is thin). Read it to understand *why* these specs exist; read this note to *use* them.
 - **[[quick-context/power-watts-joules]]** — $P_C$ is just $P = V \cdot I$ applied to the transistor, plus thermal resistance ($R_{\theta JA}$) deciding how fast that heat escapes. The heat ceiling is really a thermal problem.
 - **[[quick-context/resistor]]** — The base resistor sets $I_B$ from $\beta$; it is the component that turns the gain spec into an actual circuit value.
-- **[[quick-context/transistor]]** — The MOSFET sibling. Its spec sheet swaps $\beta$/$I_B$ for $V_{GS(th)}$ and $R_{DS(on)}$, and its "$V_{CEO}$" equivalent is $V_{DS(max)}$ — the survival-fence logic is identical.
+- **[[quick-context/transistor]]** — The [[learning/notes/micro-context/mosfet|MOSFET]] sibling. Its spec sheet swaps $\beta$/$I_B$ for $V_{GS(th)}$ and $R_{DS(on)}$, and its "$V_{CEO}$" equivalent is $V_{DS(max)}$ — the survival-fence logic is identical.
 - **[[quick-context/diode]]** — A flyback/freewheeling diode protects the BJT from inductive spikes that would otherwise blow past $V_{CEO}$.
-- **[[quick-context/comparator-specification]]** — The same "read-the-datasheet-before-you-trust-it" discipline applied to a comparator IC (absolute-max vs. guaranteed limits, typical vs. boldface).
+- **[[quick-context/comparator-specification]]** — The same "read-the-datasheet-before-you-trust-it" discipline applied to a [[learning/notes/quick-context/comparator|comparator]] IC (absolute-max vs. guaranteed limits, typical vs. boldface).
 
 </details>
 

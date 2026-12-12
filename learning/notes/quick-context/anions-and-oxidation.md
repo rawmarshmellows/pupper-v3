@@ -3,9 +3,9 @@ topic: Anions and Oxidation
 created: 2026-01-22
 ---
 
-> **Related:** [[quick-context/electrolysis]]
+> **Related:** [[learning/notes/micro-context/oxidation]] | [[learning/notes/quick-context/wire-bonding]] | [[learning/notes/quick-context/voltage-thermodynamics-electrolysis]] | [[learning/notes/quick-context/voltage-current-causality]] | [[learning/notes/quick-context/voltage]]
 
-> **TL;DR:** Anions are negatively-charged atoms (from gaining electrons), and oxidation is the process of losing electrons—in electrolysis, anions migrate to the positive anode where they get oxidized, releasing electrons that flow through the circuit.
+> **TL;DR:** Anions are negatively-charged atoms (from gaining electrons), and oxidation is the process of losing electrons—in [[learning/notes/quick-context/electrolysis|electrolysis]], anions migrate to the positive anode where they get oxidized, releasing electrons that flow through the circuit.
 
 ## The Core Problem
 
@@ -95,7 +95,7 @@ The central tradeoff practitioners navigate is **selectivity vs. energy efficien
 <details>
 <summary><strong>Concrete Example</strong></summary>
 
-Here's what happens during electrolysis of brine (salt water), showing anions being oxidized at the anode:
+Here's what happens during [[learning/notes/quick-context/electrolysis|electrolysis]] of brine (salt water), showing anions being oxidized at the anode:
 
 ```
 THE SETUP: Electrolysis Cell
@@ -182,11 +182,11 @@ so they go to the Anode to lose electrons!
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-1. **[[quick-context/cations-and-reduction|Reduction]]** — The opposite of oxidation; gaining electrons. In electrolysis, while anions get oxidized at the [[quick-context/electrodes|anode]], cations (positive ions) get reduced at the [[quick-context/electrodes|cathode]]. The two processes are always coupled.
+1. **[[quick-context/cations-and-reduction|Reduction]]** — The opposite of oxidation; gaining electrons. In [[learning/notes/quick-context/electrolysis|electrolysis]], while anions get oxidized at the [[quick-context/electrodes|anode]], cations (positive ions) get reduced at the [[quick-context/electrodes|cathode]]. The two processes are always coupled.
 
 2. **Electrochemical Series** — A ranking of how easily different species lose or gain electrons. This determines which anion gets oxidized when multiple are present (the selectivity problem mentioned above).
 
-3. **[[quick-context/making-electrolytes|Electrolytes]]** — Substances that dissolve to form ions in solution, making the liquid conductive. Without electrolytes, anions couldn't exist in solution and electrolysis couldn't occur. See: [[quick-context/electrolysis]]
+3. **[[quick-context/making-electrolytes|Electrolytes]]** — Substances that dissolve to form ions in solution, making the liquid conductive. Without [[learning/notes/quick-context/electrolyte|electrolyte]]s, anions couldn't exist in solution and [[learning/notes/quick-context/electrolysis|electrolysis]] couldn't occur. See: [[quick-context/electrolysis]]
 
 4. **Electron Configuration** — Understanding *why* atoms gain or lose electrons requires knowing how electrons arrange themselves around atoms. Atoms "want" stable configurations, which drives ion formation.
 
@@ -203,7 +203,7 @@ so they go to the Anode to lose electrons!
 Oxidation is defined as the loss of electrons, not the addition of oxygen. The chloride ions (Cl⁻) each started with an extra electron and ended up neutral in Cl₂—they lost electrons. "Oxidation Is Loss" (OIL). See: The 5 Words You Need, and the OILRIG diagram.
 </details>
 
-**Q2:** Why do anions migrate toward the anode (positive electrode) during electrolysis?
+**Q2:** Why do anions migrate toward the anode (positive electrode) during [[learning/notes/quick-context/electrolysis|electrolysis]]?
 <details>
 <summary>Answer</summary>
 Opposite charges attract. Anions are negatively charged (they have extra electrons), so they're attracted to the positive electrode (anode). Once there, they undergo oxidation by releasing their extra electrons. See: The Concrete Example setup diagram.

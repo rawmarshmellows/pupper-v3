@@ -3,7 +3,7 @@ topic: Thermal Noise in Electronics
 created: 2026-01-26
 ---
 
-> **Related:** [[quick-context/transistor-analog-to-digital]] | [[quick-context/transistor]] | [[quick-context/doped-silicon]] | [[quick-context/electric-current]] | [[small-context/decibels-across-domains|Why decibels]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/micro-context/thermal-runaway]] | [[learning/notes/quick-context/voltage-thermodynamics-electrolysis]] | [[learning/notes/quick-context/wire-bonding]] | [[learning/notes/quick-context/voltage-current-causality]] | [[learning/notes/quick-context/voltage]]
 
 > **TL;DR:** Thermal noise is the unavoidable random voltage fluctuation caused by electrons jiggling due to heat in any conductor above absolute zero, and it becomes increasingly problematic as transistors shrink and operate at lower voltages with tighter noise margins.
 
@@ -341,7 +341,7 @@ THIS IS WHY:
 
 - **Statistical Mechanics / Boltzmann Distribution** — The deeper physics explaining why thermal noise follows specific statistical distributions; temperature determines the probability of finding electrons at different energy levels.
 
-- **[[quick-context/capacitor|Capacitor]]** — DRAM uses tiny capacitors to store bits. The fundamental noise floor V_n = sqrt(kT/C) limits how small these capacitors can be—smaller capacitance means more thermal noise relative to signal.
+- **[[quick-context/capacitor|Capacitor]]** — DRAM uses tiny capacitors to store bits. The fundamental noise floor V_n = sqrt(kT/C) limits how small these capacitors can be—smaller [[learning/notes/quick-context/capacitance|capacitance]] means more thermal noise relative to signal.
 
 </details>
 
@@ -363,7 +363,7 @@ Higher resistance means electrons encounter more collisions with the lattice as 
 **Q3:** A chip designer proposes eliminating thermal noise by using "better" materials with "no resistance." Why is this approach fundamentally flawed?
 <details>
 <summary>Answer</summary>
-Two reasons: (1) All practical conductors have some resistance—even superconductors (which have zero DC resistance) have resistance at the high frequencies used in digital circuits. (2) Even with zero resistance, thermal noise still exists in the capacitances and inductances of the circuit (thermal noise in capacitors: V_n = √(kT/C)). The only way to eliminate thermal noise is to reach absolute zero temperature, which is physically impossible. See: "The one thing most outsiders get wrong..."
+Two reasons: (1) All practical conductors have some resistance—even superconductors (which have zero DC resistance) have resistance at the high frequencies used in digital circuits. (2) Even with zero resistance, thermal noise still exists in the [[learning/notes/quick-context/capacitance|capacitance]]s and inductances of the circuit (thermal noise in capacitors: V_n = √(kT/C)). The only way to eliminate thermal noise is to reach absolute zero temperature, which is physically impossible. See: "The one thing most outsiders get wrong..."
 </details>
 
 **Q4:** Why is thermal noise a bigger problem for 3nm transistors than for 180nm transistors, even though the absolute noise level (in millivolts) hasn't changed much?
@@ -375,7 +375,7 @@ Because noise margins have shrunk dramatically. The 180nm generation operated at
 **Q5:** How does the kT thermal energy scale connect thermal noise in electronics to completely different phenomena like [[quick-context/glass-transition-temperature|polymer glass transition]] and [[quick-context/doped-silicon|transistor leakage current]]?
 <details>
 <summary>Answer</summary>
-The kT energy (~26 meV at room temperature) is the fundamental "activation energy" for random thermal processes in all systems. In electronics, kT determines the average energy of random electron motion (thermal noise) and the probability of electrons crossing barriers (subthreshold leakage current ∝ e^(V/kT)). In polymers, thermal energy must exceed intermolecular bond strengths for chains to move; at Tg, thermal energy (~10-100 kT accumulated in chain segments) becomes sufficient to overcome van der Waals forces, enabling chain mobility. All these phenomena are governed by the Boltzmann distribution—temperature determines the probability of overcoming energy barriers, whether those barriers are in silicon transistors or polymer chains. See: The kT Energy Scale.
+The kT energy (~26 meV at room temperature) is the fundamental "activation energy" for random thermal processes in all systems. In electronics, kT determines the average energy of random electron motion (thermal noise) and the probability of electrons crossing barriers (subthreshold leakage current ∝ e^(V/kT)). In polymers, thermal energy must exceed intermolecular bond strengths for chains to move; at Tg, thermal energy (~10-100 kT accumulated in chain segments) becomes sufficient to overcome [[learning/notes/quick-context/van-der-waals-forces|van der Waals]] forces, enabling chain mobility. All these phenomena are governed by the Boltzmann distribution—temperature determines the probability of overcoming energy barriers, whether those barriers are in silicon transistors or polymer chains. See: The kT Energy Scale.
 </details>
 
 </details>

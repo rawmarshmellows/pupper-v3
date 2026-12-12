@@ -5,7 +5,7 @@ created: 2026-03-23
 
 # Camera Fundamentals — Sensors, Lenses, and Calibration
 
-> **Related:** [[quick-context/pupper-lab7-vision-tracking]] | [[quick-context/diode]] | [[micro-context/homogeneous-transformation-matrix]] | [[micro-context/adc-analog-to-digital-converter]] | [[small-context/decibels-across-domains|Why decibels]]
+> **Related:** [[learning/notes/quick-context/pupper-v3-labs]] | [[learning/notes/quick-context/pupper-lab7-vision-tracking]] | [[learning/notes/quick-context/pupper-lab6-llm-voice-control]] | [[learning/notes/quick-context/pupper-lab5-neural-controller]] | [[learning/notes/quick-context/pupper-lab4-gait-control]]
 
 > **TL;DR:** A camera converts photons into a 2D pixel array by focusing light through a lens onto a grid of [[quick-context/diode|photodiodes]] on a [[quick-context/silicon-die|silicon die]], where sensor size controls image quality tradeoffs, focal length determines field of view, dynamic range measures the brightest-to-darkest scene the sensor can capture, and the intrinsic/extrinsic calibration matrices describe how 3D world points map to 2D pixel coordinates.
 
@@ -17,7 +17,7 @@ Without understanding how cameras actually form images — the physics of sensor
 
 | Term | Definition |
 |------|------------|
-| **Image Sensor** | A [[quick-context/silicon-die|silicon die]] containing a 2D grid of millions of [[quick-context/diode\|photodiodes]] that convert incoming photons into electrical charge, which is then digitized into pixel values by on-chip [[micro-context/adc-analog-to-digital-converter\|ADCs]] |
+| **Image Sensor** | A [[quick-context/silicon-die|silicon die]] containing a 2D grid of millions of [[quick-context/diode|photodiodes]] that convert incoming photons into electrical charge, which is then digitized into pixel values by on-chip [[micro-context/adc-analog-to-digital-converter|ADCs]] |
 | **Focal Length** | The distance (in mm) from the lens's optical center to the sensor when focused at infinity; determines magnification and, combined with sensor size, the field of view |
 | **Sensor Format** | The physical dimensions of the image sensor (e.g., full frame = 36 x 24 mm, Micro Four Thirds = 17.3 x 13 mm); larger sensors collect more light per pixel and produce shallower depth of field |
 | **Dynamic Range** | The ratio between the brightest and darkest light levels a sensor can capture in a single exposure, measured in stops (each stop = $2\times$ light) or decibels ($20 \log_{10}$ of voltage ratio) |
@@ -414,14 +414,14 @@ THE PIXEL SIZE TRADEOFF
 
 **Depth of field** is also sensor-size-dependent. For the same field of view and aperture, a larger sensor requires a longer focal length, which produces shallower depth of field. This is why full-frame cameras produce that "blurry background" (bokeh) look that smartphones simulate computationally.
 
-**Robotics tradeoff:** In robotics (like the Pupper), small sensors with wide-angle or fisheye lenses are preferred — they're lightweight, cheap, and provide maximum FOV for obstacle detection. The cost is lower dynamic range and more distortion, which must be corrected using the distortion coefficients estimated during calibration.
+**Robotics tradeoff:** In robotics (like the [[learning/notes/quick-context/pupper-v3-labs|Pupper]]), small sensors with wide-angle or fisheye lenses are preferred — they're lightweight, cheap, and provide maximum FOV for obstacle detection. The cost is lower dynamic range and more distortion, which must be corrected using the distortion coefficients estimated during calibration.
 
 </details>
 
 <details>
 <summary><strong>Concrete Example</strong> — Calibrating a camera with OpenCV</summary>
 
-Here's how the Pupper's fisheye camera gets calibrated, estimating intrinsic matrix $K$ and distortion coefficients from checkerboard images:
+Here's how the [[learning/notes/quick-context/pupper-v3-labs|Pupper]]'s fisheye camera gets calibrated, estimating intrinsic matrix $K$ and distortion coefficients from checkerboard images:
 
 ```python
 import numpy as np
@@ -529,17 +529,17 @@ v = p_homogeneous[1] / p_homogeneous[2]  # pixel y
 <details>
 <summary><strong>Peripheral Knowledge</strong> — Related topics to explore</summary>
 
-- **[[quick-context/pupper-lab7-vision-tracking]]** — Applies camera fundamentals directly: the Pupper's fisheye camera requires intrinsic calibration (K and distortion coefficients D) to undistort frames before running YOLOv5 object detection. The `cv2.fisheye.undistortImage()` call uses exactly the intrinsic parameters described here.
+- **[[quick-context/pupper-lab7-vision-tracking]]** — Applies camera fundamentals directly: the [[learning/notes/quick-context/pupper-v3-labs|Pupper]]'s fisheye camera requires intrinsic calibration (K and distortion coefficients D) to undistort frames before running YOLOv5 object detection. The `cv2.fisheye.undistortImage()` call uses exactly the intrinsic parameters described here.
 
 - **[[quick-context/diode]]** — A photodiode is a specialized PN junction operated in reverse bias, where incident photons generate current proportional to light intensity. Every pixel on an image sensor is fundamentally a photodiode. The diode document's type table lists photodiodes as a key variant.
 
-- **[[micro-context/homogeneous-transformation-matrix]]** — The extrinsic matrix $[R|\mathbf{t}]$ is a homogeneous transformation — the same $4 \times 4$ matrix used in [[quick-context/pupper-lab2-forward-kinematics|robot kinematics]]. Camera pose estimation and robot forward kinematics use identical math.
+- **[[micro-context/homogeneous-transformation-matrix]]** — The extrinsic matrix $[R|\mathbf{t}]$ is a [[learning/notes/micro-context/homogeneous-transformation-matrix|homogeneous transformation]] — the same $4 \times 4$ matrix used in [[quick-context/pupper-lab2-forward-kinematics|robot kinematics]]. Camera pose estimation and robot [[learning/notes/quick-context/pupper-lab2-forward-kinematics|forward kinematics]] use identical math.
 
-- **[[micro-context/adc-analog-to-digital-converter]]** — Each pixel's accumulated charge is converted to a digital number by an on-chip ADC. The ADC bit depth (10, 12, 14-bit) directly determines the quantization of dynamic range. A 14-bit ADC provides 16,384 levels, enabling ~14 stops of dynamic range if the noise floor is low enough.
+- **[[micro-context/adc-analog-to-digital-converter]]** — Each pixel's accumulated charge is converted to a digital number by an on-chip [[learning/notes/micro-context/adc-analog-to-digital-converter|ADC]]. The [[learning/notes/micro-context/adc-analog-to-digital-converter|ADC]] bit depth (10, 12, 14-bit) directly determines the quantization of dynamic range. A 14-bit [[learning/notes/micro-context/adc-analog-to-digital-converter|ADC]] provides 16,384 levels, enabling ~14 stops of dynamic range if the noise floor is low enough.
 
-- **[[quick-context/thermal-noise-electronics]]** — The noise floor that limits dynamic range is dominated by thermal noise (Johnson-Nyquist noise in the readout circuit) and shot noise (statistical variation in photon arrival). The Nyquist formula $V_n = \sqrt{4kTR\Delta f}$ directly predicts the minimum detectable signal in the sensor's readout amplifier.
+- **[[quick-context/thermal-noise-electronics]]** — The noise floor that limits dynamic range is dominated by [[learning/notes/quick-context/thermal-noise-electronics|thermal noise]] (Johnson-Nyquist noise in the readout circuit) and shot noise (statistical variation in photon arrival). The Nyquist formula $V_n = \sqrt{4kTR\Delta f}$ directly predicts the minimum detectable signal in the sensor's readout amplifier.
 
-- **[[quick-context/silicon-die]]** — An image sensor IS a silicon die — a CMOS sensor is fabricated using the same [[quick-context/semiconductor-fabrication|semiconductor fabrication]] process as CPUs, with photodiodes, readout transistors, and ADCs all integrated on a single die.
+- **[[quick-context/silicon-die]]** — An image sensor IS a [[learning/notes/quick-context/silicon-die|silicon die]] — a CMOS sensor is fabricated using the same [[quick-context/semiconductor-fabrication|semiconductor fabrication]] process as CPUs, with photodiodes, readout transistors, and [[learning/notes/micro-context/adc-analog-to-digital-converter|ADC]]s all integrated on a single die.
 
 - **Stereo Vision** — Two calibrated cameras with known extrinsic relationship can triangulate 3D depth. Requires accurate intrinsic calibration of both cameras and precise measurement of the baseline (distance between them).
 
@@ -574,7 +574,7 @@ $\text{DR (stops)} = \log_2(30000/5) = \log_2(6000) \approx 12.6 \text{ stops}$.
 The printed focal length is the physical focal length in mm, but the intrinsic matrix $K$ needs focal length in **pixel units** ($f_x = f_{\text{mm}} \times \text{pixels/mm}$), which depends on pixel pitch — a quantity not printed on the lens. Worse, the printed focal length is nominal and may not be exact, the principal point is rarely exactly at image center, and — most critically — the intrinsic model must also include **distortion coefficients** (radial and tangential) that are unique to each individual lens specimen. Calibration using a known pattern (checkerboard) estimates all of these simultaneously from observed data. See: Concrete Example.
 </details>
 
-**Q5:** The extrinsic matrix converts world-frame points to camera-frame points, and the intrinsic matrix projects camera-frame points to pixels. This is the same [[micro-context/homogeneous-transformation-matrix|homogeneous transformation]] framework used in [[quick-context/pupper-lab2-forward-kinematics|Pupper's forward kinematics]]. If you mounted a camera on the Pupper's body at a known position and orientation, how would you combine the robot's FK chain with the camera calibration to project a 3D point in the foot's coordinate frame onto the camera's pixel coordinates?
+**Q5:** The extrinsic matrix converts world-frame points to camera-frame points, and the intrinsic matrix projects camera-frame points to pixels. This is the same [[micro-context/homogeneous-transformation-matrix|homogeneous transformation]] framework used in [[quick-context/pupper-lab2-forward-kinematics|Pupper's forward kinematics]]. If you mounted a camera on the [[learning/notes/quick-context/pupper-v3-labs|Pupper]]'s body at a known position and orientation, how would you combine the robot's FK chain with the camera calibration to project a 3D point in the foot's coordinate frame onto the camera's pixel coordinates?
 <details>
 <summary>Answer</summary>
 You would chain transformations: (1) Use FK to compute $T_{\text{body} \leftarrow \text{foot}}$ — the 4x4 transform from foot frame to body frame (this is exactly what Lab 2 computes). (2) Use the known camera mount to get $T_{\text{cam} \leftarrow \text{body}}$ — the 4x4 transform from body frame to camera frame (from the camera's extrinsic calibration relative to the body). (3) Chain them: $P_{\text{cam}} = T_{\text{cam} \leftarrow \text{body}} \cdot T_{\text{body} \leftarrow \text{foot}} \cdot P_{\text{foot}}$. (4) Project to pixels: $p = K \cdot [I | \mathbf{0}] \cdot P_{\text{cam}}$ (intrinsic projection). The key insight is that both the FK chain and the camera extrinsic are homogeneous transforms — they compose by matrix multiplication. This is exactly how visual servoing works: you close the loop between robot kinematics and camera projection to align the robot with visual targets.

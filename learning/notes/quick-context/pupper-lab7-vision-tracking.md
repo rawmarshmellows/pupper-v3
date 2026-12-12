@@ -5,13 +5,13 @@ created: 2026-03-10
 
 # Pupper Lab 7 — Vision + Tracking (Full Autonomy Stack)
 
-> **Related:** [[quick-context/pupper-v3-labs]] | [[quick-context/pupper-lab6-llm-voice-control]] | [[quick-context/ros2-architecture]]
+> **Related:** [[learning/notes/quick-context/pupper-lab6-llm-voice-control]] | [[learning/notes/quick-context/pupper-lab5-neural-controller]] | [[learning/notes/quick-context/pupper-lab4-gait-control]] | [[learning/notes/quick-context/pupper-lab3-inverse-kinematics]] | [[learning/notes/quick-context/pupper-lab2-forward-kinematics]]
 
-> **TL;DR:** Lab 7 closes the autonomy loop by adding camera-based object detection (YOLOv5 on a Hailo edge accelerator) and a three-state tracking controller (IDLE/SEARCH/TRACK) so the Pupper can autonomously find and follow any of the 80 COCO object classes on spoken command, integrating every subsystem from Labs 1-6 into a single perception-planning-control pipeline.
+> **TL;DR:** Lab 7 closes the autonomy loop by adding camera-based object detection (YOLOv5 on a Hailo edge accelerator) and a three-state tracking controller (IDLE/SEARCH/TRACK) so the [[learning/notes/quick-context/pupper-v3-labs|Pupper]] can autonomously find and follow any of the 80 COCO object classes on spoken command, integrating every subsystem from Labs 1-6 into a single perception-planning-control pipeline.
 
 ## The Core Problem
 
-A robot that walks and talks is impressive, but it is still blind. Labs 5 and 6 gave the Pupper locomotion and voice understanding, yet every action required an explicit human command — "move forward," "turn left." Real autonomy demands that the robot perceive its environment, decide what to do, and act — the classic **sense-plan-act** loop. Lab 7 fills in the missing "sense" layer with computer vision and replaces open-loop human commands with a closed-loop tracking controller that continuously adjusts behavior based on what the camera sees.
+A robot that walks and talks is impressive, but it is still blind. Labs 5 and 6 gave the [[learning/notes/quick-context/pupper-v3-labs|Pupper]] locomotion and voice understanding, yet every action required an explicit human command — "move forward," "turn left." Real autonomy demands that the robot perceive its environment, decide what to do, and act — the classic **sense-plan-act** loop. Lab 7 fills in the missing "sense" layer with computer vision and replaces open-loop human commands with a closed-loop tracking controller that continuously adjusts behavior based on what the camera sees.
 
 The design centers on a **finite state machine** with three states. In IDLE the robot stands still, awaiting a tracking command. In SEARCH it rotates in place, scanning for the target object. In TRACK it uses a proportional controller to yaw toward the detected object and advance. Transitions between states are driven entirely by the presence or absence of fresh detections: if the detector finds the target, the machine enters TRACK; if detections go stale beyond a timeout threshold, it falls back to SEARCH. This reactive architecture is lightweight enough to run at camera frame rate (~5 Hz) while being robust to the inevitable noise of real-world object detection.
 
@@ -23,8 +23,8 @@ Crucially, Lab 7 does not replace the LLM from Lab 6 — it augments it. The LLM
 |------|------------|
 | **State Machine** | A controller with discrete modes (IDLE, SEARCH, TRACK) and well-defined transitions between them — the decision-making core of Lab 7's tracking behavior |
 | **YOLO (You Only Look Once)** | A single-shot object detection architecture that predicts bounding boxes and class labels in one forward pass; Lab 7 uses YOLOv5 trained on the 80-class COCO dataset |
-| **[[quick-context/raspberry-pi-ai-hat|Hailo Accelerator]]** | An edge AI inference chip (~26 TOPS) mounted on the Pupper via the [[quick-context/raspberry-pi-ai-hat|AI HAT+]] that runs the YOLOv5 network at low power, enabling on-robot detection without cloud connectivity |
-| **Detection2DArray** | A ROS2 message type from `vision_msgs` containing a list of 2D bounding boxes, each with a class ID and confidence score — the output of the Hailo detection node |
+| **[[quick-context/raspberry-pi-ai-hat|Hailo Accelerator]]** | An edge AI inference chip (~26 TOPS) mounted on the [[learning/notes/quick-context/pupper-v3-labs|Pupper]] via the [[quick-context/raspberry-pi-ai-hat|AI HAT+]] that runs the YOLOv5 network at low power, enabling on-robot detection without cloud connectivity |
+| **Detection2DArray** | A [[learning/notes/quick-context/ros2-architecture|ROS2]] message type from `vision_msgs` containing a list of 2D bounding boxes, each with a class ID and confidence score — the output of the Hailo detection node |
 | **Proportional Tracking Controller** | A P-controller that converts the horizontal pixel offset of a detected object into a yaw rate command: $\omega = -K_p \cdot x_{\text{normalized}}$, steering the robot to center the target in frame |
 
 <details>
@@ -139,7 +139,7 @@ COMPLETE LAB 7 ROS2 ARCHITECTURE
                                               └──────────────────┘
 ```
 
-The pipeline latency from photon to motor command is roughly: camera capture (~30 ms) + fisheye undistortion (~10 ms) + Hailo inference (~150 ms) + state machine + ROS2 transport (~5 ms) + neural controller (~20 ms) = **~215 ms**. This is fast enough for tracking walking-speed targets but too slow for catching thrown objects.
+The pipeline latency from photon to motor command is roughly: camera capture (~30 ms) + fisheye undistortion (~10 ms) + Hailo inference (~150 ms) + state machine + [[learning/notes/quick-context/ros2-architecture|ROS2]] transport (~5 ms) + neural controller (~20 ms) = **~215 ms**. This is fast enough for tracking walking-speed targets but too slow for catching thrown objects.
 
 </details>
 
@@ -156,7 +156,7 @@ The IDLE/SEARCH/TRACK state machine is purely **reactive** — it responds to th
 - **Predictable:** Behavior is fully determined by the current state + input
 - **Fragile:** It cannot reason about occlusion ("the dog went behind the couch, I should walk around"), plan paths, or handle ambiguity ("there are two dogs, which one did the human mean?")
 
-The proportional controller $\omega = -K_p \cdot x_{\text{norm}}$ is the simplest possible feedback law. A PD controller adding a derivative term $-K_d \cdot \dot{x}_{\text{norm}}$ would reduce oscillation, and a PID controller with an integral term would eliminate steady-state offset. But at 5 FPS detection rate, derivative estimation is noisy and integral windup is a risk, so pure P-control is a pragmatic choice.
+The proportional controller $\omega = -K_p \cdot x_{\text{norm}}$ is the simplest possible feedback law. A PD controller adding a derivative term $-K_d \cdot \dot{x}_{\text{norm}}$ would reduce oscillation, and a [[learning/notes/quick-context/pupper-lab1-pid-control|PID control]]ler with an integral term would eliminate steady-state offset. But at 5 FPS detection rate, derivative estimation is noisy and integral windup is a risk, so pure P-control is a pragmatic choice.
 
 ### Deliberative Control (LLM)
 
@@ -199,7 +199,7 @@ Each layer operates at a different timescale and abstraction level. The LLM neve
 <details>
 <summary><strong>Concrete Example</strong> — "Follow the dog" full stack trace</summary>
 
-Here is the complete trace from a human saying "follow the dog" to the Pupper physically walking after a dog, touching every node and topic in the system:
+Here is the complete trace from a human saying "follow the dog" to the [[learning/notes/quick-context/pupper-v3-labs|Pupper]] physically walking after a dog, touching every node and topic in the system:
 
 ### Step 1: Voice Capture and LLM Reasoning
 
@@ -336,9 +336,9 @@ This entire pipeline repeats at ~5 Hz (camera frame rate). Each cycle:
 - **[[quick-context/raspberry-pi-ai-hat|Raspberry Pi AI HAT+]]** — The full product family of Hailo-based NPU boards for edge AI inference, including the 13T, 26T, and AI HAT+ 2 (with on-board RAM for LLMs). Covers TOPS benchmarks, data flow architecture, and the software stack that Lab 7's Hailo detection node runs on.
 - **[[quick-context/camera-fundamentals|Camera Fundamentals]]** — The intrinsic matrix $K$ and distortion coefficients used in `cv2.fisheye.undistortImage()` are explained in detail here, along with sensor physics, focal length/FOV relationships, and the extrinsic transformation that locates the camera in the robot's frame.
 - **Fisheye Lens Models** — Fisheye cameras use ultra-wide-angle lenses (>180 FOV) that introduce severe radial distortion modeled by: $r_d = \frac{1}{\omega} \arctan(2r_u \tan(\omega/2))$ (equidistant projection). Undistortion is essential before running detectors trained on rectilinear images. OpenCV's `cv2.fisheye` module handles the calibration and remapping.
-- **Hysteresis in Control Systems** — The timeout-based TRACK-to-SEARCH transition is a form of hysteresis: the condition for entering TRACK (any fresh detection) differs from the condition for leaving it (no detection for $> T$ seconds). This asymmetry prevents rapid state oscillation (chattering) when detections are intermittent. Hysteresis appears throughout engineering: thermostats, Schmitt triggers, magnetic materials.
+- **Hysteresis in Control Systems** — The timeout-based TRACK-to-SEARCH transition is a form of hysteresis: the condition for entering TRACK (any fresh detection) differs from the condition for leaving it (no detection for $> T$ seconds). This asymmetry prevents rapid state oscillation (chattering) when detections are intermittent. Hysteresis appears throughout engineering: thermostats, [[learning/notes/micro-context/schmitt-trigger-hysteresis|Schmitt trigger]]s, magnetic materials.
 - **[[quick-context/pupper-v3-labs]]** — The full 7-lab curriculum overview showing how Labs 1-6 build the foundation that Lab 7 integrates.
-- **[[quick-context/pupper-brain]]** — The hardware architecture (dual STM32 + Raspberry Pi + CAN bus) that executes the motor commands Lab 7's state machine generates.
+- **[[quick-context/pupper-brain]]** — The hardware architecture (dual [[learning/notes/micro-context/stm32-microcontroller|STM32]] + [[learning/notes/quick-context/raspberry-pi-5-components|Raspberry Pi]] + [[learning/notes/quick-context/can-bus|CAN bus]]) that executes the motor commands Lab 7's state machine generates.
 
 </details>
 
