@@ -4,15 +4,15 @@ created: 2026-01-20
 updated: 2026-01-21
 ---
 
-> **Related:** [[quick-context/3d-printing-filament-types]] | [[quick-context/3d-printer-hotends]]
+> **Related:** [[learning/notes/quick-context/polymer-chemical-bonds]] | [[learning/notes/quick-context/van-der-waals-forces]] | [[learning/notes/quick-context/subatomic-particles]] | [[learning/notes/quick-context/silymarin]] | [[learning/notes/quick-context/platinum-inertness]]
 
-> **TL;DR:** Tensile strength (measured in MPa) tells you the maximum pulling stress a material can handle before breaking; for 3D printed parts, layer adhesion typically limits actual strength to 50-80% of the rated material value, making print orientation and settings more important than filament choice.
+> **TL;DR:** Tensile strength (measured in MPa) tells you the maximum pulling stress a material can handle before breaking; for 3D printed parts, layer adhesion typically limits actual strength to 50-80% of the rated material value, making print orientation and settings more important than [[learning/notes/quick-context/3d-printing-filament-types|filament]] choice.
 
 # Tensile Strength: What 27.3 ± 0.8 MPa Actually Means
 
 ## The Core Problem
 
-**The core problem tensile strength solves** is predicting when a material will break under pulling force. Without this number, you're guessing whether your part survives real-world loads—a bridge cable snaps, a [[quick-context/3d-printing-filament-types|3D printed]] bracket fails, a climbing rope breaks. Tensile strength (measured in MPa, megapascals) tells you the maximum stress a material can handle before it fractures. The "27.3 ± 0.8 MPa" format means: this material withstands ~27.3 megapascals of pulling stress, with a standard deviation of 0.8 MPa across test samples. For context: PLA filament is typically 25-65 MPa, PETG is 30-50 MPa, ABS is 30-45 MPa, mild steel is ~400 MPa, and spider silk is ~1,000 MPa. The ± value matters because real materials vary—if your safety margin doesn't account for that 0.8 MPa variance, the weakest sample in your batch might fail.
+**The core problem tensile strength solves** is predicting when a material will break under pulling force. Without this number, you're guessing whether your part survives real-world loads—a bridge cable snaps, a [[quick-context/3d-printing-filament-types|3D printed]] bracket fails, a climbing rope breaks. Tensile strength (measured in MPa, megapascals) tells you the maximum stress a material can handle before it fractures. The "27.3 ± 0.8 MPa" format means: this material withstands ~27.3 megapascals of pulling stress, with a standard deviation of 0.8 MPa across test samples. For context: PLA [[learning/notes/quick-context/3d-printing-filament-types|filament]] is typically 25-65 MPa, PETG is 30-50 MPa, ABS is 30-45 MPa, mild steel is ~400 MPa, and spider silk is ~1,000 MPa. The ± value matters because real materials vary—if your safety margin doesn't account for that 0.8 MPa variance, the weakest sample in your batch might fail.
 
 ## 5 Essential Terms
 
@@ -145,7 +145,7 @@ Aluminum 6061     | 310           | 12%        | Reference: "real" material
 
 ## How Hotend Settings Affect Actual Tensile Strength
 
-The spec sheet says 27.3 MPa, but **your printed part won't achieve that** unless layers properly fuse together. Layer adhesion is controlled by your hotend—specifically temperature, flow rate, and print speed. Here's what happens when hotend settings are wrong:
+The spec sheet says 27.3 MPa, but **your printed part won't achieve that** unless layers properly fuse together. Layer adhesion is controlled by your [[learning/notes/quick-context/3d-printer-hotends|hotend]]—specifically temperature, flow rate, and print speed. Here's what happens when [[learning/notes/quick-context/3d-printer-hotends|hotend]] settings are wrong:
 
 ```
 Scenario                        | Layer Adhesion | Actual Strength | Failure Mode
@@ -157,11 +157,11 @@ Standard hotend + 0.8mm nozzle  | 50-70%         | ~15-20 MPa      | Flow-limite
 High-flow hotend + 0.8mm nozzle | 70-85%         | ~20-23 MPa      | Proper melt, full fusion
 ```
 
-**Why this matters:** A standard-flow hotend maxes out around 15 mm³/s volumetric flow. Push faster and the plastic doesn't fully melt—you get partially fused layers that separate under load. The spec sheet tested injection-molded samples (100% material fusion), not your FDM print with layer lines.
+**Why this matters:** A standard-flow [[learning/notes/quick-context/3d-printer-hotends|hotend]] maxes out around 15 mm³/s volumetric flow. Push faster and the plastic doesn't fully melt—you get partially fused layers that separate under load. The spec sheet tested injection-molded samples (100% material fusion), not your FDM print with layer lines.
 
-**The high-flow hotend question:** If you're printing fast with large nozzles (0.6mm+), a high-flow hotend (~30+ mm³/s) maintains proper melt rates, preserving layer adhesion. With a standard hotend at those speeds, you're trading tensile strength for print time—sometimes 30-40% weaker parts. For slow, detailed prints with 0.4mm nozzles, standard-flow hotends achieve full material fusion and the extra cost of high-flow is wasted.
+**The high-flow [[learning/notes/quick-context/3d-printer-hotends|hotend]] question:** If you're printing fast with large nozzles (0.6mm+), a high-flow [[learning/notes/quick-context/3d-printer-hotends|hotend]] (~30+ mm³/s) maintains proper melt rates, preserving layer adhesion. With a standard [[learning/notes/quick-context/3d-printer-hotends|hotend]] at those speeds, you're trading tensile strength for print time—sometimes 30-40% weaker parts. For slow, detailed prints with 0.4mm nozzles, standard-flow hotends achieve full material fusion and the extra cost of high-flow is wasted.
 
-**Practical rule:** If your slicer warns about volumetric flow limits or you see rough/matte layer surfaces (sign of under-extrusion), your hotend can't keep up. Either slow down, raise temperature (within material limits), or upgrade to high-flow for strength-critical parts.
+**Practical rule:** If your [[learning/notes/quick-context/3d-printing-slicer-settings|slicer]] warns about volumetric flow limits or you see rough/matte layer surfaces (sign of under-extrusion), your hotend can't keep up. Either slow down, raise temperature (within material limits), or upgrade to high-flow for strength-critical parts.
 
 ---
 
@@ -185,7 +185,7 @@ High-flow hotend + 0.8mm nozzle | 70-85%         | ~20-23 MPa      | Proper melt
 <details>
 <summary><strong>Test Your Understanding</strong></summary>
 
-**Q1: A filament spec sheet lists "Tensile Strength: 45 MPa." Your 3D printed part with 30 mm² cross-section fails at 900 N of force. What percentage of the rated tensile strength did your print actually achieve?**
+**Q1: A [[learning/notes/quick-context/3d-printing-filament-types|filament]] spec sheet lists "Tensile Strength: 45 MPa." Your 3D printed part with 30 mm² cross-section fails at 900 N of force. What percentage of the rated tensile strength did your print actually achieve?**
 
 <details>
 <summary>Answer</summary>
@@ -201,15 +201,15 @@ High-flow hotend + 0.8mm nozzle | 70-85%         | ~20-23 MPa      | Proper melt
 **Material B** — Snap-fit clips need to flex during assembly and absorb repeated stress without fracturing. Material A's 2% elongation means it's brittle and will likely crack during the first snap or after a few cycles. Material B's 25% elongation provides ductility—it can bend, deform slightly, and return to shape. The lower tensile strength is acceptable because snap-fits rarely experience loads near ultimate strength; they fail from fatigue and brittleness, not raw pulling force.
 </details>
 
-**Q3: Your slicer shows you're printing at 18 mm³/s volumetric flow rate, but your standard hotend is rated for 15 mm³/s. The resulting part has a matte/rough surface. How will this affect tensile strength compared to a part printed at 12 mm³/s?**
+**Q3: Your [[learning/notes/quick-context/3d-printing-slicer-settings|slicer]] shows you're printing at 18 mm³/s volumetric flow rate, but your standard hotend is rated for 15 mm³/s. The resulting part has a matte/rough surface. How will this affect tensile strength compared to a part printed at 12 mm³/s?**
 
 <details>
 <summary>Answer</summary>
 
-**Tensile strength will be significantly reduced (potentially 30-40% lower)**. At 18 mm³/s with a 15 mm³/s-rated hotend, the plastic doesn't fully melt before being deposited. This causes under-extrusion and poor layer fusion—the matte surface is a visible symptom of partially-melted filament. Layers don't bond properly, so under load they'll delaminate rather than the material itself failing. At 12 mm³/s, the hotend can fully melt the plastic, achieving proper layer adhesion and getting closer to the material's rated tensile strength.
+**Tensile strength will be significantly reduced (potentially 30-40% lower)**. At 18 mm³/s with a 15 mm³/s-rated hotend, the plastic doesn't fully melt before being deposited. This causes under-extrusion and poor layer fusion—the matte surface is a visible symptom of partially-melted [[learning/notes/quick-context/3d-printing-filament-types|filament]]. Layers don't bond properly, so under load they'll delaminate rather than the material itself failing. At 12 mm³/s, the hotend can fully melt the plastic, achieving proper layer adhesion and getting closer to the material's rated tensile strength.
 </details>
 
-**Q4: Two filaments have identical tensile strength (40 MPa), but Filament A has a Young's Modulus of 1,200 MPa while Filament B has 3,500 MPa. Which would you choose for a part that must hold its shape under constant moderate load without creeping or deforming?**
+**Q4: Two [[learning/notes/quick-context/3d-printing-filament-types|filament]]s have identical tensile strength (40 MPa), but Filament A has a Young's Modulus of 1,200 MPa while Filament B has 3,500 MPa. Which would you choose for a part that must hold its shape under constant moderate load without creeping or deforming?**
 
 <details>
 <summary>Answer</summary>
@@ -222,7 +222,7 @@ High-flow hotend + 0.8mm nozzle | 70-85%         | ~20-23 MPa      | Proper melt
 <details>
 <summary>Answer</summary>
 
-Tensile strength in polymers depends heavily on *intermolecular* forces (attractions *between* chains), not just intramolecular backbone bonds (*within* chains). When you pull a polymer apart, you're typically separating chains from each other—not breaking covalent bonds. A polymer with a strong C-C backbone but only weak [[quick-context/van-der-waals-forces|van der Waals forces]] between chains (like polyethylene) will have lower tensile strength than one with a moderate backbone but strong [[quick-context/hydrogen-bonds-beginners|hydrogen bonding]] between chains (like nylon). Adding hydrogen-bonding groups, [[quick-context/pi-pi-stacking-aromatic-interactions|aromatic rings for π-π stacking]], or increasing chain entanglement all strengthen the inter-chain "glue" without changing the backbone chemistry. This is why layer adhesion in 3D prints (an intermolecular phenomenon) determines real-world strength more than the material's rated tensile strength. See: [[quick-context/polymer-chemical-bonds]] and [[quick-context/chemical-bonds-spectrum]]
+Tensile strength in polymers depends heavily on *intermolecular* forces (attractions *between* chains), not just intramolecular backbone bonds (*within* chains). When you pull a polymer apart, you're typically separating chains from each other—not breaking [[learning/notes/quick-context/covalent-bonds|covalent bonds]]. A polymer with a strong C-C backbone but only weak [[quick-context/van-der-waals-forces|van der Waals forces]] between chains (like polyethylene) will have lower tensile strength than one with a moderate backbone but strong [[quick-context/hydrogen-bonds-beginners|hydrogen bonding]] between chains (like nylon). Adding hydrogen-bonding groups, [[quick-context/pi-pi-stacking-aromatic-interactions|aromatic rings for π-π stacking]], or increasing chain entanglement all strengthen the inter-chain "glue" without changing the backbone chemistry. This is why layer adhesion in 3D prints (an intermolecular phenomenon) determines real-world strength more than the material's rated tensile strength. See: [[quick-context/polymer-chemical-bonds]] and [[quick-context/chemical-bonds-spectrum]]
 </details>
 
 </details>

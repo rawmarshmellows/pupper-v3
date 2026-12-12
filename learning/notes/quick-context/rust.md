@@ -3,7 +3,7 @@ topic: Rust (Iron Corrosion Chemistry)
 created: 2026-01-25
 ---
 
-> **Related:** [[quick-context/electrodes]] | [[quick-context/anions-and-oxidation]] | [[quick-context/galvanic-cells-batteries]]
+> **Related:** [[learning/notes/quick-context/switches-to-registers-storing-data]] | [[learning/notes/quick-context/ros2-architecture]] | [[learning/notes/quick-context/robotic-arm-api-levels]] | [[learning/notes/quick-context/raspberry-pi-ai-hat]] | [[learning/notes/quick-context/raspberry-pi-5-components]]
 
 > **TL;DR:** Rust is an electrochemical process where iron spontaneously oxidizes back to its ore state (Fe₂O₃) when exposed to oxygen and water, costing over $2.5 trillion annually in infrastructure damage.
 
@@ -183,7 +183,7 @@ THE ELECTROCHEMISTRY OF GALVANIC PROTECTION:
                         exposed Fe
 
 
-STANDARD [[quick-context/reduction-potential|REDUCTION POTENTIALS]]:
+STANDARD REDUCTION POTENTIALS:
 ────────────────────────────────────────────────────
     Zn²⁺ + 2e⁻ → Zn    E° = -0.76 V  (MORE negative = MORE reactive)
     Fe²⁺ + 2e⁻ → Fe    E° = -0.44 V  (LESS negative = less reactive)
@@ -236,20 +236,20 @@ CONTRAST: What happens with a scratched TIN-PLATED can
     while galvanized steel resists rust even when scratched.
 ```
 
-**The one thing most outsiders get wrong about this is...** thinking rust is just iron "combining with oxygen" like a simple chemical reaction. It's not—rust formation is an *electrochemical* process requiring water to act as an electrolyte. Perfectly dry iron doesn't rust, even in pure oxygen. And the rusting happens at spatially separated locations on the metal surface: oxidation (iron dissolving) happens at anodic spots while reduction (oxygen consumption) happens at cathodic spots, with electrons flowing through the metal and ions flowing through the water film. This is why salt water accelerates rusting—it's a better electrolyte. Understanding rust as electrochemistry (not just chemistry) explains why cathodic protection works, why coatings help, and why the presence of dissimilar metals or stressed regions creates "hot spots" for corrosion.
+**The one thing most outsiders get wrong about this is...** thinking rust is just iron "combining with oxygen" like a simple chemical reaction. It's not—rust formation is an *electrochemical* process requiring water to act as an [[learning/notes/quick-context/electrolyte|electrolyte]]. Perfectly dry iron doesn't rust, even in pure oxygen. And the rusting happens at spatially separated locations on the metal surface: oxidation (iron dissolving) happens at anodic spots while reduction (oxygen consumption) happens at cathodic spots, with electrons flowing through the metal and ions flowing through the water film. This is why salt water accelerates rusting—it's a better [[learning/notes/quick-context/electrolyte|electrolyte]]. Understanding rust as electrochemistry (not just chemistry) explains why cathodic protection works, why coatings help, and why the presence of dissimilar metals or stressed regions creates "hot spots" for corrosion.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/electrodes]]** — Rust formation creates microscopic anode-cathode pairs on the iron surface. The iron nail in electrolysis (Q3) demonstrates how iron at an anode actively dissolves.
+- **[[quick-context/electrodes]]** — Rust formation creates microscopic anode-cathode pairs on the iron surface. The iron nail in [[learning/notes/quick-context/electrolysis|electrolysis]] (Q3) demonstrates how iron at an anode actively dissolves.
 
 - **[[quick-context/anions-and-oxidation]]** — At anodic regions, iron loses electrons (oxidation: Fe → Fe²⁺ + 2e⁻). Understanding oxidation as electron loss clarifies why the iron dissolves rather than staying solid.
 
-- **[[quick-context/galvanic-cells-batteries]]** — Corrosion is an unwanted galvanic cell. The standard electrode potentials that predict battery voltage also predict which metal corrodes when two are in contact.
+- **[[quick-context/galvanic-cells-batteries]]** — Corrosion is an unwanted [[learning/notes/quick-context/galvanic-cells-batteries|galvanic cell]]. The standard electrode potentials that predict battery voltage also predict which metal corrodes when two are in contact.
 
-- **[[quick-context/electrolyte]]** — Water (especially with dissolved salts) acts as the electrolyte enabling ion transport between anodic and cathodic regions. No water = no electrolyte = no rust.
+- **[[quick-context/electrolyte]]** — Water (especially with dissolved salts) acts as the [[learning/notes/quick-context/electrolyte|electrolyte]] enabling ion transport between anodic and cathodic regions. No water = no [[learning/notes/quick-context/electrolyte|electrolyte]] = no rust.
 
 - **Passivation and Stainless Steel** — Some metals form protective oxide films (Al₂O₃ on aluminum, Cr₂O₃ on stainless steel) that halt further oxidation. Iron's oxide (rust) is porous and non-protective, which is why iron corrodes continuously while aluminum doesn't.
 
@@ -261,7 +261,7 @@ CONTRAST: What happens with a scratched TIN-PLATED can
 **Q1:** What are the two essential components (besides iron) required for rust to form?
 <details>
 <summary>Answer</summary>
-**Oxygen and water.** Rust is hydrated iron oxide (Fe₂O₃·nH₂O), and the electrochemical corrosion process requires water to act as an electrolyte for ion transport. Dry iron in pure oxygen won't rust; iron submerged in oxygen-free water won't rust either. Both are needed. See: The Overall Reaction diagram.
+**Oxygen and water.** Rust is hydrated iron oxide (Fe₂O₃·nH₂O), and the electrochemical corrosion process requires water to act as an [[learning/notes/quick-context/electrolyte|electrolyte]] for ion transport. Dry iron in pure oxygen won't rust; iron submerged in oxygen-free water won't rust either. Both are needed. See: The Overall Reaction diagram.
 </details>
 
 **Q2:** At which type of site on a corroding iron surface does the iron actually dissolve—anodic or cathodic?
@@ -273,7 +273,7 @@ CONTRAST: What happens with a scratched TIN-PLATED can
 **Q3:** Why does salt water cause iron to rust faster than pure water?
 <details>
 <summary>Answer</summary>
-**Salt increases the electrolyte conductivity.** Dissolved salt (NaCl → Na⁺ + Cl⁻) provides more ions in solution, reducing electrical resistance and allowing faster ion transport between anodic and cathodic regions. This increases the "current" of the corrosion cell, accelerating both oxidation and reduction reactions. Additionally, chloride ions can penetrate and destabilize protective oxide layers. See: How It Works (water acts as electrolyte) and [[quick-context/electrolyte]].
+**Salt increases the [[learning/notes/quick-context/electrolyte|electrolyte]] conductivity.** Dissolved salt (NaCl → Na⁺ + Cl⁻) provides more ions in solution, reducing electrical resistance and allowing faster ion transport between anodic and cathodic regions. This increases the "current" of the corrosion cell, accelerating both oxidation and reduction reactions. Additionally, chloride ions can penetrate and destabilize protective oxide layers. See: How It Works (water acts as electrolyte) and [[quick-context/electrolyte]].
 </details>
 
 **Q4:** A galvanized (zinc-coated) nail and a tin-plated nail both get scratched, exposing the underlying steel. One rusts rapidly at the scratch; the other stays rust-free. Which rusts, and why?

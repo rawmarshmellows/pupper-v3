@@ -3,7 +3,7 @@ topic: EPSON RC+ Programming
 created: 2026-01-16
 ---
 
-> **Related:** [[quick-context/robotic-arm-api-levels]] | [[quick-context/robot-cell-integration-best-practices]] | [[quick-context/plc-vs-software-control]]
+> **Related:** [[learning/notes/quick-context/from-vacuum-tubes-to-coding-on-screens]] | [[learning/notes/quick-context/switches-to-registers-storing-data]] | [[learning/notes/quick-context/rust]] | [[learning/notes/quick-context/ros2-architecture]] | [[learning/notes/quick-context/robotic-arm-api-levels]]
 
 > **TL;DR:** EPSON RC+ is the IDE and SPEL+ programming language for Epson robots, enabling motion control through commands like Go, Move, and Jump with careful tuning of speed, accuracy, and path smoothness tradeoffs.
 
@@ -11,7 +11,7 @@ created: 2026-01-16
 
 ## The Core Problem: Translating Intent into Precise, Repeatable Motion
 
-EPSON RC+ is the integrated development environment for programming Epson SCARA and 6-axis robots. It solves the fundamental problem of translating human intent—"pick this part, place it there, don't crash into the fixture"—into precise, repeatable motion that runs on Epson's robot controllers. Without it, you'd be stuck with teach pendants for point-by-point recording (tedious, inflexible) or trying to shoehorn generic PLCs into motion control they weren't designed for.
+EPSON RC+ is the integrated development environment for programming Epson SCARA and 6-axis robots. It solves the fundamental problem of translating human intent—"pick this part, place it there, don't crash into the fixture"—into precise, repeatable motion that runs on Epson's robot controllers. Without it, you'd be stuck with teach pendants for point-by-point recording (tedious, inflexible) or trying to shoehorn generic [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]]s into motion control they weren't designed for.
 
 The IDE bundles simulation, I/O configuration, vision integration, and the SPEL+ programming language into one environment, which matters because industrial robotics lives or dies on the integration between motion planning, sensing, and cell-level logic.
 
@@ -97,7 +97,7 @@ Fend
 
 The `Jump` command is doing the heavy lifting here—it automatically retracts in Z before moving in X/Y, then descends at the target, creating the "arch" motion that avoids dragging parts across surfaces. `P1`, `P2`, and `P0` are point numbers defined in the Point Editor, not coordinates hardcoded in the program. The `LimZ(50)` parameter overrides the default arch height to 50mm.
 
-**The one thing most outsiders get wrong** is assuming SPEL+ programs run like sequential scripts. They're actually compiled to the controller and run in a real-time environment with multitasking—you can have background tasks monitoring sensors, a main task running motion, and trap handlers for errors, all executing concurrently. The IDE simulation looks like running code on your laptop, but the real execution model is closer to a PLC with motion coprocessors than a Python interpreter.
+**The one thing most outsiders get wrong** is assuming SPEL+ programs run like sequential scripts. They're actually compiled to the controller and run in a real-time environment with multitasking—you can have background tasks monitoring sensors, a main task running motion, and trap handlers for errors, all executing concurrently. The IDE simulation looks like running code on your laptop, but the real execution model is closer to a [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]] with motion coprocessors than a Python interpreter.
 
 </details>
 
@@ -105,8 +105,8 @@ The `Jump` command is doing the heavy lifting here—it automatically retracts i
 <summary><strong>Peripheral Knowledge</strong></summary>
 
 - **[[quick-context/robotic-arm-api-levels]]** - Understanding where EPSON RC+ fits in the hierarchy from low-level servo control to high-level task planning
-- **[[quick-context/robot-cell-integration-best-practices]]** - How to integrate EPSON robots with PLCs, vision systems, and other cell equipment
-- **[[quick-context/plc-vs-software-control]]** - When to use PLC logic vs. robot-native programming for cell coordination
+- **[[quick-context/robot-cell-integration-best-practices]]** - How to integrate EPSON robots with [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]]s, vision systems, and other cell equipment
+- **[[quick-context/plc-vs-software-control]]** - When to use [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]] logic vs. robot-native programming for cell coordination
 - **[[quick-context/sil-rated-safety-functions]]** - Safety considerations for industrial robot programming
 
 </details>
@@ -135,7 +135,7 @@ The `Tool` command sets a coordinate frame offset from the robot's flange to the
 **Q4:** Why can't you treat SPEL+ like a sequential Python script?
 <details>
 <summary>Answer</summary>
-SPEL+ programs are compiled to the controller and run in a real-time multitasking environment. Multiple tasks can run concurrently (main motion, background sensor monitoring, trap handlers), more like a PLC with motion coprocessors than an interpreted script.
+SPEL+ programs are compiled to the controller and run in a real-time multitasking environment. Multiple tasks can run concurrently (main motion, background sensor monitoring, trap handlers), more like a [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]] with motion coprocessors than an interpreted script.
 </details>
 
 **Q5:** What is the tradeoff when using `CP` (Continuous Path) motion?

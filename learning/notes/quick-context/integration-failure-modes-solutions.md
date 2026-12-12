@@ -3,7 +3,7 @@ topic: Solving Robot Cell Integration Failure Modes
 created: 2026-01-17
 ---
 
-> **Related:** [[quick-context/plc-vs-software-control]] | [[quick-context/robot-cell-integration-best-practices]]
+> **Related:** [[learning/notes/quick-context/robot-cell-integration-best-practices]] | [[learning/notes/quick-context/teep]] | [[learning/notes/quick-context/sil-rated-safety-functions]] | [[learning/notes/quick-context/oee-overall-equipment-effectiveness]]
 
 > **TL;DR:** Five architectural patterns (watchdog timers, two-phase handshakes, debouncing, state persistence, and margin monitoring) prevent the deadlocks, race conditions, and cascade failures that plague robot cells in production.
 
@@ -13,7 +13,7 @@ created: 2026-01-17
 
 These five failure modes—deadlock, race conditions, cascade failures, unrecoverable states, and integration drift—are fundamentally **coordination failures in distributed real-time systems**. Unlike software distributed systems where you can retry, buffer, or eventually converge, a robot cell operates in physical space with millisecond timing constraints and thousand-pound machines that can't "roll back."
 
-The problem these solutions address is making automation cells that actually produce parts reliably, not just cells that work during the demo. Without systematic approaches to these failures, you get OEE (Overall Equipment Effectiveness) numbers in the 40-60% range—meaning your multi-million dollar cell sits idle or faulted more than it runs.
+The problem these solutions address is making automation cells that actually produce parts reliably, not just cells that work during the demo. Without systematic approaches to these failures, you get [[learning/notes/quick-context/oee-overall-equipment-effectiveness|OEE]] (Overall Equipment Effectiveness) numbers in the 40-60% range—meaning your multi-million dollar cell sits idle or faulted more than it runs.
 
 The architectural patterns that solve these problems aren't new; they're borrowed from decades of real-time systems theory, distributed computing, and process control—but adapted for environments where "the network partition" might be a severed pneumatic line and "eventual consistency" means a crashed conveyor.
 
@@ -49,7 +49,7 @@ CASE RobotHandshake OF
 END_CASE
 ```
 
-The pattern: one side (typically the PLC) owns all timeouts and breaks symmetry. The robot is never allowed to wait indefinitely for PLC signals—if the PLC doesn't command within X seconds, the robot faults itself rather than hanging.
+The pattern: one side (typically the [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]]) owns all timeouts and breaks symmetry. The robot is never allowed to wait indefinitely for [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]] signals—if the [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]] doesn't command within X seconds, the robot faults itself rather than hanging.
 
 **Race Conditions: Two-phase handshake with explicit acknowledgment**
 
@@ -63,7 +63,7 @@ Wait Sw(plcAcknowledge) = Off, 3     ' Wait for PLC to complete handshake
 Call ExecuteMotion
 ```
 
-This is the automation equivalent of TCP's three-way handshake. The conveyor can't start until the PLC sees `robotReady` drop, which can't happen until the robot sees `plcAcknowledge`, which can't happen until the PLC sees `robotReady` rise. The ordering is enforced by the protocol, not by hoping timing works out.
+This is the automation equivalent of TCP's three-way handshake. The conveyor can't start until the [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]] sees `robotReady` drop, which can't happen until the robot sees `plcAcknowledge`, which can't happen until the [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]] sees `robotReady` rise. The ordering is enforced by the protocol, not by hoping timing works out.
 
 **Cascade Failures: Debounce + fault counters before action**
 
@@ -157,11 +157,11 @@ The architectural patterns exist on a spectrum, and knowing where your applicati
 
 ## ROS2 Approaches to These Failure Modes
 
-ROS2 brings software engineering patterns to robot cell integration, but as discussed in [[quick-context/plc-vs-software-control]], the key is knowing what ROS2 should own (planning, coordination, monitoring) versus what the PLC must own (real-time execution, safety). ROS2's DDS middleware and lifecycle architecture provide first-class solutions to these failure modes—but only for the non-safety-critical coordination layer.
+[[learning/notes/quick-context/ros2-architecture|ROS2]] brings software engineering patterns to robot cell integration, but as discussed in [[quick-context/plc-vs-software-control]], the key is knowing what [[learning/notes/quick-context/ros2-architecture|ROS2]] should own (planning, coordination, monitoring) versus what the [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]] must own (real-time execution, safety). [[learning/notes/quick-context/ros2-architecture|ROS2]]'s DDS middleware and lifecycle architecture provide first-class solutions to these failure modes—but only for the non-safety-critical coordination layer.
 
 **Deadlock: DDS QoS Liveliness + Deadline Policies**
 
-ROS2's DDS layer has built-in deadlock detection through Quality of Service (QoS) policies. Unlike PLC watchdogs you code yourself, these are declarative and enforced by the middleware:
+[[learning/notes/quick-context/ros2-architecture|ROS2]]'s DDS layer has built-in deadlock detection through Quality of Service (QoS) policies. Unlike PLC watchdogs you code yourself, these are declarative and enforced by the middleware:
 
 ```python
 from rclpy.qos import QoSProfile, LivelinessPolicy, DurabilityPolicy
@@ -200,9 +200,9 @@ class CellCoordinator(Node):
         self.transition_to_fault(FaultCode.ROBOT_COMMUNICATION_TIMEOUT)
 ```
 
-**Race Conditions: ROS2 Action Servers with Preemption**
+**Race Conditions: [[learning/notes/quick-context/ros2-architecture|ROS2]] Action Servers with Preemption**
 
-Actions are ROS2's answer to coordinated multi-step operations. They provide built-in goal/feedback/result semantics that prevent race conditions through explicit state management:
+Actions are [[learning/notes/quick-context/ros2-architecture|ROS2]]'s answer to coordinated multi-step operations. They provide built-in goal/feedback/result semantics that prevent race conditions through explicit state management:
 
 ```python
 from rclpy.action import ActionServer, CancelResponse, GoalResponse
@@ -513,7 +513,7 @@ The architecture from [[quick-context/plc-vs-software-control]] applies directly
 <summary><strong>Peripheral Knowledge</strong></summary>
 
 - **[[quick-context/plc-vs-software-control]]** - Understanding the boundary between PLC and software layers for applying these patterns appropriately
-- **[[quick-context/oee-overall-equipment-effectiveness]]** - The metric that quantifies the cost of these failure modes (40-60% OEE vs. 85%+ target)
+- **[[quick-context/oee-overall-equipment-effectiveness]]** - The metric that quantifies the cost of these failure modes (40-60% [[learning/notes/quick-context/oee-overall-equipment-effectiveness|OEE]] vs. 85%+ target)
 - **[[quick-context/preempt-rt]]** - Real-time Linux foundations for when ROS2 needs deterministic timing
 - **[[quick-context/sil-rated-safety-functions]]** - When failure modes become safety-critical and require certified solutions
 

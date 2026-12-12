@@ -4,9 +4,9 @@ created: 2026-01-20
 updated: 2026-01-21
 ---
 
-> **Related:** [[quick-context/3d-printing-slicer-settings]]
+> **Related:** [[learning/notes/quick-context/3d-printing-filament-types]] | [[learning/notes/quick-context/3d-printing-slicer-settings]] | [[learning/notes/quick-context/3d-printer-hotends]] | [[learning/notes/quick-context/playbook-main]] | [[learning/notes/quick-context/existing-account-management-playbook]]
 
-> **TL;DR:** Refill filament is the same plastic without the disposable spool, saving 15-25% cost and eliminating 150-200g of plastic waste per roll. You load refills onto a reusable "master spool" - identical print quality for less money and waste.
+> **TL;DR:** Refill [[learning/notes/quick-context/3d-printing-filament-types|filament]] is the same plastic without the disposable spool, saving 15-25% cost and eliminating 150-200g of plastic waste per roll. You load refills onto a reusable "master spool" - identical print quality for less money and waste.
 
 # Refill vs Spool: 3D Printing Filament Packaging
 
@@ -21,13 +21,13 @@ updated: 2026-01-21
 | **Master spool** | A reusable spool designed to accept refill coils—usually sturdier than disposable spools. |
 | **Refill coil** | Filament wound without a spool, held together with cardboard inserts or zip ties. |
 | **Cardboard core** | Some refills come on a cardboard tube you can print directly from (no rewinding). |
-| **Tangle** | When filament loops cross over each other—can jam your printer or snap the filament. |
-| **Dry box** | Sealed container with desiccant to keep filament moisture-free (refills are more exposed). |
+| **Tangle** | When [[learning/notes/quick-context/3d-printing-filament-types|filament]] loops cross over each other—can jam your printer or snap the [[learning/notes/quick-context/3d-printing-filament-types|filament]]. |
+| **Dry box** | Sealed container with desiccant to keep [[learning/notes/quick-context/3d-printing-filament-types|filament]] moisture-free (refills are more exposed). |
 
 <details>
 <summary><strong>How It Works</strong></summary>
 
-When manufacturers produce filament, the plastic is extruded as a continuous strand and wound onto something for storage and shipping. With traditional spooled filament, that "something" is a molded plastic reel that becomes part of the product you buy—and then discard. With refills, the filament is wound into a self-supporting coil (held together with cardboard inserts, zip ties, or shrink wrap) that you transfer onto your own reusable spool at home. The filament itself is identical; only the packaging differs.
+When manufacturers produce [[learning/notes/quick-context/3d-printing-filament-types|filament]], the plastic is extruded as a continuous strand and wound onto something for storage and shipping. With traditional spooled [[learning/notes/quick-context/3d-printing-filament-types|filament]], that "something" is a molded plastic reel that becomes part of the product you buy—and then discard. With refills, the [[learning/notes/quick-context/3d-printing-filament-types|filament]] is wound into a self-supporting coil (held together with cardboard inserts, zip ties, or shrink wrap) that you transfer onto your own reusable spool at home. The filament itself is identical; only the packaging differs.
 
 The **master spool system** is the key innovation that makes refills practical. A master spool is a reusable reel—typically made of two halves that snap or screw together—designed to accept refill coils. You open the spool, place the refill coil inside, close it, and mount it on your printer exactly like a regular spool. Some refills come on lightweight cardboard cores that fit directly into certain printer systems without requiring a master spool at all. The workflow adds 30-60 seconds of handling time per roll in exchange for the cost savings and waste reduction.
 
@@ -179,7 +179,7 @@ Once mounted, it works exactly like a regular spool.
 
 - [[quick-context/3d-printing-filament-types]] — Different filament materials (PLA, PETG, ABS, etc.) have different moisture sensitivity and storage requirements, which matters more for refills since they lack protective spool packaging
 - [[quick-context/melt-index]] — Understanding [[quick-context/melt-index|melt flow rate]] helps explain why some filaments are more prone to tangling or brittleness when stored improperly as refills
-- [[quick-context/3d-printer-hotends]] — [[quick-context/3d-printer-hotends|Hotend]] compatibility varies by filament type; knowing your hotend's capabilities helps when choosing refill options for specialty materials
+- [[quick-context/3d-printer-hotends]] — [[quick-context/3d-printer-hotends|Hotend]] compatibility varies by filament type; knowing your [[learning/notes/quick-context/3d-printer-hotends|hotend]]'s capabilities helps when choosing refill options for specialty materials
 
 </details>
 

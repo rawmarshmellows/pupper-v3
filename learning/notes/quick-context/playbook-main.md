@@ -1,3 +1,5 @@
+
+> **Related:** [[learning/notes/quick-context/existing-account-management-playbook]] | [[learning/notes/quick-context/cnc-machining]] | [[learning/notes/quick-context/bambu-p2s-print-quality]] | [[learning/notes/quick-context/bambu-ams-automatic-material-system]] | [[learning/notes/quick-context/3d-printing-slicer-settings]]
 # Existing Account Management Playbook
 
 > A step-by-step guide for managing and growing accounts using KARE Segmentation as the primary classification, synthesized with Miller Heiman LAMP, McDonald KAM Model, Challenger methodology, and Post-Sale Engagement frameworks.
@@ -101,7 +103,7 @@ VALUE           │    MAINTAIN     │    GROWTH       │
 
 - **KEEP accounts** land in Protect (high value, defend) or Maintain (low value, efficient)
 - **EXPAND accounts** land in Strategic (high value + potential) or Growth (low value but high potential)
-- **ATTAIN/RECAPTURE** are pre-sale motions—use sales qualification (MEDDPICC) instead
+- **ATTAIN/RECAPTURE** are pre-sale motions—use sales qualification ([[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]]) instead
 
 **Decision flow:**
 1. **First:** Assign KARE category (portfolio motion)
@@ -444,7 +446,7 @@ Anticipate pushback scenarios:
 | "Who should I be talking to?" | Miller Heiman LAMP |
 | "What are we trying to achieve?" | LAMP Charter Statement |
 | "How should I structure this conversation?" | Challenger |
-| "Is this deal real?" | MEDDPICC |
+| "Is this deal real?" | [[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]] |
 
 **Layering KARE + Value/Potential:**
 1. KARE first → determines portfolio motion (Keep, Attain, Recapture, Expand)

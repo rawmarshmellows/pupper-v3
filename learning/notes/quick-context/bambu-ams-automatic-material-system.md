@@ -4,21 +4,21 @@ created: 2026-01-21
 updated: 2026-01-21
 ---
 
-> **Related:** [[quick-context/3d-printer-hotends]], [[quick-context/3d-printing-filament-types]], [[quick-context/bambu-p2s-print-quality]]
+> **Related:** [[learning/notes/quick-context/bambu-p2s-print-quality]] | [[learning/notes/quick-context/playbook-main]] | [[learning/notes/quick-context/existing-account-management-playbook]] | [[learning/notes/quick-context/cnc-machining]] | [[learning/notes/quick-context/3d-printing-slicer-settings]]
 
-> **TL;DR:** The AMS automates multi-color printing and filament backup. It holds 4 spools and automatically retracts, cuts, and loads filament as needed. The killer feature for functional printing is spool backup for unattended long prints - not just colorful artistic prints.
+> **TL;DR:** The AMS automates multi-color printing and [[learning/notes/quick-context/3d-printing-filament-types|filament]] backup. It holds 4 spools and automatically retracts, cuts, and loads [[learning/notes/quick-context/3d-printing-filament-types|filament]] as needed. The killer feature for functional printing is spool backup for unattended long prints - not just colorful artistic prints.
 
 # Bambu AMS: Quick Context
 
 ## The Core Problem
 
-The AMS (Automatic Material System) solves two problems that plague FDM 3D printing: **multi-color/multi-material printing** and **filament runout mid-print**. Without an AMS, printing in multiple colors requires either manual filament swaps (pause print → yank filament → load new color → resume → repeat dozens of times) or buying separate printers for each material. A 4-color print might need 50+ manual swaps over an 8-hour print—one missed swap ruins the entire job. The AMS automates this: it holds 4 spools, and the printer automatically retracts, cuts, and loads the next color as needed. Beyond multi-color, the AMS enables **automatic spool backup**—when one spool runs out mid-print, it seamlessly switches to the next spool of the same material without human intervention. This turns unattended overnight prints from risky gambles into reliable workflows. The system also provides humidity monitoring and RFID auto-detection for Bambu filaments, automatically applying optimal temperature and flow settings.
+The AMS (Automatic Material System) solves two problems that plague FDM 3D printing: **multi-color/multi-material printing** and **[[learning/notes/quick-context/3d-printing-filament-types|filament]] runout mid-print**. Without an AMS, printing in multiple colors requires either manual [[learning/notes/quick-context/3d-printing-filament-types|filament]] swaps (pause print → yank [[learning/notes/quick-context/3d-printing-filament-types|filament]] → load new color → resume → repeat dozens of times) or buying separate printers for each material. A 4-color print might need 50+ manual swaps over an 8-hour print—one missed swap ruins the entire job. The AMS automates this: it holds 4 spools, and the printer automatically retracts, cuts, and loads the next color as needed. Beyond multi-color, the AMS enables **automatic spool backup**—when one spool runs out mid-print, it seamlessly switches to the next spool of the same material without human intervention. This turns unattended overnight prints from risky gambles into reliable workflows. The system also provides humidity monitoring and RFID auto-detection for Bambu [[learning/notes/quick-context/3d-printing-filament-types|filament]]s, automatically applying optimal temperature and flow settings.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
-| **Purge/waste tower** | Sacrificial block printed alongside your model to flush old color from the nozzle before printing new color—the main source of multi-color filament waste. |
+| **Purge/waste tower** | Sacrificial block printed alongside your model to flush old color from the nozzle before printing new color—the main source of multi-color [[learning/notes/quick-context/3d-printing-filament-types|filament]] waste. |
 | **RFID tag** | Embedded chip in Bambu spools that the AMS reads to auto-detect material type, color, and remaining length—third-party filaments require manual profile configuration. |
 | **Filament buffer/hub** | The junction box between AMS and printer that manages filament paths and provides slack for the reverse-Bowden tube—each AMS connects through this. |
 | **Spool backup** | AMS feature that automatically switches to another slot when current spool runs out—requires pre-mapping which slots contain the same material. |
@@ -27,9 +27,9 @@ The AMS (Automatic Material System) solves two problems that plague FDM 3D print
 <details>
 <summary><strong>How It Works</strong></summary>
 
-The AMS operates through a coordinated sequence of mechanical actions controlled by the printer's firmware. When a color change is needed, the extruder first reverses direction to pull the current filament back out of the hotend and through the Bowden tube. A cutting mechanism inside the AMS then snips the filament tip clean, ensuring a fresh end for the next load. The AMS hub—a central junction box—manages the routing between up to four AMS units (16 total slots) and the single path to the printer's toolhead.
+The AMS operates through a coordinated sequence of mechanical actions controlled by the printer's firmware. When a color change is needed, the extruder first reverses direction to pull the current filament back out of the [[learning/notes/quick-context/3d-printer-hotends|hotend]] and through the Bowden tube. A cutting mechanism inside the AMS then snips the filament tip clean, ensuring a fresh end for the next load. The AMS hub—a central junction box—manages the routing between up to four AMS units (16 total slots) and the single path to the printer's toolhead.
 
-For loading, the AMS uses motorized rollers to feed the selected filament through its internal path, into the hub, and down the reverse-Bowden tube to the extruder. The extruder gears then grip the filament and push it through the hotend. Before printing resumes, the printer must **purge** the old color from the nozzle—this is done by extruding material into a waste tower or into the model's infill until only the new color emerges. RFID readers at each slot detect Bambu-branded spools and automatically configure temperature, flow rate, and material type; third-party filaments require manual profile selection in the slicer software.
+For loading, the AMS uses motorized rollers to feed the selected filament through its internal path, into the hub, and down the reverse-Bowden tube to the extruder. The extruder gears then grip the filament and push it through the [[learning/notes/quick-context/3d-printer-hotends|hotend]]. Before printing resumes, the printer must **purge** the old color from the nozzle—this is done by extruding material into a waste tower or into the model's infill until only the new color emerges. RFID readers at each slot detect Bambu-branded spools and automatically configure temperature, flow rate, and material type; third-party filaments require manual profile selection in the [[learning/notes/quick-context/3d-printing-slicer-settings|slicer]] software.
 
 ```
 FILAMENT CHANGE SEQUENCE
@@ -164,7 +164,7 @@ Slots 5-6 are configured as backups for slots 1-2. When slot 1's white runs out 
 <summary><strong>Peripheral Knowledge</strong></summary>
 
 - [[quick-context/3d-printing-filament-types]] — Understanding material properties (PLA, PETG, TPU, etc.) is essential since AMS compatibility varies by filament type; soft and abrasive materials often require manual loading
-- [[quick-context/3d-printer-hotends]] — The hotend determines purge efficiency and material compatibility; all-metal hotends handle higher temps but may require different purge volumes
+- [[quick-context/3d-printer-hotends]] — The [[learning/notes/quick-context/3d-printer-hotends|hotend]] determines purge efficiency and material compatibility; all-metal [[learning/notes/quick-context/3d-printer-hotends|hotend]]s handle higher temps but may require different purge volumes
 - [[quick-context/3d-printing-slicer-settings]] — Slicer configuration (flush volumes, tower placement, color sequencing) directly controls AMS waste and print time overhead
 
 </details>
@@ -199,7 +199,7 @@ A **prime tower** is a separate sacrificial structure printed alongside your mod
 **Q5:** The AMS enables multi-material prints. How do differences in Tg, thermal expansion, and inter-material adhesion create challenges that single-material printing doesn't face?
 <details>
 <summary>Answer</summary>
-Multi-material printing introduces compatibility physics: (1) **Thermal mismatch**—materials with different Tg values cool at different rates, causing warping or delamination at interfaces (PLA shrinks more than PETG as it cools past its Tg); (2) **Adhesion problems**—some materials chemically bond (PLA/PLA) while others don't (PLA won't stick to TPU), requiring careful interface design or soluble interface materials; (3) **Temperature compromises**—the hotend must purge and switch between materials at potentially different optimal temps, risking under-extrusion or degradation; (4) **Expansion differences**—materials with different thermal expansion coefficients create internal stresses that cause cracking during cooling. The AMS mechanically enables swaps, but multi-material physics remains the user's challenge. See: [[quick-context/glass-transition-temperature]] and [[quick-context/3d-printing-filament-types]] for material property details.
+Multi-material printing introduces compatibility physics: (1) **Thermal mismatch**—materials with different Tg values cool at different rates, causing warping or delamination at interfaces (PLA shrinks more than PETG as it cools past its Tg); (2) **Adhesion problems**—some materials chemically bond (PLA/PLA) while others don't (PLA won't stick to TPU), requiring careful interface design or soluble interface materials; (3) **Temperature compromises**—the [[learning/notes/quick-context/3d-printer-hotends|hotend]] must purge and switch between materials at potentially different optimal temps, risking under-extrusion or degradation; (4) **Expansion differences**—materials with different thermal expansion coefficients create internal stresses that cause cracking during cooling. The AMS mechanically enables swaps, but multi-material physics remains the user's challenge. See: [[quick-context/glass-transition-temperature]] and [[quick-context/3d-printing-filament-types]] for material property details.
 </details>
 
 </details>

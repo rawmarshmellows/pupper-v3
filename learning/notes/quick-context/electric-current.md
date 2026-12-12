@@ -3,30 +3,30 @@ topic: Electric Current
 created: 2026-01-22
 ---
 
-> **Related:** [[quick-context/electric-magnetic-field-unification|Field Unification]] | [[quick-context/electrolysis]] | [[quick-context/electricity-generation]] | [[quick-context/thermal-noise-electronics]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/quick-context/voltage-current-causality]] | [[learning/notes/quick-context/electric-magnetic-field-unification]] | [[learning/notes/micro-context/tail-current]] | [[learning/notes/micro-context/quiescent-supply-current]] | [[learning/notes/micro-context/input-bias-current]]
 
 > **TL;DR:** Electric current is the flow of electric charge (electrons moving through a conductor) that carries energy from source to destination, and in electrochemistry, current directly determines reaction rate through Faraday's law (Q = I x t)—double the current means double the product.
 
 ## The Core Problem
 
-Imagine you have energy in one place (a battery, a power plant) and you need to do work somewhere else (power a motor, split water molecules, light a bulb). Electric current is the **flow of electric charge**—specifically, electrons moving through a conductor—that carries energy from source to destination. Without current, there's no way to transmit electrical energy. No current means: no lights, no motors, no electrolysis, no electronics. In [[quick-context/electrolysis|electrolysis]], current is especially critical because it determines **how fast** chemical reactions happen at the [[quick-context/electrodes|electrodes]]. The equation Q = I x t (charge = current x time) from Faraday's laws means that doubling your current doubles your reaction rate—you produce twice as much hydrogen, aluminum, or chlorine in the same time. Current is the "speed dial" for electrochemistry.
+Imagine you have energy in one place (a battery, a power plant) and you need to do work somewhere else (power a motor, split water molecules, light a bulb). Electric current is the **flow of electric charge**—specifically, electrons moving through a conductor—that carries energy from source to destination. Without current, there's no way to transmit electrical energy. No current means: no lights, no motors, no [[learning/notes/quick-context/electrolysis|electrolysis]], no electronics. In [[quick-context/electrolysis|electrolysis]], current is especially critical because it determines **how fast** chemical reactions happen at the [[quick-context/electrodes|electrodes]]. The equation Q = I x t (charge = current x time) from Faraday's laws means that doubling your current doubles your reaction rate—you produce twice as much hydrogen, aluminum, or chlorine in the same time. Current is the "speed dial" for electrochemistry.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
 | **Ampere (A)** | The unit of current. 1 ampere = 1 coulomb of charge flowing per second. A typical phone charger: 1-2A. Household circuit: 15-20A. Car starter motor: 200-400A. |
-| **Coulomb (C)** | The unit of electric charge. One coulomb = the charge of about 6.24 x 10^18 electrons. In Q = I x t, charge is what actually does the chemistry in electrolysis. |
+| **Coulomb (C)** | The unit of electric charge. One coulomb = the charge of about 6.24 x 10^18 electrons. In Q = I x t, charge is what actually does the chemistry in [[learning/notes/quick-context/electrolysis|electrolysis]]. |
 | **Direct Current (DC)** | Current that flows in ONE direction only—like water flowing downhill. [[quick-context/galvanic-cells-batteries|Batteries]] produce DC. Electrolysis requires DC (electrons must consistently enter at [[quick-context/electrodes|cathode]], exit at [[quick-context/electrodes|anode]]). |
-| **Alternating Current (AC)** | Current that reverses direction many times per second (60 Hz in US = 60 reversals/second). Wall outlets provide AC. Must convert to DC for electrolysis. |
-| **Current Density** | Current per unit area (A/cm² or A/m²). Critical for electrolysis (too low = slow; too high = electrode damage) and [[quick-context/electromigration|electromigration]] in chip wires (too high = wire failure). |
+| **Alternating Current (AC)** | Current that reverses direction many times per second (60 Hz in US = 60 reversals/second). Wall outlets provide AC. Must convert to DC for [[learning/notes/quick-context/electrolysis|electrolysis]]. |
+| **Current Density** | Current per unit area (A/cm² or A/m²). Critical for [[learning/notes/quick-context/electrolysis|electrolysis]] (too low = slow; too high = electrode damage) and [[quick-context/electromigration|electromigration]] in chip wires (too high = wire failure). |
 
 <details>
 <summary><strong>How It Works</strong></summary>
 
 Electric current is the organized movement of [[quick-context/subatomic-particles|electrons]] through a conductor. In a metal wire, countless free electrons normally drift randomly in all directions—no net flow. When you connect a battery or power supply, it creates an electric field that pushes electrons in one direction. Each electron doesn't travel far (they actually move quite slowly, just millimeters per second), but when one electron enters one end of the wire, it immediately pushes on its neighbors, which push on their neighbors, creating a near-instantaneous chain reaction. The effect travels at close to the speed of light even though individual electrons crawl.
 
-The amount of current (measured in amperes) tells you how much charge passes a point per second. One ampere means one coulomb of charge (about 6.24 x 10^18 electrons) flows past every second. This rate directly determines how fast work gets done: more electrons flowing means more chemical reactions in electrolysis, more photons from a light bulb, more magnetic force in a motor. The relationship is linear—double the current, double the rate of work.
+The amount of current (measured in amperes) tells you how much charge passes a point per second. One ampere means one coulomb of charge (about 6.24 x 10^18 electrons) flows past every second. This rate directly determines how fast work gets done: more electrons flowing means more chemical reactions in [[learning/notes/quick-context/electrolysis|electrolysis]], more photons from a light bulb, more magnetic force in a motor. The relationship is linear—double the current, double the rate of work.
 
 ```
 HOW ELECTRONS ACTUALLY MOVE IN A WIRE
@@ -200,7 +200,7 @@ Voltage can exist WITHOUT current. Current CANNOT exist without voltage.
 
 Current vs. Safety and Efficiency
 
-The central tradeoff practitioners navigate is between **high current for fast results** and **the problems high current creates**. More current means faster electrolysis, brighter lights, stronger motors—but it also means:
+The central tradeoff practitioners navigate is between **high current for fast results** and **the problems high current creates**. More current means faster [[learning/notes/quick-context/electrolysis|electrolysis]], brighter lights, stronger motors—but it also means:
 
 1. **Heat generation**: Current flowing through resistance produces heat (P = I²R). Double the current, quadruple the heat. This wastes energy and can melt wires or damage components.
 2. **Larger conductors**: High current requires thicker wires to avoid overheating—copper for house wiring, massive aluminum busbars in industrial facilities.
@@ -346,7 +346,7 @@ battery              │ Low voltage          │ HUGE current = dangerous!
 
 - **Electrochemical Series** — The ranking of elements by how easily they gain/lose electrons. Combined with current, this determines what reactions happen and at what rates during electrolysis.
 
-- **[[quick-context/electricity-generation]]** — How electricity is created in the first place: electromagnetic induction (generators), chemical reactions (batteries), and photovoltaics (solar). Understanding current flow is essential for understanding all generation methods.
+- **[[quick-context/electricity-generation]]** — How electricity is created in the first place: [[learning/notes/micro-context/electromagnetic-induction|electromagnetic induction]] (generators), chemical reactions (batteries), and photovoltaics (solar). Understanding current flow is essential for understanding all generation methods.
 
 - **[[quick-context/coil-magnetic-field]]** — Why current through a coil creates a magnetic field. Moving charges create magnetic fields, and coiling the wire concentrates those fields into a powerful electromagnet.
 

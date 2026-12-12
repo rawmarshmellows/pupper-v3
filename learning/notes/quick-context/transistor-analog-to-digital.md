@@ -3,7 +3,7 @@ topic: Transistors - From Imperfect Analog Devices to Digital Switches
 created: 2026-01-25
 ---
 
-> **Related:** [[quick-context/transistor]] | [[quick-context/doped-silicon]] | [[quick-context/semiconductor-fabrication]] | [[quick-context/thermal-noise-electronics]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/micro-context/adc-analog-to-digital-converter]] | [[learning/notes/quick-context/transistor-design-history]] | [[learning/notes/quick-context/transistor]] | [[learning/notes/quick-context/pcb-chip-transistor-hierarchy]] | [[learning/notes/quick-context/parallel-vs-series-voltage]]
 
 > **TL;DR:** Digital circuits are actually analog circuits in disguise—transistors are imperfect devices that smoothly transition, leak current, and suffer from noise, but engineering tricks like noise margins, regenerative CMOS logic, and clock timing force them to behave like perfect binary switches.
 
@@ -423,7 +423,7 @@ NOISE AND VARIATION IN REAL CHIPS:
 
 - **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
 
-- **[[quick-context/transistor|Transistors]]** — The physical devices this document explains. Understanding the basic MOSFET structure (gate, source, drain, channel) is prerequisite.
+- **[[quick-context/transistor|Transistors]]** — The physical devices this document explains. Understanding the basic [[learning/notes/micro-context/mosfet|MOSFET]] structure (gate, source, drain, channel) is prerequisite.
 
 - **[[quick-context/doped-silicon|Doped Silicon]]** — Why transistors have the transfer characteristics they do. The PN junctions and carrier physics explain subthreshold conduction and leakage.
 
@@ -435,7 +435,7 @@ NOISE AND VARIATION IN REAL CHIPS:
 
 - **Boolean Logic and CMOS Design** — How complementary transistors create regenerative logic gates. CMOS is specifically designed to produce clean digital outputs from imperfect analog transistors.
 
-- **[[quick-context/transistor-design-history|Transistor Design History]]** — How transistor architectures evolved to combat leakage. FinFET and GAA were invented specifically because planar MOSFETs couldn't control short-channel effects at small scales.
+- **[[quick-context/transistor-design-history|Transistor Design History]]** — How transistor architectures evolved to combat leakage. FinFET and GAA were invented specifically because planar [[learning/notes/micro-context/mosfet|MOSFET]]s couldn't control short-channel effects at small scales.
 
 </details>
 

@@ -3,7 +3,7 @@ topic: Electrical Power (Watts, Joules, Energy)
 created: 2026-02-06
 ---
 
-> **Related:** [[quick-context/electric-current]] | [[quick-context/resistor]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/micro-context/power-supply-rejection-ratio]] | [[learning/notes/micro-context/power-inductor]] | [[learning/notes/quick-context/wire-bonding]] | [[learning/notes/quick-context/voltage-thermodynamics-electrolysis]] | [[learning/notes/quick-context/voltage-current-causality]]
 
 > **TL;DR:** Power (watts) is the rate at which energy (joules) is transferred or converted—P = V × I tells you how much work a circuit does per second, and understanding power is essential because every watt not delivered to the load becomes heat that must be managed, making thermal design the central constraint of modern electronics.
 
@@ -113,7 +113,7 @@ THE THERMAL CONSTRAINT
 | Power Source | Efficiency | Waste Heat | Use Case |
 |-------------|-----------|-----------|----------|
 | **Linear regulator** | 30-60% | High | Low-noise analog, <500 mA |
-| **Buck converter** | 85-95% | Low | Step-down, most digital |
+| **[[learning/notes/micro-context/buck-converter|Buck converter]]** | 85-95% | Low | Step-down, most digital |
 | **Boost converter** | 80-92% | Low | Step-up, battery-powered |
 | **Class D amplifier** | 85-93% | Low | Audio amplification |
 | **Class AB amplifier** | 50-70% | Medium-high | High-fidelity audio |
@@ -194,7 +194,7 @@ POWER FLOW: WALL OUTLET → PHONE BATTERY
 **Q2:** A linear regulator converts 12V to 3.3V at 200 mA. How much power is wasted as heat?
 <details>
 <summary>Answer</summary>
-**1.74W.** Pin = 12V × 0.2A = 2.4W. Pout = 3.3V × 0.2A = 0.66W. Ploss = 2.4 - 0.66 = 1.74W. Efficiency = 0.66/2.4 = 27.5%. This is why a buck converter (90%+ efficient) is preferred for large voltage drops.
+**1.74W.** Pin = 12V × 0.2A = 2.4W. Pout = 3.3V × 0.2A = 0.66W. Ploss = 2.4 - 0.66 = 1.74W. Efficiency = 0.66/2.4 = 27.5%. This is why a [[learning/notes/micro-context/buck-converter|buck converter]] (90%+ efficient) is preferred for large voltage drops.
 </details>
 
 **Q3:** Your phone battery is 15 Wh. At 4W average power consumption, how long does it last?
@@ -212,7 +212,7 @@ POWER FLOW: WALL OUTLET → PHONE BATTERY
 **Q5:** Why did fast charging standards move to higher voltages (9V, 12V, 20V) instead of higher current?
 <details>
 <summary>Answer</summary>
-**To reduce I²R losses in the cable.** For the same power, doubling voltage halves current, which reduces cable heating by 4× (since P_loss = I²R). Delivering 60W at 5V requires 12A (massive cable losses), but 60W at 20V requires only 3A (manageable losses with standard cables). The phone internally converts the high voltage down to battery voltage using an efficient buck converter.
+**To reduce I²R losses in the cable.** For the same power, doubling voltage halves current, which reduces cable heating by 4× (since P_loss = I²R). Delivering 60W at 5V requires 12A (massive cable losses), but 60W at 20V requires only 3A (manageable losses with standard cables). The phone internally converts the high voltage down to battery voltage using an efficient [[learning/notes/micro-context/buck-converter|buck converter]].
 </details>
 
 </details>

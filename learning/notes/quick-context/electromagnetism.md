@@ -5,7 +5,7 @@ created: 2026-02-09
 
 # Electromagnetism
 
-> **Related:** [[quick-context/electric-magnetic-field-unification|Field Unification]] | [[quick-context/electric-current]] | [[quick-context/inductor]] | [[quick-context/electricity-generation]] | [[quick-context/capacitor]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/quick-context/wire-bonding]] | [[learning/notes/quick-context/voltage-thermodynamics-electrolysis]] | [[learning/notes/quick-context/voltage-current-causality]] | [[learning/notes/quick-context/voltage]] | [[learning/notes/quick-context/uart]]
 
 > **TL;DR:** Electromagnetism is the unified physics of electric and magnetic fields—moving charges create magnetic fields, changing magnetic fields create electric fields, and this interplay enables motors, generators, transformers, inductors, and all wireless communication. Maxwell unified these phenomena in 1865, revealing that light itself is an electromagnetic wave.
 
@@ -247,7 +247,7 @@ carrying energy from the sun to Earth across 150 million km of vacuum.
 
 ## How a Generator Creates Electricity
 
-A generator converts mechanical rotation into electrical current using electromagnetic induction. This is how 99%+ of grid electricity is produced.
+A generator converts mechanical rotation into electrical current using [[learning/notes/micro-context/electromagnetic-induction|electromagnetic induction]]. This is how 99%+ of grid electricity is produced.
 
 ```
 GENERATOR OPERATION — Step by Step
@@ -351,7 +351,7 @@ GENERATOR OPERATION — Step by Step
 
 - **[[quick-context/capacitor]]** — Capacitors store energy in electric fields; inductors store energy in magnetic fields. They are electromagnetic duals: I = C×dV/dt vs. V = L×dI/dt.
 
-- **[[micro-context/electromagnetic-induction]]** — Glossary-style definition of electromagnetic induction with Faraday's law.
+- **[[micro-context/electromagnetic-induction]]** — Glossary-style definition of [[learning/notes/micro-context/electromagnetic-induction|electromagnetic induction]] with Faraday's law.
 
 - **[[quick-context/lenzs-law]]** — Why the minus sign in Faraday's Law matters: the induced EMF opposes the change that caused it, enforcing conservation of energy.
 

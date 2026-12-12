@@ -5,13 +5,13 @@ created: 2026-03-10
 
 # ROS2 Architecture — Robot Operating System 2 for Pupper v3
 
-> **Related:** [[quick-context/pupper-v3-labs]] | [[quick-context/pupper-brain]] | [[quick-context/pupper-bom-control-board]]
+> **Related:** [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement]] | [[learning/notes/quick-context/switches-to-registers-storing-data]] | [[learning/notes/quick-context/robotic-arm-api-levels]] | [[learning/notes/quick-context/raspberry-pi-ai-hat]] | [[learning/notes/quick-context/raspberry-pi-5-components]]
 
-> **TL;DR:** ROS2 is the middleware framework that connects every software component on the Pupper v3 — from motor PD controllers to neural network policies to LLM voice agents — through a publish/subscribe messaging system where nodes communicate over named topics, allowing each of the 7 CS123 labs to add new capabilities without modifying existing code.
+> **TL;DR:** ROS2 is the middleware framework that connects every software component on the [[learning/notes/quick-context/pupper-v3-labs|Pupper]] v3 — from motor PD controllers to neural network policies to LLM voice agents — through a publish/subscribe messaging system where nodes communicate over named topics, allowing each of the 7 CS123 labs to add new capabilities without modifying existing code.
 
 ## The Core Problem
 
-A walking robot that sees, talks, and tracks objects is not one program — it is dozens of programs running simultaneously. The PD controller needs joint positions at 200 Hz. The inverse kinematics solver runs at 20 Hz. The neural locomotion policy updates at 50 Hz. The vision detector processes frames at 5 Hz. The LLM voice agent responds in seconds. These processes have wildly different rates, different programming languages, and different computational requirements (some run on the Pi's ARM cores, others could run on edge accelerators). Without a communication framework, you would spend more time writing socket code, serialization formats, and synchronization logic than writing actual robotics algorithms.
+A walking robot that sees, talks, and tracks objects is not one program — it is dozens of programs running simultaneously. The PD controller needs joint positions at 200 Hz. The [[learning/notes/quick-context/pupper-lab3-inverse-kinematics|inverse kinematics]] solver runs at 20 Hz. The neural locomotion policy updates at 50 Hz. The vision detector processes frames at 5 Hz. The LLM voice agent responds in seconds. These processes have wildly different rates, different programming languages, and different computational requirements (some run on the Pi's ARM cores, others could run on edge accelerators). Without a communication framework, you would spend more time writing socket code, serialization formats, and synchronization logic than writing actual robotics algorithms.
 
 ROS2 (Robot Operating System 2) solves this by providing a standardized publish/subscribe middleware built on DDS (Data Distribution Service). Each software component runs as an independent **node**. Nodes communicate by publishing **messages** to named **topics** — any node can subscribe to any topic, and ROS2 handles the serialization, transport, and delivery. This decouples producers from consumers: the PD controller doesn't know or care whether its joint commands came from a hand-tuned IK solver (Lab 3), a gait generator (Lab 4), or a neural network (Lab 5). It just reads from the same topic.
 
@@ -24,7 +24,7 @@ This architecture is what makes the 7-lab progression possible. Each lab adds ne
 | **Node** | An independent process that performs one task — e.g., `pd_controller_node`, `neural_controller`, `hailo_detection`, `realtime_voice`. Each node has its own update rate and lifecycle. Nodes are the unit of modularity in ROS2. |
 | **Topic** | A named communication channel — e.g., `/joint_states`, `/cmd_vel`, `/detections`. Topics are typed: only messages of the declared type can be published. Topics decouple publishers from subscribers; neither needs to know the other exists. |
 | **Publisher / Subscriber** | The two ends of a topic connection. A publisher sends messages (e.g., the vision node publishes `Detection2DArray` to `/detections`). A subscriber receives them (e.g., the state machine subscribes to `/detections`). One topic can have multiple publishers and multiple subscribers simultaneously. |
-| **Message Type** | A structured data format defined in `.msg` files — e.g., `sensor_msgs/JointState` contains `name[]`, `position[]`, `velocity[]`, `effort[]` fields. Common types on Pupper: `JointState`, `Float64MultiArray`, `Twist`, `Detection2DArray`, `String`. |
+| **Message Type** | A structured data format defined in `.msg` files — e.g., `sensor_msgs/JointState` contains `name[]`, `position[]`, `velocity[]`, `effort[]` fields. Common types on [[learning/notes/quick-context/pupper-v3-labs|Pupper]]: `JointState`, `Float64MultiArray`, `Twist`, `Detection2DArray`, `String`. |
 | **Launch File** | A Python script (`.launch.py`) that starts multiple nodes with configured parameters in one command. Launch files specify which nodes to run, remap topic names, load YAML config files, and set ROS2 parameters — they are the "recipe" for bringing up an entire lab's node graph. |
 
 <details>
@@ -211,7 +211,7 @@ A 1-5 ms spike might seem small, but at a 1 kHz control loop, a single late mess
 
 ### The Pupper Solution: Split the Architecture
 
-This is why the Pupper v3 uses a **two-tier architecture** that assigns each control loop to the right layer:
+This is why the [[learning/notes/quick-context/pupper-v3-labs|Pupper]] v3 uses a **two-tier architecture** that assigns each control loop to the right layer:
 
 ```
 CONTROL FREQUENCY TIERS
@@ -231,9 +231,9 @@ CONTROL FREQUENCY TIERS
   "never miss a deadline"          "usually meets deadlines"
 ```
 
-The STM32 microcontrollers handle everything that must happen every millisecond without exception — current regulation, encoder reading, CAN communication. ROS2 on the Pi handles everything above 5 ms period — joint-level PD control, trajectory planning, neural network inference, vision, voice. The ros2_control `forward_command_controller` sits at the boundary: it runs as a ROS2 node but communicates with the STM32 hardware interface over SPI at a fixed rate.
+The [[learning/notes/micro-context/stm32-microcontroller|STM32]] microcontrollers handle everything that must happen every millisecond without exception — current regulation, encoder reading, CAN communication. ROS2 on the Pi handles everything above 5 ms period — joint-level PD control, trajectory planning, neural network inference, vision, voice. The ros2_control `forward_command_controller` sits at the boundary: it runs as a ROS2 node but communicates with the [[learning/notes/micro-context/stm32-microcontroller|STM32]] hardware interface over [[learning/notes/micro-context/spi|SPI]] at a fixed rate.
 
-This split explains a recurring pattern in the labs: **you never write code that directly talks to motors**. Your ROS2 nodes publish joint targets or velocity commands, and the ros2_control + STM32 stack translates those into actual motor current at rates your ROS2 node could never sustain reliably.
+This split explains a recurring pattern in the labs: **you never write code that directly talks to motors**. Your ROS2 nodes publish joint targets or velocity commands, and the ros2_control + [[learning/notes/micro-context/stm32-microcontroller|STM32]] stack translates those into actual motor current at rates your ROS2 node could never sustain reliably.
 
 ### Why Not ROS1?
 
@@ -244,7 +244,7 @@ ROS2 replaced ROS1 specifically to improve real-time capabilities. ROS1 used a c
 <details>
 <summary><strong>Concrete Example</strong> — Message flow for a velocity command</summary>
 
-Here's the exact sequence of events when you publish a `Twist` message to make Pupper walk forward. This traces through the full Lab 5+ stack, showing every topic and message type at each hop.
+Here's the exact sequence of events when you publish a `Twist` message to make [[learning/notes/quick-context/pupper-v3-labs|Pupper]] walk forward. This traces through the full Lab 5+ stack, showing every topic and message type at each hop.
 
 ### Step-by-Step Trace
 
@@ -364,7 +364,7 @@ ABSTRACTION LAYERS
                                      (electrical actuation)
 ```
 
-Each layer only knows about its immediate inputs and outputs. The neural controller doesn't know about CAN buses. The STM32 doesn't know about Twist messages. This separation is what makes the system maintainable — you can swap the neural controller for a hand-tuned gait (Lab 4) or an IK solver (Lab 3) by changing which node publishes to `/joint_position_targets`, and nothing downstream changes.
+Each layer only knows about its immediate inputs and outputs. The neural controller doesn't know about [[learning/notes/quick-context/can-bus|CAN bus]]es. The [[learning/notes/micro-context/stm32-microcontroller|STM32]] doesn't know about Twist messages. This separation is what makes the system maintainable — you can swap the neural controller for a hand-tuned gait (Lab 4) or an IK solver (Lab 3) by changing which node publishes to `/joint_position_targets`, and nothing downstream changes.
 
 </details>
 
@@ -373,9 +373,9 @@ Each layer only knows about its immediate inputs and outputs. The neural control
 
 - **DDS (Data Distribution Service)** — The underlying communication standard ROS2 is built on. DDS provides automatic peer discovery, configurable QoS policies, and supports both shared-memory (same machine) and UDP (network) transport. The default DDS implementation on the Pi is Fast-DDS (eProsima). You rarely interact with DDS directly — ROS2 wraps it — but understanding DDS explains why ROS2 can discover nodes without a central server.
 
-- **QoS Profiles (Quality of Service)** — ROS2 lets you configure reliability, durability, and history depth per topic. The two most common profiles on Pupper: **best-effort** (used for `/cmd_vel`, `/joint_states` — drop stale messages rather than queue them) and **reliable** (used for `/tracking_control` — ensure every command arrives). Mismatched QoS between publisher and subscriber is the #1 cause of "my subscriber never receives messages" bugs.
+- **QoS Profiles (Quality of Service)** — ROS2 lets you configure reliability, durability, and history depth per topic. The two most common profiles on [[learning/notes/quick-context/pupper-v3-labs|Pupper]]: **best-effort** (used for `/cmd_vel`, `/joint_states` — drop stale messages rather than queue them) and **reliable** (used for `/tracking_control` — ensure every command arrives). Mismatched QoS between publisher and subscriber is the #1 cause of "my subscriber never receives messages" bugs.
 
-- **ros2_control Framework** — The standardized interface between ROS2 nodes and robot hardware. Defines `HardwareInterface` (reads/writes to physical actuators), `Controller` (implements control laws), and `ControllerManager` (loads and switches controllers at runtime). Pupper uses `forward_command_controller` to bridge ROS2 topics to motor commands. See the YAML config files in each lab for interface definitions.
+- **ros2_control Framework** — The standardized interface between ROS2 nodes and robot hardware. Defines `HardwareInterface` (reads/writes to physical actuators), `Controller` (implements control laws), and `ControllerManager` (loads and switches controllers at runtime). [[learning/notes/quick-context/pupper-v3-labs|Pupper]] uses `forward_command_controller` to bridge ROS2 topics to motor commands. See the YAML config files in each lab for interface definitions.
 
 - **colcon Build System** — The build tool for ROS2 workspaces. `colcon build` compiles all packages in a workspace, resolving dependencies automatically. `source install/setup.bash` loads the built packages into your environment. Most lab code is Python (no compilation needed), but the ros2_control hardware interface and C++ nodes require building.
 
@@ -385,11 +385,11 @@ Each layer only knows about its immediate inputs and outputs. The neural control
 
 - **rosbag** — Records and replays ROS2 topic data. `ros2 bag record /joint_states /cmd_vel` captures all messages with timestamps; `ros2 bag play` replays them. Essential for debugging: record a failed walking attempt, then replay the data through your analysis nodes offline without needing the physical robot.
 
-- **[[quick-context/pupper-brain]]** — The dual-STM32 + Raspberry Pi hardware architecture. The STM32s handle the 1 kHz loops below the ROS2 layer; the Pi runs ROS2 nodes for everything above. Understanding the hardware split explains why certain control loops are in ROS2 and others are not.
+- **[[quick-context/pupper-brain]]** — The dual-[[learning/notes/micro-context/stm32-microcontroller|STM32]] + [[learning/notes/quick-context/raspberry-pi-5-components|Raspberry Pi]] hardware architecture. The [[learning/notes/micro-context/stm32-microcontroller|STM32]]s handle the 1 kHz loops below the ROS2 layer; the Pi runs ROS2 nodes for everything above. Understanding the hardware split explains why certain control loops are in ROS2 and others are not.
 
 - **[[quick-context/pupper-v3-labs]]** — The 7-lab CS123 curriculum. Each lab adds ROS2 nodes to the graph: Lab 1 (PD controller), Lab 2 (FK + RViz marker), Lab 3 (IK node), Lab 4 (gait node), Lab 5 (neural controller subscribing to `/cmd_vel`), Lab 6 (realtime_voice publishing to `/gpt4_response_topic`), Lab 7 (hailo_detection + state machine + `/tracking_control`).
 
-- **[[quick-context/pupper-bom-control-board]]** — The physical hardware that ros2_control's hardware interface talks to. The SPI connection to the STM32, the CAN transceivers to the servos, and the IMU that provides orientation data to `/joint_states` are all components on this board.
+- **[[quick-context/pupper-bom-control-board]]** — The physical hardware that ros2_control's hardware interface talks to. The [[learning/notes/micro-context/spi|SPI]] connection to the STM32, the [[learning/notes/micro-context/can-bus-transceiver|CAN transceiver]]s to the servos, and the IMU that provides orientation data to `/joint_states` are all components on this board.
 
 </details>
 

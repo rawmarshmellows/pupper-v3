@@ -3,11 +3,13 @@ term: Quiescent Supply Current (I_S)
 created: 2026-06-07
 ---
 
+
+> **Related:** [[learning/notes/quick-context/voltage-current-causality]] | [[learning/notes/quick-context/electric-current]] | [[learning/notes/micro-context/tail-current]] | [[learning/notes/micro-context/power-supply-rejection-ratio]] | [[learning/notes/micro-context/input-bias-current]]
 # Quiescent Supply Current ($I_S$)
 
 > **See also:** [[quick-context/comparator-specification]] | [[micro-context/tail-current]] | [[quick-context/comparator]]
 
-**Definition:** The standing current a comparator or op-amp draws from its supply just to stay biased and ready, even when its output isn't switching. For micropower parts it is microamps.
+**Definition:** The standing current a [[learning/notes/quick-context/comparator|comparator]] or [[learning/notes/quick-context/op-amp|op-amp]] draws from its supply just to stay biased and ready, even when its output isn't switching. For micropower parts it is microamps.
 
 ## How It Works
 
@@ -29,4 +31,4 @@ created: 2026-06-07
    7 uA -> years off a single coin cell.
 ```
 
-**Key insight:** Quiescent current is the price of always-on readiness — it's why a micropower comparator can watch a battery for years off the same cell it monitors, while a fast comparator might drain that cell in days.
+**Key insight:** Quiescent current is the price of always-on readiness — it's why a micropower [[learning/notes/quick-context/comparator|comparator]] can watch a battery for years off the same cell it monitors, while a fast [[learning/notes/quick-context/comparator|comparator]] might drain that cell in days.

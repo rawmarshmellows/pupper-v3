@@ -3,7 +3,7 @@ topic: Frequency and Filtering
 created: 2026-02-06
 ---
 
-> **Related:** [[quick-context/impedance-and-reactance]] | [[quick-context/capacitor]] | [[quick-context/inductor]] | [[small-context/decibels-across-domains|Why decibels]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/quick-context/wire-bonding]] | [[learning/notes/quick-context/voltage-thermodynamics-electrolysis]] | [[learning/notes/quick-context/voltage-current-causality]] | [[learning/notes/quick-context/voltage]] | [[learning/notes/quick-context/uart]]
 
 > **TL;DR:** Real-world signals are mixtures of many frequencies; filters use the frequency-dependent behavior of [[quick-context/capacitor|capacitors]] and [[quick-context/inductor|inductors]] (described by [[quick-context/impedance-and-reactance|impedance]]) to keep desired frequencies and reject unwanted ones—they're essential for separating signals from noise, processing audio, and preventing electromagnetic interference.
 
@@ -185,13 +185,13 @@ EMI FILTER
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/impedance-and-reactance]]** — Filters work because capacitive and inductive reactance change with frequency. Understanding impedance is prerequisite to understanding filter behavior.
+- **[[quick-context/impedance-and-reactance]]** — Filters work because capacitive and inductive [[learning/notes/quick-context/impedance-and-reactance|reactance]] change with frequency. Understanding [[learning/notes/quick-context/impedance-and-reactance|impedance]] is prerequisite to understanding filter behavior.
 
-- **[[quick-context/capacitor]]** — The primary component in most filters. Its reactance (Xc = 1/2πfC) decreasing with frequency is what makes low-pass filters work.
+- **[[quick-context/capacitor]]** — The primary component in most filters. Its [[learning/notes/quick-context/impedance-and-reactance|reactance]] (Xc = 1/2πfC) decreasing with frequency is what makes low-pass filters work.
 
 - **[[quick-context/inductor]]** — Inductors combined with capacitors form second-order filters with -40 dB/decade rolloff and LC resonant circuits at f = 1/(2π√LC).
 
-- **[[quick-context/resistor]]** — RC filters are the simplest and most common. The R sets the impedance level and, together with C, determines the cutoff frequency.
+- **[[quick-context/resistor]]** — RC filters are the simplest and most common. The R sets the [[learning/notes/quick-context/impedance-and-reactance|impedance]] level and, together with C, determines the cutoff frequency.
 
 - **[[quick-context/thermal-noise-electronics]]** — Filtering reduces noise by limiting bandwidth. A filter with 1 kHz bandwidth passes 1/1000th the noise power of a 1 MHz bandwidth system.
 
@@ -229,7 +229,7 @@ EMI FILTER
 **Q5:** To make an RC high-pass filter from an RC low-pass filter, what do you change?
 <details>
 <summary>Answer</summary>
-**Swap the resistor and capacitor positions.** In a low-pass, the resistor is in series and the capacitor shunts to ground. In a high-pass, the capacitor is in series and the resistor shunts to ground. The cutoff frequency formula fc = 1/(2πRC) stays the same. At low frequencies the capacitor has high impedance (blocks signal); at high frequencies it has low impedance (passes signal).
+**Swap the resistor and capacitor positions.** In a low-pass, the resistor is in series and the capacitor shunts to ground. In a high-pass, the capacitor is in series and the resistor shunts to ground. The cutoff frequency formula fc = 1/(2πRC) stays the same. At low frequencies the capacitor has high [[learning/notes/quick-context/impedance-and-reactance|impedance]] (blocks signal); at high frequencies it has low [[learning/notes/quick-context/impedance-and-reactance|impedance]] (passes signal).
 </details>
 
 </details>

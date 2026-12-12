@@ -5,7 +5,7 @@ created: 2026-06-07
 
 # Can the MCP6541 (LCSC C623499) Replace the LMC7211-N?
 
-> **Related:** [[quick-context/comparator-specification|Reading a Comparator Datasheet]] | [[quick-context/tlv7211-as-lmc7211-replacement|TLV7211: the unconditional drop-in]] | [[quick-context/comparator]] | [[quick-context/op-amp]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/quick-context/tlv7211-as-lmc7211-replacement]] | [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement]] | [[learning/notes/quick-context/wire-bonding]] | [[learning/notes/quick-context/voltage-thermodynamics-electrolysis]] | [[learning/notes/quick-context/voltage-current-causality]]
 >
 > **Parts compared:** [LMC7211-N (TI) — local PDF](lmc7211-n.pdf) vs **MCP6541RT-I/OT** (Microchip), the device behind LCSC part number **C623499** ([datasheet PDF](../micro-context/C623499.pdf)). This note *uses the cross-reference checklist* from [[quick-context/comparator-specification#choosing-a-replacement|comparator-specification → Choosing a Replacement]].
 
@@ -112,14 +112,14 @@ SUPPLY-RANGE OVERLAP   (●━━● operating range;  ┄╳ absolute-max limit
 
 #### The behavior change: built-in hysteresis
 
-The LMC7211-N has **zero** internal hysteresis — its threshold is a single point, and you add hysteresis with an external feedback resistor if you want clean switching on slow/noisy signals. The MCP6541 has **~3.3 mV of hysteresis baked in** (1.5–6.5 mV range). For most threshold-detect circuits this is a *bonus* (cleaner edges, no external resistors). But it is **not removable** — if the original design depended on a hysteresis-free linear crossing (e.g. using the comparator as a precise 1-bit [[micro-context/adc-analog-to-digital-converter|ADC]] or zero-crossing reference), the swap changes the answer.
+The LMC7211-N has **zero** internal hysteresis — its threshold is a single point, and you add hysteresis with an external feedback resistor if you want clean switching on slow/noisy signals. The MCP6541 has **~3.3 mV of hysteresis baked in** (1.5–6.5 mV range). For most threshold-detect circuits this is a *bonus* (cleaner edges, no external resistors). But it is **not removable** — if the original design depended on a hysteresis-free linear crossing (e.g. using the [[learning/notes/quick-context/comparator|comparator]] as a precise 1-bit [[micro-context/adc-analog-to-digital-converter|ADC]] or zero-crossing reference), the swap changes the answer.
 
 </details>
 
 <details>
 <summary><strong>The Key Tension</strong> — Range and speed vs current and integration</summary>
 
-These two parts sit on opposite sides of a classic comparator trade. The LMC7211-N buys **voltage range and speed** with a higher standing current and no built-in hysteresis. The MCP6541 buys **ultra-low current and integrated hysteresis** by giving up high-voltage operation and speed.
+These two parts sit on opposite sides of a classic [[learning/notes/quick-context/comparator|comparator]] trade. The LMC7211-N buys **voltage range and speed** with a higher standing current and no built-in hysteresis. The MCP6541 buys **ultra-low current and integrated hysteresis** by giving up high-voltage operation and speed.
 
 | Axis | LMC7211-N | MCP6541 (C623499) | Who wins |
 |---|---|---|---|
@@ -162,7 +162,7 @@ Run the [[quick-context/comparator-specification|spec checklist]] against two di
   12 V rail                    ABS MAX is 7 V → DESTROYED   ✗ STOP
 ```
 
-**Verdict: not a replacement — full stop.** The 12 V rail exceeds the MCP6541's 7 V absolute maximum; the part is damaged on power-up before speed or anything else even matters. Here you need another *15 V-rated* push-pull comparator, or the LMC7211-N itself.
+**Verdict: not a replacement — full stop.** The 12 V rail exceeds the MCP6541's 7 V absolute maximum; the part is damaged on power-up before speed or anything else even matters. Here you need another *15 V-rated* push-pull [[learning/notes/quick-context/comparator|comparator]], or the LMC7211-N itself.
 
 **The one thing most outsiders get wrong about this is...** assuming that "identical pinout, same package, cheaper" means "drop-in replacement." Form-compatibility is necessary but **not sufficient** — the MCP6541 fits the LMC7211-N footprint flawlessly and is still a *wrong* part for any design above 5.5 V or needing sub-microsecond response. Always run the *function* half of the checklist against **your** operating conditions, not the datasheet's headline.
 
@@ -175,11 +175,11 @@ Run the [[quick-context/comparator-specification|spec checklist]] against two di
 
 - **[[quick-context/tlv7211-as-lmc7211-replacement]]** — The *unconditional* counterpart: TI's TLV7211 is the renamed, spec-identical LMC7211-N. Where the MCP6541 is a conditional cross-vendor swap, the TLV7211 is a guaranteed drop-in — the two notes bracket the full replacement spectrum.
 
-- **[[quick-context/comparator]]** — How a comparator works (differential pair, push-pull vs open-drain output, hysteresis). Explains *why* the built-in-hysteresis difference and the output-type match matter.
+- **[[quick-context/comparator]]** — How a [[learning/notes/quick-context/comparator|comparator]] works ([[learning/notes/quick-context/differential-pair|differential pair]], push-pull vs open-drain output, hysteresis). Explains *why* the built-in-hysteresis difference and the output-type match matter.
 
-- **[[quick-context/op-amp]]** — Shares the spec vocabulary ($V_{OS}$, CMRR, PSRR, CMVR); the MCP6541's "Precise Comparator" app note even gains up the signal with an op-amp first.
+- **[[quick-context/op-amp]]** — Shares the spec vocabulary ($V_{OS}$, CMRR, PSRR, CMVR); the MCP6541's "Precise Comparator" app note even gains up the signal with an [[learning/notes/quick-context/op-amp|op-amp]] first.
 
-- **[[micro-context/adc-analog-to-digital-converter]]** — A comparator is a 1-bit ADC; this is the one use where the MCP6541's *built-in hysteresis* is a liability rather than a feature.
+- **[[micro-context/adc-analog-to-digital-converter]]** — A [[learning/notes/quick-context/comparator|comparator]] is a 1-bit [[learning/notes/micro-context/adc-analog-to-digital-converter|ADC]]; this is the one use where the MCP6541's *built-in hysteresis* is a liability rather than a feature.
 
 - **Cross-referencing / second-sourcing** — A reusable skill: never shop by name or price; match every guaranteed spec, in *your* conditions, plus form (package + pinout + dimensions).
 
@@ -197,7 +197,7 @@ Run the [[quick-context/comparator-specification|spec checklist]] against two di
 **Q2:** Your existing LMC7211-N circuit runs on a 12 V rail. Can you drop in the C623499?
 <details>
 <summary>Answer</summary>
-**No — it would be destroyed.** The MCP6541's absolute-maximum supply is **7 V** (VDD−VSS); 12 V exceeds it, so the part is damaged at power-up, not merely out of spec. The LMC7211-N's 2.7–15 V range is exactly the feature the MCP6541 cannot match. You'd need a 15 V-rated push-pull comparator instead. See: How It Works (supply-range overlap) and Concrete Example, Case B.
+**No — it would be destroyed.** The MCP6541's absolute-maximum supply is **7 V** (VDD−VSS); 12 V exceeds it, so the part is damaged at power-up, not merely out of spec. The LMC7211-N's 2.7–15 V range is exactly the feature the MCP6541 cannot match. You'd need a 15 V-rated push-pull [[learning/notes/quick-context/comparator|comparator]] instead. See: How It Works (supply-range overlap) and Concrete Example, Case B.
 </details>
 
 **Q3:** Within a 3.3 V battery design, name two ways the MCP6541 is actually *better* than the LMC7211-N it replaces.
@@ -209,13 +209,13 @@ Run the [[quick-context/comparator-specification|spec checklist]] against two di
 **Q4:** A teammate says "the MCP6541 has hysteresis built in, so it's strictly better." When is that *wrong*?
 <details>
 <summary>Answer</summary>
-**When the original design needed *no* hysteresis.** The 3.3 mV internal hysteresis is **not removable**. If the LMC7211-N was used as a precise 1-bit ADC or a zero-crossing reference where the threshold must be a single unbiased point, baking in 3.3 mV of hysteresis changes the result. Built-in hysteresis is a *behavior change*, a bonus for threshold-detect but a liability for precise linear crossing. See: How It Works (built-in hysteresis) and the [[micro-context/adc-analog-to-digital-converter|ADC]] link.
+**When the original design needed *no* hysteresis.** The 3.3 mV internal hysteresis is **not removable**. If the LMC7211-N was used as a precise 1-bit [[learning/notes/micro-context/adc-analog-to-digital-converter|ADC]] or a zero-crossing reference where the threshold must be a single unbiased point, baking in 3.3 mV of hysteresis changes the result. Built-in hysteresis is a *behavior change*, a bonus for threshold-detect but a liability for precise linear crossing. See: How It Works (built-in hysteresis) and the [[micro-context/adc-analog-to-digital-converter|ADC]] link.
 </details>
 
 **Q5:** The LMC7211-N's propagation delay is ~450 ns; the MCP6541's is ~4 µs. For which kind of signal does this 9× gap *not* matter, and why?
 <details>
 <summary>Answer</summary>
-**Slow-moving signals** — a battery voltage sagging over seconds, a thermostat, a sensor threshold. The output only needs to switch "eventually," so 4 µs of delay is invisible. The gap *does* matter for fast edges (PWM feedback, high-frequency switching, precise edge timing), where 4 µs is an eternity. This is why Case A (slow battery monitor) passes despite the speed loss, while a fast logic-edge design would not. See: The Key Tension and Concrete Example.
+**Slow-moving signals** — a battery voltage sagging over seconds, a thermostat, a sensor threshold. The output only needs to switch "eventually," so 4 µs of delay is invisible. The gap *does* matter for fast edges ([[learning/notes/micro-context/pwm-pulse-width-modulation|PWM]] feedback, high-frequency switching, precise edge timing), where 4 µs is an eternity. This is why Case A (slow battery monitor) passes despite the speed loss, while a fast logic-edge design would not. See: The Key Tension and Concrete Example.
 </details>
 
 </details>

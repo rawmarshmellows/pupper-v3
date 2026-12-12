@@ -6,9 +6,9 @@ updated: 2026-03-12
 
 # Pupper Lab 5 — Neural Controller (Reinforcement Learning)
 
-> **Related:** [[quick-context/pupper-v3-labs]] | [[quick-context/pupper-lab4-gait-control]] | [[quick-context/pupper-lab6-llm-voice-control]] | [[quick-context/ros2-architecture]]
+> **Related:** [[learning/notes/quick-context/pupper-lab7-vision-tracking]] | [[learning/notes/quick-context/pupper-lab6-llm-voice-control]] | [[learning/notes/quick-context/pupper-lab4-gait-control]] | [[learning/notes/quick-context/pupper-lab3-inverse-kinematics]] | [[learning/notes/quick-context/pupper-lab2-forward-kinematics]]
 
-> **TL;DR:** Lab 5 replaces the entire hand-tuned PD + FK/IK + gait pipeline from Labs 1-4 with a single neural network policy trained via reinforcement learning in MuJoCo simulation, then deployed to the real Pupper at ~52 Hz to directly output 12 joint position targets — achieving robust locomotion (including three-legged walking and parkour) that would be nearly impossible to hand-engineer.
+> **TL;DR:** Lab 5 replaces the entire hand-tuned PD + FK/IK + gait pipeline from Labs 1-4 with a single neural network policy trained via reinforcement learning in MuJoCo simulation, then deployed to the real [[learning/notes/quick-context/pupper-v3-labs|Pupper]] at ~52 Hz to directly output 12 joint position targets — achieving robust locomotion (including three-legged walking and parkour) that would be nearly impossible to hand-engineer.
 
 ## Human notes
 
@@ -18,11 +18,11 @@ Expand on: what is the neural network actually trying to predict? What do the tu
 
 ## The Core Problem
 
-Labs 1-4 build a classical robotics stack: PD control drives individual joints (Lab 1), forward kinematics maps joint angles to foot positions (Lab 2), inverse kinematics solves for joint angles given desired foot positions (Lab 3), and a gait controller coordinates all four legs into a trotting pattern (Lab 4). This pipeline works, but it is brittle. Every parameter — step height, stride length, phase offsets, PD gains — is hand-tuned for flat ground. Push the robot, change the surface friction, or remove a leg, and the entire stack breaks down because no part of the pipeline was designed to adapt.
+Labs 1-4 build a classical robotics stack: PD control drives individual joints (Lab 1), [[learning/notes/quick-context/pupper-lab2-forward-kinematics|forward kinematics]] maps joint angles to foot positions (Lab 2), [[learning/notes/quick-context/pupper-lab3-inverse-kinematics|inverse kinematics]] solves for joint angles given desired foot positions (Lab 3), and a gait controller coordinates all four legs into a trotting pattern (Lab 4). This pipeline works, but it is brittle. Every parameter — step height, stride length, phase offsets, PD gains — is hand-tuned for flat ground. Push the robot, change the surface friction, or remove a leg, and the entire stack breaks down because no part of the pipeline was designed to adapt.
 
 Reinforcement learning offers a fundamentally different approach. Instead of manually specifying *how* the robot should move, you specify *what* good movement looks like (a reward function) and let an optimization algorithm discover the control policy through millions of simulated trials. The policy — a small neural network — learns to map sensor observations (IMU orientation, joint positions, joint velocities, velocity commands) directly to joint position targets. Because training happens in simulation with randomized physics parameters (friction, mass, motor delays), the resulting policy generalizes to conditions it has never explicitly seen, including the real robot.
 
-The sim-to-real gap is the central challenge. A policy that works perfectly in MuJoCo can fail on the real Pupper because simulation never perfectly captures motor dynamics, sensor noise, communication delays, or floor surfaces. Lab 5's approach mitigates this through domain randomization during training — deliberately varying simulation parameters so the policy learns to be robust rather than optimal for any single configuration. The `config.yaml` on the real robot then provides the bridge: PD gains ($K_p = 7.5$, $K_d = 0.25$ for all joints), default joint poses, and timing parameters that match the assumptions baked into the trained policy.
+The sim-to-real gap is the central challenge. A policy that works perfectly in MuJoCo can fail on the real [[learning/notes/quick-context/pupper-v3-labs|Pupper]] because simulation never perfectly captures motor dynamics, sensor noise, communication delays, or floor surfaces. Lab 5's approach mitigates this through domain randomization during training — deliberately varying simulation parameters so the policy learns to be robust rather than optimal for any single configuration. The `config.yaml` on the real robot then provides the bridge: PD gains ($K_p = 7.5$, $K_d = 0.25$ for all joints), default joint poses, and timing parameters that match the assumptions baked into the trained policy.
 
 ## 5 Essential Terms
 
@@ -32,7 +32,7 @@ The sim-to-real gap is the central challenge. A policy that works perfectly in M
 | **Sim-to-Real Transfer** | Deploying a policy trained entirely in simulation to a physical robot. Bridged by domain randomization (varying sim physics) and careful config matching (`config.yaml` gains, timing). |
 | **MuJoCo** | Multi-Joint dynamics with Contact — the physics simulator used for training. Provides fast, differentiable contact dynamics essential for generating the millions of rollouts RL requires. |
 | **Observation Space** | The vector of sensor readings fed to the policy each inference step: body orientation (from BNO086 IMU), angular velocity, joint positions, joint velocities, and commanded velocity — everything the network needs to decide what to do next. |
-| **Action Space** | The 12-dimensional output vector: one position target per joint. These are *not* torques — the lower-level PD controller on the STM32 tracks these targets at the full 520 Hz update rate. |
+| **Action Space** | The 12-dimensional output vector: one position target per joint. These are *not* torques — the lower-level PD controller on the [[learning/notes/micro-context/stm32-microcontroller|STM32]] tracks these targets at the full 520 Hz update rate. |
 
 <details>
 <summary><strong>How It Works</strong> — RL policy deployment pipeline</summary>
@@ -51,14 +51,14 @@ During training, the simulated robot collects **experience tuples** — each one
 
 $$\underbrace{(o_t,}_{\text{what I sensed}} \quad \underbrace{a_t,}_{\text{what I did}} \quad \underbrace{r_t,}_{\text{how good it was}} \quad \underbrace{o_{t+1})}_{\text{what happened next}}$$
 
-| Symbol | Meaning | Concrete Pupper Example |
+| Symbol | Meaning | Concrete [[learning/notes/quick-context/pupper-v3-labs|Pupper]] Example |
 |--------|---------|------------------------|
 | $o_t$ | **Observation** at time $t$ — everything the robot can sense | IMU orientation, angular velocity, 12 joint positions, 12 joint velocities, velocity command, previous action |
 | $a_t$ | **Action** taken at time $t$ — the policy's output | 12 joint position offsets from default pose (e.g., $[+0.05, -0.02, +0.08, \ldots]$ rad) |
 | $r_t$ | **Reward** received for this transition — a scalar score | e.g., $r_t = 0.85$ (good forward tracking) or $r_t = -0.3$ (fell over, energy wasted) |
 | $o_{t+1}$ | **Next observation** — the world's response to your action | Updated joint positions/velocities after physics simulation stepped forward |
 
-**How PPO uses these tuples:** Thousands of tuples are collected across parallel simulated robots. PPO estimates the *advantage* — "was this action better or worse than average for this observation?" — and adjusts the policy weights to increase the probability of above-average actions and decrease below-average ones. The clipped surrogate objective prevents any single update from changing the policy too drastically.
+**How [[learning/notes/quick-context/ppo-proximal-policy-optimization|PPO]] uses these tuples:** Thousands of tuples are collected across parallel simulated robots. [[learning/notes/quick-context/ppo-proximal-policy-optimization|PPO]] estimates the *advantage* — "was this action better or worse than average for this observation?" — and adjusts the policy weights to increase the probability of above-average actions and decrease below-average ones. The clipped surrogate objective prevents any single update from changing the policy too drastically.
 
 ```
 ONE TRAINING EPISODE (simplified)
@@ -121,7 +121,7 @@ OBSERVATION VECTOR BREAKDOWN (~48 dimensions)
 - **Joint velocities** tell the policy how fast each joint is currently moving — needed to predict where the joint will be next
 - **Previous action** provides temporal context so the policy can produce smooth, continuous motions rather than jerky independent decisions
 
-**What's NOT in the observation (and why):** foot contact sensors (not available on Pupper hardware), terrain heightmap (not available without cameras — this is what the teacher-student pipeline adds via privileged learning), and absolute position/velocity (not available without external tracking). The policy must infer ground contact and terrain from the *pattern* of joint positions and IMU readings.
+**What's NOT in the observation (and why):** foot contact sensors (not available on [[learning/notes/quick-context/pupper-v3-labs|Pupper]] hardware), terrain heightmap (not available without cameras — this is what the teacher-student pipeline adds via privileged learning), and absolute position/velocity (not available without external tracking). The policy must infer ground contact and terrain from the *pattern* of joint positions and IMU readings.
 
 ### Action Space — What the Robot Commands
 
@@ -162,14 +162,14 @@ ACTION VECTOR BREAKDOWN (12 dimensions)
 
 ### Training Phase (Offline, GPU Cluster)
 
-1. **Environment setup**: A MuJoCo model of Pupper is loaded with randomized physics — friction coefficients, link masses, motor strength, observation noise, and communication delays are sampled from distributions each episode.
+1. **Environment setup**: A MuJoCo model of [[learning/notes/quick-context/pupper-v3-labs|Pupper]] is loaded with randomized physics — friction coefficients, link masses, motor strength, observation noise, and communication delays are sampled from distributions each episode.
 2. **Rollout collection**: The current policy $\pi_\theta$ controls the simulated robot for thousands of parallel episodes. At each timestep, the simulator records the experience tuple $(o_t, a_t, r_t, o_{t+1})$ — what was observed, what action the policy chose, how much reward that transition earned, and what the world looked like after. A single training batch might contain 100,000+ tuples from thousands of parallel robots.
 3. **Reward shaping**: The reward $r_t$ typically includes terms for:
    - Forward velocity tracking: $r_{vel} = \exp(-\|v_{cmd} - v_{actual}\|^2)$
    - Energy penalty: $r_{energy} = -\sum_i |\tau_i \cdot \dot{q}_i|$
    - Smoothness: $r_{smooth} = -\|a_t - a_{t-1}\|^2$
    - Orientation: $r_{orient} = -\|\text{projected gravity} - [0, 0, -1]\|^2$
-4. **Policy update**: PPO uses the collected tuples to estimate which actions were better than average (positive advantage) and updates the network weights $\theta$ to make good actions more likely. The clipped surrogate objective prevents the policy from changing too drastically in any single update.
+4. **Policy update**: [[learning/notes/quick-context/ppo-proximal-policy-optimization|PPO]] uses the collected tuples to estimate which actions were better than average (positive advantage) and updates the network weights $\theta$ to make good actions more likely. The clipped surrogate objective prevents the policy from changing too drastically in any single update.
 5. **Logging**: Weights & Biases (wandb) tracks reward curves, episode lengths, and periodically saves policy checkpoints as `.json` files (project: `pupperv3-mjx-rl`).
 
 ### Deployment Phase (Real Robot, Raspberry Pi)
@@ -258,7 +258,7 @@ A single policy file (`policy_latest.json`) replaces hundreds of lines of FK/IK/
 | **Failure mode** | Predictable, traceable to a specific parameter | Sudden, catastrophic, hard to reproduce |
 | **Generalization** | Manual: each new behavior requires new code | Emergent: reshape reward to get new behavior |
 | **Safety guarantees** | Can prove joint limits, torque bounds | Statistical — works 99% of the time is not 100% |
-| **Compute requirement** | Runs on bare-metal STM32 | Needs Pi-level compute for inference |
+| **Compute requirement** | Runs on bare-metal [[learning/notes/micro-context/stm32-microcontroller|STM32]] | Needs Pi-level compute for inference |
 
 ### The Hybrid Reality
 
@@ -275,7 +275,7 @@ The robot has been walking for about 1 second (after the 2.0s init + 2.0s fade-i
 
 ### Step 1: Sensor Read (tick 163 of the 520 Hz loop)
 
-The controller reads from the ROS2 hardware interface:
+The controller reads from the [[learning/notes/quick-context/ros2-architecture|ROS2]] hardware interface:
 
 ```
 IMU (BNO086 via I2C):
@@ -322,7 +322,7 @@ The $K_p = 7.5$ and $K_d = 0.25$ gains (from `init_kps` and `init_kds` in config
 
 ### Step 5: Motor Execution
 
-The torque commands travel: ROS2 controller manager $\to$ hardware interface $\to$ CAN bus (via MAX3051 transceivers) $\to$ 12 servo motors. Each servo's internal encoder reports back position and velocity for the next observation.
+The torque commands travel: [[learning/notes/quick-context/ros2-architecture|ROS2]] controller manager $\to$ hardware interface $\to$ [[learning/notes/quick-context/can-bus|CAN bus]] (via MAX3051 transceivers) $\to$ 12 servo motors. Each servo's internal encoder reports back position and velocity for the next observation.
 
 ```
 ONE FULL INFERENCE CYCLE (out of ~52 per second)
@@ -352,17 +352,17 @@ ONE FULL INFERENCE CYCLE (out of ~52 per second)
            ~19.2ms between NN inferences
 ```
 
-**The one thing most outsiders get wrong about this is...** assuming the neural network directly outputs motor torques. It does not. It outputs *position targets* that the classical PD controller from Lab 1 tracks at full rate. This separation is critical: the RL policy only needs to run at 52 Hz (deciding *where* joints should go), while the PD controller handles the fast, reactive torque computation at 520 Hz (deciding *how hard* to push to get there). This makes training easier, deployment safer, and the system more robust to timing jitter on the Raspberry Pi.
+**The one thing most outsiders get wrong about this is...** assuming the neural network directly outputs motor torques. It does not. It outputs *position targets* that the classical PD controller from Lab 1 tracks at full rate. This separation is critical: the RL policy only needs to run at 52 Hz (deciding *where* joints should go), while the PD controller handles the fast, reactive torque computation at 520 Hz (deciding *how hard* to push to get there). This makes training easier, deployment safer, and the system more robust to timing jitter on the [[learning/notes/quick-context/raspberry-pi-5-components|Raspberry Pi]].
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/ppo-proximal-policy-optimization|PPO (Proximal Policy Optimization)]]** — The RL algorithm used to train the policy. PPO constrains each gradient update to stay close to the previous policy (via a clipped surrogate objective), preventing catastrophic policy collapse. It is the standard algorithm for continuous control tasks like locomotion because it balances training stability with simplicity.
+- **[[quick-context/ppo-proximal-policy-optimization|PPO (Proximal Policy Optimization)]]** — The RL algorithm used to train the policy. [[learning/notes/quick-context/ppo-proximal-policy-optimization|PPO]] constrains each gradient update to stay close to the previous policy (via a clipped surrogate objective), preventing catastrophic policy collapse. It is the standard algorithm for continuous control tasks like locomotion because it balances training stability with simplicity.
 - **Domain Randomization** — During training, simulation parameters (friction $\mu \in [0.3, 1.5]$, link masses $\pm 20\%$, motor strength, observation delay) are randomized each episode. The policy cannot overfit to any single configuration, forcing it to learn robust strategies that transfer to the real robot's unknown true parameters.
 - **Reward Shaping** — The art of designing $r_t$ to elicit desired behavior. Naive rewards (e.g., just forward velocity) produce degenerate gaits — the robot may learn to fall forward. Careful penalty terms for energy, joint acceleration, body orientation, and foot contact patterns guide the optimizer toward natural locomotion.
-- **[[quick-context/pupper-brain]]** — The dual-STM32 + Raspberry Pi hardware architecture. The STM32 motor MCU (U5) executes PD tracking at 1 kHz on the CAN bus; the Pi runs the neural network inference. The 520 Hz update rate in `config.yaml` is the rate at which the ROS2 controller manager ticks the hardware interface.
+- **[[quick-context/pupper-brain]]** — The dual-[[learning/notes/micro-context/stm32-microcontroller|STM32]] + [[learning/notes/quick-context/raspberry-pi-5-components|Raspberry Pi]] hardware architecture. The [[learning/notes/micro-context/stm32-microcontroller|STM32]] motor MCU (U5) executes PD tracking at 1 kHz on the [[learning/notes/quick-context/can-bus|CAN bus]]; the Pi runs the neural network inference. The 520 Hz update rate in `config.yaml` is the rate at which the [[learning/notes/quick-context/ros2-architecture|ROS2]] controller manager ticks the hardware interface.
 - **[[quick-context/pupper-v3-labs]]** — The full 7-lab CS123 curriculum. Lab 5 is the pivot point: Labs 1-4 build understanding of what the neural network replaces, Labs 6-7 build on top of the neural controller for voice control and vision tracking.
 - **Emergency Stop System** — The `estop_controller.cpp` node (C++) subscribes to `/joy` and monitors PS4 controller buttons. Pressing the right joystick (button 12) instantly deactivates all neural controllers and publishes to `/emergency_stop`. The start button (button 9) reactivates the last-used controller. Buttons X/O/Triangle/Square switch between the four controller modes (normal, three-legged, parkour, test).
 - **Weights & Biases (wandb)** — MLOps platform used for experiment tracking. Each training run logs reward curves, episode statistics, and policy checkpoints to the `pupperv3-mjx-rl` project. Students download specific runs by number: `python3 download_latest_policy.py --run_number 42`. The script auto-detects the logged-in user's wandb entity.
@@ -372,13 +372,13 @@ ONE FULL INFERENCE CYCLE (out of ~52 per second)
 <details>
 <summary><strong>Industry Best Practices (2025-2026)</strong> — How Lab 5 compares to the state of the art</summary>
 
-Lab 5's approach — PPO + MuJoCo + domain randomization + position-target actions with PD tracking — is the pedagogical core of what production teams use, but the industry has moved significantly beyond it in several dimensions. Here's where things stand now and what Lab 5 gets right vs. what real systems do differently.
+Lab 5's approach — [[learning/notes/quick-context/ppo-proximal-policy-optimization|PPO]] + MuJoCo + domain randomization + position-target actions with PD tracking — is the pedagogical core of what production teams use, but the industry has moved significantly beyond it in several dimensions. Here's where things stand now and what Lab 5 gets right vs. what real systems do differently.
 
 ### What Lab 5 Gets Right (Still Best Practice)
 
 **Position targets + PD tracking.** Lab 5 outputs joint position targets, not torques. This remains the industry standard. NVIDIA's Isaac Lab locomotion examples, ETH Zurich's ANYmal controllers, and virtually all deployed quadruped policies use the same pattern: NN outputs positions at 50-100 Hz, PD controller tracks at 200-1000 Hz. The reason hasn't changed — it's safer, trains faster, and transfers better to real hardware.
 
-**PPO as the RL algorithm.** PPO (specifically the RSL-RL implementation) remains the dominant algorithm for locomotion. Despite advances in off-policy methods and diffusion-based policies, PPO's stability and simplicity make it the default choice. NVIDIA's Isaac Lab uses PPO with RSL-RL for all their locomotion benchmarks across 11 different robot morphologies (A1, Go1/2, Spot, ANYmal-B/C/D, Cassie, etc.).
+**[[learning/notes/quick-context/ppo-proximal-policy-optimization|PPO]] as the RL algorithm.** PPO (specifically the RSL-RL implementation) remains the dominant algorithm for locomotion. Despite advances in off-policy methods and diffusion-based policies, PPO's stability and simplicity make it the default choice. NVIDIA's Isaac Lab uses PPO with RSL-RL for all their locomotion benchmarks across 11 different robot morphologies (A1, Go1/2, Spot, ANYmal-B/C/D, Cassie, etc.).
 
 **Domain randomization for sim-to-real.** Still essential. Every production pipeline randomizes friction, masses, motor delays, and sensor noise. The only change is that some teams now use **Automatic Domain Randomization (ADR)**, which adaptively expands randomization ranges during training rather than hand-picking distributions.
 
@@ -521,7 +521,7 @@ Because you can never make simulation perfectly accurate — there will always b
 The core problem is that without privileged information, the RL optimization must simultaneously learn two things: (1) how to *infer* hidden environment properties (terrain shape, friction) from proprioceptive history, and (2) how to *act optimally* given those properties. This joint optimization is much harder and often converges to suboptimal policies that are "cautious everywhere" rather than terrain-adaptive. The teacher-student split separates these concerns: the teacher only learns optimal behavior (easy, because it sees the terrain), and the student only learns to *predict* what the teacher would do from limited sensor data (a supervised learning problem, which is well-understood). The result is a student that implicitly infers terrain and adapts its gait, rather than Lab 5's approach of learning a single "average" policy that works acceptably on all terrains but optimally on none.
 </details>
 
-**Q5:** VLA models (Helix, WholeBodyVLA) and diffusion policies are emerging trends. Where do they sit relative to Lab 5's neural controller in the control stack — do they replace it, or layer on top of it? What architectural principle from the Pupper labs predicts this?
+**Q5:** VLA models (Helix, WholeBodyVLA) and diffusion policies are emerging trends. Where do they sit relative to Lab 5's neural controller in the control stack — do they replace it, or layer on top of it? What architectural principle from the [[learning/notes/quick-context/pupper-v3-labs|Pupper]] labs predicts this?
 
 <details>
 <summary>Answer</summary>

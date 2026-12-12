@@ -5,11 +5,11 @@ created: 2026-03-10
 
 # Pupper v3 Labs — CS123 Robotics Curriculum (Labs 1-7)
 
-> **Related:** [[quick-context/pupper-brain]] | [[quick-context/pupper-bom-control-board]] | [[quick-context/ros2-architecture]]
+> **Related:** [[learning/notes/quick-context/pupper-bom-control-board]] | [[learning/notes/quick-context/pupper-lab7-vision-tracking]] | [[learning/notes/quick-context/pupper-lab6-llm-voice-control]] | [[learning/notes/quick-context/pupper-lab5-neural-controller]] | [[learning/notes/quick-context/pupper-lab4-gait-control]]
 >
 > **Individual Labs:** [[quick-context/pupper-lab1-pid-control]] | [[quick-context/pupper-lab2-forward-kinematics]] | [[quick-context/pupper-lab3-inverse-kinematics]] | [[quick-context/pupper-lab4-gait-control]] | [[quick-context/pupper-lab5-neural-controller]] | [[quick-context/pupper-lab6-llm-voice-control]] | [[quick-context/pupper-lab7-vision-tracking]]
 
-> **TL;DR:** Seven progressive labs that take you from controlling a single motor joint with PID to a fully autonomous voice-controlled quadruped that sees, tracks, and responds to spoken commands. Labs 1-4 build classical robotics foundations (PID, forward kinematics, inverse kinematics, gait control), Lab 5 replaces hand-tuned control with RL-trained neural policies, and Labs 6-7 add LLM voice control and computer vision for a complete autonomy stack.
+> **TL;DR:** Seven progressive labs that take you from controlling a single motor joint with [[learning/notes/quick-context/pupper-lab1-pid-control|PID]] to a fully autonomous voice-controlled quadruped that sees, tracks, and responds to spoken commands. Labs 1-4 build classical robotics foundations ([[learning/notes/quick-context/pupper-lab1-pid-control|PID]], [[learning/notes/quick-context/pupper-lab2-forward-kinematics|forward kinematics]], [[learning/notes/quick-context/pupper-lab3-inverse-kinematics|inverse kinematics]], gait control), Lab 5 replaces hand-tuned control with RL-trained neural policies, and Labs 6-7 add LLM voice control and computer vision for a complete autonomy stack.
 
 ## The Core Problem
 
@@ -20,9 +20,9 @@ Building a walking, seeing, talking robot requires knowledge spanning control th
 | Term | Definition |
 |------|------------|
 | **PD Control** | Proportional-Derivative controller that computes torque as $\tau = K_p(q_{target} - q) + K_d(\dot{q}_{target} - \dot{q})$ — the foundation of Labs 1, 3, and 4 |
-| **Forward Kinematics (FK)** | Computing end-effector (foot) position from joint angles using chained 4x4 homogeneous transformation matrices — Lab 2's core concept, reused in every subsequent lab |
+| **Forward Kinematics (FK)** | Computing end-effector (foot) position from joint angles using chained 4x4 [[learning/notes/micro-context/homogeneous-transformation-matrix|homogeneous transformation]] matrices — Lab 2's core concept, reused in every subsequent lab |
 | **Inverse Kinematics (IK)** | Finding joint angles that place the foot at a desired position — Lab 3 solves this via gradient descent on the FK cost function |
-| **Karel** | The `KarelPupper` class (Labs 6-7) that wraps ROS2 Twist commands into simple actions (`move_forward`, `bark`, `begin_tracking`) so an LLM can control the robot through function calls |
+| **Karel** | The `KarelPupper` class (Labs 6-7) that wraps [[learning/notes/quick-context/ros2-architecture|ROS2]] Twist commands into simple actions (`move_forward`, `bark`, `begin_tracking`) so an LLM can control the robot through function calls |
 | **State Machine** | Lab 7's IDLE/SEARCH/TRACK controller that transitions between rotating to find a target, and using proportional control to follow it based on camera detections |
 
 <details>
@@ -61,11 +61,11 @@ Students tune $K_p$ and $K_d$ gains for one motor (`leg_front_l_1`). The control
 - Implement `calculate_torque()` using the PD formula
 - Tune gains to track a trajectory without oscillation
 
-The YAML config exposes effort, kp, and kd interfaces through ROS2's `forward_command_controller`.
+The YAML config exposes effort, kp, and kd interfaces through [[learning/notes/quick-context/ros2-architecture|ROS2]]'s `forward_command_controller`.
 
 ### Lab 2: Forward Kinematics (3-DOF Leg)
 
-Students build 4x4 homogeneous transformation matrices to compute where the front-left foot is in 3D space given three joint angles. Key tasks:
+Students build 4x4 [[learning/notes/micro-context/homogeneous-transformation-matrix|homogeneous transformation]] matrices to compute where the front-left foot is in 3D space given three joint angles. Key tasks:
 
 - Implement `rotation_y()`, `rotation_z()`, and `translation()` matrices
 - Chain transformations: $T_{0 \to ee} = T_{0 \to 1} \cdot T_{1 \to 2} \cdot T_{2 \to 3} \cdot T_{3 \to ee}$
@@ -110,7 +110,7 @@ Replaces the hand-tuned PD + FK/IK + gait pipeline with an RL-trained neural net
 
 Students program the robot to respond to voice commands through an LLM. Two components:
 
-**KarelPupper class** (`karel.py`): Wraps ROS2 Twist commands into robot actions:
+**KarelPupper class** (`karel.py`): Wraps [[learning/notes/quick-context/ros2-architecture|ROS2]] Twist commands into robot actions:
 - Implement `move_forward()`, `move_backward()`, `move_left()`, `move_right()`, `turn_left()`, `turn_right()`
 - Implement `bob()` animation with alternating forward/backward motion + sound
 - Create a `dance()` choreography combining movements
@@ -209,7 +209,7 @@ VOICE COMMAND → ROBOT ACTION (Full Stack Trace)
      → CAN bus → servo motors → Pupper walks toward dog
 ```
 
-The ROS2 topic graph for the full Lab 7 system:
+The [[learning/notes/quick-context/ros2-architecture|ROS2]] topic graph for the full Lab 7 system:
 
 ```
   /camera/image_raw ──> hailo_detection ──> /detections
@@ -227,14 +227,14 @@ The ROS2 topic graph for the full Lab 7 system:
                                  ──> CAN bus → motors
 ```
 
-**The one thing most outsiders get wrong about this is...** thinking the LLM directly controls the motors. It doesn't. The LLM is three abstraction layers removed from the hardware: it outputs text commands → parsed into Karel function calls → which publish ROS2 Twist messages → which the neural controller converts to joint angles. This layering is essential — an LLM operating at ~500ms latency can't control a 1kHz motor loop, but it can make high-level decisions that the real-time layers execute reliably.
+**The one thing most outsiders get wrong about this is...** thinking the LLM directly controls the motors. It doesn't. The LLM is three abstraction layers removed from the hardware: it outputs text commands → parsed into Karel function calls → which publish [[learning/notes/quick-context/ros2-architecture|ROS2]] Twist messages → which the neural controller converts to joint angles. This layering is essential — an LLM operating at ~500ms latency can't control a 1kHz motor loop, but it can make high-level decisions that the real-time layers execute reliably.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/pupper-brain]]** — The [[micro-context/stm32-microcontroller|dual-STM32]] + Raspberry Pi hardware architecture that Labs 1-4 run on directly. The 1kHz control loop described there is what executes the PD control from Lab 1 and the joint targets from Labs 3-5.
+- **[[quick-context/pupper-brain]]** — The [[micro-context/stm32-microcontroller|dual-STM32]] + [[learning/notes/quick-context/raspberry-pi-5-components|Raspberry Pi]] hardware architecture that Labs 1-4 run on directly. The 1kHz control loop described there is what executes the PD control from Lab 1 and the joint targets from Labs 3-5.
 - **[[quick-context/pupper-bom-control-board]]** — Every physical component on the board: the [[micro-context/can-bus-transceiver|CAN transceivers]] that carry joint commands, the [[small-context/imu-robot-balance-sensing|BNO086 IMU]] that Lab 5's neural policy reads for balance, and the [[micro-context/buck-converter|buck converter]] powering it all.
 - **[[quick-context/ros2-architecture|ROS2 (Robot Operating System 2)]]** — The middleware framework all labs use. Nodes communicate via topics (pub/sub), services, and actions. Key message types: `JointState`, `Float64MultiArray`, `Twist`, `Detection2DArray`. See the dedicated quick-context for the full node graph and topic map.
 - **MuJoCo** — Physics simulator used in Lab 5 for training RL policies before transferring to the real robot (sim-to-real).
@@ -246,7 +246,7 @@ The ROS2 topic graph for the full Lab 7 system:
 <details>
 <summary><strong>Test Your Understanding</strong></summary>
 
-**Q1:** Why does Lab 3 use gradient descent for inverse kinematics instead of an analytical (closed-form) solution?
+**Q1:** Why does Lab 3 use gradient descent for [[learning/notes/quick-context/pupper-lab3-inverse-kinematics|inverse kinematics]] instead of an analytical (closed-form) solution?
 <details>
 <summary>Answer</summary>
 Numerical IK via gradient descent generalizes to any robot geometry without requiring derivation of closed-form equations (which may not exist for some configurations). It also naturally handles the cost-function formulation where you can add constraints (joint limits, obstacle avoidance) by adding penalty terms. The tradeoff is speed — gradient descent requires many FK evaluations per IK solve, which is why Lab 3 runs IK at only 20 Hz while the PD loop runs at 200 Hz.

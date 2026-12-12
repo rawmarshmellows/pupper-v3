@@ -3,23 +3,23 @@ topic: Transistor Design History
 created: 2026-01-30
 ---
 
-> **Related:** [[quick-context/transistor]] | [[quick-context/semiconductor-fabrication]] | [[quick-context/doped-silicon]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/quick-context/transistor]] | [[learning/notes/quick-context/pcb-chip-transistor-hierarchy]] | [[learning/notes/quick-context/transistor-analog-to-digital]] | [[learning/notes/micro-context/coulomb-history]] | [[learning/notes/quick-context/wire-bonding]]
 
-> **TL;DR:** Transistor design has evolved through five major eras—point-contact (1947), bipolar junction (1950s), planar MOSFET (1960-2011), FinFET (2011-2024), and Gate-All-Around (2022+)—with each generation solving the previous one's scaling limits by gaining better control over the channel, ultimately wrapping the gate around the channel from zero sides to all four.
+> **TL;DR:** Transistor design has evolved through five major eras—point-contact (1947), bipolar junction (1950s), planar [[learning/notes/micro-context/mosfet|MOSFET]] (1960-2011), FinFET (2011-2024), and Gate-All-Around (2022+)—with each generation solving the previous one's scaling limits by gaining better control over the channel, ultimately wrapping the gate around the channel from zero sides to all four.
 
 # Transistor Design History
 
 ## The Core Problem: Keeping Moore's Law Alive
 
-Every few years, transistor designs hit fundamental physical limits. The planar MOSFET that powered computing from 1960-2011 couldn't scale below ~28nm without catastrophic leakage. FinFET saved another decade but struggles below 5nm. Each generation requires reinventing how the gate controls the channel—from sitting on top, to wrapping three sides, to surrounding all four sides. Without these architectural revolutions, Moore's Law would have died decades ago. Understanding this history reveals that "smaller transistors" isn't about shrinking the same thing—it's about fundamentally redesigning the switch itself.
+Every few years, transistor designs hit fundamental physical limits. The planar [[learning/notes/micro-context/mosfet|MOSFET]] that powered computing from 1960-2011 couldn't scale below ~28nm without catastrophic leakage. FinFET saved another decade but struggles below 5nm. Each generation requires reinventing how the gate controls the channel—from sitting on top, to wrapping three sides, to surrounding all four sides. Without these architectural revolutions, Moore's Law would have died decades ago. Understanding this history reveals that "smaller transistors" isn't about shrinking the same thing—it's about fundamentally redesigning the switch itself.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
 | **Point-contact transistor** | The first transistor (1947): two metal points touching a germanium crystal; unreliable but proved amplification was possible without vacuum tubes |
-| **Bipolar Junction Transistor (BJT)** | Current-controlled switch using two PN junctions (NPN or PNP); dominated 1950s-1970s before MOSFETs took over for digital logic |
-| **Planar MOSFET** | Voltage-controlled switch where a flat gate sits atop the channel; the workhorse design from 1960-2011, simple to manufacture but leaked badly at small scales |
+| **Bipolar Junction Transistor ([[learning/notes/micro-context/bjt-mosfet-igbt|BJT]])** | Current-controlled switch using two PN junctions (NPN or PNP); dominated 1950s-1970s before [[learning/notes/micro-context/mosfet|MOSFET]]s took over for digital logic |
+| **Planar [[learning/notes/micro-context/mosfet|MOSFET]]** | Voltage-controlled switch where a flat gate sits atop the channel; the workhorse design from 1960-2011, simple to manufacture but leaked badly at small scales |
 | **FinFET** | 3D transistor (2011+) where the channel is a vertical "fin" with the gate wrapped around three sides; dramatically reduced leakage at 22nm and below |
 | **Gate-All-Around (GAA/GAAFET)** | Latest architecture (2022+) using stacked horizontal nanosheets with the gate surrounding the channel on all four sides; enables 3nm and beyond |
 
@@ -404,7 +404,7 @@ Architecture: Complementary FET (stacked NMOS + PMOS)
     Timeline (per IMEC roadmap): ~2031 at "A7" node
 ```
 
-**The one thing most outsiders get wrong about this is...** thinking "Moore's Law" is about shrinking the same transistor. It's not. The planar MOSFET of 1960 is unrecognizable compared to a 2024 GAA nanosheet. What's really happening is a series of complete architectural reinventions, each buying another decade of scaling. The engineers aren't making smaller versions of the same thing—they're inventing entirely new ways to build switches. A FinFET is as different from a planar MOSFET as a jet engine is from a propeller: same job (make thrust / switch current), completely different physics and manufacturing. Understanding transistor history means understanding that every "nm" number represents a different *kind* of transistor, not just a smaller one.
+**The one thing most outsiders get wrong about this is...** thinking "Moore's Law" is about shrinking the same transistor. It's not. The planar [[learning/notes/micro-context/mosfet|MOSFET]] of 1960 is unrecognizable compared to a 2024 GAA nanosheet. What's really happening is a series of complete architectural reinventions, each buying another decade of scaling. The engineers aren't making smaller versions of the same thing—they're inventing entirely new ways to build switches. A FinFET is as different from a planar MOSFET as a jet engine is from a propeller: same job (make thrust / switch current), completely different physics and manufacturing. Understanding transistor history means understanding that every "nm" number represents a different *kind* of transistor, not just a smaller one.
 
 </details>
 
@@ -415,7 +415,7 @@ Architecture: Complementary FET (stacked NMOS + PMOS)
 
 - **[[quick-context/transistor|Transistor Fundamentals]]** — How MOSFETs actually work (gate, source, drain, channel). Essential prerequisite for understanding why architectural changes matter.
 
-- **[[quick-context/doped-silicon|Doped Silicon]]** — The N-type and P-type regions that form transistor junctions. Both BJT and MOSFET rely on carefully controlled doping.
+- **[[quick-context/doped-silicon|Doped Silicon]]** — The N-type and P-type regions that form transistor junctions. Both [[learning/notes/micro-context/bjt-mosfet-igbt|BJT]] and MOSFET rely on carefully controlled doping.
 
 - **[[quick-context/semiconductor-fabrication|Semiconductor Fabrication]]** — How transistors are manufactured. Each architecture requires different [[quick-context/semiconductor-fabrication|photolithography]] and etching processes.
 
@@ -430,10 +430,10 @@ Architecture: Complementary FET (stacked NMOS + PMOS)
 <details>
 <summary><strong>Test Your Understanding</strong></summary>
 
-**Q1:** What was the key advantage of BJT over point-contact transistors, and why did MOSFET eventually replace BJT for digital logic?
+**Q1:** What was the key advantage of [[learning/notes/micro-context/bjt-mosfet-igbt|BJT]] over point-contact transistors, and why did MOSFET eventually replace [[learning/notes/micro-context/bjt-mosfet-igbt|BJT]] for digital logic?
 <details>
 <summary>Answer</summary>
-BJT (junction transistor) was far more reliable and manufacturable than point-contact transistors because it used PN junctions throughout the device rather than finicky metal-to-semiconductor point contacts. However, MOSFET replaced BJT for digital logic because MOSFET is voltage-controlled (gate draws almost no current), while BJT is current-controlled (base needs continuous current when ON). This makes MOSFET far more power-efficient for digital circuits where billions of transistors switch constantly. See: Era 2 and Era 3 in "How It Works"
+[[learning/notes/micro-context/bjt-mosfet-igbt|BJT]] (junction transistor) was far more reliable and manufacturable than point-contact transistors because it used PN junctions throughout the device rather than finicky metal-to-semiconductor point contacts. However, MOSFET replaced BJT for digital logic because MOSFET is voltage-controlled (gate draws almost no current), while BJT is current-controlled (base needs continuous current when ON). This makes MOSFET far more power-efficient for digital circuits where billions of transistors switch constantly. See: Era 2 and Era 3 in "How It Works"
 </details>
 
 **Q2:** What fundamental limitation of planar MOSFETs made FinFET necessary?

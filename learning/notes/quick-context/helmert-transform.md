@@ -5,7 +5,7 @@ created: 2026-04-04
 
 # Helmert Transform
 
-> **Related:** [[quick-context/similarity-transform|Similarity Transform]] | [[quick-context/absolute-orientation|Absolute Orientation]] | [[quick-context/singular-value-decomposition|SVD]] | [[quick-context/covariance-matrix|Covariance Matrix]]
+> **Related:** [[learning/notes/quick-context/similarity-transform]] | [[learning/notes/quick-context/tensor]] | [[learning/notes/quick-context/singular-value-decomposition]] | [[learning/notes/quick-context/pupper-v3-labs]] | [[learning/notes/quick-context/pupper-lab7-vision-tracking]]
 
 > **TL;DR:** The Helmert Transform maps one set of coordinates to another using scale, rotation, and translation -- the minimal transformation that preserves shape while allowing size and position to change. It is the standard method for solving the [[quick-context/absolute-orientation|absolute orientation]] problem in geodesy, photogrammetry, and point cloud registration.
 
@@ -18,7 +18,7 @@ You have two sets of corresponding 3D points -- one in a local survey frame, one
 | Term | Definition |
 |------|------------|
 | **7-parameter transform** | The classic Helmert: 3 translations + 3 rotations + 1 scale factor -- the minimum parameters to define a [[quick-context/similarity-transform|similarity transform]] in 3D |
-| **Cross-covariance matrix** | The matrix $H = \sum (\mathbf{x_{in}} - \bar{\mathbf{x}}_{in})(\mathbf{x_{out}} - \bar{\mathbf{x}}_{out})^T$ that encodes the correlation between centered input and output point sets -- the key intermediate that SVD decomposes to extract the rotation |
+| **Cross-[[learning/notes/quick-context/covariance-matrix|covariance matrix]]** | The matrix $H = \sum (\mathbf{x_{in}} - \bar{\mathbf{x}}_{in})(\mathbf{x_{out}} - \bar{\mathbf{x}}_{out})^T$ that encodes the correlation between centered input and output point sets -- the key intermediate that [[learning/notes/quick-context/singular-value-decomposition|SVD]] decomposes to extract the rotation |
 | **Rotation matrix** | The orthogonal matrix $R$ (with $\det(R) = 1$) extracted via $R = VU^T$ from the [[quick-context/singular-value-decomposition|SVD]] of $H$ -- it captures the pure rotational component of the alignment |
 | **Scale factor** | The scalar $s$ that accounts for uniform size differences between coordinate frames -- computed from the ratio of output to input point spread |
 | **Procrustes analysis** | The statistical shape analysis framework that generalizes the Helmert Transform -- "Procrustes" finds optimal alignment by minimizing squared distances, and Helmert is its geodetic instantiation |
@@ -97,7 +97,7 @@ $$H = U\Sigma V^T$$
 
 $$R = V U^T$$
 
-The SVD decomposes $H$ into rotation-like components. The product $VU^T$ gives the optimal rotation matrix that minimizes the sum of squared residuals (the orthogonal Procrustes solution). A sign correction ensures $\det(R) = +1$ (proper rotation, not reflection):
+The [[learning/notes/quick-context/singular-value-decomposition|SVD]] decomposes $H$ into rotation-like components. The product $VU^T$ gives the optimal rotation matrix that minimizes the sum of squared residuals (the orthogonal Procrustes solution). A sign correction ensures $\det(R) = +1$ (proper rotation, not reflection):
 
 $$\text{If } \det(VU^T) < 0, \text{ negate the column of } V \text{ corresponding to the smallest singular value}$$
 
@@ -105,7 +105,7 @@ $$\text{If } \det(VU^T) < 0, \text{ negate the column of } V \text{ correspondin
 
 $$s = \sqrt{\frac{\sum_{i=1}^{n} ||\mathbf{x'_{out,i}}||^2}{\sum_{i=1}^{n} ||\mathbf{x'_{in,i}}||^2}}$$
 
-This is the RMS ratio of the spread of the output points to the input points. (Note: the optimal least-squares scale per Umeyama (1991) is $s = \text{tr}(\Sigma S) / \sigma_{in}^2$ where $\Sigma$ comes from the SVD and $\sigma_{in}^2$ is the input variance -- a more precise formula that accounts for the rotation quality. The RMS-ratio formula above gives identical results when the rotation is exact and is simpler to compute.)
+This is the RMS ratio of the spread of the output points to the input points. (Note: the optimal least-squares scale per Umeyama (1991) is $s = \text{tr}(\Sigma S) / \sigma_{in}^2$ where $\Sigma$ comes from the [[learning/notes/quick-context/singular-value-decomposition|SVD]] and $\sigma_{in}^2$ is the input variance -- a more precise formula that accounts for the rotation quality. The RMS-ratio formula above gives identical results when the rotation is exact and is simpler to compute.)
 
 **Step 5: Compute translation**
 
@@ -285,12 +285,12 @@ Note that in the geodetic convention, the scale is expressed as parts-per-millio
 <details>
 <summary><strong>Peripheral Knowledge</strong> -- Related topics to explore</summary>
 
-- **[[quick-context/similarity-transform|Similarity Transform]]** -- The Helmert Transform IS a similarity transform; "Helmert" is the geodetic name for the same mathematical operation
-- **[[quick-context/absolute-orientation|Absolute Orientation]]** -- The problem that Helmert solves: given corresponding 3D points in two frames, find the transform between them (Horn 1987 gave a closed-form quaternion solution; Arun et al. 1987 gave the SVD-based solution)
-- **[[quick-context/singular-value-decomposition|Singular Value Decomposition]]** -- The computational engine that extracts the rotation matrix from the cross-covariance matrix
-- **[[quick-context/covariance-matrix|Covariance Matrix]]** -- The cross-covariance matrix $H$ is the critical intermediate representation; its SVD reveals the rotation
+- **[[quick-context/similarity-transform|Similarity Transform]]** -- The Helmert Transform IS a [[learning/notes/quick-context/similarity-transform|similarity transform]]; "Helmert" is the geodetic name for the same mathematical operation
+- **[[quick-context/absolute-orientation|Absolute Orientation]]** -- The problem that Helmert solves: given corresponding 3D points in two frames, find the transform between them (Horn 1987 gave a closed-form quaternion solution; Arun et al. 1987 gave the [[learning/notes/quick-context/singular-value-decomposition|SVD]]-based solution)
+- **[[quick-context/singular-value-decomposition|Singular Value Decomposition]]** -- The computational engine that extracts the rotation matrix from the cross-[[learning/notes/quick-context/covariance-matrix|covariance matrix]]
+- **[[quick-context/covariance-matrix|Covariance Matrix]]** -- The cross-[[learning/notes/quick-context/covariance-matrix|covariance matrix]] $H$ is the critical intermediate representation; its [[learning/notes/quick-context/singular-value-decomposition|SVD]] reveals the rotation
 - **Procrustes Analysis** -- The statistical shape analysis generalization: ordinary Procrustes = rigid alignment, generalized Procrustes = align multiple shapes simultaneously
-- **Iterative Closest Point (ICP)** -- When correspondences are unknown, ICP alternates between finding nearest-neighbor correspondences and solving Helmert; each inner step is an SVD-based Helmert
+- **Iterative Closest Point (ICP)** -- When correspondences are unknown, ICP alternates between finding nearest-neighbor correspondences and solving Helmert; each inner step is an [[learning/notes/quick-context/singular-value-decomposition|SVD]]-based Helmert
 - **Geodetic Datums (WGS84, NAD83, OSGB36)** -- The primary consumers of published Helmert parameters; national survey agencies distribute 7-parameter or time-dependent (15-parameter) sets
 - **Quaternion-based methods** -- Horn's original 1987 solution used unit quaternions instead of SVD to represent rotations; mathematically equivalent but avoids the reflection check
 
@@ -299,10 +299,10 @@ Note that in the geodetic convention, the scale is expressed as parts-per-millio
 <details>
 <summary><strong>Test Your Understanding</strong></summary>
 
-**Q1:** What are the 7 parameters of a Helmert Transform, and why is 7 the minimum for a 3D similarity transform?
+**Q1:** What are the 7 parameters of a Helmert Transform, and why is 7 the minimum for a 3D [[learning/notes/quick-context/similarity-transform|similarity transform]]?
 <details>
 <summary>Answer</summary>
-3 translations ($t_x, t_y, t_z$), 3 rotations ($r_x, r_y, r_z$), and 1 uniform scale ($s$). This is the minimum because a similarity transform must specify where to move (3 DOF), how to reorient (3 DOF), and how to resize (1 DOF). Any fewer and you can't fully specify the mapping; any more and you introduce shear or non-uniform scale, which would no longer be a similarity transform. See: 5 Essential Terms, How It Works.
+3 translations ($t_x, t_y, t_z$), 3 rotations ($r_x, r_y, r_z$), and 1 uniform scale ($s$). This is the minimum because a [[learning/notes/quick-context/similarity-transform|similarity transform]] must specify where to move (3 DOF), how to reorient (3 DOF), and how to resize (1 DOF). Any fewer and you can't fully specify the mapping; any more and you introduce shear or non-uniform scale, which would no longer be a [[learning/notes/quick-context/similarity-transform|similarity transform]]. See: 5 Essential Terms, How It Works.
 </details>
 
 **Q2:** Why does the algorithm center the point sets before computing rotation and scale?

@@ -5,7 +5,7 @@ created: 2026-02-14
 
 # Subatomic Particles
 
-> **Related:** [[quick-context/atoms-molecules-polymers-basics]] | [[quick-context/covalent-bonds]] | [[quick-context/electric-current]] | [[quick-context/doped-silicon]]
+> **Related:** [[learning/notes/quick-context/van-der-waals-forces]] | [[learning/notes/quick-context/tensile-strength-materials]] | [[learning/notes/quick-context/silymarin]] | [[learning/notes/quick-context/polymer-chemical-bonds]] | [[learning/notes/quick-context/platinum-inertness]]
 
 > **TL;DR:** Atoms are made of protons (positive, in nucleus), neutrons (neutral, in nucleus), and electrons (negative, orbiting)—protons and neutrons are themselves made of quarks bound by the strong force, while electrons are fundamental particles; the number of protons defines what element you have, and electron behavior explains all of chemistry.
 
@@ -366,7 +366,7 @@ THE TWO MODELS OF ATOMIC STRUCTURE
 |-----------|---------------|-----|
 | Understanding electron shells | Bohr (classical) | Simple, explains periodic table |
 | Predicting chemical bonding | Shell model | Outer electrons determine reactivity |
-| Understanding [[quick-context/doped-silicon\|semiconductors]] | Band theory (quantum) | Energy bands, not orbits |
+| Understanding [[quick-context/doped-silicon|semiconductors]] | Band theory (quantum) | Energy bands, not orbits |
 | Atomic spectroscopy | Quantum model | Energy levels aren't simple circles |
 | Molecular orbitals | Quantum model | Orbitals overlap and hybridize |
 
@@ -544,7 +544,7 @@ SODIUM IN WATER — A Subatomic Explanation
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/atoms-molecules-polymers-basics]]** — Builds on atomic structure to explain how atoms combine into molecules and polymers. The electron behavior described here is what enables covalent bonding.
+- **[[quick-context/atoms-molecules-polymers-basics]]** — Builds on atomic structure to explain how atoms combine into molecules and polymers. The electron behavior described here is what enables [[learning/notes/quick-context/covalent-bonds|covalent bond]]ing.
 
 - **[[quick-context/covalent-bonds]]** — The sharing of electrons between atoms to form molecules. Understanding electron shells explains why carbon forms 4 bonds, oxygen forms 2, hydrogen forms 1.
 

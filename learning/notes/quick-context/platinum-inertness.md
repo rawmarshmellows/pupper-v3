@@ -3,9 +3,9 @@ topic: Why Platinum is Chemically Inert
 created: 2026-01-25
 ---
 
-> **Related:** [[quick-context/electrodes]]
+> **Related:** [[learning/notes/quick-context/van-der-waals-forces]] | [[learning/notes/quick-context/tensile-strength-materials]] | [[learning/notes/quick-context/subatomic-particles]] | [[learning/notes/quick-context/silymarin]] | [[learning/notes/quick-context/polymer-chemical-bonds]]
 
-> **TL;DR:** Platinum stays unreactive in electrolysis because its nearly-full d-orbitals, high ionization energy, and very positive reduction potential (+1.18V) make it strongly prefer keeping its electrons rather than dissolving.
+> **TL;DR:** Platinum stays unreactive in [[learning/notes/quick-context/electrolysis|electrolysis]] because its nearly-full d-orbitals, high ionization energy, and very positive reduction potential (+1.18V) make it strongly prefer keeping its electrons rather than dissolving.
 
 # Why Platinum is Chemically Inert
 
@@ -143,9 +143,9 @@ Platinum's inertness comes at a cost: ~$30,000/kg. Industrial applications often
 
 - **[[quick-context/electrodes]]** - Understanding electrode fundamentals and why material choice matters in electrochemistry
 - **[[quick-context/electrolysis]]** - The broader process where platinum electrodes are commonly used
-- **[[quick-context/reduction-oxidation-reactions]]** - Redox chemistry that explains why some metals dissolve and others don't
-- **[[quick-context/noble-metals]]** - Other metals like gold and silver that share platinum's corrosion resistance
-- **[[quick-context/transition-metals-d-orbitals]]** - How d-orbital electron configurations influence metal reactivity
+- **Reduction-oxidation reactions** - Redox chemistry that explains why some metals dissolve and others don't
+- **Noble metals** - Other metals like gold and silver that share platinum's corrosion resistance
+- **Transition metals and d-orbitals** - How d-orbital electron configurations influence metal reactivity
 
 </details>
 
@@ -158,7 +158,7 @@ Platinum's inertness comes at a cost: ~$30,000/kg. Industrial applications often
 **Iron** is more likely to dissolve. The negative reduction potential means iron "prefers" to give up electrons and become Fe²⁺ ions. Platinum's positive potential means it strongly prefers to keep its electrons and stay as solid metal.
 </details>
 
-**Q2:** If platinum is so inert, how can electricity flow through it during electrolysis?
+**Q2:** If platinum is so inert, how can electricity flow through it during [[learning/notes/quick-context/electrolysis|electrolysis]]?
 <details>
 <summary>Answer</summary>
 Platinum conducts electricity by allowing electrons to flow *through* its metallic structure without the platinum atoms themselves reacting. The electrons enter one side, pass through the metal's "sea of electrons," and exit the other side. At the electrode surface, other species (like water or hydroxide ions) react instead of the platinum.

@@ -3,7 +3,7 @@ topic: Electrodes (Cathode and Anode)
 created: 2026-01-22
 ---
 
-> **Related:** [[quick-context/electrolysis]]
+> **Related:** [[learning/notes/quick-context/van-der-waals-forces]] | [[learning/notes/quick-context/tensile-strength-materials]] | [[learning/notes/quick-context/subatomic-particles]] | [[learning/notes/quick-context/silymarin]] | [[learning/notes/quick-context/polymer-chemical-bonds]]
 
 > **TL;DR:** Electrodes are conductive surfaces where electrons enter or leave a liquid to drive chemical reactions—the cathode (negative) is where reduction happens, the anode (positive) is where oxidation happens.
 
@@ -227,7 +227,7 @@ STEP 4: THE CIRCUIT COMPLETES
 | **Electron flow** | Electrons flow IN | Electrons flow OUT |
 | **Ions attracted** | Cations (+ions) | Anions (-ions) |
 | **Reaction type** | REDUCTION (gain e⁻) | OXIDATION (lose e⁻) |
-| **In water electrolysis** | H₂ gas forms | O₂ gas forms |
+| **In water [[learning/notes/quick-context/electrolysis|electrolysis]]** | H₂ gas forms | O₂ gas forms |
 | **Easy memory** | **C**athode → **C**ations | **A**node → **A**nions |
 
 **The one thing most outsiders get wrong about this is...** confusing which electrode is which based on the words "positive" and "negative." People assume "negative = bad place for reactions" or get confused because in *batteries* (which produce electricity), the labels flip—the terminal you call "negative" on a battery is actually operating as an anode internally! The foolproof way: **follow the electrons**. If electrons flow INTO an electrode from the external circuit, it's a cathode (reduction happens). If electrons flow OUT to the external circuit, it's an anode (oxidation happens). This is true regardless of what you call it or how confusing the situation seems.
@@ -241,7 +241,7 @@ STEP 4: THE CIRCUIT COMPLETES
 
 - **Redox Reactions** — The broader category of chemistry involving electron transfer. Electrolysis is just one way to make redox reactions happen; electrodes are where you physically see oxidation and reduction occurring at separate locations.
 
-- **Conductivity and Electrolytes** — Why you need to add acid or salt to water for electrolysis to work. Pure water has almost no ions to carry charge; the electrolyte provides the mobile ions that complete the circuit internally.
+- **Conductivity and Electrolytes** — Why you need to add acid or salt to water for [[learning/notes/quick-context/electrolysis|electrolysis]] to work. Pure water has almost no ions to carry charge; the [[learning/notes/quick-context/electrolyte|electrolyte]] provides the mobile ions that complete the circuit internally.
 
 - **Electroplating** — A practical application where the anode IS the metal you want to deposit (it dissolves) and the cathode IS the object you're coating (metal deposits onto it). Same electrode principles, different purpose.
 
@@ -258,21 +258,21 @@ STEP 4: THE CIRCUIT COMPLETES
 **Reduction** is happening. When electrons flow IN to an electrode, the chemicals near it must be GAINING those electrons. Gaining electrons = reduction (the "RIG" in OILRIG: Reduction Is Gain). This electrode is acting as a cathode. See: 5 Essential Terms and the OILRIG diagram.
 </details>
 
-**Q2:** In water electrolysis, hydrogen gas bubbles appear at one electrode and oxygen at the other. If you reversed the battery connections (swapped + and -), what would happen to where each gas appears?
+**Q2:** In water [[learning/notes/quick-context/electrolysis|electrolysis]], hydrogen gas bubbles appear at one electrode and oxygen at the other. If you reversed the battery connections (swapped + and -), what would happen to where each gas appears?
 <details>
 <summary>Answer</summary>
 **The gases would swap positions.** The electrode that was the cathode (making H₂) becomes the anode (now making O₂), and vice versa. What determines the electrode's role is not the physical object but which way electrons flow through it. Reverse the current, reverse the roles. See: Concrete Example, Step 1 showing electron flow direction.
 </details>
 
-**Q3:** A student uses iron nails as electrodes for water electrolysis. After an hour, the anode nail looks rusty and pitted while the cathode nail looks unchanged. Explain why.
+**Q3:** A student uses iron nails as electrodes for water [[learning/notes/quick-context/electrolysis|electrolysis]]. After an hour, the anode nail looks rusty and pitted while the cathode nail looks unchanged. Explain why.
 <details>
 <summary>Answer</summary>
-**The iron anode is dissolving/oxidizing.** At the anode, oxidation happens—electrons leave. The iron itself can lose electrons and become Fe²⁺ or Fe³⁺ ions that dissolve into the solution (or react with oxygen/water to form rust). The anode is participating in the reaction rather than staying inert. The cathode nail is protected because it's gaining electrons, not losing them—reduction protects metals from [[quick-context/rust|corrosion]]. This is why industrial electrolysis often uses inert electrodes like platinum. See: The Key Tension (active vs. inert electrodes).
+**The iron anode is dissolving/oxidizing.** At the anode, oxidation happens—electrons leave. The iron itself can lose electrons and become Fe²⁺ or Fe³⁺ ions that dissolve into the solution (or react with oxygen/water to form rust). The anode is participating in the reaction rather than staying inert. The cathode nail is protected because it's gaining electrons, not losing them—reduction protects metals from [[quick-context/rust|corrosion]]. This is why industrial [[learning/notes/quick-context/electrolysis|electrolysis]] often uses inert electrodes like platinum. See: The Key Tension (active vs. inert electrodes).
 
 **Why do iron ions dissolve in water?** Iron ions (Fe²⁺ and Fe³⁺) dissolve because they become [[quick-context/rust|hydrated]]—water molecules surround each ion with their partially negative oxygen atoms pointing toward the positive iron ion. This ion-dipole attraction releases enough energy (called hydration energy) to stabilize the ions in solution. Once dissolved, these ions can drift away from the electrode surface, migrate through the solution, and eventually react with dissolved oxygen and hydroxide ions to form rust (iron oxides/hydroxides) that precipitates out. The pitting occurs because iron atoms are literally leaving the solid metal surface atom by atom, creating microscopic craters.
 </details>
 
-**Q4:** Using the memory tricks in this document, if you know that Na⁺ (sodium ion) is a CATION (positively charged ion), which electrode will it travel toward during electrolysis?
+**Q4:** Using the memory tricks in this document, if you know that Na⁺ (sodium ion) is a CATION (positively charged ion), which electrode will it travel toward during [[learning/notes/quick-context/electrolysis|electrolysis]]?
 <details>
 <summary>Answer</summary>
 **The cathode.** The memory trick is: **C**athode attracts **C**ations. The cathode is negative, so positive ions (cations like Na⁺) are attracted to it. Additionally, at the cathode, the Na⁺ can gain an electron (reduction) to become neutral sodium metal. See: 5 Essential Terms table and Visual Summary Table.

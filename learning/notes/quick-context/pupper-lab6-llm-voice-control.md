@@ -5,15 +5,15 @@ created: 2026-03-10
 
 # Pupper Lab 6 — LLM Voice Control (Karel + OpenAI Realtime API)
 
-> **Related:** [[quick-context/pupper-v3-labs]] | [[quick-context/pupper-lab5-neural-controller]] | [[quick-context/pupper-lab7-vision-tracking]] | [[quick-context/ros2-architecture]]
+> **Related:** [[learning/notes/quick-context/pupper-lab4-gait-control]] | [[learning/notes/quick-context/pupper-lab1-pid-control]] | [[learning/notes/quick-context/pupper-bom-control-board]] | [[learning/notes/quick-context/pupper-lab7-vision-tracking]] | [[learning/notes/quick-context/pupper-lab5-neural-controller]]
 
-> **TL;DR:** Students build a voice-controlled robot by wiring together two systems: a KarelPupper class that wraps ROS2 Twist commands into named actions (move_forward, dance, bob), and an OpenAI Realtime API WebSocket client that streams microphone audio to an LLM whose system prompt constrains its output to exactly those action names, closing the loop from spoken English to motor movement.
+> **TL;DR:** Students build a voice-controlled robot by wiring together two systems: a Karel[[learning/notes/quick-context/pupper-v3-labs|Pupper]] class that wraps [[learning/notes/quick-context/ros2-architecture|ROS2]] Twist commands into named actions (move_forward, dance, bob), and an OpenAI Realtime API WebSocket client that streams microphone audio to an LLM whose system prompt constrains its output to exactly those action names, closing the loop from spoken English to motor movement.
 
 ## The Core Problem
 
-Telling a robot "go forward and then do a little dance" is trivially easy for a human to understand but involves a surprisingly deep pipeline to execute. The voice signal must be captured, streamed to a speech-understanding model, interpreted as a sequence of discrete robot commands, translated into velocity messages the locomotion controller accepts, and finally converted to joint torques by the neural policy running on the real-time control loop. Every layer operates at a different timescale: audio at 24 kHz, the LLM at hundreds of milliseconds, ROS2 topics at tens of Hz, and the motor loop at 1 kHz. Lab 6 asks students to build the top two layers of this stack and connect them to the bottom layers they already have from Labs 4-5.
+Telling a robot "go forward and then do a little dance" is trivially easy for a human to understand but involves a surprisingly deep pipeline to execute. The voice signal must be captured, streamed to a speech-understanding model, interpreted as a sequence of discrete robot commands, translated into velocity messages the locomotion controller accepts, and finally converted to joint torques by the neural policy running on the real-time control loop. Every layer operates at a different timescale: audio at 24 kHz, the LLM at hundreds of milliseconds, [[learning/notes/quick-context/ros2-architecture|ROS2]] topics at tens of Hz, and the motor loop at 1 kHz. Lab 6 asks students to build the top two layers of this stack and connect them to the bottom layers they already have from Labs 4-5.
 
-The KarelPupper abstraction exists because LLMs produce text, not Twist messages. Rather than asking the LLM to output raw linear and angular velocities (which it would hallucinate constantly), students define a small vocabulary of named actions — `move_forward`, `turn_left`, `bob`, `dance` — each implemented as a method that publishes the correct Twist sequence to `/cmd_vel`. This reduces the LLM's job from "generate arbitrary floating-point velocity vectors" to "pick from a menu of action names," which is a dramatically easier task for a language model and produces reliable behavior.
+The Karel[[learning/notes/quick-context/pupper-v3-labs|Pupper]] abstraction exists because LLMs produce text, not Twist messages. Rather than asking the LLM to output raw linear and angular velocities (which it would hallucinate constantly), students define a small vocabulary of named actions — `move_forward`, `turn_left`, `bob`, `dance` — each implemented as a method that publishes the correct Twist sequence to `/cmd_vel`. This reduces the LLM's job from "generate arbitrary floating-point velocity vectors" to "pick from a menu of action names," which is a dramatically easier task for a language model and produces reliable behavior.
 
 The hardest part of the lab is prompt engineering. The system prompt fed to the OpenAI Realtime API must accomplish two competing goals: it must be flexible enough that the LLM understands varied natural-language requests ("go forward," "walk ahead," "move up"), yet constrained enough that every LLM response contains exactly one parseable action keyword. Students discover that vague prompts produce verbose, unparseable responses, while overly rigid prompts make the robot feel unresponsive to natural speech. Finding the balance is the core design challenge.
 
@@ -21,10 +21,10 @@ The hardest part of the lab is prompt engineering. The system prompt fed to the 
 
 | Term | Definition |
 |------|------------|
-| **KarelPupper** | Python class in `karel.py` that wraps ROS2 Twist publishing into named methods (`move_forward()`, `bob()`, `dance()`), giving the LLM a discrete action vocabulary instead of continuous velocity space |
+| **Karel[[learning/notes/quick-context/pupper-v3-labs|Pupper]]** | Python class in `karel.py` that wraps [[learning/notes/quick-context/ros2-architecture|ROS2]] Twist publishing into named methods (`move_forward()`, `bob()`, `dance()`), giving the LLM a discrete action vocabulary instead of continuous velocity space |
 | **Realtime API** | OpenAI's WebSocket-based voice interface that accepts streaming PCM16 audio and returns text/audio responses with server-side VAD — replaces the traditional Whisper + GPT + TTS three-step pipeline with a single persistent connection |
 | **VAD (Voice Activity Detection)** | Server-side algorithm that detects when the user has stopped speaking, triggering the LLM to generate a response — eliminates the need for push-to-talk or client-side silence detection |
-| **Twist message** | ROS2 `geometry_msgs/msg/Twist` containing `linear.x/y/z` and `angular.x/y/z` velocities — the universal interface between high-level commands and the locomotion controller on `/cmd_vel` |
+| **Twist message** | [[learning/notes/quick-context/ros2-architecture|ROS2]] `geometry_msgs/msg/Twist` containing `linear.x/y/z` and `angular.x/y/z` velocities — the universal interface between high-level commands and the locomotion controller on `/cmd_vel` |
 | **System prompt** | The instruction text sent to the Realtime API that constrains the LLM's output format to parseable action commands — the critical bridge between natural language understanding and structured robot control |
 
 <details>
@@ -89,7 +89,7 @@ VOICE-TO-ACTION PIPELINE
 
 6. **Karel execution**: The matched method (e.g., `move_forward()`) publishes a Twist message to `/cmd_vel` with the appropriate linear and angular velocities, held for a duration (typically 1-2 seconds per movement step).
 
-7. **Motor execution**: The neural controller (from Lab 5) or the classical gait controller (from Lab 4) reads `/cmd_vel` and converts the velocity command into 12 joint position targets at ~50 Hz, which are sent to the servos via CAN bus.
+7. **Motor execution**: The neural controller (from Lab 5) or the classical gait controller (from Lab 4) reads `/cmd_vel` and converts the velocity command into 12 joint position targets at ~50 Hz, which are sent to the servos via [[learning/notes/quick-context/can-bus|CAN bus]].
 
 ### Audio muting for echo prevention
 
@@ -137,7 +137,7 @@ This tension is not unique to this lab — it is the central unsolved problem in
 <details>
 <summary><strong>Concrete Example</strong> — "Dance for me" end to end</summary>
 
-Here is the complete trace of what happens when a student says "Dance for me" to the Pupper running the Lab 6 system:
+Here is the complete trace of what happens when a student says "Dance for me" to the [[learning/notes/quick-context/pupper-v3-labs|Pupper]] running the Lab 6 system:
 
 **T=0ms — Audio capture**
 The USB microphone captures the phrase at 24 kHz, 16-bit PCM. "Dance for me" is roughly 600ms of audio = ~28,800 samples = ~57,600 bytes of raw PCM16 data.
@@ -180,7 +180,7 @@ def dance(self):
 Each method call publishes a Twist to `/cmd_vel` and sleeps for the movement duration before the next step.
 
 **T=1400-8000ms (in parallel) — Neural controller executes**
-While `dance()` sequences through its moves, the Lab 5 neural policy continuously reads `/cmd_vel` at ~50 Hz. For each Twist command, it generates 12 joint position targets that make the robot physically spin, strafe, and bob. The CAN bus carries these targets to the servo motors at 1 kHz.
+While `dance()` sequences through its moves, the Lab 5 neural policy continuously reads `/cmd_vel` at ~50 Hz. For each Twist command, it generates 12 joint position targets that make the robot physically spin, strafe, and bob. The [[learning/notes/quick-context/can-bus|CAN bus]] carries these targets to the servo motors at 1 kHz.
 
 **T=1400-2000ms (in parallel) — Audio playback**
 The Realtime API also returns an audio version of "Time to bust a move!" as `response.audio.delta` events. The client decodes these and plays them through the speaker. During playback, the microphone input is muted to prevent echo.
@@ -193,7 +193,7 @@ The Realtime API also returns an audio version of "Time to bust a move!" as `res
 <summary><strong>Peripheral Knowledge</strong></summary>
 
 - **[[quick-context/pupper-v3-labs]]** — The full 7-lab progression. Lab 6 sits between the neural controller (Lab 5) and vision tracking (Lab 7), adding the voice-to-command layer.
-- **[[quick-context/pupper-brain]]** — The hardware architecture underneath: the Raspberry Pi runs the Python voice client and Karel class, while the STM32 microcontrollers handle the real-time motor loop.
+- **[[quick-context/pupper-brain]]** — The hardware architecture underneath: the [[learning/notes/quick-context/raspberry-pi-5-components|Raspberry Pi]] runs the Python voice client and Karel class, while the [[learning/notes/micro-context/stm32-microcontroller|STM32]] microcontrollers handle the real-time motor loop.
 - **WebSocket protocol** — Lab 6 uses a persistent WebSocket (`wss://`) rather than REST API calls. WebSockets provide full-duplex communication: audio streams up while responses stream down simultaneously, which is essential for real-time voice interaction. REST would require "record, send, wait, receive" — far too slow for conversational feel.
 - **PCM16 audio format** — Pulse-Code Modulation at 16-bit depth. Each sample is a signed 16-bit integer (-32768 to +32767) representing the instantaneous amplitude. At 24 kHz, this produces 48,000 bytes/second of raw audio. No compression (unlike MP3/Opus), which means low latency but high bandwidth.
 - **Echo cancellation** — In production voice systems, acoustic echo cancellation (AEC) algorithms subtract the known speaker output from the microphone input in real time. Lab 6 uses a simpler approach (mute during playback) because full AEC requires DSP expertise beyond the lab's scope. The tradeoff: the robot cannot hear new commands while it is speaking.
@@ -204,7 +204,7 @@ The Realtime API also returns an audio version of "Time to bust a move!" as `res
 <details>
 <summary><strong>Test Your Understanding</strong></summary>
 
-**Q1:** Why does the KarelPupper class exist as an abstraction layer rather than having the LLM directly output Twist messages with specific linear and angular velocity values?
+**Q1:** Why does the Karel[[learning/notes/quick-context/pupper-v3-labs|Pupper]] class exist as an abstraction layer rather than having the LLM directly output Twist messages with specific linear and angular velocity values?
 
 <details>
 <summary>Answer</summary>

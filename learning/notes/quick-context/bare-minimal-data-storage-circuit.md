@@ -6,9 +6,9 @@ updated: 2026-05-07
 
 # Bare-Minimal Data Storage Circuit — Keyboard, Clock, and 8-bit ASCII Storage
 
-> **Related:** [[learning/notes/quick-context/switches-to-registers-storing-data]] | [[learning/notes/quick-context/d-flip-flop]] | [[learning/notes/quick-context/physics-of-writing-data-to-memory]] | [[learning/notes/quick-context/clock-sources-and-timing]] | [[learning/notes/quick-context/rc-oscillator]] | [[learning/notes/quick-context/code-to-gates-and-bootstrapping]] | [[learning/notes/quick-context/from-vacuum-tubes-to-coding-on-screens]] | [[learning/notes/micro-context/clock-edges]] | [[learning/notes/micro-context/clock-source]] | [[learning/notes/micro-context/sram]] | [[learning/notes/micro-context/decoupling-capacitor]] | [[learning/notes/micro-context/eeprom]] | [[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]
+> **Related:** [[learning/notes/quick-context/data-bus-and-arbitration]] | [[learning/notes/quick-context/pwm-controller-circuit]] | [[learning/notes/micro-context/short-circuit]] | [[learning/notes/quick-context/pcb-printed-circuit-board]] | [[learning/notes/quick-context/uart]]
 
-> **TL;DR:** Press a key on a 16-key keypad → an encoder chip emits a 4-bit code + a "key pressed" strobe → a tiny EEPROM converts that 4-bit code to the **8-bit ASCII value** of that key → those 8 lines sit on a *data bus* feeding the D inputs of an **8-bit register** ([[learning/notes/quick-context/d-flip-flop|74HC574]]) → meanwhile a 555 timer is producing a steady square-wave **clock** at ~2 Hz → an AND gate gates the clock so register updates only happen *while a key is held* → on the next rising clock edge, all 8 ASCII bits are captured **simultaneously** and lit up on 8 LEDs. **The clock is not deciding what to store — it is deciding *when* to store.** That single distinction is the entire intuition behind "how a clock controls a computer".
+> **TL;DR:** Press a key on a 16-key keypad → an encoder chip emits a 4-bit code + a "key pressed" strobe → a tiny [[learning/notes/micro-context/eeprom|EEPROM]] converts that 4-bit code to the **8-bit ASCII value** of that key → those 8 lines sit on a *data bus* feeding the D inputs of an **8-bit register** ([[learning/notes/quick-context/d-flip-flop|74HC574]]) → meanwhile a 555 timer is producing a steady square-wave **clock** at ~2 Hz → an AND gate gates the clock so register updates only happen *while a key is held* → on the next rising clock edge, all 8 ASCII bits are captured **simultaneously** and lit up on 8 LEDs. **The clock is not deciding what to store — it is deciding *when* to store.** That single distinction is the entire intuition behind "how a clock controls a computer".
 
 ## Human notes
 
@@ -16,7 +16,7 @@ The 1-bit version of this circuit had no clock — pressing a button instantly f
 
 ## The Core Problem: Nand2Tetris hides the clock; this circuit makes it physical
 
-Most digital-logic curricula draw the clock as a small triangle on a schematic and state "the register updates here." That's a *behavioural* description — true, but unsatisfying. What gets hidden:
+Most digital-logic curricula draw the clock as a small triangle on a [[learning/notes/quick-context/schematic-reading|schematic]] and state "the register updates here." That's a *behavioural* description — true, but unsatisfying. What gets hidden:
 
 1. The clock is a **physical voltage waveform** produced by an oscillator (a 555 timer, an [[learning/notes/quick-context/rc-oscillator|RC oscillator]], or a [[learning/notes/micro-context/crystal-oscillator|crystal]]). It has a frequency, a duty cycle, and a real wire you can poke with a scope.
 2. The clock signal is **broadcast** to every register in the system at the same time — that's how 32 D flip-flops in one register file all update on a single instant.
@@ -58,7 +58,7 @@ A D flip-flop's clock input is **edge-sensitive** — it only does anything at t
 | **555 timer (astable mode)** | An 8-pin chip that, with two resistors and a capacitor on its timing pins, produces a continuous square wave on its output pin. Frequency $f \approx 1.44 / ((R_1 + 2R_2) \cdot C)$. | Generates the system clock — a free-running ~2 Hz square wave broadcast to the register's CLK input (via a gate). |
 | **74HC574 octal D flip-flop** | An 8-bit register: 8 D flip-flops sharing one CLK pin and one $\overline{\text{OE}}$ (output enable) pin. On each rising clock edge, all 8 D inputs are sampled and their values appear on the 8 Q outputs. | The 8-bit storage element. Holds the captured ASCII byte until the next gated rising edge replaces it. |
 | **74C922 keyboard encoder** | A 16-key (4×4 matrix) decoder chip that auto-scans the keypad, debounces the contacts internally, and outputs (a) a 4-bit binary code identifying which key is pressed, and (b) a **DA (Data Available)** pin that goes HIGH for as long as a key is held. | Translates "physical keypress" into "4-bit identifier + valid-data strobe." Without it you'd have to hand-build a scan + debounce circuit. |
-| **EEPROM lookup (28C16 or similar)** | A small non-volatile memory chip you pre-program with a 16-byte table mapping 4-bit address → 8-bit ASCII code. With A0–A3 driven by the encoder and A4–A10 tied LOW, it reads out the right ASCII byte on D0–D7 within ~150 ns. | Converts the keypad's internal 4-bit key index into actual ASCII (e.g. key index $2 \to$ ASCII `'2'` $= 0x32 = 0011\,0010$). See [[learning/notes/micro-context/eeprom]]. |
+| **[[learning/notes/micro-context/eeprom|EEPROM]] lookup (28C16 or similar)** | A small non-volatile memory chip you pre-program with a 16-byte table mapping 4-bit address → 8-bit ASCII code. With A0–A3 driven by the encoder and A4–A10 tied LOW, it reads out the right ASCII byte on D0–D7 within ~150 ns. | Converts the keypad's internal 4-bit key index into actual ASCII (e.g. key index $2 \to$ ASCII `'2'` $= 0x32 = 0011\,0010$). See [[learning/notes/micro-context/eeprom]]. |
 | **Clock gating (AND gate)** | A 74HC08 AND gate whose two inputs are (a) the raw 555 clock and (b) the encoder's DA strobe. Output `GATED_CLK = 555_CLK ∧ DA`. | The "should this register update *this* cycle?" decision. When no key is held, DA is LOW, so GATED_CLK never rises and the register holds its last value. When a key is held, GATED_CLK passes the 555 waveform through. |
 
 ## The Circuit Architecture
@@ -107,7 +107,7 @@ A D flip-flop's clock input is **edge-sensitive** — it only does anything at t
 
 Three independent signal *families* meet at the 74HC574:
 
-- **Data path** (8 wires): keypad → encoder → EEPROM → register's D[7:0]. Always reflects "the ASCII of the key currently pressed", or undefined when no key is held.
+- **Data path** (8 wires): keypad → encoder → [[learning/notes/micro-context/eeprom|EEPROM]] → register's D[7:0]. Always reflects "the ASCII of the key currently pressed", or undefined when no key is held.
 - **Clock path** (1 wire): 555 → AND gate → register's CLK. Free-running square wave, but only passed through to the register when DA is HIGH.
 - **Strobe / enable path** (1 wire): encoder DA → AND gate's other input. The "is there valid data right now?" combinational signal.
 
@@ -117,7 +117,7 @@ Three independent signal *families* meet at the 74HC574:
 |------|-----|-------|
 | 4×4 matrix keypad | 1 | Membrane or tactile, ~$3. 8 pins (4 rows + 4 cols). |
 | 74C922 encoder | 1 | DIP-18. Internal debouncing via an external 1 µF cap on KBM and 0.1 µF on OSC. |
-| 28C16 EEPROM (or AT28C64, or 27C16) | 1 | Pre-programmed with 16 bytes of ASCII for keys `0`–`9`, `A`–`F`. Programmed once with a TL866 / MiniPro / Arduino sketch. |
+| 28C16 [[learning/notes/micro-context/eeprom|EEPROM]] (or AT28C64, or 27C16) | 1 | Pre-programmed with 16 bytes of ASCII for keys `0`–`9`, `A`–`F`. Programmed once with a TL866 / MiniPro / Arduino sketch. |
 | NE555 timer | 1 | DIP-8. Clock generator. |
 | 74HC08 quad AND | 1 | DIP-14. We use 1 of 4 gates for clock-gating; tie unused inputs LOW. |
 | 74HC574 octal D flip-flop | 1 | DIP-20. The 8-bit register itself. Tie $\overline{\text{OE}}$ (pin 1) LOW so outputs are always driven. |
@@ -135,7 +135,7 @@ Total: **~$15 in parts**, fits on a full-size breadboard.
 
 Address bits A0–A3 come from the encoder; A4–A10 are tied to GND. The 16 bytes at addresses `0x00`–`0x0F` are programmed to the ASCII codes for the keypad's labels:
 
-| Encoder out (A3..A0) | Key label | EEPROM data (D7..D0) | ASCII |
+| Encoder out (A3..A0) | Key label | [[learning/notes/micro-context/eeprom|EEPROM]] data (D7..D0) | ASCII |
 |----------------------|-----------|----------------------|-------|
 | `0000` | `0` | `0011 0000` | `0x30` |
 | `0001` | `1` | `0011 0001` | `0x31` |
@@ -149,7 +149,7 @@ Address bits A0–A3 come from the encoder; A4–A10 are tied to GND. The 16 byt
 | `1110` | `E` | `0100 0101` | `0x45` |
 | `1111` | `F` | `0100 0110` | `0x46` |
 
-(All other 2032 EEPROM addresses are don't-care; you can leave them `0xFF` — they're never addressed because A4–A10 are grounded.)
+(All other 2032 [[learning/notes/micro-context/eeprom|EEPROM]] addresses are don't-care; you can leave them `0xFF` — they're never addressed because A4–A10 are grounded.)
 
 ## How It Works — Pressing the Key `'A'`
 
@@ -194,7 +194,7 @@ Q[7:0] (register output)    = previous value =│ 0100 0001 ============
 ### What happens in each stage
 
 1. **Idle (t < 1.0 s):** No key held. DA is LOW. The AND gate's output is LOW regardless of the 555. The register holds its last latched value forever. *The clock is running, but nobody is listening.*
-2. **Key 'A' pressed (t = 1.0 s):** The encoder's internal scanner detects the keypress, *waits ~10 ms for the contacts to debounce* (set by the 1 µF KBM cap), then sets D-OUT to `1010` (binary 10 = 'A's index) and pulls DA HIGH. The EEPROM, now addressed at `0x0A`, drives `0100 0001` onto its 8 data outputs within ~150 ns of the address being valid. The 8-bit ASCII bus is now valid (~10 ms after the physical keypress, dominated entirely by debounce). *But the register has not updated yet* — the gated clock has not yet seen a rising edge with DA HIGH.
+2. **Key 'A' pressed (t = 1.0 s):** The encoder's internal scanner detects the keypress, *waits ~10 ms for the contacts to debounce* (set by the 1 µF KBM cap), then sets D-OUT to `1010` (binary 10 = 'A's index) and pulls DA HIGH. The [[learning/notes/micro-context/eeprom|EEPROM]], now addressed at `0x0A`, drives `0100 0001` onto its 8 data outputs within ~150 ns of the address being valid. The 8-bit ASCII bus is now valid (~10 ms after the physical keypress, dominated entirely by debounce). *But the register has not updated yet* — the gated clock has not yet seen a rising edge with DA HIGH.
 3. **Next rising edge of CLK_RAW with DA HIGH (t ≈ 1.5 s):** The AND gate's output transitions LOW→HIGH. This is the rising edge the 74HC574 has been waiting for. **All 8 D inputs are sampled simultaneously**, and the 8 Q outputs change to `0100 0001`. The 8 LEDs now spell out `0x41` in binary. *This is the moment the clock "controls" the storage.*
 4. **Key still held (t = 1.5–2.5 s):** Subsequent rising edges keep capturing the same value (the key is still 'A'), so the LEDs don't change visibly. But internally, the register is being re-loaded with 0x41 every 500 ms. (The 74HC574's setup time is ~17 ns and the EEPROM's access time is ~150 ns; the 500 ms clock period swamps both by ~$10^6×$, so timing margin is not even close to a constraint at this speed.)
 5. **Key released (t = 2.5 s):** DA goes LOW. The gated clock immediately stops producing rising edges. The register freezes on the last captured value. The LEDs continue to display `0x41` until you press another key. *The clock is still running — the register is just no longer listening.*

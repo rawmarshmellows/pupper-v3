@@ -5,15 +5,15 @@ created: 2026-03-10
 
 # Pupper Lab 2 — Forward Kinematics (3-DOF Leg)
 
-> **Related:** [[quick-context/pupper-v3-labs]] | [[quick-context/pupper-brain]] | [[quick-context/pupper-lab3-inverse-kinematics]]
+> **Related:** [[learning/notes/quick-context/pupper-lab3-inverse-kinematics]] | [[learning/notes/quick-context/pupper-lab7-vision-tracking]] | [[learning/notes/quick-context/pupper-lab6-llm-voice-control]] | [[learning/notes/quick-context/pupper-lab5-neural-controller]] | [[learning/notes/quick-context/pupper-lab4-gait-control]]
 
-> **TL;DR:** Forward kinematics computes where the foot ends up in 3D space given three joint angles, by chaining 4x4 homogeneous transformation matrices along the leg's kinematic chain. This is the mathematical foundation reused in every subsequent Pupper lab.
+> **TL;DR:** Forward kinematics computes where the foot ends up in 3D space given three joint angles, by chaining 4x4 [[learning/notes/micro-context/homogeneous-transformation-matrix|homogeneous transformation]] matrices along the leg's kinematic chain. This is the mathematical foundation reused in every subsequent [[learning/notes/quick-context/pupper-v3-labs|Pupper]] lab.
 
 ## The Core Problem
 
 A quadruped robot leg has three revolute joints — hip abduction (swing out/in), hip flexion (forward/backward), and knee flexion. When these joints rotate by angles $\theta_1, \theta_2, \theta_3$, the foot moves to some position $(x, y, z)$ in 3D space. Forward kinematics (FK) answers the question: *given the joint angles, where is the foot?* This is the foundational "forward" direction of the kinematics problem; Lab 3 tackles the harder "inverse" direction (given a foot position, what joint angles produce it).
 
-The naive approach would be to derive trigonometric formulas by hand — for a 3-DOF leg you could write out $x = L_1 \cos\theta_1 + L_2 \cos(\theta_1 + \theta_2) + \ldots$ — but this gets unwieldy fast and is error-prone when axes are not all parallel. Instead, Lab 2 uses **4x4 homogeneous transformation matrices**, a systematic framework where each joint-link pair is encoded as a single matrix, and the full chain is computed by multiplying them together. The approach scales cleanly: whether you have 3 joints or 30, the procedure is the same.
+The naive approach would be to derive trigonometric formulas by hand — for a 3-DOF leg you could write out $x = L_1 \cos\theta_1 + L_2 \cos(\theta_1 + \theta_2) + \ldots$ — but this gets unwieldy fast and is error-prone when axes are not all parallel. Instead, Lab 2 uses **4x4 [[learning/notes/micro-context/homogeneous-transformation-matrix|homogeneous transformation]] matrices**, a systematic framework where each joint-link pair is encoded as a single matrix, and the full chain is computed by multiplying them together. The approach scales cleanly: whether you have 3 joints or 30, the procedure is the same.
 
 Each transformation matrix encodes two things simultaneously: a rotation (what direction the next link points) and a translation (where the next joint is located relative to the current one). By using 4x4 matrices instead of 3x3, rotations and translations can be combined into a single matrix multiplication — this is the "homogeneous" trick. The final matrix product $T_{0 \to ee}$ contains the foot's 3D position directly in its last column, ready to be extracted and visualized as a green sphere in RViz.
 
@@ -24,7 +24,7 @@ Each transformation matrix encodes two things simultaneously: a rotation (what d
 | **Homogeneous Transform** | A 4x4 matrix that encodes both rotation and translation in a single representation, enabling chained spatial transformations via matrix multiplication |
 | **Rotation Matrix** | A 3x3 orthonormal matrix (embedded in the upper-left of the 4x4) that rotates vectors about an axis — Lab 2 implements `rotation_y()` and `rotation_z()` plus a rotation about x for hip abduction |
 | **Translation** | A displacement vector $(d_x, d_y, d_z)$ placed in the rightmost column of the 4x4 matrix — represents the offset along a link from one joint to the next |
-| **Kinematic Chain** | The sequence of joints and rigid links from the robot's body frame to the end-effector; for Pupper's front-left leg: body $\to$ hip $\to$ upper leg $\to$ lower leg $\to$ foot |
+| **Kinematic Chain** | The sequence of joints and rigid links from the robot's body frame to the end-effector; for [[learning/notes/quick-context/pupper-v3-labs|Pupper]]'s front-left leg: body $\to$ hip $\to$ upper leg $\to$ lower leg $\to$ foot |
 | **End-Effector** | The "tool" at the end of the chain — in this case the foot contact point, whose 3D position is the output of the FK computation |
 
 <details>
@@ -32,7 +32,7 @@ Each transformation matrix encodes two things simultaneously: a rotation (what d
 
 ### The 4x4 Homogeneous Transform
 
-A homogeneous transformation matrix packs a 3x3 rotation and a 3x1 translation into one 4x4 matrix:
+A [[learning/notes/micro-context/homogeneous-transformation-matrix|homogeneous transformation]] matrix packs a 3x3 rotation and a 3x1 translation into one 4x4 matrix:
 
 $$T = \begin{bmatrix} R_{3 \times 3} & \mathbf{d}_{3 \times 1} \\ \mathbf{0}_{1 \times 3} & 1 \end{bmatrix} = \begin{bmatrix} r_{11} & r_{12} & r_{13} & d_x \\ r_{21} & r_{22} & r_{23} & d_y \\ r_{31} & r_{32} & r_{33} & d_z \\ 0 & 0 & 0 & 1 \end{bmatrix}$$
 
@@ -42,7 +42,7 @@ When you multiply two transforms, $T_A \cdot T_B$, the result applies $B$'s rota
 
 ### The 3-Joint Kinematic Chain
 
-Pupper's front-left leg has three joints. Each joint introduces a rotation, and the rigid link after it introduces a translation:
+[[learning/notes/quick-context/pupper-v3-labs|Pupper]]'s front-left leg has three joints. Each joint introduces a rotation, and the rigid link after it introduces a translation:
 
 ```
 PUPPER FRONT-LEFT LEG — Kinematic Chain
@@ -109,7 +109,7 @@ $$y = L_1 \sin\theta_1 + L_2 \sin(\theta_1 + \theta_2)$$
 
 This is fast and transparent. But it has serious limitations:
 
-1. **Non-parallel axes break the pattern.** Pupper's first joint rotates about the x-axis (hip abduction) while the next two rotate about y-axes. Writing a single trig expression that handles the frame change between x-rotation and y-rotation is messy and error-prone.
+1. **Non-parallel axes break the pattern.** [[learning/notes/quick-context/pupper-v3-labs|Pupper]]'s first joint rotates about the x-axis (hip abduction) while the next two rotate about y-axes. Writing a single trig expression that handles the frame change between x-rotation and y-rotation is messy and error-prone.
 
 2. **It doesn't compose.** Adding a 4th joint means re-deriving the entire formula, not just appending one more term. For a 6-DOF arm, the trig expressions become pages long.
 
@@ -185,11 +185,11 @@ This means: nearly directly below the hip (x close to 0), offset laterally by th
 <summary><strong>Peripheral Knowledge</strong></summary>
 
 - **[[quick-context/pupper-v3-labs]]** — The full 7-lab progression. Lab 2 FK is reused directly in Lab 3 (IK via gradient descent on FK), Lab 4 (FK for all 4 legs), and conceptually underpins Lab 5's neural controller.
-- **[[quick-context/pupper-brain]]** — The hardware that executes FK computations at 200 Hz. Joint angles come from motor encoders via CAN bus; computed foot positions can be published as ROS2 topics.
+- **[[quick-context/pupper-brain]]** — The hardware that executes FK computations at 200 Hz. Joint angles come from motor encoders via [[learning/notes/quick-context/can-bus|CAN bus]]; computed foot positions can be published as [[learning/notes/quick-context/ros2-architecture|ROS2]] topics.
 - **Denavit-Hartenberg (DH) Parameters** — A standardized convention for assigning coordinate frames to each joint, reducing any serial chain to a table of 4 parameters per joint ($\theta$, $d$, $a$, $\alpha$). Lab 2 uses a slightly simplified approach, but DH is the industry standard for complex manipulators.
-- **RViz Visualization** — ROS2's 3D visualization tool. Lab 2 publishes a `visualization_msgs/Marker` (green sphere, type `SPHERE`) at the computed foot position so students can visually debug their FK against the URDF model.
+- **RViz Visualization** — [[learning/notes/quick-context/ros2-architecture|ROS2]]'s 3D visualization tool. Lab 2 publishes a `visualization_msgs/Marker` (green sphere, type `SPHERE`) at the computed foot position so students can visually debug their FK against the URDF model.
 - **Rotation Conventions** — Lab 2 uses intrinsic rotations (each rotation is about the *current* frame's axis, not the fixed world axis). The distinction between intrinsic and extrinsic rotations matters when chaining: intrinsic rotations multiply right-to-left if you think in fixed-frame terms, but left-to-right if you think in body-frame terms (which is what the matrix chain does).
-- **URDF (Unified Robot Description Format)** — The XML file that defines Pupper's link lengths, joint axes, and visual meshes. The constants used in FK (link lengths, axis directions) must match the URDF for the RViz visualization to align.
+- **URDF (Unified Robot Description Format)** — The XML file that defines [[learning/notes/quick-context/pupper-v3-labs|Pupper]]'s link lengths, joint axes, and visual meshes. The constants used in FK (link lengths, axis directions) must match the URDF for the RViz visualization to align.
 
 </details>
 
@@ -217,7 +217,7 @@ The hip abduction joint swings the leg laterally (in/out from the body). It must
 <details>
 <summary>Answer</summary>
 
-The upper-left 3x3 block is the cumulative rotation matrix $R_{0 \to ee}$, representing the orientation of the end-effector frame relative to the body frame. For Pupper's foot, orientation is less critical (the foot is roughly a point contact), but it becomes essential for tasks like: (1) computing the Jacobian for inverse kinematics, where you need to know how the end-effector frame is oriented to map joint velocities to Cartesian velocities; (2) ground contact normal estimation, determining the angle at which the foot contacts the terrain; (3) manipulators with grippers, where the tool orientation (not just position) must be controlled. In Lab 3, the cost function only uses position, but a full 6-DOF IK formulation would also penalize orientation error using this rotation block.
+The upper-left 3x3 block is the cumulative rotation matrix $R_{0 \to ee}$, representing the orientation of the end-effector frame relative to the body frame. For [[learning/notes/quick-context/pupper-v3-labs|Pupper]]'s foot, orientation is less critical (the foot is roughly a point contact), but it becomes essential for tasks like: (1) computing the Jacobian for [[learning/notes/quick-context/pupper-lab3-inverse-kinematics|inverse kinematics]], where you need to know how the end-effector frame is oriented to map joint velocities to Cartesian velocities; (2) ground contact normal estimation, determining the angle at which the foot contacts the terrain; (3) manipulators with grippers, where the tool orientation (not just position) must be controlled. In Lab 3, the cost function only uses position, but a full 6-DOF IK formulation would also penalize orientation error using this rotation block.
 </details>
 
 </details>

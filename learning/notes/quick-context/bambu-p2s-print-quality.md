@@ -5,23 +5,23 @@ created: 2026-04-29
 
 # Bambu P2S Print Quality
 
-> **Related:** [[learning/notes/quick-context/3d-printing-slicer-settings]] | [[learning/notes/quick-context/3d-printer-hotends]] | [[learning/notes/quick-context/3d-printing-filament-types]] | [[learning/notes/quick-context/bambu-ams-automatic-material-system]] | [[learning/notes/quick-context/glass-transition-temperature]] | [[learning/notes/quick-context/polymer-chemical-bonds]] | [[learning/notes/quick-context/melt-index]]
+> **Related:** [[learning/notes/quick-context/bambu-ams-automatic-material-system]] | [[learning/notes/quick-context/playbook-main]] | [[learning/notes/quick-context/existing-account-management-playbook]] | [[learning/notes/quick-context/cnc-machining]] | [[learning/notes/quick-context/3d-printing-slicer-settings]]
 
-> **TL;DR:** The single highest-leverage move for P2S print quality is **per-filament calibration** (Flow Dynamics K-value + Flow Rate), followed by tuning **outer-wall mechanics** (slow outer wall ≤50 mm/s, accel 3000–5000 mm/s², outer-before-inner wall order). Hardware (PMSM servo extruder, Adaptive Airflow, hardened steel nozzle) does the rest if the filament is dry and the plate is clean.
+> **TL;DR:** The single highest-leverage move for P2S print quality is **per-[[learning/notes/quick-context/3d-printing-filament-types|filament]] calibration** (Flow Dynamics K-value + Flow Rate), followed by tuning **outer-wall mechanics** (slow outer wall ≤50 mm/s, accel 3000–5000 mm/s², outer-before-inner wall order). Hardware (PMSM servo extruder, Adaptive Airflow, hardened steel nozzle) does the rest if the [[learning/notes/quick-context/3d-printing-filament-types|filament]] is dry and the plate is clean.
 
 ## The Core Problem
 
-The P2S ships with strong defaults but every spool of filament has slightly different melt behavior, moisture content, and friction. Without calibration, you fight ghosting, bulging corners, stringing, and weak layer adhesion no matter how good the printer is. The fix is mostly software (calibrate per filament, slow the visible surface, aggressive cooling) plus moisture control.
+The P2S ships with strong defaults but every spool of [[learning/notes/quick-context/3d-printing-filament-types|filament]] has slightly different melt behavior, moisture content, and friction. Without calibration, you fight ghosting, bulging corners, stringing, and weak layer adhesion no matter how good the printer is. The fix is mostly software (calibrate per [[learning/notes/quick-context/3d-printing-filament-types|filament]], slow the visible surface, aggressive cooling) plus moisture control.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
 | **Flow Dynamics (K-value)** | Pressure advance — predicts nozzle pressure lag when speed changes; kills bulged corners and blobs at line ends. |
-| **Flow Ratio** | Per-filament extrusion multiplier — fixes over/under-extrusion streaks; calibrate after K-value. |
+| **Flow Ratio** | Per-[[learning/notes/quick-context/3d-printing-filament-types|filament]] extrusion multiplier — fixes over/under-extrusion streaks; calibrate after K-value. |
 | **Input Shaping** | Vibration compensation that cancels mechanical resonance frequencies — eliminates ringing/ghosting on outer walls. |
 | **DynaSense (PMSM servo extruder)** | P2S's permanent-magnet servo extruder — ~70% more force than P1S stepper, detects grinding/clogs in real time. |
-| **Adaptive Airflow** | Active flap system that pulls outside cool air for overhangs, seals chamber heat for engineering filaments. |
+| **Adaptive Airflow** | Active flap system that pulls outside cool air for overhangs, seals chamber heat for engineering [[learning/notes/quick-context/3d-printing-filament-types|filament]]s. |
 
 <details>
 <summary><strong>How It Works</strong> — Highest-leverage knobs, ranked</summary>
@@ -89,7 +89,7 @@ P2S PRINT QUALITY STACK (top = highest leverage)
 └─────────────────────────────────────────────────────────────┘
 ```
 
-**Why ordering matters:** calibrating K-value on wet filament gives the wrong K. Tuning outer-wall speed before fixing flow ratio just hides the symptom. Always work top-down.
+**Why ordering matters:** calibrating K-value on wet [[learning/notes/quick-context/3d-printing-filament-types|filament]] gives the wrong K. Tuning outer-wall speed before fixing flow ratio just hides the symptom. Always work top-down.
 
 **Why outer-wall first beats just "print slow":** the outer wall is the only line a human sees. Slowing it from 200 → 50 mm/s on a 1mm-thick shell adds maybe 10% to total time but removes nearly all ghosting and ringing because the visible perimeter no longer excites resonance. Inner walls + infill stay at full P2S speed (600 mm/s capable, 20,000 mm/s² accel).
 
@@ -104,7 +104,7 @@ Every print-quality lever maps to a real physical or chemical mechanism. Underst
 
 ### 1. Why drying matters — hydrolysis + steam explosions
 
-Filaments are [[learning/notes/quick-context/atoms-molecules-polymers-basics|polymers]] — long chains of repeating monomer units held together by [[learning/notes/quick-context/covalent-bonds|covalent bonds]] within each chain and intermolecular forces between chains. Many of those intermolecular forces are [[learning/notes/quick-context/hydrogen-bonds-beginners|hydrogen bonds]] or [[learning/notes/quick-context/dipole-dipole-interactions|dipole-dipole interactions]]. Water (H₂O) is highly polar and forms strong hydrogen bonds with any polymer that has C=O, N-H, or O-H groups exposed.
+Filaments are [[learning/notes/quick-context/atoms-molecules-polymers-basics|polymers]] — long chains of repeating monomer units held together by [[learning/notes/quick-context/covalent-bonds|covalent bonds]] within each chain and intermolecular forces between chains. Many of those intermolecular forces are [[learning/notes/quick-context/hydrogen-bonds-beginners|hydrogen bonds]] or [[learning/notes/quick-context/dipole-dipole-interactions|dipole-dipole interactions]]. Water (H₂O) is highly polar and forms strong [[learning/notes/quick-context/hydrogen-bonds-beginners|hydrogen bonds]] with any polymer that has C=O, N-H, or O-H groups exposed.
 
 | Filament | Polar groups | Hygroscopic? | Why |
 |----------|--------------|--------------|-----|
@@ -116,7 +116,7 @@ Filaments are [[learning/notes/quick-context/atoms-molecules-polymers-basics|pol
 
 Two failure modes when wet filament hits the 200–280°C melt zone:
 1. **Steam explosion.** Trapped H₂O flashes to vapor at >100°C → micro-bubbles in the extruded bead → popping sound, pockmarked surface, weak layer bonds.
-2. **Hydrolysis.** Water attacks the ester or amide bond and breaks the polymer chain. Shorter chains = lower viscosity, weaker tensile strength, brittle parts. PETG, PC, and PA are most vulnerable. The damage is **permanent** — drying afterward removes water but cannot rejoin broken chains.
+2. **Hydrolysis.** Water attacks the ester or amide bond and breaks the polymer chain. Shorter chains = lower viscosity, weaker [[learning/notes/quick-context/tensile-strength-materials|tensile strength]], brittle parts. PETG, PC, and PA are most vulnerable. The damage is **permanent** — drying afterward removes water but cannot rejoin broken chains.
 
 This is why nylon needs 95°C / 7h while PLA only needs 45°C / 6h. The amide groups in nylon trap water *between* chains via H-bonds; you must heat above the H-bond rupture energy to evict it.
 
@@ -131,14 +131,14 @@ Result without compensation:
 
 Pressure advance (K-value) **predicts** how much pressure will build at a given speed and pre-adjusts the extruder ahead of time — extra push during accel, retract during decel.
 
-The right K depends on the polymer's [[learning/notes/quick-context/melt-index|melt index]] and chain entanglement. Higher melt index (longer chains, more entanglement) → more elastic memory → higher K. Lower melt index → less elasticity → lower K. This is why every filament needs its own K — the polymer's molecular architecture dictates it.
+The right K depends on the polymer's [[learning/notes/quick-context/melt-index|melt index]] and chain entanglement. Higher [[learning/notes/quick-context/melt-index|melt index]] (longer chains, more entanglement) → more elastic memory → higher K. Lower [[learning/notes/quick-context/melt-index|melt index]] → less elasticity → lower K. This is why every filament needs its own K — the polymer's molecular architecture dictates it.
 
 ### 3. Why flow ratio drifts per spool — density, fillers, molecular weight
 
-Flow ratio is the slicer's "how much filament to push per mm of toolpath." Three molecular reasons it varies:
+Flow ratio is the [[learning/notes/quick-context/3d-printing-slicer-settings|slicer]]'s "how much filament to push per mm of toolpath." Three molecular reasons it varies:
 - **Pigment loading.** Black PLA often has 1–3% carbon black; matte PLA has glass beads or chalk. These fillers displace polymer volume but don't melt — they raise the *effective* viscosity and reduce volumetric output per gram fed.
 - **Molecular weight distribution.** Different production batches have slightly different chain-length distributions, which changes [[learning/notes/quick-context/melt-index|melt index]] and therefore flow at the same temperature.
-- **Diameter tolerance.** "1.75 mm" filament is really 1.70–1.80 mm. The extruder feeds by length but the slicer assumes nominal diameter. A 1.78 mm spool delivers 3.4% more cross-section than 1.75 mm.
+- **Diameter tolerance.** "1.75 mm" filament is really 1.70–1.80 mm. The extruder feeds by length but the [[learning/notes/quick-context/3d-printing-slicer-settings|slicer]] assumes nominal diameter. A 1.78 mm spool delivers 3.4% more cross-section than 1.75 mm.
 
 Calibration zeroes out all three sources at once.
 
@@ -153,7 +153,7 @@ But cooling too fast on [[learning/notes/quick-context/polymer-crystallinity-vs-
 
 ### 5. Why layer adhesion needs heat — polymer interdiffusion
 
-Two layers don't bond by glue or melt-fusion alone. Adjacent chains must **interdiffuse** — wiggle into each other's territory and form fresh van der Waals + [[learning/notes/quick-context/hydrogen-bonds-beginners|hydrogen bonds]] across the boundary. Interdiffusion only happens above Tg, and its rate scales with $\sqrt{t}$ (square root of time spent above Tg).
+Two layers don't bond by glue or melt-fusion alone. Adjacent chains must **interdiffuse** — wiggle into each other's territory and form fresh [[learning/notes/quick-context/van-der-waals-forces|van der Waals]] + [[learning/notes/quick-context/hydrogen-bonds-beginners|hydrogen bonds]] across the boundary. Interdiffusion only happens above Tg, and its rate scales with $\sqrt{t}$ (square root of time spent above Tg).
 
 Practical consequences:
 - Tall thin towers (each layer cools too fast) → weak layers.
@@ -184,9 +184,9 @@ NOZZLE WEAR (mechanical)             →  hardened steel for CF/GF filaments
 
 **Tension 1: Speed vs. surface finish.** P2S can hit 600 mm/s, but visible quality lives below 80 mm/s on outer walls. The trick is asymmetric: slow the outer perimeter, run everything else fast. You pay maybe 10–15% time for huge quality gains.
 
-**Tension 2: Stock RFID profile vs. custom calibrated profile.** Bambu RFID auto-loads a generic profile per filament SKU. It's fine. A *calibrated* profile (your specific spool, your specific environment) is better. Real maker workflow: clone the stock profile, run K-value + flow rate calibrations once per spool batch, save as "Bambu PLA Matte — Spool 47."
+**Tension 2: Stock RFID profile vs. custom calibrated profile.** [[learning/notes/quick-context/bambu-ams-automatic-material-system|Bambu]] RFID auto-loads a generic profile per filament SKU. It's fine. A *calibrated* profile (your specific spool, your specific environment) is better. Real maker workflow: clone the stock profile, run K-value + flow rate calibrations once per spool batch, save as "[[learning/notes/quick-context/bambu-ams-automatic-material-system|Bambu]] PLA Matte — Spool 47."
 
-**Tension 3: P2S vs. P1S calibration UX.** P1S has no LiDAR or eddy sensor — calibration is manual visual judgment of test patterns. **P2S adds an eddy current sensor between extruder and hotend**, enabling automatic Flow Dynamics (K-value) calibration: start the routine, printer returns the K. Manual mode still exists for users who want fine control. Plan to spend ~20 min per new filament regardless.
+**Tension 3: P2S vs. P1S calibration UX.** P1S has no LiDAR or eddy sensor — calibration is manual visual judgment of test patterns. **P2S adds an eddy current sensor between extruder and [[learning/notes/quick-context/3d-printer-hotends|hotend]]**, enabling automatic Flow Dynamics (K-value) calibration: start the routine, printer returns the K. Manual mode still exists for users who want fine control. Plan to spend ~20 min per new filament regardless.
 
 | Setting | Stock default | Quality preset |
 |---------|---------------|----------------|
@@ -247,23 +247,23 @@ Bambu Studio → your project → Process → Quality:
   • Top surface ironing:         ON (for flat top parts)
 ```
 
-**The one thing most outsiders get wrong about this is...** thinking "Bambu = perfect prints out of the box." Stock profiles are *good*, not optimal. Two hours of per-spool calibration upfront beats months of fighting stringing, ghosting, and weak overhangs. The P2S hardware ([[learning/notes/quick-context/3d-printer-hotends|hotend]] + DynaSense extruder + Adaptive Airflow) is only as good as the K-value and flow ratio you feed it.
+**The one thing most outsiders get wrong about this is...** thinking "[[learning/notes/quick-context/bambu-ams-automatic-material-system|Bambu]] = perfect prints out of the box." Stock profiles are *good*, not optimal. Two hours of per-spool calibration upfront beats months of fighting stringing, ghosting, and weak overhangs. The P2S hardware ([[learning/notes/quick-context/3d-printer-hotends|hotend]] + DynaSense extruder + Adaptive Airflow) is only as good as the K-value and flow ratio you feed it.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong> — Related topics to explore</summary>
 
-- **[[learning/notes/quick-context/3d-printing-slicer-settings]]** — Layer height × nozzle width × speed = volumetric flow rate. Calibrating K and flow ratio on the P2S is meaningless if your slicer settings demand more flow than the [[learning/notes/quick-context/3d-printer-hotends|hotend]] can melt.
-- **[[learning/notes/quick-context/3d-printer-hotends]]** — P2S hardened-steel hotend handles fiber-reinforced filaments and reaches 300°C. Max volumetric throughput is the hard ceiling that no amount of K-value tuning can exceed.
+- **[[learning/notes/quick-context/3d-printing-slicer-settings]]** — Layer height × nozzle width × speed = volumetric flow rate. Calibrating K and flow ratio on the P2S is meaningless if your [[learning/notes/quick-context/3d-printing-slicer-settings|slicer]] settings demand more flow than the [[learning/notes/quick-context/3d-printer-hotends|hotend]] can melt.
+- **[[learning/notes/quick-context/3d-printer-hotends]]** — P2S hardened-steel [[learning/notes/quick-context/3d-printer-hotends|hotend]] handles fiber-reinforced filaments and reaches 300°C. Max volumetric throughput is the hard ceiling that no amount of K-value tuning can exceed.
 - **[[learning/notes/quick-context/3d-printing-filament-types]]** — Each material (PLA / PETG / ABS / PA-CF) has a different optimal K-value, flow ratio, dry temp, and cooling target. Calibration is *per material*, not just per printer.
 - **[[learning/notes/quick-context/bambu-ams-automatic-material-system]]** — P2S ships with AMS 2 Pro, which actively vents to dry filament 30% faster than sealed heating. Dry filament is precondition #1 for quality.
 - **[[learning/notes/quick-context/3d-printing-filament-refill-vs-spool]]** — Refill spools sometimes have different flow behavior than full spools (slightly different supplier batches). Re-run flow calibration when switching.
 - **[[learning/notes/quick-context/glass-transition-temperature]]** — Tg is the threshold above which polymer chains can interdiffuse between layers. Cooling, chamber temp, and overhang fan speed are all really about controlling time above Tg.
 - **[[learning/notes/quick-context/polymer-crystallinity-vs-amorphous]]** — Why PLA (amorphous) tolerates aggressive cooling but PA / PP (semi-crystalline) warp and delaminate without an enclosed, slow-cooling environment.
 - **[[learning/notes/quick-context/melt-index]]** — Polymer flow rate at melt — directly drives optimal K-value and flow ratio. High-MFI batches need different settings than low-MFI batches of the "same" filament.
-- **[[learning/notes/quick-context/hydrogen-bonds-beginners]]** — Why nylon is the worst hygroscopic offender: amide groups donate *and* accept hydrogen bonds with water, locking H₂O between chains.
-- **[[learning/notes/quick-context/polymer-chemical-bonds]]** — Intermolecular forces (van der Waals / dipole / H-bond) explain layer adhesion strength and why different filaments melt at different temperatures.
+- **[[learning/notes/quick-context/hydrogen-bonds-beginners]]** — Why nylon is the worst hygroscopic offender: amide groups donate *and* accept [[learning/notes/quick-context/hydrogen-bonds-beginners|hydrogen bonds]] with water, locking H₂O between chains.
+- **[[learning/notes/quick-context/polymer-chemical-bonds]]** — Intermolecular forces ([[learning/notes/quick-context/van-der-waals-forces|van der Waals]] / dipole / H-bond) explain layer adhesion strength and why different filaments melt at different temperatures.
 - **Input Shaping / Vibration Compensation** — P2S runs this at startup; re-run after belt tension changes or if ringing reappears.
 
 </details>
@@ -292,7 +292,7 @@ Filament drying. Wet filament has water trapped in the polymer; at melt temp, wa
 **Q4:** P1S can't auto-calibrate K-value because it lacks LiDAR/eddy sensors. Why does this matter for quality even though the user can still calibrate manually?
 <details>
 <summary>Answer</summary>
-Manual calibration relies on visual judgment of test patterns — humans pick "the sharpest corner row." This is subjective and skipped by many users, leaving them on default K. Auto-calibration runs deterministically every time. The P2S closes this gap: it ships with an eddy current sensor between extruder and hotend that measures pressure changes during a probe extrusion, returning the optimal K automatically — same capability as the X1C. P1S users must still build the discipline of manual per-spool calibration; P2S users can just hit "Auto."
+Manual calibration relies on visual judgment of test patterns — humans pick "the sharpest corner row." This is subjective and skipped by many users, leaving them on default K. Auto-calibration runs deterministically every time. The P2S closes this gap: it ships with an eddy current sensor between extruder and [[learning/notes/quick-context/3d-printer-hotends|hotend]] that measures pressure changes during a probe extrusion, returning the optimal K automatically — same capability as the X1C. P1S users must still build the discipline of manual per-spool calibration; P2S users can just hit "Auto."
 </details>
 
 **Q5:** You're printing a fiber-reinforced nylon (PA-CF) part for a [[learning/notes/quick-context/pupper-bom-control-board|robot chassis]]. Which P2S features matter most, and why?
@@ -307,10 +307,10 @@ Manual calibration relies on visual judgment of test patterns — humans pick "t
 
 - [Bambu Lab P2S Product Page](https://bambulab.com/en-us/p2s)
 - [Bambu Lab P2S Specifications](https://bambulab.com/en/p2s/specs)
-- [Tom's Hardware — Bambu Lab P2S Review](https://www.tomshardware.com/3d-printing/bambu-lab-p2s-review)
-- [P2S First-Layer Optimization Guide (Bambu Wiki)](https://wiki.bambulab.com/en/p2s/troubleshooting/first-layer-printing-optimization-guide)
-- [Flow Dynamics Calibration (Bambu Wiki)](https://wiki.bambulab.com/en/software/bambu-studio/calibration_pa)
-- [Flow Rate Calibration (Bambu Wiki)](https://wiki.bambulab.com/en/software/bambu-studio/calibration_flow_rate)
+- [Tom's Hardware — [[learning/notes/quick-context/bambu-ams-automatic-material-system|Bambu]] Lab P2S Review](https://www.tomshardware.com/3d-printing/bambu-lab-p2s-review)
+- [P2S First-Layer Optimization Guide ([[learning/notes/quick-context/bambu-ams-automatic-material-system|Bambu]] Wiki)](https://wiki.bambulab.com/en/p2s/troubleshooting/first-layer-printing-optimization-guide)
+- [Flow Dynamics Calibration ([[learning/notes/quick-context/bambu-ams-automatic-material-system|Bambu]] Wiki)](https://wiki.bambulab.com/en/software/bambu-studio/calibration_pa)
+- [Flow Rate Calibration ([[learning/notes/quick-context/bambu-ams-automatic-material-system|Bambu]] Wiki)](https://wiki.bambulab.com/en/software/bambu-studio/calibration_flow_rate)
 - [Print Quality Guide for A1, P1S, X1C (MakerWorld)](https://makerworld.com/en/models/536929-print-quality-guide-for-a1-a1-mini-p1s-x1c)
 - [10 Bambu Studio Tips for Better Quality (PrintPal)](https://blog.printpal.io/10-bambu-studio-tips-for-better-quality-3d-prints/)
 - [Bambu Lab K-Value Guide (BabaBuilds)](https://bababuilds.com/blog/bambu-lab-flow-dynamics-calibration-k-value/)

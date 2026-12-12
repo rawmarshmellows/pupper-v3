@@ -5,7 +5,7 @@ updated: 2026-01-21
 clarification: 2026-01-21
 ---
 
-> **Related:** [[quick-context/van-der-waals-forces]] | [[quick-context/hydrogen-bonds-beginners]] | [[quick-context/polymer-chemical-bonds]]
+> **Related:** [[learning/notes/quick-context/pi-pi-stacking-aromatic-interactions]] | [[learning/notes/quick-context/van-der-waals-forces]] | [[learning/notes/quick-context/tensile-strength-materials]] | [[learning/notes/quick-context/subatomic-particles]] | [[learning/notes/quick-context/silymarin]]
 
 > **TL;DR:** Dipole-dipole interactions are attractive forces between molecules with uneven charge distributions (positive and negative ends), explaining why polar substances like water have high boiling points and why some liquids mix while others don't.
 
@@ -241,7 +241,7 @@ Network view - each oxygen can attract MULTIPLE hydrogens from neighbors:
 
 Each water molecule can attract multiple neighbors through its oxygen (δ-) pulling on hydrogens (δ+) from other molecules. This is why water has such a high boiling point—you have to break MANY of these δ- to δ+ attractions to separate the molecules into a gas.
 
-**Key insight:** In dipole-dipole attraction, molecules orient themselves so that OPPOSITE partial charges face each other. The molecules rotate and position themselves to maximize δ+...δ- contact and minimize δ+...δ+ or δ-...δ- repulsion.
+**Key insight:** In dipole-dipole attraction, molecules orient themselves so that O[[learning/notes/quick-context/ppo-proximal-policy-optimization|PPO]]SITE partial charges face each other. The molecules rotate and position themselves to maximize δ+...δ- contact and minimize δ+...δ+ or δ-...δ- repulsion.
 
 **Side-by-side comparison:**
 

@@ -5,7 +5,7 @@ created: 2026-04-06
 
 # Butyric Acid
 
-> **Related:** [[learning/notes/quick-context/atoms-molecules-polymers-basics|Atoms, Molecules & Polymers]]
+> **Related:** [[learning/notes/quick-context/van-der-waals-forces]] | [[learning/notes/quick-context/tensile-strength-materials]] | [[learning/notes/quick-context/subatomic-particles]] | [[learning/notes/quick-context/silymarin]] | [[learning/notes/quick-context/polymer-chemical-bonds]]
 
 > **TL;DR:** Butyric acid ($CH_3CH_2CH_2COOH$) is a four-carbon short-chain fatty acid named after butter (where it was first found), produced by gut bacteria fermenting dietary fiber. It's the primary fuel for colon cells and a potent anti-inflammatory signaling molecule that maintains gut barrier integrity.
 
@@ -137,14 +137,14 @@ The emerging consensus: fiber first, supplements as a targeted intervention for 
 ### Scenario: High-fiber diet vs. low-fiber diet
 
 **Person A** eats 35g of fiber/day (lentils, oats, vegetables, resistant starch from cooled rice):
-- Colonic bacteria receive abundant substrate
+- Colonic bacteria receive abundant [[learning/notes/quick-context/substrate-ic-packaging|substrate]]
 - *Faecalibacterium prausnitzii* and *Roseburia* populations thrive
 - Estimated total SCFA production: ~400--600 mmol/day
 - Butyrate fraction (~20%): ~80--120 mmol/day
 - Colonocytes well-fueled, tight junctions intact, low inflammation
 
 **Person B** eats 10g of fiber/day (processed foods, white bread, few vegetables):
-- Limited substrate reaches the colon
+- Limited [[learning/notes/quick-context/substrate-ic-packaging|substrate]] reaches the colon
 - Butyrate-producing bacteria decline; proteolytic bacteria increase
 - Estimated total SCFA production: ~100--200 mmol/day
 - Butyrate fraction drops further (bacteria shift to other pathways)
@@ -174,7 +174,7 @@ Butter and Parmesan cheese contain small amounts of actual butyric acid directly
 - **Gut microbiome** --- The bacterial ecosystem that produces butyrate; understanding microbial ecology is key to understanding SCFA production
 - **Epigenetics / HDAC inhibition** --- Butyrate's gene-regulation mechanism; connects to cancer biology and drug development
 - **Inflammatory bowel disease (IBD)** --- Crohn's and ulcerative colitis involve reduced butyrate production and impaired barrier function
-- **Resistant starch** --- The primary dietary substrate for butyrate production; a key concept in nutrition science
+- **Resistant starch** --- The primary dietary [[learning/notes/quick-context/substrate-ic-packaging|substrate]] for butyrate production; a key concept in nutrition science
 - **Prebiotics and probiotics** --- Prebiotics feed butyrate producers; some probiotics *are* butyrate producers (*C. butyricum*)
 
 </details>

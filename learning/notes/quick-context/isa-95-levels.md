@@ -3,7 +3,7 @@ topic: ISA-95 Levels
 created: 2026-01-14
 ---
 
-> **Related:** [[quick-context/oee-overall-equipment-effectiveness]] | [[quick-context/plc-vs-software-control]]
+> **Related:** [[learning/notes/quick-context/robotic-arm-api-levels]] | [[learning/notes/quick-context/switches-to-registers-storing-data]] | [[learning/notes/quick-context/rust]] | [[learning/notes/quick-context/ros2-architecture]] | [[learning/notes/quick-context/raspberry-pi-ai-hat]]
 
 > **TL;DR:** ISA-95 defines a five-level hierarchy that standardizes communication between factory floor systems and business systems, solving the integration chaos between ERPs and manufacturing equipment.
 
@@ -13,9 +13,9 @@ created: 2026-01-14
 
 ISA-95 exists to solve the communication chaos between the factory floor and business systems. Before this standard, every integration between an ERP system (think SAP tracking inventory and orders) and the actual machines making products was a custom, brittle nightmare.
 
-The standard defines a five-level hierarchy: **Level 0** is the physical process itself—chemical reactions, material flow, the actual physics. **Level 1** is sensing and manipulating that process: temperature sensors, motor drives, valves opening and closing. **Level 2** is control and monitoring—your PLCs and DCS systems running logic like "if tank level exceeds 80%, close inlet valve." **Level 3** is Manufacturing Operations Management (MOM/MES)—scheduling which batch runs when, tracking work orders, managing recipes, capturing quality data. **Level 4** is business planning and logistics—your ERP deciding you need to make 10,000 widgets this month based on demand forecasts and available inventory.
+The standard defines a five-level hierarchy: **Level 0** is the physical process itself—chemical reactions, material flow, the actual physics. **Level 1** is sensing and manipulating that process: temperature sensors, motor drives, valves opening and closing. **Level 2** is control and monitoring—your [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]]s and DCS systems running logic like "if tank level exceeds 80%, close inlet valve." **Level 3** is Manufacturing Operations Management (MOM/MES)—scheduling which batch runs when, tracking work orders, managing recipes, capturing quality data. **Level 4** is business planning and logistics—your ERP deciding you need to make 10,000 widgets this month based on demand forecasts and available inventory.
 
-A real example: in a brewery, Level 0 is the wort fermenting, Level 1 is the temperature probe and cooling jacket, Level 2 is the PLC maintaining fermentation at 18C, Level 3 is the MES system scheduling this batch as "IPA Batch 2847" and recording its actual fermentation curve, Level 4 is SAP knowing this batch will fulfill a customer order shipping next Tuesday.
+A real example: in a brewery, Level 0 is the wort fermenting, Level 1 is the temperature probe and cooling jacket, Level 2 is the [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]] maintaining fermentation at 18C, Level 3 is the MES system scheduling this batch as "IPA Batch 2847" and recording its actual fermentation curve, Level 4 is SAP knowing this batch will fulfill a customer order shipping next Tuesday.
 
 ## 5 Essential Terms
 
@@ -23,7 +23,7 @@ A real example: in a brewery, Level 0 is the wort fermenting, Level 1 is the tem
 |------|------------|
 | **MES** | Manufacturing Execution System—the Level 3 software that orchestrates production and captures what actually happened |
 | **B2MML** | Business to Manufacturing Markup Language—the XML schema that implements ISA-95's data models for actual system integration |
-| **OEE** | Overall Equipment Effectiveness—the holy trinity metric of availability x performance x quality that Level 3 systems exist to calculate |
+| **[[learning/notes/quick-context/oee-overall-equipment-effectiveness|OEE]]** | Overall Equipment Effectiveness—the holy trinity metric of availability x performance x quality that Level 3 systems exist to calculate |
 | **Work Order** | The instruction from Level 4 to Level 3 saying "make this thing" |
 | **Genealogy** | The ability to trace every input lot, process parameter, and operator that touched a finished product—critical for recalls and regulated industries |
 
@@ -34,7 +34,7 @@ The ISA-95 hierarchy creates clear boundaries for what each system level should 
 
 - **Level 0 (Physical Process):** The actual physics—chemical reactions, material transformations, thermal processes
 - **Level 1 (Sensing/Manipulation):** Sensors reading the process, actuators affecting it—temperature probes, valves, motor drives
-- **Level 2 (Control):** PLCs and DCS systems running real-time logic—"if pressure > 150 PSI, open relief valve"
+- **Level 2 (Control):** [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]]s and DCS systems running real-time logic—"if pressure > 150 PSI, open relief valve"
 - **Level 3 (MOM/MES):** Production scheduling, recipe management, quality tracking, work order execution—minutes to days timescale
 - **Level 4 (Business/ERP):** Demand planning, inventory management, order fulfillment—days to months timescale
 
@@ -60,7 +60,7 @@ The other perpetual argument is about the data model: ISA-95 defines standard ob
 
 - **Level 4 (SAP):** Receives customer order for 500 cases of IPA, checks inventory, determines need to brew, creates production order
 - **Level 3 (MES):** Receives work order, schedules "IPA Batch 2847" on Fermenter 3, loads recipe parameters, tracks actual fermentation curve, records quality samples
-- **Level 2 (PLC):** Executes fermentation control—maintains 18C setpoint, controls cooling jacket, monitors pressure
+- **Level 2 ([[learning/notes/micro-context/plc-programmable-logic-controller|PLC]]):** Executes fermentation control—maintains 18C setpoint, controls cooling jacket, monitors pressure
 - **Level 1 (Sensors/Actuators):** Temperature probe reads 18.2C, cooling valve position at 35%, pressure transducer reads 12 PSI
 - **Level 0 (Process):** Yeast converting sugars to alcohol, CO2 off-gassing, flavor compounds developing
 
@@ -81,10 +81,10 @@ When the batch completes, data flows back up: actual temperatures, durations, an
 <details>
 <summary><strong>Test Your Understanding</strong></summary>
 
-**Q1:** A plant manager wants to connect SAP directly to PLCs to avoid buying MES software. What ISA-95 levels would this bypass, and what problems might arise?
+**Q1:** A plant manager wants to connect SAP directly to [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]]s to avoid buying MES software. What ISA-95 levels would this bypass, and what problems might arise?
 <details>
 <summary>Answer</summary>
-This bypasses Level 3 (MOM/MES). Problems include: ERP systems operate on different timescales (days) than PLCs (milliseconds), no translation layer between business language ("make 10,000 units") and machine language ("run recipe R-47"), loss of production genealogy and quality tracking, difficulty handling the real-time data volumes PLCs generate, and no place to manage shop floor exceptions that don't belong in ERP.
+This bypasses Level 3 (MOM/MES). Problems include: ERP systems operate on different timescales (days) than [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]]s (milliseconds), no translation layer between business language ("make 10,000 units") and machine language ("run recipe R-47"), loss of production genealogy and quality tracking, difficulty handling the real-time data volumes PLCs generate, and no place to manage shop floor exceptions that don't belong in ERP.
 </details>
 
 **Q2:** Why does ISA-95 intentionally avoid prescribing specific system architectures?

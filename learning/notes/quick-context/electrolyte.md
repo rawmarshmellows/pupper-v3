@@ -4,7 +4,7 @@ created: 2026-01-22
 updated: 2026-01-22
 ---
 
-> **Related:** [[quick-context/electrolysis]] | [[quick-context/making-electrolytes]] | [[quick-context/electrodes]]
+> **Related:** [[learning/notes/quick-context/making-electrolytes]] | [[learning/notes/quick-context/van-der-waals-forces]] | [[learning/notes/quick-context/tensile-strength-materials]] | [[learning/notes/quick-context/subatomic-particles]] | [[learning/notes/quick-context/silymarin]]
 
 > **TL;DR:** Electrolytes are substances (acids, bases, or salts) that dissolve in water to release free ions, enabling the liquid to conduct electricity; pure water is essentially an insulator, but adding an electrolyte can increase conductivity by 500,000x.
 
@@ -134,7 +134,7 @@ Both parts MUST work for the circuit to be complete
 <details>
 <summary><strong>The Key Tension</strong></summary>
 
-Practitioners constantly balance **maximizing conductivity** (more ions = lower resistance = more efficient current flow) against **avoiding unwanted reactions** (some electrolytes participate in electrode reactions you don't want). For water electrolysis, you want H₂ and O₂—but if you use NaCl as your electrolyte, chlorine gas forms at the anode instead of oxygen. The "ideal" electrolyte provides high ionic conductivity while remaining electrochemically inert at your operating voltages. Sulfuric acid (H₂SO₄) and sodium sulfate (Na₂SO₄) work well for water splitting because SO₄²⁻ is harder to oxidize than water. Concentration matters too: more electrolyte increases conductivity but can shift reaction selectivity, corrode equipment, or create disposal problems. Industrial processes carefully tune electrolyte composition, concentration, temperature, and pH to hit the sweet spot between efficiency and product purity.
+Practitioners constantly balance **maximizing conductivity** (more ions = lower resistance = more efficient current flow) against **avoiding unwanted reactions** (some electrolytes participate in electrode reactions you don't want). For water [[learning/notes/quick-context/electrolysis|electrolysis]], you want H₂ and O₂—but if you use NaCl as your electrolyte, chlorine gas forms at the anode instead of oxygen. The "ideal" electrolyte provides high ionic conductivity while remaining electrochemically inert at your operating voltages. Sulfuric acid (H₂SO₄) and sodium sulfate (Na₂SO₄) work well for water splitting because SO₄²⁻ is harder to oxidize than water. Concentration matters too: more electrolyte increases conductivity but can shift reaction selectivity, corrode equipment, or create disposal problems. Industrial processes carefully tune electrolyte composition, concentration, temperature, and pH to hit the sweet spot between efficiency and product purity.
 
 </details>
 
@@ -213,7 +213,7 @@ Comparison of Common Electrolytes:
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/electrolysis]]** — Electrolytes are essential for electrolysis; they provide the ion pathway that makes electrode reactions possible.
+- **[[quick-context/electrolysis]]** — Electrolytes are essential for [[learning/notes/quick-context/electrolysis|electrolysis]]; they provide the ion pathway that makes electrode reactions possible.
 
 - **[[quick-context/making-electrolytes]]** — Detailed guide on how acids, bases, and salts create electrolytes through dissociation.
 
@@ -230,7 +230,7 @@ Comparison of Common Electrolytes:
 <details>
 <summary><strong>Test Your Understanding</strong></summary>
 
-**Q1:** A student uses table salt (NaCl) as the electrolyte for water electrolysis. They notice a strong chlorine smell instead of getting pure oxygen at the anode. Why did this happen, and what electrolyte should they use instead?
+**Q1:** A student uses table salt (NaCl) as the electrolyte for water [[learning/notes/quick-context/electrolysis|electrolysis]]. They notice a strong chlorine smell instead of getting pure oxygen at the anode. Why did this happen, and what electrolyte should they use instead?
 <details>
 <summary>Answer</summary>
 Chloride ions (Cl⁻) are easier to oxidize than water at the anode, so chlorine gas (Cl₂) forms instead of oxygen. They should use an electrolyte with an anion that's harder to oxidize than water, such as sodium sulfate (Na₂SO₄), dilute sulfuric acid (H₂SO₄), or sodium hydroxide (NaOH). See: Concrete Example (Why Na₂SO₄ Works)
@@ -242,7 +242,7 @@ Chloride ions (Cl⁻) are easier to oxidize than water at the anode, so chlorine
 Seawater contains ~3.5% dissolved salts (primarily NaCl, plus MgCl₂, MgSO₄, etc.) that dissociate into free ions. These ions carry electric current through the solution. Distilled water has essentially no dissolved ions—only the tiny amount from water's autoionization (10⁻⁷ M). See: The Core Problem
 </details>
 
-**Q3:** Why is sodium sulfate considered a "better" electrolyte than sodium chloride for water electrolysis, even though both fully dissociate and provide similar conductivity?
+**Q3:** Why is sodium sulfate considered a "better" electrolyte than sodium chloride for water [[learning/notes/quick-context/electrolysis|electrolysis]], even though both fully dissociate and provide similar conductivity?
 <details>
 <summary>Answer</summary>
 Selectivity, not conductivity, is the issue. Sulfate ions (SO₄²⁻) have a higher oxidation potential than water and remain inert at the anode. Chloride ions (Cl⁻) oxidize more easily than water, producing chlorine gas instead of oxygen. The electrolyte must conduct current without chemically participating in the electrode reactions. See: The Key Tension

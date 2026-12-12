@@ -3,6 +3,8 @@ term: Coriolis Effect
 created: 2026-03-28
 ---
 
+
+> **Related:** [[learning/notes/quick-context/tensor]] | [[learning/notes/quick-context/singular-value-decomposition]] | [[learning/notes/quick-context/similarity-transform]] | [[learning/notes/quick-context/pupper-v3-labs]] | [[learning/notes/quick-context/pupper-lab7-vision-tracking]]
 # Coriolis Effect
 
 > **See also:** [[small-context/mems-gyroscope-vibration-drift]] | [[small-context/imu-robot-balance-sensing]] | [[quick-context/pupper-bom-control-board]]

@@ -4,7 +4,7 @@ created: 2026-01-25
 updated: 2026-02-21
 ---
 
-> **Related:** [[quick-context/pcb-chip-transistor-hierarchy]] | [[quick-context/semiconductor-fabrication]] | [[quick-context/transistor-analog-to-digital]] | [[quick-context/transistor-design-history]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/quick-context/transistor-design-history]] | [[learning/notes/quick-context/pcb-chip-transistor-hierarchy]] | [[learning/notes/quick-context/transistor-analog-to-digital]] | [[learning/notes/quick-context/wire-bonding]] | [[learning/notes/quick-context/voltage-thermodynamics-electrolysis]]
 
 > **TL;DR:** A transistor is an electrically-controlled switch with no moving parts, made of specially-treated silicon, that can switch billions of times per second at nanometer scales—enabling all modern digital electronics by combining into logic gates that perform computation.
 
@@ -12,7 +12,7 @@ updated: 2026-02-21
 
 ## The Core Problem: Controlling Electricity Without Moving Parts
 
-Imagine you need to turn a light on and off, but the switch is a thousand miles away. Or you need to switch something millions of times per second. Or you need to control something with no physical movement because you are building circuits smaller than bacteria. Before transistors, we used mechanical relays (electromagnetic switches) and vacuum tubes (glass bulbs with heated metal filaments). Relays were slow and wore out; vacuum tubes were hot, fragile, power-hungry, and enormous. A computer made of vacuum tubes filled entire rooms and failed constantly.
+Imagine you need to turn a light on and off, but the switch is a thousand miles away. Or you need to switch something millions of times per second. Or you need to control something with no physical movement because you are building circuits smaller than bacteria. Before transistors, we used mechanical relays (electromagnetic switches) and vacuum tubes (glass bulbs with heated metal [[learning/notes/quick-context/3d-printing-filament-types|filament]]s). Relays were slow and wore out; vacuum tubes were hot, fragile, power-hungry, and enormous. A computer made of vacuum tubes filled entire rooms and failed constantly.
 
 The transistor solved all of this: an **electrically-controlled switch with no moving parts**, made entirely of specially-treated silicon. It can switch billions of times per second, runs cool, never wears out mechanically, and can be shrunk to just a few nanometers. Modern computer chips contain **billions of transistors** on a piece of silicon smaller than your fingernail. Without transistors, there are no smartphones, no laptops, no internet routers, no digital watches, no modern cars, no medical devices. Every piece of digital electronics exists because of transistors.
 
@@ -162,7 +162,7 @@ The capacitor equation explains transistor behavior:
     (But too thin → quantum tunneling through oxide → leakage current)
 ```
 
-The most common modern transistor type is the **MOSFET** (Metal-Oxide-Semiconductor Field-Effect Transistor). Here is how it works step by step:
+The most common modern transistor type is the **[[learning/notes/micro-context/mosfet|MOSFET]]** (Metal-Oxide-Semiconductor Field-Effect Transistor). Here is how it works step by step:
 
 ```
 INSIDE A MOSFET TRANSISTOR
@@ -497,20 +497,20 @@ You could fit 50 BILLION transistors in a space the size of your fingernail.
 
 - **Moore's Law** - The observation that transistor density doubles roughly every two years. This exponential growth has driven 60 years of computing progress but is now slowing as we approach atomic limits.
 
-- **[[quick-context/transistor-design-history|Transistor Design History]]** — How transistor architecture evolved from point-contact (1947) through BJT, planar MOSFET, FinFET, to Gate-All-Around. Each generation solved the previous one's scaling limits by gaining better control over the channel.
+- **[[quick-context/transistor-design-history|Transistor Design History]]** — How transistor architecture evolved from point-contact (1947) through [[learning/notes/micro-context/bjt-mosfet-igbt|BJT]], planar [[learning/notes/micro-context/mosfet|MOSFET]], FinFET, to Gate-All-Around. Each generation solved the previous one's scaling limits by gaining better control over the channel.
 
 </details>
 
 <details>
 <summary><strong>Test Your Understanding</strong></summary>
 
-**Q1:** What are the three terminals of a basic MOSFET transistor, and what does each do?
+**Q1:** What are the three terminals of a basic [[learning/notes/micro-context/mosfet|MOSFET]] transistor, and what does each do?
 <details>
 <summary>Answer</summary>
 The three terminals are: (1) **Gate** - the control terminal where voltage is applied to turn the transistor on or off; (2) **Source** - where current enters/exits; (3) **Drain** - where current exits/enters. Current flows between source and drain when the gate voltage is high enough; the gate itself draws almost no current because it is insulated by an oxide layer. See: 5 Essential Terms
 </details>
 
-**Q2:** How does the oxide layer in a MOSFET act as a capacitor, and why is this important for transistor operation?
+**Q2:** How does the oxide layer in a [[learning/notes/micro-context/mosfet|MOSFET]] act as a capacitor, and why is this important for transistor operation?
 <details>
 <summary>Answer</summary>
 The gate-oxide-semiconductor stack forms a parallel-plate capacitor: the metal gate is one plate, the semiconductor surface is the other "plate," and the oxide (SiO₂) is the dielectric. When voltage is applied to the gate, positive charge accumulates on the gate (just like charging a capacitor). The electric field from this charge passes through the oxide and attracts electrons to the semiconductor surface, creating the conductive channel. This is why it's called a "field-effect" transistor—the gate controls current through an electric field, not by carrying current itself. See: How It Works (The Oxide Layer as a Capacitor)
@@ -522,16 +522,16 @@ The gate-oxide-semiconductor stack forms a parallel-plate capacitor: the metal g
 NAND gates are "functionally complete" - any Boolean logic function can be expressed using only NAND operations. By combining NAND gates in specific patterns, you can create NOT (one input to NAND), AND (NAND followed by NOT), OR (NOT both inputs, then NAND), and all other gates. From these, you can build memory, arithmetic units, and entire CPUs. This is why NAND is called the "universal gate." See: How It Works (NAND Gate diagram)
 </details>
 
-**Q4:** If making the oxide layer thinner increases capacitance and improves transistor performance, why can't manufacturers just keep making it thinner indefinitely?
+**Q4:** If making the oxide layer thinner increases [[learning/notes/quick-context/capacitance|capacitance]] and improves transistor performance, why can't manufacturers just keep making it thinner indefinitely?
 <details>
 <summary>Answer</summary>
-As the oxide becomes extremely thin (approaching atomic scales), **quantum tunneling** becomes a problem. Electrons can "tunnel" through the oxide barrier even when they shouldn't, causing leakage current. This means current flows through the gate (which should be perfectly insulating), wasting power and generating heat. The capacitor equation Q = C × V shows why thin oxide is desirable (higher capacitance = stronger control), but quantum mechanics sets a physical limit. The industry has responded with "high-k dielectrics"—materials that provide higher capacitance without being as physically thin. See: The Key Tension, How It Works
+As the oxide becomes extremely thin (approaching atomic scales), **quantum tunneling** becomes a problem. Electrons can "tunnel" through the oxide barrier even when they shouldn't, causing leakage current. This means current flows through the gate (which should be perfectly insulating), wasting power and generating heat. The capacitor equation Q = C × V shows why thin oxide is desirable (higher [[learning/notes/quick-context/capacitance|capacitance]] = stronger control), but quantum mechanics sets a physical limit. The industry has responded with "high-k dielectrics"—materials that provide higher [[learning/notes/quick-context/capacitance|capacitance]] without being as physically thin. See: The Key Tension, How It Works
 </details>
 
 **Q5:** A colleague claims that transistors work by "current flowing through the gate to control the channel." Explain why this is fundamentally wrong and what actually happens.
 <details>
 <summary>Answer</summary>
-This is a common misconception. The gate draws **almost no current** because it's insulated by the oxide layer—it's one plate of a capacitor, not part of a current path. What actually happens: (1) Voltage applied to the gate stores charge on the gate electrode, (2) This charge creates an electric field that passes through the oxide, (3) The field attracts or repels electrons in the semiconductor below, (4) This creates or destroys a conductive channel between source and drain. The switching mechanism is electrostatic (charge inducing charge via a field), not current flow. This is why MOSFETs are called "field-effect" transistors and why they're so power-efficient—the control signal uses almost no power. See: How It Works (Key Insight, Oxide Layer as Capacitor)
+This is a common misconception. The gate draws **almost no current** because it's insulated by the oxide layer—it's one plate of a capacitor, not part of a current path. What actually happens: (1) Voltage applied to the gate stores charge on the gate electrode, (2) This charge creates an electric field that passes through the oxide, (3) The field attracts or repels electrons in the semiconductor below, (4) This creates or destroys a conductive channel between source and drain. The switching mechanism is electrostatic (charge inducing charge via a field), not current flow. This is why [[learning/notes/micro-context/mosfet|MOSFET]]s are called "field-effect" transistors and why they're so power-efficient—the control signal uses almost no power. See: How It Works (Key Insight, Oxide Layer as Capacitor)
 </details>
 
 </details>
