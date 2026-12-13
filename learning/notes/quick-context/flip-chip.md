@@ -3,15 +3,15 @@ topic: Flip-Chip (C4) Packaging
 created: 2026-01-25
 ---
 
-> **Related:** [[quick-context/pcb-chip-transistor-hierarchy]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/micro-context/pick-and-place-file]] | [[learning/notes/micro-context/smd-resistor]] | [[learning/notes/quick-context/bga-ball-grid-array]] | [[learning/notes/quick-context/bond-pad]] | [[learning/notes/quick-context/common-ic-packages]]
 
-> **TL;DR:** Flip-chip packaging solves the problem of connecting a microscopic silicon die to the human-scale world by flipping the chip upside-down and using an array of tiny solder bumps across its entire bottom surface, enabling more connections, faster signals, and better heat dissipation than traditional wire bonding.
+> **TL;DR:** Flip-chip packaging solves the problem of connecting a microscopic [[learning/notes/quick-context/silicon-die|silicon die]] to the human-scale world by flipping the chip upside-down and using an array of tiny solder bumps across its entire bottom surface, enabling more connections, faster signals, and better heat dissipation than traditional [[learning/notes/quick-context/wire-bonding|wire bonding]].
 
 # Flip-Chip (C4) Packaging
 
 ## The Core Problem
 
-Imagine you have a tiny piece of silicon smaller than your fingernail, containing billions of transistors (microscopic on/off switches). This silicon "die" is the actual brain of your computer, phone, or any electronic device. The problem? Those transistors are so small (about 5 nanometers—a human hair is 80,000 nanometers wide) that you can't just stick a wire onto them. You need to connect this microscopic world to the human-scale world of circuit boards, cables, and power supplies.
+Imagine you have a tiny piece of silicon smaller than your fingernail, containing billions of [[learning/notes/quick-context/transistor-analog-to-digital|transistors]] (microscopic on/off switches). This silicon "die" is the actual brain of your computer, phone, or any electronic device. The problem? Those transistors are so small (about 5 nanometers—a human hair is 80,000 nanometers wide) that you can't just stick a wire onto them. You need to connect this microscopic world to the human-scale world of circuit boards, cables, and power supplies.
 
 The traditional solution was **wire bonding**: attach the chip right-side up and use incredibly thin wires (thinner than a human hair) to connect the edges of the chip to the larger circuit. But this approach has serious limitations. You can only attach wires around the *edges* of the chip, limiting how many connections you can make. Those thin wires also act like tiny antennas, picking up interference and slowing down signals. As chips got more powerful and needed more connections (modern CPUs need thousands), wire bonding became a bottleneck.
 
@@ -278,7 +278,7 @@ Flip-chip has significant cost and complexity disadvantages: it requires tighter
 **Q5:** Given that flip-chip places the die face-down, how does this actually improve thermal performance compared to wire bonding where the die faces up?
 <details>
 <summary>Answer</summary>
-When the die is flipped face-down, the backside of the silicon (which has no circuitry, just bulk silicon) is exposed upward. This backside can be placed in direct or near-direct contact with a heat spreader or heatsink via thermal interface material. In wire bonding, the active (hot) side of the die faces up, but wires obstruct direct contact with cooling. Additionally, silicon is an excellent heat conductor, so heat generated in the transistor layers (near the face) conducts efficiently through the bulk silicon to the exposed backside. The flip-chip configuration provides a shorter, lower-resistance thermal path to external cooling. See: Concrete Example (cross-section diagram) and The Key Tension (Heat Dissipation row)
+When the die is flipped face-down, the backside of the silicon (which has no circuitry, just bulk silicon) is exposed upward. This backside can be placed in direct or near-direct contact with a heat spreader or heatsink via thermal interface material. In wire bonding, the active (hot) side of the die faces up, but wires obstruct direct contact with cooling. Additionally, silicon is an excellent heat conductor, so heat generated in the [[learning/notes/quick-context/transistor|transistor]] layers (near the face) conducts efficiently through the bulk silicon to the exposed backside. The flip-chip configuration provides a shorter, lower-resistance thermal path to external cooling. See: Concrete Example (cross-section diagram) and The Key Tension (Heat Dissipation row)
 </details>
 
 </details>
