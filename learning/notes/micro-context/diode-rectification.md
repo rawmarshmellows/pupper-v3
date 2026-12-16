@@ -6,6 +6,8 @@ updated: 2026-03-27
 
 # Diode Rectification (AC → DC)
 
+> **Related:** [[learning/notes/quick-context/ac-to-dc-rectification]] | [[learning/notes/quick-context/capacitor]] | [[learning/notes/quick-context/diode]]
+
 **Definition:** Using [[quick-context/diode|diodes]] as one-way valves to convert AC to DC. Since diodes only let current flow in one direction, they block or flip the negative portions of AC, producing output that's always positive.
 
 ## How It Works

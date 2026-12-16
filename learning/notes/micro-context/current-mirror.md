@@ -5,6 +5,8 @@ created: 2026-04-02
 
 # Current Mirror
 
+> **Related:** [[learning/notes/micro-context/tail-current]] | [[learning/notes/micro-context/mosfet]] | [[learning/notes/quick-context/resistor]] | [[learning/notes/quick-context/transistor]] | [[learning/notes/quick-context/voltage]]
+
 **Definition:** A circuit that copies a reference current from one transistor to another, producing a constant output current regardless of load conditions. It is the standard way to build on-chip current sources, including the [[micro-context/tail-current|tail current]] in differential pairs.
 
 ## How It Works

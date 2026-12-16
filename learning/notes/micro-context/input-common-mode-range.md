@@ -5,6 +5,8 @@ created: 2026-06-07
 
 # Input Common-Mode Range ($CMVR$)
 
+> **Related:** [[learning/notes/quick-context/comparator]] | [[learning/notes/quick-context/differential-pair]] | [[learning/notes/quick-context/op-amp]] | [[learning/notes/quick-context/voltage]] | [[learning/notes/quick-context/comparator-specification]]
+
 > **See also:** [[quick-context/comparator-specification]] | [[quick-context/differential-pair]] | [[quick-context/comparator]]
 
 **Definition:** The range of input voltage (common to both pins) over which a comparator or op-amp still works correctly. "Rail-to-rail-and-beyond" parts accept inputs slightly *past* both supply rails.

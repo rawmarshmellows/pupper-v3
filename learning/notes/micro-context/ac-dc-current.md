@@ -6,6 +6,8 @@ updated: 2026-03-27
 
 # AC vs DC Current
 
+> **Related:** [[learning/notes/quick-context/ac-to-dc-rectification]] | [[learning/notes/quick-context/inductor]] | [[learning/notes/quick-context/voltage]] | [[learning/notes/quick-context/galvanic-cells-batteries]]
+
 **Definition:** DC (direct current) flows in one direction constantly—[[quick-context/galvanic-cells-batteries|batteries]] produce DC. AC (alternating current) reverses direction periodically, typically 50-60 times per second—wall outlets provide AC. Most electronics need DC internally but the grid uses AC because it's easily transformed to different voltages.
 
 ## How It Works

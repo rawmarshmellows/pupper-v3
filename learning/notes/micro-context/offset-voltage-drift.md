@@ -5,6 +5,8 @@ created: 2026-06-07
 
 # Offset Voltage Drift ($TCV_{OS}$)
 
+> **Related:** [[learning/notes/micro-context/input-offset-voltage]] | [[learning/notes/quick-context/comparator]] | [[learning/notes/quick-context/op-amp]] | [[learning/notes/quick-context/voltage]] | [[learning/notes/quick-context/comparator-specification]]
+
 > **See also:** [[quick-context/comparator-specification]] | [[micro-context/input-offset-voltage]] | [[quick-context/differential-pair]]
 
 **Definition:** The rate at which a comparator's or op-amp's [[micro-context/input-offset-voltage|input offset voltage]] changes with temperature, expressed in µV/°C. It tells you how much the offset wanders as the chip heats or cools.
