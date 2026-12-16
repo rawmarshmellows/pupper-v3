@@ -6,6 +6,8 @@ updated: 2026-03-27
 
 # Cathode
 
+> **Related:** [[learning/notes/micro-context/anode]] | [[learning/notes/quick-context/diode]] | [[learning/notes/quick-context/electrodes]] | [[learning/notes/quick-context/electrolysis]] | [[learning/notes/quick-context/galvanic-cells-batteries]]
+
 > **See also:** [[quick-context/electrodes]]
 
 **Definition:** The terminal where electrons flow IN — regardless of context. In [[quick-context/electrolysis|electrolysis]], it's the negative electrode where reduction (electron gain) occurs. In a [[quick-context/diode|diode]], it's the bar side of the symbol, marked K — where conventional current exits.

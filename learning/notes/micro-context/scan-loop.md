@@ -5,6 +5,8 @@ created: 2026-04-07
 
 # Scan Loop
 
+> **Related:** [[learning/notes/micro-context/switch-matrix]] | [[learning/notes/quick-context/physics-of-writing-data-to-memory]] | [[learning/notes/quick-context/usb-peripheral-hardware]] | [[learning/notes/micro-context/stm32-microcontroller]]
+
 **Definition:** A firmware routine that rapidly cycles through rows of a **switch matrix** — a grid of electrical switches wired at the intersections of row and column lines, so each switch is uniquely identified by its (row, col) coordinate — driving each row LOW in turn and reading all columns to detect which switches are closed. Used by keyboard and keypad [[learning/notes/micro-context/stm32-microcontroller|microcontrollers]] to monitor many switches with few GPIO pins.
 
 ## How It Works

@@ -3,7 +3,7 @@ topic: Doped Silicon
 created: 2026-01-25
 ---
 
-> **Related:** [[quick-context/pcb-chip-transistor-hierarchy]] | [[quick-context/semiconductor-fabrication]] | [[quick-context/transistor-analog-to-digital]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/quick-context/transistor-design-history]] | [[learning/notes/quick-context/covalent-bonds]] | [[learning/notes/quick-context/electric-current]] | [[learning/notes/quick-context/semiconductor-fabrication]] | [[learning/notes/quick-context/transistor-analog-to-digital]]
 
 > **TL;DR:** Doped silicon is pure silicon with tiny amounts of impurity atoms added to create controllable electrical properties—n-type (extra electrons) or p-type (missing electrons/"holes")—enabling transistors by creating PN junctions that act as voltage-controlled switches.
 
@@ -194,7 +194,7 @@ THIS CREATES A ONE-WAY VALVE:
 
 ### Step 5: From Junction to Transistor
 
-A transistor is simply TWO junctions back-to-back, creating a switch we can control:
+A [[learning/notes/quick-context/transistor|transistor]] is simply TWO junctions back-to-back, creating a switch we can control:
 
 ```
 TRANSISTOR: Two Junctions = Controllable Switch
@@ -406,7 +406,7 @@ In pure silicon, every electron is "locked" in covalent bonds with neighboring a
 **Q3:** Why do different regions of a transistor require different doping concentrations?
 <details>
 <summary>Answer</summary>
-The source/drain regions need heavy doping for low resistance (so current flows easily). The channel region needs light doping so it can be easily controlled by the gate voltage (turned on/off cleanly). The well regions need medium doping to isolate components from each other. It's a tradeoff between conductivity and controllability. See: "The Key Tension" section
+The source/drain regions need heavy doping for low resistance (so current flows easily). The channel region needs light doping so it can be easily controlled by the gate [[learning/notes/quick-context/voltage|voltage]] (turned on/off cleanly). The well regions need medium doping to isolate components from each other. It's a tradeoff between conductivity and controllability. See: "The Key Tension" section
 </details>
 
 **Q4:** Someone claims: "To make silicon conduct better, you should add as much dopant as possible." What's wrong with this reasoning?

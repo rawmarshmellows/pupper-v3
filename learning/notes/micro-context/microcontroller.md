@@ -6,6 +6,8 @@ updated: 2026-03-27
 
 # Microcontroller
 
+> **Related:** [[learning/notes/quick-context/esp32]] | [[learning/notes/micro-context/clock-source]] | [[learning/notes/micro-context/stm32-microcontroller]] | [[learning/notes/micro-context/plc-programmable-logic-controller]] | [[learning/notes/quick-context/embedded-communication-protocols]]
+
 > **See also:** [[quick-context/embedded-communication-protocols]]
 
 **Definition:** A complete computer on a single chip — CPU, memory (RAM + flash), and I/O peripherals all integrated into one package. Unlike a general-purpose CPU that needs external RAM, storage, and a motherboard, a microcontroller is self-contained and runs a single dedicated program. Common families include [[micro-context/stm32-microcontroller|STM32]] (ARM), [[quick-context/esp32|ESP32]] (Xtensa/RISC-V + integrated WiFi/BLE radio), ATmega (AVR/Arduino), and PIC.
