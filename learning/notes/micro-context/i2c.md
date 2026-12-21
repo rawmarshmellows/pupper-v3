@@ -3,6 +3,8 @@ term: I2C
 created: 2026-02-25
 updated: 2026-03-27
 ---
+> **Related:** [[quick-context/capacitance]] | [[micro-context/ads1110-battery-adc]] | [[quick-context/resistor]]
+
 
 # I2C
 

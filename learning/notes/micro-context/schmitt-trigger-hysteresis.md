@@ -2,6 +2,8 @@
 term: Schmitt Trigger & Hysteresis
 created: 2026-06-07
 ---
+> **Related:** [[quick-context/comparator]]
+
 
 # Schmitt Trigger & Hysteresis
 

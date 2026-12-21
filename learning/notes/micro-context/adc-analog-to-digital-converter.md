@@ -3,6 +3,8 @@ term: ADC (Analog-to-Digital Converter)
 created: 2026-01-27
 updated: 2026-03-27
 ---
+> **Related:** [[quick-context/transistor]] | [[micro-context/ads1110-battery-adc]] | [[quick-context/resistor]]
+
 
 # ADC (Analog-to-Digital Converter)
 

@@ -2,6 +2,8 @@
 topic: Silymarin
 created: 2026-04-06
 ---
+> **Related:** [[micro-context/oxidation]]
+
 
 # Silymarin
 

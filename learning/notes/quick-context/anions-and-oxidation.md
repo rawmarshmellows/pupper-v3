@@ -3,9 +3,9 @@ topic: Anions and Oxidation
 created: 2026-01-22
 ---
 
-> **Related:** [[quick-context/electrolysis]]
+> **Related:** [[quick-context/cations-and-reduction]] | [[quick-context/electric-current]] | [[quick-context/electrolysis]] | [[micro-context/oxidation]] | [[quick-context/electrodes]]
 
-> **TL;DR:** Anions are negatively-charged atoms (from gaining electrons), and oxidation is the process of losing electrons—in electrolysis, anions migrate to the positive anode where they get oxidized, releasing electrons that flow through the circuit.
+> **TL;DR:** Anions are negatively-charged atoms (from gaining electrons), and [[micro-context/oxidation|oxidation]] is the process of losing electrons—in [[quick-context/electrolysis|electrolysis]], anions migrate to the positive [[micro-context/anode|anode]] where they get oxidized, releasing electrons that flow through the circuit.
 
 ## The Core Problem
 
@@ -19,7 +19,7 @@ Why does this matter? Without understanding anions and oxidation, we couldn't ex
 |------|------------|
 | **Electron** | A tiny negatively-charged particle that orbits atoms; the currency of chemistry |
 | **Ion** | An atom that has gained or lost electrons, giving it an electrical charge |
-| **Anion** | A negatively-charged ion (has extra electrons); moves toward positive electrodes |
+| **Anion** | A negatively-charged ion (has extra electrons); moves toward positive [[quick-context/electrodes|electrodes]] |
 | **Oxidation** | The process of *losing* electrons (remember: **O**xidation **I**s **L**oss = OIL) |
 | **Anode** | The positive electrode where oxidation occurs; anions migrate here |
 

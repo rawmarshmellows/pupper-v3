@@ -3,6 +3,8 @@ term: Current and Electrons Per Second
 created: 2026-01-26
 updated: 2026-03-27
 ---
+> **Related:** [[quick-context/electric-current]] | [[micro-context/coulomb-history]]
+
 
 # Current and Electrons Per Second
 
