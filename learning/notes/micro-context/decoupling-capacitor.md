@@ -3,6 +3,8 @@ term: Decoupling Capacitor
 created: 2026-01-27
 updated: 2026-03-27
 ---
+> **Related:** [[quick-context/capacitance]] | [[quick-context/capacitor]] | [[micro-context/power-supply-rejection-ratio]] | [[quick-context/fundamental-electronic-parts-index]] | [[quick-context/grounding-and-return-paths]]
+
 
 # Decoupling Capacitor
 

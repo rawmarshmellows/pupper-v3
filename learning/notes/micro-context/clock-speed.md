@@ -3,6 +3,8 @@ term: Clock Speed
 created: 2026-01-26
 updated: 2026-03-27
 ---
+> **Related:** [[quick-context/clock-sources-and-timing]] | [[micro-context/clock-edges]] | [[micro-context/clock-source]] | [[micro-context/clock-speed-vs-temperature]] | [[micro-context/thermal-runaway]]
+
 
 # Clock Speed
 

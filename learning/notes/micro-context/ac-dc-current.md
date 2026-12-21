@@ -3,6 +3,8 @@ term: AC vs DC Current
 created: 2026-02-07
 updated: 2026-03-27
 ---
+> **Related:** [[quick-context/ac-to-dc-rectification]] | [[quick-context/capacitor]] | [[quick-context/inductor]]
+
 
 # AC vs DC Current
 

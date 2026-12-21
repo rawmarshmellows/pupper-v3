@@ -3,9 +3,9 @@ topic: Electrodes (Cathode and Anode)
 created: 2026-01-22
 ---
 
-> **Related:** [[quick-context/electrolysis]]
+> **Related:** [[quick-context/platinum-inertness]] | [[quick-context/electrolysis]] | [[quick-context/galvanic-cells-batteries]] | [[quick-context/electrolyte]] | [[micro-context/cathode]]
 
-> **TL;DR:** Electrodes are conductive surfaces where electrons enter or leave a liquid to drive chemical reactions—the cathode (negative) is where reduction happens, the anode (positive) is where oxidation happens.
+> **TL;DR:** Electrodes are conductive surfaces where electrons enter or leave a liquid to drive chemical reactions—the [[micro-context/cathode|cathode]] (negative) is where reduction happens, the [[micro-context/anode|anode]] (positive) is where [[micro-context/oxidation|oxidation]] happens.
 
 # Electrodes (Cathode and Anode)
 
@@ -104,7 +104,7 @@ The other tension: **surface area vs. practicality**. More surface area = more r
 <details>
 <summary><strong>Concrete Example</strong></summary>
 
-Water Electrolysis with Platinum Electrodes
+Water [[quick-context/electrolysis|Electrolysis]] with Platinum Electrodes
 
 Let's walk through exactly what happens when you split water into hydrogen and oxygen gases:
 
@@ -245,7 +245,7 @@ STEP 4: THE CIRCUIT COMPLETES
 
 - **Electroplating** — A practical application where the anode IS the metal you want to deposit (it dissolves) and the cathode IS the object you're coating (metal deposits onto it). Same electrode principles, different purpose.
 
-- **Batteries and Galvanic Cells** — The reverse situation: spontaneous chemical reactions that PRODUCE electricity. Same electrode concepts, but energy flows out instead of in. Confusingly, the naming conventions flip because current direction reverses.
+- **Batteries and [[quick-context/galvanic-cells-batteries|Galvanic Cells]]** — The reverse situation: spontaneous chemical reactions that PRODUCE electricity. Same electrode concepts, but energy flows out instead of in. Confusingly, the naming conventions flip because current direction reverses.
 
 </details>
 

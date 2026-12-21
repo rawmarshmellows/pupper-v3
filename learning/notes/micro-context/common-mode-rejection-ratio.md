@@ -2,6 +2,8 @@
 term: Common-Mode Rejection Ratio (CMRR)
 created: 2026-06-07
 ---
+> **Related:** [[quick-context/differential-pair]] | [[micro-context/tail-current]] | [[quick-context/comparator]]
+
 
 # Common-Mode Rejection Ratio ($CMRR$)
 
