@@ -3,8 +3,8 @@ topic: Polymer Crystallinity vs Amorphous
 created: 2026-01-20
 updated: 2026-01-21
 ---
+> **Related:** [[learning/notes/quick-context/d-flip-flop]] | [[learning/notes/quick-context/electrodes]] | [[learning/notes/quick-context/rust]] | [[learning/notes/quick-context/anions-and-oxidation]] | [[learning/notes/quick-context/comparator-specification]]
 
-> **Related:** [[quick-context/atoms-molecules-polymers-basics]], [[quick-context/glass-transition-temperature]], [[quick-context/3d-printing-filament-types]]
 
 > **TL;DR:** Crystalline polymer regions shrink more than amorphous regions when cooling, causing 3D print warping. Materials like Nylon (semi-crystalline) warp aggressively, while PLA (mostly amorphous) prints easily.
 

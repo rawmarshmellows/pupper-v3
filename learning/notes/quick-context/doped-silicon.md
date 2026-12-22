@@ -2,10 +2,10 @@
 topic: Doped Silicon
 created: 2026-01-25
 ---
+> **Related:** [[learning/notes/quick-context/differential-pair]] | [[learning/notes/quick-context/transistor]] | [[learning/notes/quick-context/ac-to-dc-rectification]] | [[learning/notes/quick-context/anions-and-oxidation]] | [[learning/notes/quick-context/bambu-p2s-print-quality]]
 
-> **Related:** [[quick-context/pcb-chip-transistor-hierarchy]] | [[quick-context/semiconductor-fabrication]] | [[quick-context/transistor-analog-to-digital]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
 
-> **TL;DR:** Doped silicon is pure silicon with tiny amounts of impurity atoms added to create controllable electrical properties—n-type (extra electrons) or p-type (missing electrons/"holes")—enabling transistors by creating PN junctions that act as voltage-controlled switches.
+> **TL;DR:** Doped silicon is pure silicon with tiny amounts of impurity atoms added to create controllable electrical properties—n-type (extra electrons) or p-type (missing electrons/"holes")—enabling transistors by creating PN junctions that act as [[learning/notes/quick-context/voltage|voltage]]-controlled switches.
 
 # Doped Silicon
 
@@ -194,7 +194,7 @@ THIS CREATES A ONE-WAY VALVE:
 
 ### Step 5: From Junction to Transistor
 
-A transistor is simply TWO junctions back-to-back, creating a switch we can control:
+A [[learning/notes/quick-context/transistor|transistor]] is simply TWO junctions back-to-back, creating a switch we can control:
 
 ```
 TRANSISTOR: Two Junctions = Controllable Switch
@@ -400,7 +400,7 @@ N-type silicon has extra free electrons (from dopants like phosphorus with 5 bon
 **Q2:** Why is pure, undoped silicon a poor conductor?
 <details>
 <summary>Answer</summary>
-In pure silicon, every electron is "locked" in covalent bonds with neighboring atoms. There are no free electrons available to carry electrical current. Doping adds either extra electrons (N-type) or creates holes (P-type) that can move and carry current. See: Step 1 in "How It Works"
+In pure silicon, every electron is "locked" in [[learning/notes/quick-context/covalent-bonds|covalent bonds]] with neighboring atoms. There are no free electrons available to carry electrical current. Doping adds either extra electrons (N-type) or creates holes (P-type) that can move and carry current. See: Step 1 in "How It Works"
 </details>
 
 **Q3:** Why do different regions of a transistor require different doping concentrations?
