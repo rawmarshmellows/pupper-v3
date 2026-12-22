@@ -2,8 +2,8 @@
 topic: OEE (Overall Equipment Effectiveness)
 created: 2026-01-14
 ---
+> **Related:** [[learning/notes/quick-context/d-flip-flop]] | [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool]] | [[learning/notes/quick-context/bond-pad]] | [[learning/notes/quick-context/3d-printer-hotends]] | [[learning/notes/quick-context/3d-printing-slicer-settings]]
 
-> **Related:** [[quick-context/teep]] | [[quick-context/isa-95-levels]]
 
 > **TL;DR:** OEE decomposes equipment losses into Availability, Performance, and Quality—multiplied together—revealing whether you're losing capacity to breakdowns, slow cycles, or defects.
 

@@ -2,8 +2,8 @@
 topic: ISA-95 Levels
 created: 2026-01-14
 ---
+> **Related:** [[learning/notes/quick-context/bare-minimal-data-storage-circuit]] | [[learning/notes/quick-context/bond-pad]] | [[learning/notes/quick-context/camera-fundamentals]] | [[learning/notes/quick-context/challenger-sale-methodology]] | [[learning/notes/quick-context/comparator-specification]]
 
-> **Related:** [[quick-context/oee-overall-equipment-effectiveness]] | [[quick-context/plc-vs-software-control]]
 
 > **TL;DR:** ISA-95 defines a five-level hierarchy that standardizes communication between factory floor systems and business systems, solving the integration chaos between ERPs and manufacturing equipment.
 
