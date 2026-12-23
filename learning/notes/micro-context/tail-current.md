@@ -5,6 +5,8 @@ created: 2026-04-02
 
 # Tail Current
 
+> **See also:** [[micro-context/current-mirror|Current Mirror]] | [[quick-context/differential-pair|Differential Pair]] | [[quick-context/op-amp|Op-Amp]]
+
 **Definition:** A fixed-value current source connected to the shared source node of a differential pair. It sets the total current budget that the two transistors must split between them, ensuring the pair operates as a current-steering switch rather than two independent amplifiers.
 
 ## How It Works

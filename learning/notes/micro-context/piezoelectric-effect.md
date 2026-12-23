@@ -5,6 +5,8 @@ created: 2026-03-27
 
 # Piezoelectric Effect
 
+> **See also:** [[micro-context/ceramic-resonator|Ceramic Resonator]] | [[micro-context/crystal-oscillator|Crystal Oscillator]] | [[micro-context/clock-source|Clock Source]]
+
 **Definition:** The ability of certain crystals (quartz, ceramics like PZT, some polymers) to generate an electric voltage when mechanically stressed, and conversely, to deform when an electric field is applied. The first direction is the *direct* effect (sensing); the reverse is the *converse* effect (actuation).
 
 ## How It Works

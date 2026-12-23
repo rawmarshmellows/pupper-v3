@@ -6,6 +6,8 @@ updated: 2026-03-27
 
 # Current Behavior with Inductors vs Capacitors
 
+> **See also:** [[quick-context/inductor|Inductor]] | [[quick-context/capacitor|Capacitor]] | [[quick-context/impedance-and-reactance|Impedance & Reactance]] | [[quick-context/frequency-and-filtering|Frequency & Filtering]]
+
 **Definition:** [[quick-context/inductor|Inductors]] and [[quick-context/capacitor|capacitors]] have opposite relationships with current. Inductors oppose current *changes* (current stays steady, voltage can jump). Capacitors oppose voltage *changes* (voltage stays steady, current can jump). They're exact duals.
 
 ## How It Works
