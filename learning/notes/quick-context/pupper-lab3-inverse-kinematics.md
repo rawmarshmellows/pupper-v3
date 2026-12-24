@@ -6,7 +6,7 @@ updated: 2026-03-11
 
 # Pupper Lab 3 — Inverse Kinematics (Gradient Descent)
 
-> **Related:** [[quick-context/pupper-v3-labs]] | [[quick-context/pupper-lab2-forward-kinematics]] | [[quick-context/pupper-lab4-gait-control]] | [[micro-context/homogeneous-transformation-matrix]]
+> **Related:** [[learning/notes/quick-context/pupper-lab2-forward-kinematics]] | [[learning/notes/quick-context/pupper-lab1-pid-control]] | [[learning/notes/quick-context/pupper-lab4-gait-control]] | [[learning/notes/quick-context/pupper-lab5-neural-controller]] | [[learning/notes/quick-context/pupper-lab6-llm-voice-control]]
 
 > **TL;DR:** Lab 3 flips the FK problem: given a desired foot position in 3D space, find the joint angles that reach it by minimizing a cost function via gradient descent, then drives a single leg through a triangle stepping trajectory using a dual-rate architecture (200 Hz PD tracking + 20 Hz IK solving).
 
@@ -14,7 +14,7 @@ updated: 2026-03-11
 
 In Lab 2 you solved forward kinematics: plug in joint angles $\theta_1, \theta_2, \theta_3$, get foot position $p \in \mathbb{R}^3$. That's a clean, closed-form mapping. But a walking robot doesn't think in joint angles — it thinks in foot positions. You want to say "put the foot here" and have the robot figure out which angles achieve that. This is the **inverse kinematics** problem, and for most robots it's far harder than FK because the mapping from Cartesian space back to joint space can be nonlinear, non-unique, or even nonexistent (if the target is out of reach).
 
-Pupper's 3-DOF leg actually does have a closed-form analytical IK solution — you could derive it with trigonometry. But Lab 3 deliberately uses **numerical gradient descent** instead, for two reasons. First, the gradient descent approach generalizes: it works for any robot geometry (6-DOF arms, redundant manipulators, humanoid legs) without rederiving equations. Second, it teaches the optimization-based thinking that underlies modern robotics — trajectory optimization, model-predictive control, and even neural network training all share the same gradient-based core.
+Pupper's 3-DOF leg actually does have a closed-form analytical IK solution — you could derive it with trigonometry. But Lab 3 deliberately uses **numerical gradient descent** instead, for [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] reasons. First, the gradient descent approach generalizes: it works for any robot geometry (6-DOF arms, redundant manipulators, humanoid legs) without rederiving equations. Second, it teaches the optimization-based thinking that underlies modern robotics — trajectory optimization, model-predictive control, and even neural network training all share the same gradient-based core.
 
 The lab also introduces a critical systems concept: **dual-rate control**. The IK solver runs at 20 Hz because each solve requires multiple FK evaluations (one per joint per gradient step), making it computationally expensive. But the motors need smooth, high-frequency commands to avoid jerky motion. So a separate PD control loop runs at 200 Hz, tracking whatever joint targets the IK solver most recently produced. This separation of planning rate from execution rate is standard in real robot architectures — Lab 5's neural controller uses the same pattern at 50 Hz policy / 500 Hz PD.
 
@@ -22,7 +22,7 @@ The lab also introduces a critical systems concept: **dual-rate control**. The I
 
 | Term | Definition |
 |------|------------|
-| **Inverse Kinematics (IK)** | Finding joint angles $\theta$ such that $FK(\theta) = p_{target}$ — the reverse of forward kinematics. In general, solutions may be non-unique (multiple configurations reach the same point) or nonexistent (target out of workspace). |
+| **[[learning/notes/quick-context/pupper-v3-labs|Inverse Kinematics (IK)]]** | Finding joint angles $\theta$ such that $FK(\theta) = p_{target}$ — the reverse of forward kinematics. In general, solutions may be non-unique (multiple configurations reach the same point) or nonexistent (target out of workspace). |
 | **Cost Function** | $C(\theta) = \|FK(\theta) - p_{target}\|^2$ — the squared Euclidean distance between where the foot actually is and where you want it. IK becomes an optimization problem: minimize $C$ to zero. |
 | **Gradient Descent** | Iterative update rule $\theta \leftarrow \theta - \alpha \nabla C(\theta)$ that walks downhill on the cost surface. The learning rate $\alpha$ controls step size: too large overshoots, too small converges slowly. |
 | **Finite Differences** | Numerical gradient approximation: $\frac{\partial C}{\partial \theta_i} \approx \frac{C(\theta + \epsilon e_i) - C(\theta)}{\epsilon}$, where $e_i$ is the $i$-th unit vector and $\epsilon$ is a small perturbation (typically $10^{-6}$). Requires one extra FK evaluation per joint. |
@@ -65,7 +65,7 @@ ONE IK SOLVE (runs at 20 Hz)
   Output: θ_solution
 ```
 
-Note that each gradient computation requires 3 additional FK evaluations (one per joint). If you run 10 iterations, that's $10 \times (1 + 3) = 40$ FK calls per solve. At 20 Hz, that's 800 FK evaluations per second — which is why IK can't run at the same rate as the PD loop.
+[[learning/notes/micro-context/can-bus-termination|Not]]e that each gradient computation requires 3 additional FK evaluations (one per joint). If you run 10 iterations, that's $10 \times (1 + 3) = 40$ FK calls per solve. At 20 Hz, that's 800 FK evaluations per second — which is why IK can't run at the same rate as the PD loop.
 
 ### Dual-Rate Architecture
 
@@ -137,11 +137,11 @@ The trajectory planner linearly interpolates between these waypoints based on a 
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> — Numerical vs. analytical IK</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> — Numerical vs. analytical IK</summary>
 
 Pupper's 3-DOF leg is simple enough that you could derive a closed-form IK solution using the law of cosines and some arctangent calls. This would be faster (one evaluation, no iteration) and guaranteed to find a solution if one exists. So why bother with gradient descent?
 
-**Generality vs. speed.** Analytical IK requires a human to derive equations specific to each robot's geometry. Change the link lengths, add a joint, or switch to a different robot, and you re-derive from scratch. Gradient descent works on any robot where you have FK — just swap the FK function and the optimizer doesn't care. For a 6-DOF industrial arm or a humanoid with 30+ joints, closed-form solutions may not even exist.
+**Generality vs. speed.** Analytical IK requires a human to derive equations specific to each robot's geometry. Change the link lengths, add a joint, or switch to a different robot, and you re-derive from scratch. Gradient descent works on any robot where you have FK — just swap the FK function and the optimizer doesn't care. For a 6-DOF industrial arm or a humanoid with 30+ joints, closed-form solutions may [[learning/notes/micro-context/jst-connector-families|not]] even exist.
 
 **Convergence guarantees.** Gradient descent on $C(\theta) = \|FK(\theta) - p_{target}\|^2$ is minimizing a non-convex function. The cost landscape has local minima — configurations where the gradient is zero but the foot isn't at the target (e.g., the elbow is bent the wrong way). Analytical solutions enumerate all valid configurations directly, avoiding this trap. In practice, initializing gradient descent from the current joint angles (which are close to the solution for smooth trajectories) prevents local minima issues for Pupper's simple leg.
 
@@ -267,8 +267,8 @@ Cost dropped from $0.000093$ to $0.0000063$ — a $93\%$ reduction in one step. 
 - **Jacobian-based IK** — Instead of finite differences, compute the analytical Jacobian $J = \frac{\partial FK}{\partial \theta}$ and solve $\Delta\theta = J^{\dagger} \Delta p$ (pseudoinverse method). Faster convergence per step, but requires deriving $J$. This is the standard approach in industrial robotics and what most graduate courses teach next after Lab 3's gradient descent introduction.
 - **Newton's Method** — Uses second-order information (the Hessian $\nabla^2 C$) for faster convergence: $\theta \leftarrow \theta - (\nabla^2 C)^{-1} \nabla C$. Converges quadratically near the solution vs. gradient descent's linear convergence, but each step is more expensive and the Hessian can be singular.
 - **Levenberg-Marquardt Algorithm** — A damped least-squares method that interpolates between gradient descent (far from solution) and Gauss-Newton (near solution). The standard workhorse for nonlinear least-squares problems in robotics, vision, and SLAM.
-- **[[quick-context/pupper-v3-labs]]** — The full 7-lab progression. Lab 3 builds directly on Lab 2's FK implementation and feeds into Lab 4's multi-leg gait controller.
-- **[[quick-context/pupper-brain]]** — The hardware executing these loops: the STM32 microcontrollers running the 200 Hz PD loop, and the Raspberry Pi running the 20 Hz IK solver in Python via [[quick-context/ros2-architecture|ROS2]].
+- **[[learning/notes/quick-context/pupper-v3-labs]]** — The full 7-lab progression. Lab 3 builds directly on Lab 2's FK implementation and feeds into Lab 4's multi-leg gait controller.
+- **[[learning/notes/quick-context/pupper-brain]]** — The hardware executing these loops: the [[learning/notes/micro-context/stm32-microcontroller|STM32 microcontroller]]s running the 200 Hz PD loop, and the Raspberry Pi running the 20 Hz IK solver in Python via [[learning/notes/quick-context/ros2-architecture|ROS2]].
 - **Optimization Theory** — Lab 3's gradient descent is a first-order unconstrained optimizer. The broader field includes constrained optimization (Lagrange multipliers, interior-point methods), stochastic gradient descent (used in ML), and convex optimization (where global minima are guaranteed). Boyd & Vandenberghe's *Convex Optimization* is the standard reference.
 
 </details>
@@ -305,7 +305,7 @@ Non-convex means the cost landscape has multiple local minima — there are join
 <details>
 <summary>Answer</summary>
 
-**Slow IK (5 Hz), fast PD (200 Hz):** The PD loop still smoothly tracks joint targets, so motor commands remain smooth. But the trajectory updates only every 200ms, making the foot path coarser — it "staircases" between waypoints. The robot still functions because the PD loop interpolates between stale targets. Motion quality degrades but doesn't break.
+**Slow IK (5 Hz), fast PD (200 Hz):** The PD loop still smoothly tracks joint targets, so motor commands remain smooth. But the trajectory updates only every 200ms, making the foot path [[learning/notes/micro-context/thread-pitch-screws|coarse]]r — it "staircases" between waypoints. The robot still functions because the PD loop interpolates between stale targets. Motion quality degrades but doesn't break.
 
 **Fast IK (200 Hz), slow PD (20 Hz):** This is much worse. The IK solver produces beautiful joint targets at 200 Hz, but the PD loop only commands the motors every 50ms. Between PD ticks, the motors hold their last torque command with no feedback correction. External disturbances go uncorrected for 50ms, causing oscillation and potential instability. The lesson: **high-frequency tracking (PD) matters more than high-frequency planning (IK)**. The fast inner loop is what keeps the hardware stable; the slower outer loop just sets goals.
 </details>

@@ -4,15 +4,15 @@ created: 2026-01-20
 updated: 2026-01-21
 ---
 
-> **Related:** [[quick-context/atoms-molecules-polymers-basics]], [[quick-context/glass-transition-temperature]], [[quick-context/3d-printing-filament-types]]
+> **Related:** [[learning/notes/micro-context/ac-dc-current]] | [[learning/notes/micro-context/bjt-mosfet-igbt]] | [[learning/notes/micro-context/clock-speed-vs-temperature]] | [[learning/notes/micro-context/current-inductor-capacitor-relationship]] | [[learning/notes/micro-context/push-pull-vs-open-drain]]
 
-> **TL;DR:** Crystalline polymer regions shrink more than amorphous regions when cooling, causing 3D print warping. Materials like Nylon (semi-crystalline) warp aggressively, while PLA (mostly amorphous) prints easily.
+> **TL;DR:** Crystalline polymer regions shrink more than amorphous regions when cooling, causing 3D print warping. Materials like Nylon ([[learning/notes/quick-context/glass-transition-temperature|semi-crystalline]]) warp aggressively, while PLA (mostly amorphous) prints easily.
 
 # Polymer Crystallinity vs Amorphous: A Beginner's Guide to 3D Printing Warping
 
 ## The Core Problem
 
-Plastics aren't just "plastic" - they're long chains of molecules called [[quick-context/atoms-molecules-polymers-basics|polymers]] (think of them as microscopic spaghetti strands) that can arrange themselves in two fundamentally different ways. **Crystalline** regions have chains lined up neatly in rows, like uncooked spaghetti in a box. **Amorphous** regions are tangled chaos, like cooked spaghetti dumped on a plate. This molecular arrangement determines whether your 3D print stays flat or curls up like a potato chip.
+Plastics aren't just "plastic" - they're long chains of molecules called [[learning/notes/quick-context/atoms-molecules-polymers-basics|polymers]] (think of them as microscopic spaghetti strands) that can arrange themselves in [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] fundamentally different ways. **Crystalline** regions have chains lined up neatly in rows, like uncooked spaghetti in a box. **Amorphous** regions are tangled chaos, like cooked spaghetti dumped on a plate. This molecular arrangement determines whether your 3D print stays flat or curls up like a potato chip.
 
 Here's the critical insight: when plastic cools, crystalline regions **shrink more** than amorphous regions. If your print cools unevenly (which it always does - the bottom touches the cold bed while the top is still hot), different parts shrink by different amounts at different times. The result? Your print warps, delaminates, or pops off the bed entirely. Materials like PLA are mostly amorphous and print easily. Materials like Nylon or PEEK are semi-crystalline and will warp aggressively if you don't manage cooling carefully.
 
@@ -20,10 +20,10 @@ Here's the critical insight: when plastic cools, crystalline regions **shrink mo
 
 | Term | Definition |
 |------|------------|
-| **[[quick-context/atoms-molecules-polymers-basics|Polymer]]** | A long chain molecule made of repeating units - like a pearl necklace where each pearl is a small molecule linked to its neighbors. |
+| **[[learning/notes/quick-context/atoms-molecules-polymers-basics|Polymer]]** | A long chain molecule made of repeating units - like a pearl necklace where each pearl is a small molecule linked to its neighbors. |
 | **Crystalline** | Regions where polymer chains are packed in orderly, repeating patterns - denser, stronger, but shrinks significantly when cooling. |
 | **Amorphous** | Regions where polymer chains are randomly tangled with no pattern - less dense, more flexible, shrinks less when cooling. |
-| **[[quick-context/glass-transition-temperature|Glass Transition Temperature]] (Tg)** | The temperature where amorphous regions go from rigid to rubbery - below this, the plastic is stiff; above it, it's soft and pliable. |
+| **[[learning/notes/quick-context/glass-transition-temperature|Glass Transition Temperature]] (Tg)** | The temperature where amorphous regions go from rigid to rubbery - below this, the plastic is stiff; above it, it's soft and pliable. |
 | **Shrinkage** | The percentage a material contracts when cooling from melt to room temperature - the root cause of warping; crystalline materials shrink more than amorphous. |
 
 <details>
@@ -31,7 +31,7 @@ Here's the critical insight: when plastic cools, crystalline regions **shrink mo
 
 When molten plastic exits the printer nozzle, its polymer chains are in a disordered, high-energy state—like a pot of boiling spaghetti. As the plastic cools, two competing processes happen simultaneously. First, thermal contraction: all materials shrink when they lose heat, just like a hot air balloon deflating. Second, and this is the key differentiator, semi-crystalline polymers undergo **crystallization**: their chains spontaneously reorganize from random tangles into tightly packed, ordered arrangements. This reorganization releases additional heat (latent heat of crystallization) and causes extra shrinkage beyond simple thermal contraction.
 
-The crystallization process is temperature and time dependent. Chains need enough thermal energy to move around and find their neighbors, but not so much that they stay in chaotic motion. There's a "sweet spot" temperature window (between the glass transition temperature and melting point) where crystallization happens fastest. Cool too quickly through this window, and you get mostly amorphous structure—chains freeze in place before they can organize. Cool slowly, and you get higher crystallinity—chains have time to pack efficiently. This is why heated chambers and slow cooling help with semi-crystalline materials: you're giving the molecules time to crystallize uniformly throughout the part rather than creating stress gradients.
+The crystallization process is temperature and time dependent. Chains need enough thermal energy to move around and find their neighbors, but [[learning/notes/micro-context/can-bus-termination|not]] so much that they stay in chaotic motion. There's a "sweet spot" temperature window (between the [[learning/notes/quick-context/3d-printing-filament-types|glass transition temperature]] and melting point) where crystallization happens fastest. Cool too quickly through this window, and you get mostly amorphous structure—chains freeze in place before they can organize. Cool slowly, and you get higher crystallinity—chains have time to pack efficiently. This is why heated chambers and slow cooling help with semi-crystalline materials: you're giving the molecules time to crystallize uniformly throughout the part rather than creating stress gradients.
 
 ```
 WHAT HAPPENS WHEN PLASTIC COOLS: Two Paths
@@ -198,29 +198,29 @@ Annealing after print       │ Relieve internal stress gradually     │ Crysta
 Draft shields               │ Block air currents, even cooling      │ ABS, Nylon
 ```
 
-**The one thing most outsiders get wrong about this is...** assuming all plastics warp for the same reason. ABS warps because it has high thermal contraction (it shrinks a lot as it cools, but it's amorphous). Nylon warps because it crystallizes (molecules reorganize into dense, ordered regions that take up less space). The fixes are different: ABS needs an enclosure to slow cooling uniformly, while Nylon needs *very* slow cooling and sometimes annealing to let crystallization happen gradually. Treating "warping" as one problem with one solution is why people fail when they switch from PLA to engineering materials.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** assuming all plastics warp for the same reason. ABS warps because it has high thermal contraction (it shrinks a lot as it cools, but it's amorphous). Nylon warps because it crystallizes (molecules reorganize into dense, ordered regions that take up less space). The fixes are different: ABS needs an enclosure to slow cooling uniformly, while Nylon needs *very* slow cooling and sometimes annealing to let crystallization happen gradually. Treating "warping" as one problem with one solution is why people fail when they switch from PLA to engineering materials.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/glass-transition-temperature]]** — The temperature at which amorphous regions transition from rigid to rubbery. Understanding Tg is essential for knowing when crystallization can occur during cooling.
+- **[[learning/notes/quick-context/glass-transition-temperature]]** — The temperature at which amorphous regions transition from rigid to rubbery. Understanding Tg is essential for knowing when crystallization can occur during cooling.
 
-- **[[quick-context/polymer-chemical-bonds]]** — The types of bonds holding polymer chains together determine whether chains can pack into crystalline structures or remain tangled and amorphous.
+- **[[learning/notes/quick-context/polymer-chemical-bonds]]** — The types of bonds holding polymer chains together determine whether chains can pack into crystalline structures or remain tangled and amorphous.
 
-- **[[quick-context/tensile-strength-materials|Tensile strength]]** — Crystalline regions dramatically increase tensile strength by creating dense, ordered molecular packing that resists pulling forces.
+- **[[learning/notes/quick-context/tensile-strength-materials|Tensile strength]]** — Crystalline regions dramatically increase tensile strength by creating dense, ordered molecular packing that resists pulling forces.
 
-- **[[quick-context/melt-index]]** — A measure of how easily a polymer flows when melted. Semi-crystalline materials often behave differently during melting because crystalline regions must fully break down before flow begins.
+- **[[learning/notes/quick-context/melt-index]]** — A measure of how easily a polymer flows when melted. Semi-crystalline materials often behave differently during melting because crystalline regions must fully break down before flow begins.
 
-- **[[quick-context/bambu-p2s-print-quality]]** — Why semi-crystalline filaments (PA, PP, PE) need an enclosed chamber and minimal fan on the P2S, while amorphous PLA tolerates 100% cooling — crystallization kinetics drive cooling-strategy choices.
+- **[[learning/notes/quick-context/bambu-p2s-print-quality]]** — Why semi-crystalline filaments (PA, PP, PE) need an enclosed chamber and minimal fan on the P2S, while amorphous PLA tolerates 100% cooling — crystallization kinetics drive cooling-strategy choices.
 
 </details>
 
 <details>
 <summary><strong>Test Your Understanding</strong></summary>
 
-**Q1:** Why does Nylon warp more aggressively than PLA, even though both are thermoplastics?
+**Q1:** Why does Nylon warp more aggressively than PLA, even though both are [[learning/notes/quick-context/atoms-molecules-polymers-basics|thermoplastic]]s?
 <details>
 <summary>Answer</summary>
 Nylon is semi-crystalline with high crystallinity (shrinkage of 1.5-2.0%), while PLA has very low crystallinity (shrinkage of 0.3-0.5%). When Nylon cools, its polymer chains reorganize into dense, ordered crystalline regions that occupy significantly less volume than the original molten state. This causes much greater shrinkage and internal stress, leading to aggressive warping. PLA remains mostly amorphous when it cools, so there is minimal volume change and much less warping.
@@ -229,7 +229,7 @@ Nylon is semi-crystalline with high crystallinity (shrinkage of 1.5-2.0%), while
 **Q2:** ABS is amorphous, so why does it still warp? How is this different from Nylon warping?
 <details>
 <summary>Answer</summary>
-ABS warps due to high thermal contraction, not crystallization. As ABS cools from its melt temperature, it contracts significantly (0.7-0.8%) simply because hot materials occupy more volume than cold materials. This is a purely thermal effect. Nylon warping, by contrast, involves both thermal contraction AND crystallization shrinkage - the molecules are reorganizing into denser packed structures. The fix for ABS is an enclosure to slow cooling uniformly. The fix for Nylon requires even slower cooling and sometimes post-print annealing to allow crystallization to happen gradually without building up internal stress.
+ABS warps due to high thermal contraction, [[learning/notes/micro-context/jst-connector-families|not]] crystallization. As ABS cools from its melt temperature, it contracts significantly (0.7-0.8%) simply because hot materials occupy more volume than cold materials. This is a purely thermal effect. Nylon warping, by contrast, involves both thermal contraction AND crystallization shrinkage - the molecules are reorganizing into denser packed structures. The fix for ABS is an enclosure to slow cooling uniformly. The fix for Nylon requires even slower cooling and sometimes post-print annealing to allow crystallization to happen gradually without building up internal stress.
 </details>
 
 **Q3:** You are printing a part that needs high chemical resistance and strength. You choose Nylon, but your prints keep warping badly. What three strategies would you try?
@@ -260,7 +260,7 @@ A heated bed only addresses part of the warping problem. While it slows cooling 
 For highly crystalline materials like Nylon or PEEK, you typically also need a heated chamber, controlled cooling rates, draft shields, and potentially post-print annealing. The heated bed is necessary but not sufficient.
 </details>
 
-**Q5:** Looking at the material comparison table, why might someone choose PETG over Nylon for a functional part, despite Nylon being "stronger"?
+**Q5:** Looking at the material comparison table, why might someone choose PETG over Nylon for a functional part, de[[learning/notes/micro-context/spi|spi]]te Nylon being "stronger"?
 <details>
 <summary>Answer</summary>
 PETG offers a practical middle ground with several advantages:

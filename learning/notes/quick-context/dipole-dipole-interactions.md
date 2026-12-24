@@ -5,7 +5,7 @@ updated: 2026-01-21
 clarification: 2026-01-21
 ---
 
-> **Related:** [[quick-context/van-der-waals-forces]] | [[quick-context/hydrogen-bonds-beginners]] | [[quick-context/polymer-chemical-bonds]]
+> **Related:** [[learning/notes/quick-context/pi-pi-stacking-aromatic-interactions]] | [[learning/notes/quick-context/chemical-bonds-spectrum]] | [[learning/notes/quick-context/hydrogen-bonds-beginners]] | [[learning/notes/quick-context/polymer-chemical-bonds]] | [[learning/notes/quick-context/van-der-waals-forces]]
 
 > **TL;DR:** Dipole-dipole interactions are attractive forces between molecules with uneven charge distributions (positive and negative ends), explaining why polar substances like water have high boiling points and why some liquids mix while others don't.
 
@@ -21,16 +21,16 @@ Imagine you're trying to understand why water boils at 100°C while methane (nat
 |------|------------|
 | **Polar molecule** | A molecule where electrons are unevenly distributed, creating a positive end and a negative end (like a tiny bar magnet) |
 | **Electronegativity** | An atom's "greediness" for electrons—oxygen and nitrogen hog electrons; hydrogen and carbon share more fairly |
-| **Partial charge (δ+ / δ-)** | Not a full +1 or -1 charge, but a slight imbalance—written as delta-plus or delta-minus |
+| **Partial charge (δ+ / δ-)** | [[learning/notes/micro-context/can-bus-termination|Not]] a full +1 or -1 charge, but a slight imbalance—written as delta-plus or delta-minus |
 | **Dipole** | A pair of equal and opposite partial charges separated by distance—the molecule has a "positive pole" and "negative pole" |
-| **Intermolecular force** | Any attraction *between* molecules (not the [[quick-context/covalent-bonds|covalent bonds]] holding atoms together *within* a molecule) |
+| **Intermolecular force** | Any attraction *between* molecules ([[learning/notes/micro-context/jst-connector-families|not]] the [[learning/notes/quick-context/covalent-bonds|covalent bonds]] holding atoms together *within* a molecule) |
 
 <details>
 <summary><strong>How It Works</strong></summary>
 
-Dipole-dipole interactions arise from the unequal sharing of electrons within molecules. When two atoms in a bond have different electronegativities (different "greediness" for electrons), the more electronegative atom pulls the shared electrons closer to itself. This creates a permanent charge imbalance: one end of the molecule becomes slightly negative (electron-rich) and the other becomes slightly positive (electron-poor). These partial charges are written as delta-minus (d-) and delta-plus (d+). Once a molecule has this permanent dipole, it can interact with other polar molecules—the positive end of one molecule attracts the negative end of another, creating an organized arrangement that requires energy to disrupt.
+Dipole-dipole interactions arise from the unequal sharing of electrons within molecules. When [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] atoms in a bond have different electronegativities (different "greediness" for electrons), the more electronegative atom pulls the shared electrons closer to itself. This creates a permanent charge imbalance: one end of the molecule becomes slightly negative (electron-rich) and the other becomes slightly positive (electron-poor). These partial charges are written as delta-minus (d-) and delta-plus (d+). Once a molecule has this permanent dipole, it can interact with other polar molecules—the positive end of one molecule attracts the negative end of another, creating an organized arrangement that requires energy to disrupt.
 
-The strength of a dipole-dipole interaction depends on three factors: (1) the magnitude of the partial charges (bigger electronegativity difference = stronger dipole), (2) the distance between molecules (closer = stronger, falls off with distance squared), and (3) the orientation of the molecules (aligned dipoles attract more strongly than randomly oriented ones). In a liquid, molecules are constantly tumbling and rotating, so the orientation factor averages out—but on average, molecules spend more time in attractive orientations because those are lower-energy configurations. This is why polar liquids like water have higher boiling points than nonpolar liquids of similar molecular weight.
+The strength of a dipole-dipole interaction depends on three factors: (1) the magnitude of the partial charges (bigger electronegativity difference = stronger dipole), (2) the distance between molecules (closer = stronger, falls off with distance squared), and (3) the orientation of the molecules (aligned dipoles attract more strongly than randomly oriented ones). In a liquid, molecules are constantly tumbling and rotating, so the orientation factor averages out—but on average, molecules spend more time in attractive orientations because those are lower-energy configurations. This is why polar liquids like water have higher boiling points than nonpolar liquids of similar [[learning/notes/quick-context/atoms-molecules-polymers-basics|molecular weight]].
 
 ```
 STEP-BY-STEP: HOW A DIPOLE FORMS AND ATTRACTS
@@ -123,7 +123,7 @@ COMPARISON: POLAR vs NONPOLAR LIQUIDS
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
 The central tradeoff practitioners think about is **cohesion versus fluidity**. Strong dipole-dipole interactions mean molecules stick together well—great for creating stable liquids, biological structures, and materials that don't evaporate. But too much stickiness means high viscosity, difficulty dissolving other substances, and sluggish molecular movement. Chemists and materials scientists constantly balance this: pharmaceutical developers want drug molecules polar enough to dissolve in blood (water-based) but not so polar they can't pass through cell membranes (fatty/nonpolar). The optimization is always: "How do I get enough intermolecular attraction for stability without sacrificing the mobility I need?"
 
@@ -261,17 +261,17 @@ POLAR (HCl) - molecules stick:     NONPOLAR (H2) - molecules slip past:
                                     (very low boiling point)
 ```
 
-**The one thing most outsiders get wrong about this is** thinking that dipole-dipole interactions are the same as ionic bonds. They're not even close. Ionic bonds (like in table salt, NaCl) involve *complete* electron transfer and full +1/-1 charges—they're 10-100x stronger and create rigid crystal lattices. Dipole-dipole interactions involve *partial* charges, are much weaker, and allow molecules to remain mobile liquids. Salt melts at 801°C; water (held together by dipole-dipole interactions) boils at 100°C. The partial charges in polar molecules are typically only 0.2-0.4 of a full charge—enough to create meaningful attraction, but weak enough that molecules can still slide past each other and flow.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is** thinking that dipole-dipole interactions are the same as ionic bonds. They're not even close. Ionic bonds (like in table salt, NaCl) involve *complete* electron transfer and full +1/-1 charges—they're 10-100x stronger and create rigid crystal lattices. Dipole-dipole interactions involve *partial* charges, are much weaker, and allow molecules to remain mobile liquids. Salt melts at 801°C; water (held together by dipole-dipole interactions) boils at 100°C. The partial charges in polar molecules are typically only 0.2-0.4 of a full charge—enough to create meaningful attraction, but weak enough that molecules can still slide past each other and flow.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/van-der-waals-forces]]** — The broader category of intermolecular forces that includes dipole-dipole interactions, as well as weaker London dispersion forces present in all molecules.
-- **[[quick-context/hydrogen-bonds-beginners]]** — A special, stronger type of dipole-dipole interaction that occurs when hydrogen is bonded to highly electronegative atoms (O, N, F).
-- **[[quick-context/covalent-bonds]]** — The intramolecular bonds holding atoms together within a molecule; understanding these helps distinguish them from intermolecular dipole-dipole forces.
-- **[[quick-context/polymer-chemical-bonds]]** — How dipole-dipole interactions influence polymer properties like flexibility, melting point, and solubility.
+- **[[learning/notes/quick-context/van-der-waals-forces]]** — The broader category of [[learning/notes/quick-context/chemical-bonds-spectrum|intermolecular forces]] that includes dipole-dipole interactions, as well as weaker London dispersion forces present in all molecules.
+- **[[learning/notes/quick-context/hydrogen-bonds-beginners]]** — A special, stronger type of dipole-dipole interaction that occurs when hydrogen is bonded to highly electronegative atoms (O, N, F).
+- **[[learning/notes/quick-context/covalent-bonds]]** — The intramolecular bonds holding atoms together within a molecule; understanding these helps distinguish them from intermolecular dipole-dipole forces.
+- **[[learning/notes/quick-context/polymer-chemical-bonds]]** — How dipole-dipole interactions influence polymer properties like flexibility, melting point, and solubility.
 
 </details>
 

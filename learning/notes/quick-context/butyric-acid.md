@@ -7,11 +7,11 @@ created: 2026-04-06
 
 > **Related:** [[learning/notes/quick-context/atoms-molecules-polymers-basics|Atoms, Molecules & Polymers]]
 
-> **TL;DR:** Butyric acid ($CH_3CH_2CH_2COOH$) is a four-carbon short-chain fatty acid named after butter (where it was first found), produced by gut bacteria fermenting dietary fiber. It's the primary fuel for colon cells and a potent anti-inflammatory signaling molecule that maintains gut barrier integrity.
+> **TL;DR:** Butyric acid ($CH_3CH_2CH_2COOH$) is a four-carbon short-chain fatty acid named after butter (where it was first found), produced by gut bacteria fermenting dietary fiber. It's the primary fuel for colon cells and a potent anti-inflammatory signaling [[learning/notes/quick-context/atoms-molecules-polymers-basics|molecule]] that maintains gut barrier integrity.
 
 ## The Core Problem
 
-Without butyric acid, your colon epithelial cells starve. Colonocytes derive ~70% of their energy from butyrate oxidation, not from blood glucose like most other cells. When fiber intake drops, butyrate-producing bacteria decline, the colonic energy supply collapses, the gut barrier weakens, and systemic inflammation rises. This single molecule sits at the intersection of diet, the microbiome, and immune regulation --- making it central to understanding why fiber-rich diets correlate with lower rates of inflammatory bowel disease, colorectal cancer, and metabolic syndrome.
+Without butyric acid, your colon epithelial cells starve. Colonocytes derive ~70% of their energy from butyrate [[learning/notes/micro-context/oxidation|oxidation]], [[learning/notes/micro-context/can-bus-termination|not]] from blood glucose like most other cells. When fiber intake drops, butyrate-producing bacteria decline, the colonic energy supply collapses, the gut barrier weakens, and systemic inflammation rises. This single molecule sits at the intersection of diet, the microbiome, and immune regulation --- making it central to understanding why fiber-rich diets correlate with lower rates of inflammatory bowel disease, colorectal cancer, and metabolic syndrome.
 
 ## 5 Essential Terms
 
@@ -111,7 +111,7 @@ Butyrate also signals through G protein-coupled receptors: **GPR41** (FFAR3), **
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> --- Dose-dependent double-edged sword</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> --- Dose-dependent double-edged sword</summary>
 
 Butyrate's effects are concentration-dependent, creating a core tension in both research and supplementation:
 
@@ -127,7 +127,7 @@ Butyrate's effects are concentration-dependent, creating a core tension in both 
 - **Pro-fiber camp:** Fermentation produces butyrate *where it's needed* (the distal colon), at physiological concentrations, alongside other beneficial metabolites. Supplements deliver butyrate to the proximal colon or even the small intestine (wrong location) and in potentially supra-physiological doses.
 - **Pro-supplement camp:** People with dysbiosis or low-fiber diets may lack the bacterial populations to produce enough butyrate. Sodium butyrate or tributyrin supplements can bridge this gap. Tributyrin (a triglyceride of butyrate) may release butyrate more gradually and further along the GI tract.
 
-The emerging consensus: fiber first, supplements as a targeted intervention for specific conditions (IBD, post-antibiotic recovery), not as a general replacement for a fiber-rich diet.
+The emerging consensus: fiber first, supplements as a targeted intervention for specific conditions (IBD, post-antibiotic recovery), [[learning/notes/micro-context/jst-connector-families|not]] as a general replacement for a fiber-rich diet.
 
 </details>
 
@@ -163,14 +163,14 @@ The emerging consensus: fiber first, supplements as a targeted intervention for 
 
 Butter and Parmesan cheese contain small amounts of actual butyric acid directly, but the quantities are trivial compared to colonic production from fiber.
 
-**The one thing most outsiders get wrong about this is...** that you need to eat butyric acid to get its benefits. In reality, your gut bacteria manufacture virtually all the butyrate your colon needs --- but only if you feed them fiber. Taking butyrate supplements skips the microbial ecosystem entirely and delivers it to potentially the wrong part of the gut.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** that you need to eat butyric acid to get its benefits. In reality, your gut bacteria manufacture virtually all the butyrate your colon needs --- but only if you feed them fiber. Taking butyrate supplements skips the microbial ecosystem entirely and delivers it to potentially the wrong part of the gut.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong> --- Related topics to explore</summary>
 
-- **[[learning/notes/quick-context/atoms-molecules-polymers-basics|Atoms, Molecules & Polymers]]** --- Butyric acid is a simple organic molecule; understanding molecular structure helps with grasping carboxylic acid chemistry
+- **[[learning/notes/quick-context/atoms-molecules-polymers-basics|Atoms, Molecules & Polymers]]** --- Butyric acid is a simple organic molecule; understanding molecular structure helps with gra[[learning/notes/micro-context/spi|spi]]ng carboxylic acid chemistry
 - **Gut microbiome** --- The bacterial ecosystem that produces butyrate; understanding microbial ecology is key to understanding SCFA production
 - **Epigenetics / HDAC inhibition** --- Butyrate's gene-regulation mechanism; connects to cancer biology and drug development
 - **Inflammatory bowel disease (IBD)** --- Crohn's and ulcerative colitis involve reduced butyrate production and impaired barrier function

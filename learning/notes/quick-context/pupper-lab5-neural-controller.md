@@ -6,9 +6,9 @@ updated: 2026-03-12
 
 # Pupper Lab 5 — Neural Controller (Reinforcement Learning)
 
-> **Related:** [[quick-context/pupper-v3-labs]] | [[quick-context/pupper-lab4-gait-control]] | [[quick-context/pupper-lab6-llm-voice-control]] | [[quick-context/ros2-architecture]]
+> **Related:** [[learning/notes/quick-context/pupper-lab1-pid-control]] | [[learning/notes/quick-context/pupper-lab2-forward-kinematics]] | [[learning/notes/quick-context/pupper-lab3-inverse-kinematics]] | [[learning/notes/quick-context/pupper-lab4-gait-control]] | [[learning/notes/quick-context/pupper-lab6-llm-voice-control]]
 
-> **TL;DR:** Lab 5 replaces the entire hand-tuned PD + FK/IK + gait pipeline from Labs 1-4 with a single neural network policy trained via reinforcement learning in MuJoCo simulation, then deployed to the real Pupper at ~52 Hz to directly output 12 joint position targets — achieving robust locomotion (including three-legged walking and parkour) that would be nearly impossible to hand-engineer.
+> **TL;DR:** Lab 5 replaces the entire hand-tuned PD + FK/IK + gait pipeline from Labs 1-4 with a single neural ne[[learning/notes/micro-context/schmitt-trigger-hysteresis|two]]rk policy trained via reinforcement learning in MuJoCo simulation, then deployed to the real Pupper at ~52 Hz to directly output 12 joint position targets — achieving robust locomotion (including three-legged walking and parkour) that would be nearly impossible to hand-engineer.
 
 ## Human notes
 
@@ -28,11 +28,11 @@ The sim-to-real gap is the central challenge. A policy that works perfectly in M
 
 | Term | Definition |
 |------|------------|
-| **Reinforcement Learning Policy** | A neural network $\pi_\theta(a \mid o)$ that maps an observation vector $o$ to an action vector $a$ (12 joint position targets). Trained by maximizing cumulative reward in simulation using [[quick-context/ppo-proximal-policy-optimization|PPO]]. |
+| **Reinforcement Learning Policy** | A neural network $\pi_\theta(a \mid o)$ that maps an observation vector $o$ to an action vector $a$ (12 joint position targets). Trained by maximizing cumulative reward in simulation using [[learning/notes/quick-context/ppo-proximal-policy-optimization|PPO]]. |
 | **Sim-to-Real Transfer** | Deploying a policy trained entirely in simulation to a physical robot. Bridged by domain randomization (varying sim physics) and careful config matching (`config.yaml` gains, timing). |
 | **MuJoCo** | Multi-Joint dynamics with Contact — the physics simulator used for training. Provides fast, differentiable contact dynamics essential for generating the millions of rollouts RL requires. |
 | **Observation Space** | The vector of sensor readings fed to the policy each inference step: body orientation (from BNO086 IMU), angular velocity, joint positions, joint velocities, and commanded velocity — everything the network needs to decide what to do next. |
-| **Action Space** | The 12-dimensional output vector: one position target per joint. These are *not* torques — the lower-level PD controller on the STM32 tracks these targets at the full 520 Hz update rate. |
+| **Action Space** | The 12-dimensional output vector: one position target per joint. These are *[[learning/notes/micro-context/can-bus-termination|not]]* torques — the lower-level PD controller on the STM32 tracks these targets at the full 520 Hz update rate. |
 
 <details>
 <summary><strong>How It Works</strong> — RL policy deployment pipeline</summary>
@@ -41,7 +41,7 @@ The pipeline spans two phases: offline training (simulation) and online deployme
 
 ### What the Neural Network Learns
 
-The neural network is **not** predicting what will happen (that's a dynamics model). It is learning a **policy** — a function that says "given what I currently sense about the world, what joint positions should I command *right now* to maximize long-term walking quality?" Formally, the network $\pi_\theta(a \mid o)$ maps an observation $o$ (what the robot senses) to an action $a$ (12 joint position targets). The "learning" is adjusting the weights $\theta$ so that the actions the policy chooses lead to high cumulative reward over time.
+The neural network is **[[learning/notes/micro-context/jst-connector-families|not]]** predicting what will happen (that's a dynamics model). It is learning a **policy** — a function that says "given what I currently sense about the world, what joint positions should I command *right now* to maximize long-term walking quality?" Formally, the network $\pi_\theta(a \mid o)$ maps an observation $o$ (what the robot senses) to an action $a$ (12 joint position targets). The "learning" is adjusting the weights $\theta$ so that the actions the policy chooses lead to high cumulative reward over time.
 
 This is fundamentally different from supervised learning. There is no "correct answer" dataset of observation→action pairs. Instead, the robot discovers good actions through trial and error: try something, see how much reward you get, adjust the policy to do more of what worked and less of what didn't.
 
@@ -238,7 +238,7 @@ The downloaded `.json` file is copied to `policy_latest.json` in the neural_cont
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> — Classical vs. learned control</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> — Classical vs. learned control</summary>
 
 Lab 5 sits at the inflection point of the CS123 curriculum: everything before it is classical robotics, everything after it builds on top of the neural policy. This transition exposes a fundamental tradeoff that the entire field of robotics grapples with.
 
@@ -352,18 +352,18 @@ ONE FULL INFERENCE CYCLE (out of ~52 per second)
            ~19.2ms between NN inferences
 ```
 
-**The one thing most outsiders get wrong about this is...** assuming the neural network directly outputs motor torques. It does not. It outputs *position targets* that the classical PD controller from Lab 1 tracks at full rate. This separation is critical: the RL policy only needs to run at 52 Hz (deciding *where* joints should go), while the PD controller handles the fast, reactive torque computation at 520 Hz (deciding *how hard* to push to get there). This makes training easier, deployment safer, and the system more robust to timing jitter on the Raspberry Pi.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** assuming the neural network directly outputs motor torques. It does not. It outputs *position targets* that the classical PD controller from Lab 1 tracks at full rate. This separation is critical: the RL policy only needs to run at 52 Hz (deciding *where* joints should go), while the PD controller handles the fast, reactive torque computation at 520 Hz (deciding *how hard* to push to get there). This makes training easier, deployment safer, and the system more robust to timing jitter on the Raspberry Pi.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/ppo-proximal-policy-optimization|PPO (Proximal Policy Optimization)]]** — The RL algorithm used to train the policy. PPO constrains each gradient update to stay close to the previous policy (via a clipped surrogate objective), preventing catastrophic policy collapse. It is the standard algorithm for continuous control tasks like locomotion because it balances training stability with simplicity.
+- **[[learning/notes/quick-context/ppo-proximal-policy-optimization|PPO (Proximal Policy Optimization)]]** — The RL algorithm used to train the policy. PPO constrains each gradient update to stay close to the previous policy (via a clipped surrogate objective), preventing catastrophic policy collapse. It is the standard algorithm for continuous control tasks like locomotion because it balances training stability with simplicity.
 - **Domain Randomization** — During training, simulation parameters (friction $\mu \in [0.3, 1.5]$, link masses $\pm 20\%$, motor strength, observation delay) are randomized each episode. The policy cannot overfit to any single configuration, forcing it to learn robust strategies that transfer to the real robot's unknown true parameters.
 - **Reward Shaping** — The art of designing $r_t$ to elicit desired behavior. Naive rewards (e.g., just forward velocity) produce degenerate gaits — the robot may learn to fall forward. Careful penalty terms for energy, joint acceleration, body orientation, and foot contact patterns guide the optimizer toward natural locomotion.
-- **[[quick-context/pupper-brain]]** — The dual-STM32 + Raspberry Pi hardware architecture. The STM32 motor MCU (U5) executes PD tracking at 1 kHz on the CAN bus; the Pi runs the neural network inference. The 520 Hz update rate in `config.yaml` is the rate at which the ROS2 controller manager ticks the hardware interface.
-- **[[quick-context/pupper-v3-labs]]** — The full 7-lab CS123 curriculum. Lab 5 is the pivot point: Labs 1-4 build understanding of what the neural network replaces, Labs 6-7 build on top of the neural controller for voice control and vision tracking.
+- **[[learning/notes/quick-context/pupper-brain]]** — The dual-STM32 + Raspberry Pi hardware architecture. The STM32 motor MCU (U5) executes PD tracking at 1 kHz on the CAN bus; the Pi runs the neural network inference. The 520 Hz update rate in `config.yaml` is the rate at which the ROS2 controller manager ticks the hardware interface.
+- **[[learning/notes/quick-context/pupper-v3-labs]]** — The full 7-lab CS123 curriculum. Lab 5 is the pivot point: Labs 1-4 build understanding of what the neural network replaces, Labs 6-7 build on top of the neural controller for voice control and vision tracking.
 - **Emergency Stop System** — The `estop_controller.cpp` node (C++) subscribes to `/joy` and monitors PS4 controller buttons. Pressing the right joystick (button 12) instantly deactivates all neural controllers and publishes to `/emergency_stop`. The start button (button 9) reactivates the last-used controller. Buttons X/O/Triangle/Square switch between the four controller modes (normal, three-legged, parkour, test).
 - **Weights & Biases (wandb)** — MLOps platform used for experiment tracking. Each training run logs reward curves, episode statistics, and policy checkpoints to the `pupperv3-mjx-rl` project. Students download specific runs by number: `python3 download_latest_policy.py --run_number 42`. The script auto-detects the logged-in user's wandb entity.
 
@@ -378,7 +378,7 @@ Lab 5's approach — PPO + MuJoCo + domain randomization + position-target actio
 
 **Position targets + PD tracking.** Lab 5 outputs joint position targets, not torques. This remains the industry standard. NVIDIA's Isaac Lab locomotion examples, ETH Zurich's ANYmal controllers, and virtually all deployed quadruped policies use the same pattern: NN outputs positions at 50-100 Hz, PD controller tracks at 200-1000 Hz. The reason hasn't changed — it's safer, trains faster, and transfers better to real hardware.
 
-**PPO as the RL algorithm.** PPO (specifically the RSL-RL implementation) remains the dominant algorithm for locomotion. Despite advances in off-policy methods and diffusion-based policies, PPO's stability and simplicity make it the default choice. NVIDIA's Isaac Lab uses PPO with RSL-RL for all their locomotion benchmarks across 11 different robot morphologies (A1, Go1/2, Spot, ANYmal-B/C/D, Cassie, etc.).
+**PPO as the RL algorithm.** PPO (specifically the RSL-RL implementation) remains the dominant algorithm for locomotion. De[[learning/notes/micro-context/spi|spi]]te advances in off-policy methods and diffusion-based policies, PPO's stability and simplicity make it the default choice. NVIDIA's Isaac Lab uses PPO with RSL-RL for all their locomotion benchmarks across 11 different robot morphologies (A1, Go1/2, Spot, ANYmal-B/C/D, Cassie, etc.).
 
 **Domain randomization for sim-to-real.** Still essential. Every production pipeline randomizes friction, masses, motor delays, and sensor noise. The only change is that some teams now use **Automatic Domain Randomization (ADR)**, which adaptively expands randomization ranges during training rather than hand-picking distributions.
 
@@ -431,7 +431,7 @@ Lab 5 uses MuJoCo, which is excellent for accuracy but runs environments sequent
 | Parallelism | Tens of envs (CPU) or hundreds (MJX/GPU) | 4,096-8,192 parallel envs (GPU) |
 | Throughput | ~10K steps/sec | ~90K frames/sec (RTX A6000) |
 | Training time | Hours to days | Minutes to hours |
-| Tensor pipeline | Numpy → PyTorch | Pure PyTorch (zero copy) |
+| [[learning/notes/quick-context/tensor|Tensor]] pipeline | Numpy → PyTorch | Pure PyTorch (zero copy) |
 | Physics fidelity | Excellent (MuJoCo gold standard) | Good (PhysX-based, improving) |
 
 Isaac Lab exposes physics results directly as PyTorch tensors, eliminating CPU-GPU data transfer. Training a locomotion policy for ANYmal or Spot typically takes 30-60 minutes on a single GPU. Lab 5's MuJoCo approach is pedagogically clearer (easier to understand one environment) but wouldn't scale to the thousands of terrain variations that production systems train on.
@@ -463,7 +463,7 @@ Two newer trends are beginning to influence locomotion, though PPO remains domin
 
 **Diffusion policies** (DPPO — Diffusion Policy Policy Optimization) use denoising diffusion models as policy representations instead of MLPs. They handle multimodal action distributions gracefully — useful when multiple valid gaits exist for the same command. Still mostly used in manipulation; locomotion adoption is early.
 
-**Vision-Language-Action (VLA) models** are the frontier for combining locomotion with semantic understanding. Figure AI's Helix model controls entire humanoid bodies from vision + language inputs. WholeBodyVLA (ICLR 2026) learns locomotion + manipulation jointly from egocentric video. These don't replace low-level RL locomotion policies — they sit *above* them as high-level controllers, similar to how Lab 6-7's LLM sits above Lab 5's neural policy. The layered architecture Lab 5 teaches (NN → PD → motors) is exactly how these systems work at the bottom of the stack.
+**Vision-Language-Action (VLA) models** are the frontier for combining locomotion with semantic understanding. Figure AI's Helix model controls entire humanoid bodies from vision + language inputs. WholeBodyVLA (ICLR 2026) learns locomotion + manipulation jointly from egocentric video. These don't replace low-level RL locomotion policies — they sit *above* them as [[learning/notes/quick-context/raspberry-pi-5-components|high-level controller]]s, similar to how Lab 6-7's LLM sits above Lab 5's neural policy. The layered architecture Lab 5 teaches (NN → PD → motors) is exactly how these systems work at the bottom of the stack.
 
 ### Summary: Where Lab 5 Sits
 

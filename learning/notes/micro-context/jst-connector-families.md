@@ -3,16 +3,17 @@ term: JST Connector Families
 created: 2026-03-25
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/micro-context/can-bus-termination]] | [[learning/notes/quick-context/bambu-p2s-print-quality]] | [[learning/notes/quick-context/bjt-specifications]] | [[learning/notes/quick-context/pupper-lab5-neural-controller]] | [[learning/notes/quick-context/python-to-machine-code-pipeline]]
 
 # JST Connector Families
 
-> **See also:** [[quick-context/pupper-bom-control-board]]
+> **See also:** [[learning/notes/quick-context/pupper-bom-control-board]]
 
-**Definition:** JST (Japan Solderless Terminal) makes dozens of wire-to-board connector series, each identified by a 2-3 letter code. The series determines pitch, current rating, locking, and mounting style. "MX 1.25mm" is **not** an official JST series -- it's a misnomer for generic 1.25mm connectors (likely Molex PicoBlade clones). The real JST 1.25mm connector is the **GH** series. **SH** (1.0mm) is official and genuine.
+**Definition:** JST (Japan Solderless Terminal) makes dozens of wire-to-board connector series, each identified by a 2-3 letter code. The series determines pitch, current rating, locking, and mounting style. "MX 1.25mm" is **[[learning/notes/micro-context/can-bus-termination|not]]** an official JST series -- it's a misnomer for generic 1.25mm connectors (likely Molex PicoBlade clones). The real JST 1.25mm connector is the **GH** series. **SH** (1.0mm) is official and genuine.
 
 ## How It Works
 
-- Each JST series defines a specific pin pitch (distance between contacts), which determines the connector's size, current capacity, and compatible housings.
+- Each JST series de[[learning/notes/micro-context/thread-pitch-screws|fine]]s a specific pin pitch (distance between contacts), which determines the connector's size, current capacity, and compatible housings.
 - The wire-side housing crimps onto pre-stripped wires and snaps onto the board-side header (through-hole or SMT).
 - Locking series (GH, XH, VH) have a plastic tab that clicks over a ridge on the header, requiring deliberate release — non-locking series rely on friction alone.
 
@@ -42,4 +43,4 @@ Must press tab to disconnect. Without it, friction alone holds the plug.
        ▼ snaps over ridge
 ```
 
-**Key insight:** "JST" is a manufacturer, not a connector type -- saying "JST connector" without the series code is like saying "I need a Molex." The [[quick-context/pupper-bom-control-board|Pupper control board]] uses JST SH (BM07B-SRSS) and PH series connectors.
+**Key insight:** "JST" is a manufacturer, not a connector type -- saying "JST connector" without the series code is like saying "I need a Molex." The [[learning/notes/quick-context/pupper-bom-control-board|Pupper control board]] uses JST SH (BM07B-SRSS) and PH series connectors.

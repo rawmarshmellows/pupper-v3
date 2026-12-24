@@ -1,3 +1,4 @@
+> **Related:** [[learning/notes/quick-context/existing-account-management-playbook]] | [[learning/notes/quick-context/sandler-kare-segmentation]] | [[learning/notes/quick-context/miller-heiman-strategic-selling-lamp]] | [[learning/notes/quick-context/strategic-selling-buyer-roles]] | [[learning/notes/quick-context/meddpicc-qualification-framework]]
 # Existing Account Management Playbook
 
 > A step-by-step guide for managing and growing accounts using KARE Segmentation as the primary classification, synthesized with Miller Heiman LAMP, McDonald KAM Model, Challenger methodology, and Post-Sale Engagement frameworks.
@@ -74,7 +75,7 @@ This playbook is designed to be followed sequentially for each account, then mai
 
 ### 1.4 When to Use KARE vs. Value/Potential Matrix
 
-**Two frameworks, different purposes:**
+**[[learning/notes/micro-context/schmitt-trigger-hysteresis|Two]] frameworks, different purposes:**
 
 | Framework | Question It Answers | When to Use |
 |---|---|---|
@@ -115,7 +116,7 @@ Track these metrics to measure account management effectiveness:
 | Metric | Definition | Target |
 |---|---|---|
 | **Gross Revenue Retention (GRR)** | Revenue retained excluding expansion (churned $/starting $) | >90% |
-| **Net Revenue Retention (NRR)** | Revenue retained including expansion and contraction | >110% |
+| **[[learning/notes/quick-context/sandler-kare-segmentation|Net Revenue Retention (NRR)]]** | Revenue retained including expansion and contraction | >110% |
 | **Expansion Revenue %** | New revenue from existing customers / total new revenue | >30% |
 | **Logo Retention** | Customers retained / customers at start of period | >85% |
 | **Time to First Expansion** | Days from initial close to first expansion deal | <365 days |
@@ -167,9 +168,9 @@ Track these metrics to measure account management effectiveness:
 
 | Role | Definition | Key Question |
 |---|---|---|
-| **Economic Buyer** | Final authority to approve spending. Can say yes when everyone says no. | "Who controls the budget?" |
+| **[[learning/notes/quick-context/meddpicc-qualification-framework|Economic Buyer]]** | Final authority to approve spending. Can say yes when everyone says no. | "Who controls the budget?" |
 | **User Buyer** | Day-to-day users who judge success by job impact | "Whose life improves?" |
-| **Technical Buyer** | Screens against specs/compliance. Can veto but not approve. | "Who can block us?" |
+| **[[learning/notes/quick-context/miller-heiman-strategic-selling-lamp|Technical Buyer]]** | Screens against specs/compliance. Can veto but [[learning/notes/micro-context/can-bus-termination|not]] approve. | "Who can block us?" |
 | **Coach** | Internal advocate who provides intel and guides strategy | "Who's helping us win?" |
 
 ### Stakeholder Stance Definitions
@@ -178,8 +179,8 @@ Track these metrics to measure account management effectiveness:
 |---|---|---|
 | **GROWTH** | Sees opportunity to win/advance | Fuel their vision, make them the hero |
 | **TROUBLE** | Current situation is painful | Emphasize relief, show quick wins |
-| **EVEN KEEL** | Not feeling acute pain or opportunity | Create urgency, highlight hidden costs |
-| **OVERCONFIDENT** | Believes current approach is fine | Bring data that challenges assumptions |
+| **EVEN KEEL** | [[learning/notes/micro-context/jst-connector-families|Not]] feeling acute pain or opportunity | Create urgency, highlight hidden costs |
+| **OVERCONFIDENT** | Believes current approach is [[learning/notes/micro-context/thread-pitch-screws|fine]] | Bring data that challenges assumptions |
 
 **Use the Stakeholder Tracker database to document each stakeholder.**
 
@@ -232,7 +233,7 @@ Always include "Status Quo" (doing nothing) as a competitor. Often the real comp
 **EXPAND Accounts (Existing - Grow Revenue):**
 - Champion call: Bi-weekly
 - Usage review: Monthly
-- Whitespace mapping session: Quarterly
+- [[learning/notes/quick-context/whitespace-mapping|Whitespace mapping]] session: Quarterly
 - Business review: Semi-annual
 - Executive alignment: As expansion progresses
 
@@ -271,7 +272,7 @@ Always include "Status Quo" (doing nothing) as a competitor. Often the real comp
 Each stakeholder has different priorities. Prepare tailored insight angles for:
 - Economic Buyer (ROI, cost avoidance)
 - User Buyer (job impact, daily pain)
-- Technical Buyer (compliance, integration, security)
+- [[learning/notes/quick-context/strategic-selling-buyer-roles|Technical Buyer]] (compliance, integration, security)
 
 ### Take Control Preparation
 
@@ -300,7 +301,7 @@ Anticipate pushback scenarios:
 ### Quarterly (1-2 hours)
 - Full account plan refresh
 - KARE re-classification check
-- Relationship maturity re-diagnosis
+- [[learning/notes/quick-context/mcdonald-kam-model|Relationship maturity]] re-diagnosis
 - QBR preparation
 - Competitive intel update
 - Whitespace analysis refresh
@@ -373,7 +374,7 @@ Anticipate pushback scenarios:
 ### Usage Risks
 - Login frequency declining
 - Feature adoption stalled
-- Support ticket volume spiking
+- Support ticket volume [[learning/notes/micro-context/spi|spi]]king
 - Key users not engaging
 
 ### Competitive Risks

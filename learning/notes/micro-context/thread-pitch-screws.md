@@ -5,7 +5,7 @@ created: 2026-05-04
 
 # Thread Pitch (Screws)
 
-**Definition:** The axial distance between two adjacent thread crests on a screw — i.e. how far the screw advances per full turn. Metric specs it in millimeters (e.g. $M3 \times 0.5$ = 3 mm diameter, 0.5 mm pitch); imperial specs it as threads per inch (TPI, e.g. $\frac{1}{4}\text{-}20$ = 20 threads per inch).
+**Definition:** The axial distance between [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] adjacent thread crests on a screw — i.e. how far the screw advances per full turn. Metric specs it in millimeters (e.g. $M3 \times 0.5$ = 3 mm diameter, 0.5 mm pitch); imperial specs it as threads per inch (TPI, e.g. $\frac{1}{4}\text{-}20$ = 20 threads per inch).
 
 ## How It Works
 
@@ -28,4 +28,4 @@ created: 2026-05-04
    one full turn  ──►  shaft advances by one pitch
 ```
 
-**Key insight:** Pitch is *not* thread depth or screw diameter — it's purely the spacing along the shaft. An $M3 \times 0.5$ and an $M3 \times 0.35$ look almost identical to the eye but are not interchangeable.
+**Key insight:** Pitch is *[[learning/notes/micro-context/can-bus-termination|not]]* thread depth or screw diameter — it's purely the spacing along the shaft. An $M3 \times 0.5$ and an $M3 \times 0.35$ look almost identical to the eye but are [[learning/notes/micro-context/jst-connector-families|not]] interchangeable.

@@ -2,16 +2,17 @@
 topic: Python to Machine Code — Compiling, Bytecode, the Virtual Machine, and the Machine Underneath
 created: 2026-06-07
 ---
+> **Related:** [[learning/notes/quick-context/cpu-fetch-execute-cycle]] | [[learning/notes/quick-context/from-code-to-running-firmware]] | [[learning/notes/quick-context/how-source-code-is-stored]] | [[learning/notes/quick-context/pupper-lab5-neural-controller]] | [[learning/notes/micro-context/can-bus-termination]]
 
 # Python to Machine Code — Compiling, Bytecode, the Virtual Machine, and the Machine Underneath
 
 > **Related:** [[learning/notes/quick-context/cpu-fetch-execute-cycle]] | [[learning/notes/quick-context/code-to-gates-and-bootstrapping]] | [[learning/notes/quick-context/from-code-to-running-firmware]] | [[learning/notes/quick-context/firmware]] | [[learning/notes/index/how-a-computer-works-index]]
 
-> **TL;DR:** Your Python source never runs on the CPU. CPython first **compiles** it to **bytecode** (the `.pyc` cache) — instructions for an imaginary **stack machine**, not for any real processor. A loop inside the `python` program (conceptually `ceval`, the "evaluation loop") then reads those bytecodes one at a time and acts on a value stack — this is the **virtual machine**. The twist that closes the circle: that VM loop is *itself* a C program that was compiled **ahead of time** into real machine code (the `python` executable). So every route from any language — compiled, interpreted, JIT, or transpiled — bottoms out in the same place: **machine-code instructions the CPU fetch-executes**. That meeting point is exactly where the software tower lands on the hardware tower (the [[learning/notes/quick-context/cpu-fetch-execute-cycle|CPU rung]]).
+> **TL;DR:** Your Python source never runs on the CPU. CPython first **compiles** it to **bytecode** (the `.pyc` cache) — instructions for an imaginary **stack machine**, [[learning/notes/micro-context/can-bus-termination|not]] for any real processor. A loop inside the `python` program (conceptually `ceval`, the "evaluation loop") then reads those bytecodes one at a time and acts on a value stack — this is the **virtual machine**. The twist that closes the circle: that VM loop is *itself* a C program that was compiled **ahead of time** into real machine code (the `python` executable). So every route from any language — compiled, interpreted, JIT, or tran[[learning/notes/micro-context/spi|spi]]led — bottoms out in the same place: **machine-code instructions the CPU fetch-executes**. That meeting point is exactly where the software tower lands on the hardware tower (the [[learning/notes/quick-context/cpu-fetch-execute-cycle|CPU rung]]).
 
 ## The Core Problem
 
-A CPU understands exactly one thing: binary machine-code instructions for *its* instruction set, fetched from memory one at a time. It has never heard of `def`, `+`, or `x = 2 + 3`. So if a CPU only eats machine code, how does a language like Python — which is never compiled to machine code — run at all? The answer is a tower of translation, and the whole point of this note is to make the tower concrete and show **where every language, no matter how it's processed, finally hands real machine code to the CPU.**
+A CPU understands exactly one thing: binary machine-code instructions for *its* instruction set, fetched from memory one at a time. It has never heard of `def`, `+`, or `x = 2 + 3`. So if a CPU only eats machine code, how does a language like Python — which is never compiled to machine code — run at all? The answer is a tower of translation, and the whole point of this [[learning/notes/micro-context/jst-connector-families|not]]e is to make the tower concrete and show **where every language, no matter how it's processed, finally hands real machine code to the CPU.**
 
 ## 5 Essential Terms
 
@@ -61,7 +62,7 @@ CPython 3.6.)
 
 Notice there are no register names. Every op either **pushes** a value onto a
 shared stack or **pops** values off it. `BINARY_ADD` doesn't say "add R1 and R2";
-it says "pop the top two, add them, push the result." This is a **stack machine**,
+it says "pop the top [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]], add them, push the result." This is a **stack machine**,
 and it's why bytecode is so compact and portable — it assumes nothing about how
 many registers a real CPU has.
 
@@ -135,7 +136,7 @@ that the interpreter's machine code happens to be chewing through.
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> — What practitioners argue about</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> — What practitioners argue about</summary>
 
 ### Translate everything up front, or translate as you go?
 
@@ -257,7 +258,7 @@ No `if opcode == "ADD"` anywhere — the bits *are* the control wires (see
 full Part-2 chain, from C via gcc, or is the compiled `python` interpreter
 itself, **this `cpu.py`-style fetch-execute is the bottom of the tower.**
 
-**The one thing most outsiders get wrong about this is...** thinking "Python is
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** thinking "Python is
 interpreted" means there is no compilation. There absolutely is — CPython
 compiles your source to bytecode every time (caching it in `.pyc`). What's
 "interpreted" is the *bytecode*, by the VM loop. And that VM loop is not magic
@@ -273,7 +274,7 @@ fetch-executing machine code.
 
 - **[[learning/notes/quick-context/cpu-fetch-execute-cycle]]** — The destination of this whole pipeline. The VM loop here is a software re-creation of this hardware loop; the real CPU runs the *interpreter's* machine code via this exact cycle. The down-link toward hardware.
 
-- **[[learning/notes/quick-context/code-to-gates-and-bootstrapping]]** — The fuller picture: the complete 7-layer chain from a high-level statement all the way down to NAND gates and transistors, plus how machine code is encoded by an assembler and how the first compiler was bootstrapped. This note zooms in on the Python-specific top of that chain; that note shows the whole descent.
+- **[[learning/notes/quick-context/code-to-gates-and-bootstrapping]]** — The fuller picture: the complete 7-layer chain from a high-level statement all the way down to NAND gates and [[learning/notes/quick-context/transistor|transistor]]s, plus how machine code is encoded by an assembler and how the first compiler was bootstrapped. This note zooms in on the Python-specific top of that chain; that note shows the whole descent.
 
 - **[[learning/notes/quick-context/how-source-code-is-stored]]** — The up-link: how the `.py` text (and the `.pyc` bytecode cache) physically exist as bytes on disk before any of this translation begins. *(sibling note — may not exist yet.)*
 

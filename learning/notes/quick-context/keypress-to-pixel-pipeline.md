@@ -5,9 +5,9 @@ created: 2026-06-07
 
 # Keypress to Pixel — The Full Path from a Key to a Letter on Screen
 
-> **Related:** [[learning/notes/index/how-a-computer-works-index]] | [[learning/notes/quick-context/switches-to-registers-storing-data]] | [[learning/notes/quick-context/cpu-fetch-execute-cycle]] | [[learning/notes/quick-context/firmware]]
+> **Related:** [[learning/notes/quick-context/from-code-to-running-firmware]] | [[learning/notes/quick-context/from-vacuum-tubes-to-coding-on-screens]] | [[learning/notes/quick-context/data-bus-and-arbitration]] | [[learning/notes/quick-context/firmware]] | [[learning/notes/quick-context/inside-the-triangle]]
 
-> **TL;DR:** Pressing a key closes a tiny mechanical switch (a physical 1/0), and that single bit travels up a chain of ever-more-abstract layers — matrix scan, scancode, USB packet, CPU interrupt, keymap lookup, character code, application code, font glyph, framebuffer in RAM, display scan-out — until the display lights up a pattern of pixels shaped like the letter. This note is the **capstone**: it ties the whole "how a computer works" ladder together, from a switch making a bit at the bottom to a list of instructions (code) running on the CPU deciding what to draw at the top.
+> **TL;DR:** Pressing a key closes a tiny mechanical switch (a physical 1/0), and that single bit travels up a chain of ever-more-abstract layers — matrix scan, scancode, USB packet, CPU interrupt, keymap lookup, character code, application code, font glyph, framebuffer in RAM, display scan-out — until the display lights up a pattern of pixels shaped like the letter. This [[learning/notes/micro-context/can-bus-termination|not]]e is the **capstone**: it ties the whole "how a computer works" ladder together, from a switch making a bit at the bottom to a list of instructions (code) running on the CPU deciding what to draw at the top.
 
 ## The Core Problem
 
@@ -17,7 +17,7 @@ A computer is, at bottom, just switches that are either on or off — there is n
 
 | Term | Definition |
 |------|------------|
-| **Scancode** | The raw number the keyboard sends identifying *which physical key* changed — not which letter. Key "A" sends the same scancode whether or not Shift is held; meaning is added later. |
+| **Scancode** | The raw number the keyboard sends identifying *which physical key* changed — [[learning/notes/micro-context/jst-connector-families|not]] which letter. Key "A" sends the same scancode whether or not Shift is held; meaning is added later. |
 | **Interrupt** | A hardware signal that yanks the CPU away from whatever it was doing to handle an urgent event ("a key arrived"). The alternative — constantly asking "any key yet?" — would waste the entire CPU. See [[learning/notes/quick-context/firmware|firmware]]. |
 | **Keymap** | A lookup table (held in the OS) that translates a scancode + modifier state (Shift, layout) into a **character code** like ASCII/Unicode. This is where "physical key" becomes "letter." |
 | **Framebuffer** | A region of RAM (an array of memory cells = scaled-up [[learning/notes/quick-context/switches-to-registers-storing-data|registers]]) holding one value per pixel. Writing here is how software "draws"; the display controller reads here to emit light. |
@@ -102,7 +102,7 @@ KEYPRESS -> PIXEL : THE FULL ABSTRACTION LADDER
 
 **Walking each stage in plain language:**
 
-1. **Switch closes (a bit is born).** Under each key is a switch. Pressing it shorts two contacts together — exactly the [[learning/notes/quick-context/switches-to-registers-storing-data|switch-makes-a-bit]] idea at the very bottom of this ladder. Open = 0, closed = 1. That is the *entire* physical input: one bit.
+1. **Switch closes (a bit is born).** Under each key is a switch. Pressing it shorts [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] contacts together — exactly the [[learning/notes/quick-context/switches-to-registers-storing-data|switch-makes-a-bit]] idea at the very bottom of this ladder. Open = 0, closed = 1. That is the *entire* physical input: one bit.
 
 2. **Matrix scan.** Keyboards do not run one wire per key (that would be ~100 wires). Keys sit at the crossings of a grid of rows and columns. A small chip drives one row at a time and reads the columns; a crossing that reads "shorted" tells it *which key* is down. This is cheap multiplexing: about $\sqrt{N}$ wires instead of $N$.
 
@@ -110,7 +110,7 @@ KEYPRESS -> PIXEL : THE FULL ABSTRACTION LADDER
 
 4. **Encode to a scancode.** The keyboard chip converts "row 3, column 5 just went down" into a **scancode** — a number that names the key. Crucially it is *not* the letter: the key labeled "A" sends the same scancode whether or not Shift is held. Meaning is added much later.
 
-5. **Wrap for transport.** On a PC keyboard the scancode is packed into a **USB HID** packet. On a bare-metal toy or microcontroller, the equivalent step is simply *writing the value into a memory-mapped keyboard register* — a fixed memory address the CPU can read (this is the anchor below, and the kernel of the whole idea).
+5. **Wrap for transport.** On a PC keyboard the scancode is packed into a **USB HID** packet. On a bare-metal toy or [[learning/notes/micro-context/microcontroller|microcontroller]], the equivalent step is simply *writing the value into a memory-mapped keyboard register* — a fixed memory address the CPU can read (this is the anchor below, and the kernel of the whole idea).
 
 6. **Transport.** The packet rides a [[learning/notes/quick-context/embedded-communication-protocols|serial protocol]] — [[learning/notes/quick-context/usb-peripheral-hardware|USB]] or [[learning/notes/quick-context/uart|UART]] — across a wire to the host's controller, which handles framing, addressing, and error checks.
 
@@ -132,12 +132,12 @@ KEYPRESS -> PIXEL : THE FULL ABSTRACTION LADDER
 
 15. **Refresh.** The LCD/OLED turns each value into light. The pattern that began as one closed switch is now a glowing `A`.
 
-**The two ends meet the spine's anchors.** At the **bottom**, a switch making a bit (rung [1]) is the same physics as a toggle switch storing a 1. At the **top**, code — a list of instructions running fetch-execute (rungs [8]-[11]) — decides what to draw. Everything in between exists only to carry that bit up into meaning and back down into light.
+**The two ends meet the [[learning/notes/micro-context/spi|spi]]ne's anchors.** At the **bottom**, a switch making a bit (rung [1]) is the same physics as a toggle switch storing a 1. At the **top**, code — a list of instructions running fetch-execute (rungs [8]-[11]) — decides what to draw. Everything in between exists only to carry that bit up into meaning and back down into light.
 
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> — Where does "meaning" get added, and who pays for it?</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> — Where does "meaning" get added, and who pays for it?</summary>
 
 The central design tension of this whole pipeline is **how late to add meaning**, and **interrupts vs. polling** for moving the data.
 
@@ -201,7 +201,7 @@ Note an honest caveat about this *specific* implementation: its accompanying tes
 
 **How a Hack program would run our whole pipeline:** poll the keyboard address; when it is non-zero a key is down (rungs [1]-[7] collapsed into one register read); use it as a character; write the matching glyph's bits into the SCREEN region (rungs [12]-[13]); the simulated display scans those bits out (rungs [14]-[15]). Twelve real-world rungs become "read one address, write some others" — which is precisely why this toy is the right Rosetta stone for the whole climb. (One simplification to keep honest: the Hack keyboard register already holds an **ASCII code**, e.g. 65 for `A`, and 0 when no key is down — so the toy quietly fuses the scancode step [4] and the keymap step [9] into one. A real keyboard sends a raw scancode and the OS does the keymap lookup separately.)
 
-**The one thing most outsiders get wrong about this is...** thinking the keyboard "sends the letter A." It does not. It sends a meaningless **scancode** naming a *key*; the letter is manufactured later by the host's keymap from scancode + Shift + layout. Equally, people imagine the screen has letters in it — it does not. The screen is a dumb grid of dots; the framebuffer is just numbers in RAM, and "drawing" is just writing those numbers. There is no `A` anywhere — only a switch's bit at the bottom and code choosing a pixel pattern at the top.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** thinking the keyboard "sends the letter A." It does not. It sends a meaningless **scancode** naming a *key*; the letter is manufactured later by the host's keymap from scancode + Shift + layout. Equally, people imagine the screen has letters in it — it does not. The screen is a dumb grid of dots; the framebuffer is just numbers in RAM, and "drawing" is just writing those numbers. There is no `A` anywhere — only a switch's bit at the bottom and code choosing a pixel pattern at the top.
 
 </details>
 
@@ -215,7 +215,7 @@ Note an honest caveat about this *specific* implementation: its accompanying tes
 - **[[learning/notes/quick-context/data-bus-and-arbitration]]** — How bytes actually travel between CPU, memory, and peripherals on shared wires. *(sibling — may not exist yet)*
 - **[[learning/notes/quick-context/uart]]** — A bare serial transport; the simplest version of "carry the scancode over a wire" (rung 6).
 - **[[learning/notes/quick-context/usb-peripheral-hardware]]** — How a real PC keyboard's HID packets reach the host (rungs 5-6).
-- **[[learning/notes/quick-context/embedded-communication-protocols]]** — The general menu of buses (UART/SPI/I2C/USB) that move bytes between chips.
+- **[[learning/notes/quick-context/embedded-communication-protocols]]** — The general menu of buses (UART/SPI/[[learning/notes/micro-context/i2c|I2C]]/USB) that move bytes between chips.
 - **[[learning/notes/quick-context/firmware]]** — The keyboard MCU's code (scan/debounce/encode) and the host's interrupt handler are both firmware.
 
 </details>

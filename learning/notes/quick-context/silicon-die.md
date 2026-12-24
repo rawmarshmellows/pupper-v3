@@ -3,15 +3,15 @@ topic: Silicon Die
 created: 2026-01-25
 ---
 
-> **Related:** [[quick-context/pcb-chip-transistor-hierarchy]] | [[quick-context/semiconductor-fabrication]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/quick-context/bond-pad]] | [[learning/notes/quick-context/doped-silicon]] | [[learning/notes/quick-context/flip-chip]] | [[learning/notes/quick-context/metal-interconnect-layers]] | [[learning/notes/quick-context/substrate-ic-packaging]]
 
-> **TL;DR:** A silicon die is a tiny piece of ultra-pure silicon containing billions of transistors and metal interconnect layers, manufactured simultaneously on wafers and then cut apart—it's where all actual computing happens, while everything else (package, PCB) just gets power in and signals out.
+> **TL;DR:** A silicon die is a tiny piece of ultra-pure silicon containing [[learning/notes/quick-context/bond-pad|billions of transistors]] and [[learning/notes/quick-context/metal-interconnect-layers|metal interconnect layers]], manufactured simultaneously on wafers and then cut apart—it's where all actual computing happens, while everything else (package, PCB) just gets power in and signals out.
 
 # Silicon Die
 
 ## The Core Problem
 
-A silicon die solves the fundamental problem of cramming billions of microscopic switches (transistors) onto something small enough to fit in your devices, yet organized enough to actually compute. The die is a pre-built city of billions of transistors, already connected by microscopic metal highways, manufactured all at once through a photographic printing process—without this approach, a modern CPU would cost billions of dollars and take centuries to assemble.
+A silicon die solves the fundamental problem of cramming billions of microscopic switches (transistors) onto something small enough to fit in your devices, yet organized enough to actually compute. The die is a pre-built city of [[learning/notes/quick-context/transistor|billions of transistors]], already connected by microscopic metal highways, manufactured all at once through a photographic printing process—without this approach, a modern CPU would cost billions of dollars and take centuries to assemble.
 
 ## 5 Essential Terms
 
@@ -30,7 +30,7 @@ From Sand to Thinking Stone
 
 A silicon die is manufactured through a process that's essentially "printing" circuits onto ultra-pure silicon. Here's the journey:
 
-**Step 1: Start with sand.** Silicon (Si) is extracted from quartz sand and purified to 99.9999999% purity—one of the purest materials humans manufacture. This is melted and grown into a single crystal ingot.
+**Step 1: Start with sand.** [[learning/notes/quick-context/doped-silicon|Silicon (Si)]] is extracted from quartz sand and purified to 99.9999999% purity—one of the purest materials humans manufacture. This is melted and grown into a single crystal ingot.
 
 **Step 2: Slice into wafers.** The crystal ingot is sliced into thin discs called wafers (about 0.75mm thick, 300mm diameter). Each wafer will become hundreds of dies.
 
@@ -108,7 +108,7 @@ CROSS-SECTION OF A SILICON DIE (not to scale)
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
 The semiconductor industry constantly battles a fundamental tradeoff:
 
@@ -212,24 +212,24 @@ EXAMPLE: Apple M2 Die Layout (simplified)
 | Human hair width | 75,000 nm |
 | Transistors that could fit across a hair | ~15,000 |
 
-**The one thing most outsiders get wrong about this is...** thinking the die is what you see when you look at a "chip" on a circuit board. What you actually see is the **package**—a protective housing that could be 10× larger than the die inside. The actual silicon die is hidden underneath a metal lid (for cooling) or encased in plastic. The package exists because the die itself is impossibly fragile—it would crack if you breathed on it wrong, corrode from moisture in the air, and has connection points too small to solder by any normal means. The die is the brain; the package is the skull.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** thinking the die is what you see when you look at a "chip" on a circuit board. What you actually see is the **package**—a protective housing that could be 10× larger than the die inside. The actual silicon die is hidden underneath a metal lid (for cooling) or encased in plastic. The package exists because the die itself is impossibly fragile—it would crack if you breathed on it wrong, corrode from moisture in the air, and has connection points too small to solder by any normal means. The die is the brain; the package is the skull.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it (the fabrication basement).
+- **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this [[learning/notes/micro-context/can-bus-termination|not]]e is one rung of it (the fabrication basement).
 
-- **[[quick-context/pcb-chip-transistor-hierarchy|PCB-Chip-Transistor Hierarchy]]** — The die sits within a packaging hierarchy that bridges nanometer-scale transistors to centimeter-scale circuit boards; this document explains the full stack from atoms to appliances.
+- **[[learning/notes/quick-context/pcb-chip-transistor-hierarchy|PCB-Chip-Transistor Hierarchy]]** — The die sits within a packaging hierarchy that bridges nanometer-scale transistors to centimeter-scale circuit boards; this document explains the full stack from atoms to appliances.
 
-- **[[quick-context/semiconductor-fabrication|Wafer Fabrication (Semiconductor Fab)]]** — The multi-billion-dollar factories that manufacture wafers; understanding fab processes explains why chips are expensive and why only a handful of companies can make leading-edge dies.
+- **[[learning/notes/quick-context/semiconductor-fabrication|Wafer Fabrication (Semiconductor Fab)]]** — The multi-billion-dollar factories that manufacture wafers; understanding fab processes explains why chips are expensive and why only a handful of companies can make leading-edge dies.
 
-- **[[quick-context/semiconductor-fabrication|Photolithography]]** — The "printing press" technology that patterns transistors onto silicon using light and masks; this is the core manufacturing bottleneck that determines how small transistors can be.
+- **[[learning/notes/quick-context/semiconductor-fabrication|Photolithography]]** — The "printing press" technology that patterns transistors onto silicon using light and masks; this is the core manufacturing bottleneck that determines how small transistors can be.
 
-- **Process Node (e.g., "5nm")** — The marketing term for transistor size/density; understanding what "7nm" vs "3nm" actually means helps interpret chip specifications (hint: it's not the actual transistor size anymore).
+- **Process Node (e.g., "5nm")** — The marketing term for transistor size/density; understanding what "7nm" vs "3nm" actually means helps interpret chip specifications (hint: it's [[learning/notes/micro-context/jst-connector-families|not]] the actual transistor size anymore).
 
-- **[[quick-context/electric-current|Electric Current]]** — Dies only work when electrons flow through their transistors; understanding current, voltage, and resistance explains why dies consume power and generate heat.
+- **[[learning/notes/quick-context/electric-current|Electric Current]]** — Dies only work when electrons flow through their transistors; understanding current, [[learning/notes/quick-context/voltage|voltage]], and resistance explains why dies consume power and generate heat.
 
 </details>
 

@@ -3,9 +3,9 @@ topic: USB Peripheral Hardware — How an MCU Turns Bytes into Voltage on a Wire
 created: 2026-04-07
 ---
 
-> **Related:** [[learning/notes/quick-context/physics-of-writing-data-to-memory]] | [[learning/notes/quick-context/embedded-communication-protocols]] | [[learning/notes/quick-context/transistor]]
+> **Related:** [[learning/notes/quick-context/firmware]] | [[learning/notes/quick-context/from-code-to-running-firmware]] | [[learning/notes/quick-context/from-vacuum-tubes-to-coding-on-screens]] | [[learning/notes/quick-context/how-source-code-is-stored]] | [[learning/notes/quick-context/voltage]]
 
-> **TL;DR:** When firmware writes a byte to a USB endpoint buffer, a dedicated hardware block inside the MCU — the **Serial Interface Engine (SIE)** — autonomously serializes it into a bitstream, encodes it using NRZI (where a "0" bit = voltage transition, "1" = no transition), inserts bit-stuffing to guarantee clock recovery, appends a CRC, and drives the D+/D- lines through push-pull [[learning/notes/micro-context/mosfet|MOSFET]] pairs that toggle between 3.3V and 0V at 12 MHz. The CPU's job ends at writing bytes to a buffer in SRAM; the SIE's transistor-level logic gates handle the rest in hardware, responding to host requests within ~500 ns — far too fast for firmware. The device can never transmit spontaneously; the host PC initiates every transaction.
+> **TL;DR:** When firmware writes a byte to a USB endpoint buffer, a dedicated hardware block inside the MCU — the **Serial Interface Engine (SIE)** — autonomously serializes it into a bitstream, encodes it using NRZI (where a "0" bit = [[learning/notes/quick-context/voltage|voltage]] transition, "1" = no transition), inserts bit-stuffing to guarantee clock recovery, appends a CRC, and drives the D+/D- lines through push-pull [[learning/notes/micro-context/mosfet|MOSFET]] pairs that toggle between 3.3V and 0V at 12 MHz. The CPU's job ends at writing bytes to a buffer in SRAM; the SIE's [[learning/notes/quick-context/transistor|transistor]]-level logic gates handle the rest in hardware, responding to host requests within ~500 ns — far too fast for firmware. The device can never transmit spontaneously; the host PC initiates every transaction.
 
 ## The Core Problem
 
@@ -18,7 +18,7 @@ Your [[learning/notes/micro-context/stm32-microcontroller|MCU]] has a byte — a
 | **Serial Interface Engine (SIE)** | The digital logic block inside the USB peripheral that autonomously handles packet framing, NRZI encoding, bit stuffing, CRC, and handshaking. It responds to host requests without CPU involvement — the CPU only loads data and reads status. |
 | **NRZI (Non-Return-to-Zero Inverted)** | The line encoding USB uses on the wire. A data "0" causes a voltage transition (J→K or K→J); a data "1" causes no transition. This ensures clock-recovery transitions appear regularly, since bit stuffing forces a "0" after every 6 consecutive "1"s. |
 | **Endpoint Buffer** | A small block of dedicated SRAM inside the MCU (512B-4KB depending on the chip) where firmware writes outgoing data and reads incoming data. The SIE reads from / writes to this buffer autonomously during USB transactions. |
-| **D+ / D- (Differential Pair)** | The two data wires in a USB cable. Data is encoded as the voltage *difference* between them: J state = D+ HIGH, D- LOW; K state = D+ LOW, D- HIGH. Differential signaling rejects common-mode noise (EMI hits both wires equally and cancels out). |
+| **D+ / D- ([[learning/notes/quick-context/differential-pair|Differential Pair]])** | The [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] data wires in a USB cable. Data is encoded as the voltage *difference* between them: J state = D+ HIGH, D- LOW; K state = D+ LOW, D- HIGH. Differential signaling rejects common-mode noise (EMI hits both wires equally and cancels out). |
 | **IN Token** | A packet the host sends to request data from the device. USB is 100% host-initiated — the device can *never* transmit spontaneously. When the SIE sees an IN token matching its address, it responds with the data from the endpoint buffer (or NAK if no data is ready). |
 
 <details>
@@ -93,8 +93,7 @@ PHASE 0: KEYPRESS → SCAN CODE → ENDPOINT BUFFER
   The keyboard MCU (often a CH552, 8051, or Cortex-M0) has
   firmware stored in its flash memory — machine code that exists
   as trapped electrons on floating gates, written at the factory
-  via the same [[learning/notes/quick-context/from-code-to-running-
-  firmware|link-flash-boot pipeline]] used for any MCU. That
+  via the same link-flash-boot pipeline used for any MCU. That
   firmware runs a continuous scan loop:
 
   a) KEY MATRIX SCAN — The MCU's CPU fetches instructions from
@@ -143,14 +142,12 @@ PHASE 0: KEYPRESS → SCAN CODE → ENDPOINT BUFFER
      peripheral's endpoint buffer. This is a dedicated block of
      SRAM inside the MCU — the bytes now exist as voltage states
      across cross-coupled [[learning/notes/micro-context/mosfet|
-     transistor]] pairs (see [[learning/notes/quick-context/
-     physics-of-writing-data-to-memory|physics of memory]] for
+     transistor]] pairs (see physics of memory for
      how SRAM stores bits).
 
      At the hardware level, this store instruction is a machine
      code binary pattern fetched from flash (trapped electrons)
-     by the [[learning/notes/quick-context/code-to-gates-and-
-     bootstrapping|fetch-execute cycle]], decoded by the CPU's
+     by the fetch-execute cycle, decoded by the CPU's
      control unit (logic gates), which routes the data byte
      through the internal bus to the USB peripheral's SRAM
      address.
@@ -352,12 +349,12 @@ OUTPUT DRIVER — ONE PER DATA LINE (D+ and D-)
   same transistor physics as any digital circuit.
 ```
 
-The 22 $\Omega$ series resistor (external on some MCUs, integrated on others) plus the MOSFET's on-resistance ($R_{DS(on)}$) matches the 90 $\Omega$ differential impedance of the USB cable, minimizing signal reflections.
+The 22 $\Omega$ series [[learning/notes/quick-context/resistor|resistor]] (external on some MCUs, integrated on others) plus the [[learning/notes/micro-context/mosfet|MOSFET]]'s on-resistance ($R_{DS(on)}$) matches the 90 $\Omega$ differential impedance of the USB cable, minimizing signal reflections.
 
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> — Hardware autonomy vs. firmware control</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> — Hardware autonomy vs. firmware control</summary>
 
 ### How Much Should the Hardware Do?
 
@@ -374,12 +371,12 @@ The core design tension in a USB peripheral is: **how much protocol logic belong
 | DATA0/DATA1 toggle | Always | Never |
 | Endpoint buffer management | Hardware reads/writes | Firmware fills/drains buffers |
 | Enumeration (SET_ADDRESS, GET_DESCRIPTOR) | SIE delivers SETUP packet | Firmware parses and responds |
-| Class-specific protocol (HID, CDC, MSC) | Nothing | Everything |
+| Class-specific protocol (HID, CDC, MSC) | [[learning/notes/micro-context/can-bus-termination|Not]]hing | Everything |
 | Power management (suspend/resume) | Hardware detects | Firmware decides policy |
 
 **The boundary is at the endpoint buffer.** Everything below the buffer (serialization, encoding, timing, electrical) is hardware. Everything above the buffer (what data to send, when, what it means) is firmware. The SIE is fast but dumb — it doesn't know or care that the bytes are a keyboard scan code, a serial port message, or a mass storage block. It just moves bytes between the buffer and the wire according to the USB protocol.
 
-**Why not do everything in hardware?** Enumeration and class protocols are complex, variable, and rarely time-critical. Handling GET_DESCRIPTOR in hardware would mean burning a fixed descriptor table into silicon — no firmware updates possible. The hybrid approach lets a $0.20 chip (like the CH552) handle the full USB protocol: hardware for the fast/fixed parts, firmware for the slow/flexible parts.
+**Why [[learning/notes/micro-context/jst-connector-families|not]] do everything in hardware?** Enumeration and class protocols are complex, variable, and rarely time-critical. Handling GET_DESCRIPTOR in hardware would mean burning a fixed descriptor table into silicon — no firmware updates possible. The hybrid approach lets a $0.20 chip (like the CH552) handle the full USB protocol: hardware for the fast/fixed parts, firmware for the slow/flexible parts.
 
 **Why not bit-bang USB in firmware?** Some projects do (V-USB for AVR), but only at **low-speed** (1.5 Mbit/s) — full-speed (12 Mbit/s) bit-banging is essentially impossible since even a 48 MHz MCU would have only 4 cycles per bit. V-USB requires a 12+ MHz AVR clock, giving ~8 clock cycles per low-speed USB bit — barely enough for NRZI encoding, bit stuffing, and CRC inline, with almost nothing left for your application. A dedicated SIE does all of this in parallel with zero CPU load, and handles full-speed that no firmware could match.
 
@@ -465,7 +462,7 @@ TRACING ONE BIT THROUGH THE HARDWARE PIPELINE
   Then: shift register advances to bit 1, repeat for all 64 data bits
 ```
 
-**The one thing most outsiders get wrong about this is...** thinking the CPU "sends" data over USB. The CPU writes bytes to a buffer and walks away. The Serial Interface Engine — a state machine built from logic gates — handles everything from NRZI encoding to CRC calculation to driving the output MOSFETs. The CPU could be in a sleep state, and the SIE would still respond to IN tokens and transmit data. The hardware boundary is the endpoint buffer: firmware fills it, hardware empties it onto the wire. This is why even a $0.20 8-bit MCU running at 24 MHz can handle 12 Mbit/s USB — the CPU isn't doing the fast work.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** thinking the CPU "sends" data over USB. The CPU writes bytes to a buffer and walks away. The Serial Interface Engine — a state machine built from logic gates — handles everything from NRZI encoding to CRC calculation to driving the output MOSFETs. The CPU could be in a sleep state, and the SIE would still respond to IN tokens and transmit data. The hardware boundary is the endpoint buffer: firmware fills it, hardware empties it onto the wire. This is why even a $0.20 8-bit MCU running at 24 MHz can handle 12 Mbit/s USB — the CPU isn't doing the fast work.
 
 </details>
 
@@ -476,7 +473,7 @@ TRACING ONE BIT THROUGH THE HARDWARE PIPELINE
 
 - **[[learning/notes/quick-context/physics-of-writing-data-to-memory]]** — Where the bytes in the endpoint buffer physically live (SRAM = cross-coupled inverter pairs) and how the firmware itself exists as trapped electrons in the MCU's flash. The keyboard MCU section of that document is what spawned this one.
 
-- **[[learning/notes/quick-context/embedded-communication-protocols]]** — USB in context: how it compares to [[micro-context/spi|SPI]], [[micro-context/i2c|I2C]], [[learning/notes/quick-context/can-bus|CAN]], UART, and RS-485 in the tradeoff space of speed, wire count, distance, and complexity.
+- **[[learning/notes/quick-context/embedded-communication-protocols]]** — USB in context: how it compares to [[learning/notes/micro-context/spi|SPI]], [[learning/notes/micro-context/i2c|I2C]], [[learning/notes/quick-context/can-bus|CAN]], UART, and RS-485 in the tradeoff space of speed, wire count, distance, and complexity.
 
 - **[[learning/notes/quick-context/transistor]]** — The [[learning/notes/micro-context/mosfet|MOSFET]] switches in the output drivers that physically create the voltage transitions on D+/D-. Same transistor physics as any digital output, just switching at 12 MHz.
 
@@ -486,7 +483,7 @@ TRACING ONE BIT THROUGH THE HARDWARE PIPELINE
 
 - **USB Descriptors and Enumeration** — Before any data transfer, the host reads device/configuration/interface/endpoint descriptors to learn what the device is and how to talk to it. The SIE delivers SETUP packets to firmware; firmware constructs descriptor responses. This is the firmware-side complement to the hardware described here.
 
-- **USB Classes (HID, CDC, MSC)** — Standardized protocols that run on top of the USB transport layer. HID (Human Interface Device) defines the 8-byte keyboard report format. CDC (Communication Device Class) emulates a serial port. MSC (Mass Storage Class) implements a block device. All are pure firmware — the SIE doesn't know about them.
+- **USB Classes (HID, CDC, MSC)** — Standardized protocols that run on top of the USB transport layer. HID (Human Interface Device) de[[learning/notes/micro-context/thread-pitch-screws|fine]]s the 8-byte keyboard report format. CDC (Communication Device Class) emulates a serial port. MSC (Mass Storage Class) implements a block device. All are pure firmware — the SIE doesn't know about them.
 
 - **V-USB (Software USB)** — A project that bit-bangs low-speed USB (1.5 Mbit/s) entirely in firmware on AVR MCUs with no USB hardware. Demonstrates exactly how painful it is without a SIE — the CPU spends ~80% of its time handling USB timing, with tight assembly loops counting individual clock cycles.
 

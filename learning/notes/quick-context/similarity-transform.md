@@ -5,22 +5,22 @@ created: 2026-04-04
 
 # N-Dimensional Similarity Transform
 
-> **Related:** [[quick-context/helmert-transform|Helmert Transform]] | [[quick-context/absolute-orientation|Absolute Orientation]] | [[quick-context/singular-value-decomposition|Singular Value Decomposition]] | [[quick-context/covariance-matrix|Covariance Matrix]]
+> **Related:** [[learning/notes/quick-context/absolute-orientation]] | [[learning/notes/quick-context/helmert-transform]] | [[learning/notes/quick-context/singular-value-decomposition]]
 
 > **TL;DR:** A similarity transform preserves shape (angles and ratios of distances) while allowing uniform scaling, rotation, and translation -- it is the most general transform that keeps "similar" figures similar, in any number of dimensions.
 
 ## The Core Problem
 
-Many tasks in science and engineering require comparing or aligning objects that have the same shape but differ in position, orientation, and size. A biologist compares two protein structures measured at different scales. A surveyor reconciles GPS coordinates with a local map. A computer vision system matches a 3D model to a scene viewed from an unknown angle and distance. In every case you need a transform that can absorb differences in pose and scale while guaranteeing that the intrinsic geometry -- all angles, all distance ratios -- stays untouched. Without similarity transforms, you would need to manually strip away each degree of freedom (translation, rotation, scale) in separate ad-hoc steps with no unified mathematical framework.
+Many tasks in science and engineering require comparing or aligning objects that have the same shape but differ in position, orientation, and size. A biologist compares [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] protein structures measured at different scales. A surveyor reconciles GPS coordinates with a local map. A computer vision system matches a 3D model to a scene viewed from an unknown angle and distance. In every case you need a transform that can absorb differences in pose and scale while guaranteeing that the intrinsic geometry -- all angles, all distance ratios -- stays untouched. Without similarity transforms, you would need to manually strip away each degree of freedom (translation, rotation, scale) in separate ad-hoc steps with no unified mathematical framework.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
 | **Similarity transform** | A map $T(\mathbf{x}) = sR\mathbf{x} + \mathbf{t}$ combining uniform scale $s > 0$, orthogonal rotation $R$, and translation $\mathbf{t}$, preserving angles and distance ratios |
-| **Isometry** | A similarity transform with $s = 1$ (also called a rigid transform or Euclidean motion) -- preserves absolute distances, not just ratios |
+| **Isometry** | A similarity transform with $s = 1$ (also called a rigid transform or Euclidean motion) -- preserves absolute distances, [[learning/notes/micro-context/can-bus-termination|not]] just ratios |
 | **Degrees of freedom** | The number of independent parameters defining a transform; a similarity in $n$ dimensions has $\frac{n(n+1)}{2} + 1$ DOF |
-| **Conformal map** | Any smooth map that preserves angles locally; similarity transforms are the *global* conformal maps of Euclidean space (angle-preserving everywhere, not just infinitesimally) |
+| **Conformal map** | Any smooth map that preserves angles locally; similarity transforms are the *global* conformal maps of Euclidean space (angle-preserving everywhere, [[learning/notes/micro-context/jst-connector-families|not]] just infinitesimally) |
 | **Procrustes analysis** | A statistical method that finds the optimal similarity transform to superimpose two or more point configurations, minimizing the sum of squared distances between corresponding points |
 
 <details>
@@ -95,7 +95,7 @@ A quick reference of what is preserved and what is lost at each level:
 
 ### How Uniform Scale Distinguishes Similarity from Rigid
 
-The single parameter that separates a similarity from an isometry is the uniform scale factor $s$. "Uniform" means the same multiplier applies in every direction -- a circle maps to a circle (never an ellipse), a square maps to a square (never a rectangle). The moment you allow different scale factors along different axes, you step into the affine group, which can shear and stretch shapes.
+The single parameter that separates a similarity from an isometry is the uniform scale factor $s$. "Uniform" means the same multiplier applies in every direction -- a circle maps to a circle (never an ellipse), a square maps to a square (never a rectangle). The moment you allow different scale factors along different axes, you step into the af[[learning/notes/micro-context/thread-pitch-screws|fine]] group, which can shear and stretch shapes.
 
 In matrix form, compare:
 
@@ -126,8 +126,8 @@ $$\sum_{i=1}^{m} \| \mathbf{q}_i - (sR\mathbf{p}_i + \mathbf{t}) \|^2$$
 Umeyama's algorithm (1991) solves this in closed form:
 
 1. **Center the points:** $\bar{\mathbf{p}} = \frac{1}{m}\sum \mathbf{p}_i$, $\bar{\mathbf{q}} = \frac{1}{m}\sum \mathbf{q}_i$
-2. **Compute the [[quick-context/covariance-matrix|cross-covariance matrix]]:** $H = \frac{1}{m}\sum (\mathbf{p}_i - \bar{\mathbf{p}})(\mathbf{q}_i - \bar{\mathbf{q}})^T$
-3. **[[quick-context/singular-value-decomposition|SVD]] of $H$:** $H = U \Sigma V^T$
+2. **Compute the [[learning/notes/quick-context/covariance-matrix|cross-covariance matrix]]:** $H = \frac{1}{m}\sum (\mathbf{p}_i - \bar{\mathbf{p}})(\mathbf{q}_i - \bar{\mathbf{q}})^T$
+3. **[[learning/notes/quick-context/singular-value-decomposition|SVD]] of $H$:** $H = U \Sigma V^T$
 4. **Correct for reflections:** $S = \text{diag}(1, 1, \ldots, \text{sign}(\det(UV^T)))$
 5. **Rotation:** $R = V S U^T$
 6. **Scale:** $s = \frac{\text{tr}(\Sigma S)}{\sigma_p^2}$, where $\sigma_p^2 = \frac{1}{m}\sum \|\mathbf{p}_i - \bar{\mathbf{p}}\|^2$
@@ -138,7 +138,7 @@ The reflection-correction step (step 4) is Umeyama's key contribution -- earlier
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> -- Similarity vs affine: when is uniform scale not enough?</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> -- Similarity vs affine: when is uniform scale not enough?</summary>
 
 The fundamental tradeoff is **model simplicity vs modeling power**.
 
@@ -154,9 +154,9 @@ The fundamental tradeoff is **model simplicity vs modeling power**.
 
 **When similarity suffices:**
 - Aligning two views of the same rigid object measured at different scales (e.g., a laser scan vs a photogrammetric model)
-- Registering coordinate systems in geodesy (the [[quick-context/helmert-transform|Helmert transform]] is exactly this)
+- Registering coordinate systems in geodesy (the [[learning/notes/quick-context/helmert-transform|Helmert transform]] is exactly this)
 - Comparing biological shapes in morphometrics where growth is roughly isotropic
-- Any [[quick-context/absolute-orientation|absolute orientation]] problem where the objects are known to be geometrically similar
+- Any [[learning/notes/quick-context/absolute-orientation|absolute orientation]] problem where the objects are known to be geometrically similar
 
 **When you need affine (or beyond):**
 - Satellite imagery with different sensor geometries introducing directional scale differences
@@ -271,7 +271,7 @@ print(f"Translation: {t_est}  (true: {t_true})")
 
 ### Generalizing to 3D
 
-The same function works for 3D (or any dimension) -- just pass $(m \times 3)$ arrays. A 3D similarity has 7 DOF, so you need at least 3 non-collinear point correspondences. This is exactly the [[quick-context/absolute-orientation|absolute orientation]] problem: given matched 3D landmarks in two coordinate frames, recover the 7-parameter similarity relating them.
+The same function works for 3D (or any dimension) -- just pass $(m \times 3)$ arrays. A 3D similarity has 7 DOF, so you need at least 3 non-collinear point correspondences. This is exactly the [[learning/notes/quick-context/absolute-orientation|absolute orientation]] problem: given matched 3D landmarks in two coordinate frames, recover the 7-parameter similarity relating them.
 
 ```python
 # 3D example: 10 random points, scale=1.5, arbitrary rotation, shift
@@ -288,18 +288,18 @@ print(f"Rotation error (Frobenius): {np.linalg.norm(R_hat - R_3d):.2e}")
 print(f"Translation error: {np.linalg.norm(t_hat - t_3d):.2e}")
 ```
 
-**The one thing most outsiders get wrong about this is...** confusing a *geometric* similarity transform with a *matrix* similarity transform ($A' = P^{-1}AP$). They share the name but are completely different operations. The geometric version maps points in Euclidean space preserving shape. The matrix version is a change of basis that preserves eigenvalues. When someone says "similarity transform" in a linear algebra textbook, they almost always mean the matrix kind; in computer vision, geodesy, or shape analysis, they almost always mean the geometric kind.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** confusing a *geometric* similarity transform with a *matrix* similarity transform ($A' = P^{-1}AP$). They share the name but are completely different operations. The geometric version maps points in Euclidean space preserving shape. The matrix version is a change of basis that preserves eigenvalues. When someone says "similarity transform" in a linear algebra textbook, they almost always mean the matrix kind; in computer vision, geodesy, or shape analysis, they almost always mean the geometric kind.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong> -- Related topics to explore</summary>
 
-- **[[quick-context/helmert-transform|Helmert Transform]]** -- The 7-parameter 3D similarity transform used in geodesy to convert between coordinate datums (WGS 84, NAD 83, etc.)
-- **[[quick-context/absolute-orientation|Absolute Orientation]]** -- The problem of recovering a similarity (or rigid) transform from matched 3D point pairs; Umeyama's method is a standard solution
-- **[[quick-context/singular-value-decomposition|Singular Value Decomposition]]** -- The computational engine behind Umeyama's method; decomposes the cross-covariance matrix to extract rotation
-- **[[quick-context/covariance-matrix|Covariance Matrix]]** -- The cross-covariance between source and destination points encodes the rotation and scale information that SVD extracts
-- **Quaternion methods** -- Unit quaternions offer an alternative parameterization of 3D rotations; Horn's method (1987) solves absolute orientation via a quaternion eigenproblem instead of SVD
+- **[[learning/notes/quick-context/helmert-transform|Helmert Transform]]** -- The 7-parameter 3D similarity transform used in geodesy to convert between coordinate datums (WGS 84, NAD 83, etc.)
+- **[[learning/notes/quick-context/absolute-orientation|Absolute Orientation]]** -- The problem of recovering a similarity (or rigid) transform from matched 3D point pairs; Umeyama's method is a standard solution
+- **[[learning/notes/quick-context/singular-value-decomposition|Singular Value Decomposition]]** -- The computational engine behind Umeyama's method; decomposes the cross-[[learning/notes/quick-context/covariance-matrix|covariance matrix]] to extract rotation
+- **[[learning/notes/quick-context/covariance-matrix|Covariance Matrix]]** -- The cross-covariance between source and destination points encodes the rotation and scale information that SVD extracts
+- **Quaternion methods** -- Unit quaternions offer an alternative parameterization of 3D rotations; Horn's method (1987) solves [[learning/notes/quick-context/absolute-orientation|absolute orientation]] via a quaternion eigenproblem instead of SVD
 - **Lie groups** -- The similarity group $\text{Sim}(n)$ is a Lie group; its Lie algebra $\mathfrak{sim}(n)$ parameterizes infinitesimal similarities, useful for optimization on the group manifold
 - **RANSAC** -- When point correspondences contain outliers, RANSAC wraps around Umeyama to robustly estimate the similarity transform from a minimal sample
 

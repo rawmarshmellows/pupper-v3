@@ -1,3 +1,4 @@
+> **Related:** [[learning/notes/quick-context/playbook-main]] | [[learning/notes/quick-context/sandler-kare-segmentation]] | [[learning/notes/quick-context/post-sale-account-engagement]]
 # Existing Account Management Playbook
 
 > A step-by-step guide for managing and growing existing accounts, synthesizing Miller Heiman LAMP, McDonald KAM Model, KARE Segmentation, Challenger methodology, and Post-Sale Engagement frameworks.
@@ -37,8 +38,8 @@ Based on your primary motion with this account:
 |---|---|---|
 | **KEEP** | Stable revenue, no major expansion path. Focus: protect from churn | [ ] |
 | **EXPAND** | Existing customer with whitespace. Focus: grow revenue | [ ] |
-| **ATTAIN** | (Not applicable - this is for new logos) | - |
-| **RECAPTURE** | (Not applicable - this is for lost customers) | - |
+| **ATTAIN** | ([[learning/notes/micro-context/can-bus-termination|Not]] applicable - this is for new logos) | - |
+| **RECAPTURE** | ([[learning/notes/micro-context/jst-connector-families|Not]] applicable - this is for lost customers) | - |
 
 ### 1.3 Determine Engagement Level
 
@@ -179,7 +180,7 @@ Our Support ─────── Their Users
 | **GROWTH** | Sees opportunity to win/advance | Fuel their vision, make them the hero |
 | **TROUBLE** | Current situation is painful | Emphasize relief, show quick wins |
 | **EVEN KEEL** | Not feeling acute pain or opportunity | Create urgency, highlight hidden costs |
-| **OVERCONFIDENT** | Believes current approach is fine | Bring data that challenges assumptions |
+| **OVERCONFIDENT** | Believes current approach is [[learning/notes/micro-context/thread-pitch-screws|fine]] | Bring data that challenges assumptions |
 
 ---
 
@@ -225,7 +226,7 @@ _____________________________________________________________
 2.
 3.
 
-### 4.3 [[quick-context/whitespace-mapping|Whitespace Analysis]]
+### 4.3 [[learning/notes/quick-context/whitespace-mapping|Whitespace Analysis]]
 
 Where can we expand within this account?
 
@@ -334,9 +335,9 @@ For each key stakeholder persona, prepare an insight that:
 
 | Stakeholder | Their Priority | Tailored Insight Angle |
 |---|---|---|
-| Economic Buyer | | |
+| [[learning/notes/quick-context/meddpicc-qualification-framework|Economic Buyer]] | | |
 | User Buyer | | |
-| Technical Buyer | | |
+| [[learning/notes/quick-context/miller-heiman-strategic-selling-lamp|Technical Buyer]] | | |
 
 ### 6.3 Take Control Preparation
 
@@ -371,7 +372,7 @@ Anticipate where you'll need to push back:
 
 - [ ] Full account plan review and refresh
 - [ ] KARE re-classification check - should segment change?
-- [ ] Relationship maturity re-diagnosis
+- [ ] [[learning/notes/quick-context/mcdonald-kam-model|Relationship maturity]] re-diagnosis
 - [ ] QBR preparation (for Strategic/Protect accounts)
 - [ ] Competitive intel update
 - [ ] Whitespace analysis refresh
@@ -413,7 +414,7 @@ Anticipate where you'll need to push back:
 
 **Growth to Maintain:**
 - [ ] Expansion attempts fail repeatedly
-- [ ] Usage declines despite intervention
+- [ ] Usage declines de[[learning/notes/micro-context/spi|spi]]te intervention
 - [ ] Company trajectory changes negatively
 - [ ] No champion development
 
@@ -532,7 +533,7 @@ When you're stuck, remember which framework to consult:
 | "Who should I be talking to?" | Miller Heiman LAMP | Step 3 |
 | "What are we trying to achieve?" | LAMP Charter Statement | Step 4 |
 | "How should I structure this conversation?" | Challenger | Step 6 |
-| "Is this expansion deal real?" | MEDDPICC | (separate qualification framework) |
+| "Is this expansion deal real?" | MEDDPICC | (separate [[learning/notes/quick-context/sales-methodology-layering|qualification framework]]) |
 
 ---
 
@@ -549,7 +550,7 @@ Rate 1-5 for each dimension quarterly:
 | **Relationship Health** | | |
 | Champion strength | | |
 | Executive access | | |
-| Multi-threading | | |
+| [[learning/notes/quick-context/strategic-selling-buyer-roles|Multi-threading]] | | |
 | **Business Health** | | |
 | Renewal likelihood | | |
 | Expansion potential | | |

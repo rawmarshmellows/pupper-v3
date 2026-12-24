@@ -4,7 +4,7 @@ created: 2026-01-25
 updated: 2026-01-26
 ---
 
-> **Related:** [[quick-context/pcb-chip-transistor-hierarchy]] | [[quick-context/flip-chip]] | [[quick-context/wire-bonding]] | [[quick-context/bga-ball-grid-array]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/quick-context/flip-chip]] | [[learning/notes/quick-context/pcb-chip-transistor-hierarchy]] | [[learning/notes/quick-context/bga-ball-grid-array]] | [[learning/notes/quick-context/bond-pad]] | [[learning/notes/quick-context/common-ic-packages]]
 
 > **TL;DR:** The substrate is the critical "translator" that takes a chip's thousands of microscopic connection points (~100 micrometer spacing) and fans them out to larger, more widely-spaced connections (~800 micrometer spacing) that can be soldered to a circuit board, making modern chips usable.
 
@@ -16,16 +16,16 @@ The substrate is the "translator" that takes a chip's tiny, densely-packed conne
 
 | Term | Definition |
 |------|------------|
-| **Die** | The actual silicon chip—a tiny square (often ~10mm) containing billions of transistors; this is what people usually mean by "the chip" |
+| **Die** | The actual silicon chip—a tiny square (often ~10mm) containing [[learning/notes/quick-context/bond-pad|billions of transistors]]; this is what people usually mean by "the chip" |
 | **Pitch** | The distance between the centers of adjacent connections; smaller pitch = more connections in the same space |
-| **Redistribution Layer (RDL)** | Metal routing layers inside the substrate that reroute signals from one location/pitch to another |
-| **[[quick-context/bga-ball-grid-array|BGA (Ball Grid Array)]]** | A grid of solder balls on the bottom of a package that connects to the circuit board; the "output" of the substrate |
-| **[[quick-context/flip-chip|Flip-chip]]** | A mounting method where the die faces downward with solder bumps connecting directly to the substrate (as opposed to [[quick-context/wire-bonding|wire bonding]] from the die edges) |
+| **Redistribution Layer (RDL)** | Metal routing layers inside the substrate that reroute signals from one location/pitch to a[[learning/notes/micro-context/can-bus-termination|not]]her |
+| **[[learning/notes/quick-context/bga-ball-grid-array|BGA (Ball Grid Array)]]** | A grid of solder balls on the bottom of a package that connects to the circuit board; the "output" of the substrate |
+| **[[learning/notes/quick-context/flip-chip|Flip-chip]]** | A mounting method where the die faces downward with solder bumps connecting directly to the substrate (as opposed to [[learning/notes/quick-context/wire-bonding|wire bonding]] from the die edges) |
 
 <details>
 <summary><strong>How It Works</strong></summary>
 
-Think of the substrate as an adapter—like those travel plug converters that let you plug your phone charger into foreign outlets. Except instead of converting plug shapes, the substrate converts between two different scales of electrical connections.
+Think of the substrate as an adapter—like those travel plug converters that let you plug your phone charger into foreign outlets. Except instead of converting plug shapes, the substrate converts between [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] different scales of electrical connections.
 
 ```
 THE SUBSTRATE'S JOB: Scale Translation
@@ -275,7 +275,7 @@ Traditional is used in: CPUs, GPUs, high-performance chips with many I/O
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
 The eternal battle in substrate design comes down to three competing demands:
 
@@ -319,7 +319,7 @@ WHAT PRACTITIONERS ARGUE ABOUT:
     Wire bond: Cheaper, simpler substrate, but limited I/O count.
 ```
 
-As chips get more complex (modern CPUs have 2000+ connections), substrates must support finer pitches. But every step toward finer pitch dramatically increases manufacturing difficulty. A substrate with 15μm traces might cost $2; the same substrate with 5μm traces might cost $15—and half of them might fail quality testing.
+As chips get more complex (modern CPUs have 2000+ connections), substrates must support [[learning/notes/micro-context/thread-pitch-screws|fine]]r pitches. But every step toward finer pitch dramatically increases [[learning/notes/quick-context/transistor|manufacturing difficulty]]. A substrate with 15μm traces might cost $2; the same substrate with 5μm traces might cost $15—and half of them might fail quality testing.
 
 </details>
 
@@ -405,7 +405,7 @@ BGA ball pitch          │ 0.5mm (500 μm)       │ 5× coarser than die bumps
 Package height          │ ~1.0mm               │ Slim for smartphones
 ```
 
-**The one thing most outsiders get wrong about this is...** thinking the substrate is just "packaging" or "plastic around the chip." The substrate is actually a sophisticated multi-layer circuit board in miniature, with its own complex wiring that costs nearly as much to design as the chip itself. For advanced chips, the substrate can cost more than the silicon die. Companies spend years and billions of dollars developing substrate technology, and substrate manufacturing capacity is often the bottleneck limiting how many high-end chips can be produced. When there were GPU shortages in 2021-2022, substrate supply was one of the major limiting factors—not just chip fabrication.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** thinking the substrate is just "packaging" or "plastic around the chip." The substrate is actually a sophisticated multi-layer circuit board in miniature, with its own complex wiring that costs nearly as much to design as the chip itself. For advanced chips, the substrate can cost more than the [[learning/notes/quick-context/silicon-die|silicon die]]. Companies spend years and billions of dollars developing substrate technology, and substrate manufacturing capacity is often the bottleneck limiting how many high-end chips can be produced. When there were GPU shortages in 2021-2022, substrate supply was one of the major limiting factors—[[learning/notes/micro-context/jst-connector-families|not]] just chip fabrication.
 
 </details>
 
@@ -414,15 +414,15 @@ Package height          │ ~1.0mm               │ Slim for smartphones
 
 - **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it (the fabrication basement).
 
-- **[[quick-context/pcb-chip-transistor-hierarchy|PCB-Chip-Transistor Hierarchy]]** — The broader context of how substrates fit between the die and PCB in the electronics packaging hierarchy; essential for understanding why substrates exist.
+- **[[learning/notes/quick-context/pcb-chip-transistor-hierarchy|PCB-Chip-Transistor Hierarchy]]** — The broader context of how substrates fit between the die and PCB in the electronics packaging hierarchy; essential for understanding why substrates exist.
 
-- **[[quick-context/wire-bonding|Wire Bonding]] vs. [[quick-context/flip-chip|Flip-Chip]]** — The two main methods for connecting a die to a substrate; wire bonding is older and cheaper, flip-chip enables higher density and is used in most modern processors.
+- **[[learning/notes/quick-context/wire-bonding|Wire Bonding]] vs. [[learning/notes/quick-context/flip-chip|Flip-Chip]]** — The two main methods for connecting a die to a substrate; [[learning/notes/quick-context/wire-bonding|wire bonding]] is older and cheaper, flip-chip enables higher density and is used in most modern processors.
 
 - **Underfill** — An epoxy material injected between the die and substrate after flip-chip attachment; distributes mechanical stress and prevents solder bump cracking during thermal cycling.
 
 - **Interposer (2.5D Packaging)** — A silicon or glass layer placed between multiple chiplets and the substrate; enables even finer-pitch connections for high-bandwidth chip-to-chip communication.
 
-- **Coefficient of Thermal Expansion (CTE)** — How much materials expand when heated; a critical concern because silicon, organic substrates, and solder all expand at different rates, causing stress.
+- **[[learning/notes/quick-context/flip-chip|Coefficient of Thermal Expansion (CTE)]]** — How much materials expand when heated; a critical concern because silicon, organic substrates, and solder all expand at different rates, causing stress.
 
 </details>
 
@@ -450,7 +450,7 @@ There's a fundamental tension between density, cost, and reliability. Finer trac
 **Q4:** Someone claims "the substrate is just the plastic case around a chip—it doesn't really matter for performance." What's wrong with this?
 <details>
 <summary>Answer</summary>
-The substrate is not just packaging—it's a sophisticated multi-layer circuit with its own complex signal routing. It directly affects electrical performance (signal integrity, power delivery), thermal performance (heat path from die), and mechanical reliability. For advanced chips, substrate design and manufacturing can cost more than the silicon die itself, and substrate availability has been a major production bottleneck. See: The one thing most outsiders get wrong...
+The substrate is not just packaging—it's a sophisticated multi-layer circuit with its own complex signal routing. It directly affects electrical performance ([[learning/notes/quick-context/pcb-printed-circuit-board|signal integrity]], power delivery), thermal performance (heat path from die), and mechanical reliability. For advanced chips, substrate design and manufacturing can cost more than the silicon die itself, and substrate availability has been a major production bottleneck. See: The one thing most outsiders get wrong...
 </details>
 
 **Q5:** Why does the "onion" fan-out pattern mean that center die bumps are the hardest to route, and what does this imply for substrate layer count as die bump density increases?

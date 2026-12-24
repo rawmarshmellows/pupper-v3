@@ -5,21 +5,21 @@ created: 2026-02-10
 
 # MEDDPICC Qualification Framework
 
-> **Related:** [[quick-context/miller-heiman-strategic-selling-lamp]] | [[quick-context/challenger-sale-methodology]] | [[quick-context/sandler-kare-segmentation]] | [[quick-context/e2e-sales-process-skand-80-20]]
+> **Related:** [[learning/notes/quick-context/miller-heiman-strategic-selling-lamp]] | [[learning/notes/quick-context/playbook-main]] | [[learning/notes/quick-context/strategic-selling-buyer-roles]]
 
-> **TL;DR:** MEDDPICC is an 8-element deal qualification checklist (Metrics, Economic Buyer, Decision Criteria, Decision Process, Paper Process, Identify Pain, Champion, Competition) used by enterprise SaaS companies to rigorously assess whether a deal is winnable before investing significant sales resources.
+> **TL;DR:** MEDDPICC is an 8-element deal qualification checklist (Metrics, [[learning/notes/quick-context/miller-heiman-strategic-selling-lamp|Economic Buyer]], Decision Criteria, Decision Process, Paper Process, Identify Pain, Champion, Competition) used by enterprise SaaS companies to rigorously assess whether a deal is winnable before investing significant sales resources.
 
 ## The Core Problem
 
-Sales teams waste enormous effort on deals that were never going to close. Reps spend months nurturing opportunities only to discover at the 11th hour that there's no budget, the wrong stakeholder was engaged, or a competitor had an insurmountable advantage. Without a systematic qualification framework, pipeline becomes fiction—inflated with "opportunities" that have no realistic path to revenue.
+Sales teams waste enormous effort on deals that were never going to close. Reps spend months nurturing opportunities only to discover at the 11th hour that there's no budget, the wrong stakeholder was engaged, or a competitor had an insurmountable advantage. Without a systematic [[learning/notes/quick-context/sales-methodology-layering|qualification framework]], pipeline becomes fiction—inflated with "opportunities" that have no realistic path to revenue.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
-| **Metrics** | The quantifiable business outcomes the customer expects; "success" defined in numbers they'll measure you against |
-| **Economic Buyer** | The single person with discretionary authority to spend the money—not a committee, but the individual who can say "yes" alone |
-| **Champion** | An internal advocate with power and influence who actively sells on your behalf when you're not in the room |
+| **Metrics** | The quantifiable business outcomes the customer expects; "success" de[[learning/notes/micro-context/thread-pitch-screws|fine]]d in numbers they'll measure you against |
+| **Economic Buyer** | The single person with discretionary authority to spend the money—[[learning/notes/micro-context/can-bus-termination|not]] a committee, but the individual who can say "yes" alone |
+| **Champion** | An internal advocate with power and influence who actively sells on your behalf when you're [[learning/notes/micro-context/jst-connector-families|not]] in the room |
 | **Paper Process** | The legal, procurement, security, and administrative steps between verbal agreement and signed contract |
 | **Decision Process** | The sequence of events, approvals, and stakeholders between "interested" and "decision made" |
 
@@ -104,7 +104,7 @@ A Coach is valuable but insufficient. A Champion actively spends political capit
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> — Rigor vs. velocity</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> — Rigor vs. velocity</summary>
 
 MEDDPICC creates friction by design—it slows down unqualified deals. The tension:
 
@@ -171,16 +171,16 @@ NEXT ACTIONS:
 3. Directly ask: "Who else are you evaluating?" (fix Competition)
 ```
 
-**The one thing most outsiders get wrong about this is...** they treat MEDDPICC as a data collection exercise rather than a deal strategy tool. Knowing the Decision Process isn't enough—you need to ask "given this process, what's our plan to navigate it?" Each element should trigger strategy, not just documentation.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** they treat MEDDPICC as a data collection exercise rather than a deal strategy tool. Knowing the Decision Process isn't enough—you need to ask "given this process, what's our plan to navigate it?" Each element should trigger strategy, not just documentation.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong> — Related topics to explore</summary>
 
-- **[[quick-context/miller-heiman-strategic-selling-lamp]]** — LAMP provides account-level strategy; MEDDPICC validates deal-level viability. They're complementary.
-- **[[quick-context/challenger-sale-methodology]]** — Once MEDDPICC confirms a deal is qualified, Challenger informs how to engage stakeholders
-- **[[quick-context/sandler-kare-segmentation]]** — KARE decides which accounts to pursue; MEDDPICC qualifies specific opportunities within those accounts
+- **[[learning/notes/quick-context/miller-heiman-strategic-selling-lamp]]** — LAMP provides account-level strategy; MEDDPICC validates deal-level viability. They're complementary.
+- **[[learning/notes/quick-context/challenger-sale-methodology]]** — Once MEDDPICC confirms a deal is qualified, Challenger informs how to engage stakeholders
+- **[[learning/notes/quick-context/sandler-kare-segmentation]]** — KARE decides which accounts to pursue; MEDDPICC qualifies specific opportunities within those accounts
 - **BANT** — The predecessor qualification framework (Budget, Authority, Need, Timeline); MEDDPICC is its enterprise evolution
 - **Force Management** — The consulting firm that popularized MEDDPICC and trains Fortune 500 sales teams
 
@@ -210,7 +210,7 @@ Competition includes "do nothing"—if you don't know what alternatives they're 
 **Q4:** Why would a company using MEDDPICC still lose winnable deals?
 <details>
 <summary>Answer</summary>
-MEDDPICC qualifies deals but doesn't teach you how to sell. You might have perfect information about the Decision Process but execute poorly in meetings. MEDDPICC pairs with selling methodologies like [[quick-context/challenger-sale-methodology|Challenger]] or SPIN that guide customer interactions.
+MEDDPICC qualifies deals but doesn't teach you how to sell. You might have perfect information about the Decision Process but execute poorly in meetings. MEDDPICC pairs with selling methodologies like [[learning/notes/quick-context/challenger-sale-methodology|Challenger]] or [[learning/notes/micro-context/spi|SPI]]N that guide customer interactions.
 </details>
 
 **Q5:** A startup founder says "MEDDPICC is overhead we can't afford at our stage." When would you agree vs. disagree?

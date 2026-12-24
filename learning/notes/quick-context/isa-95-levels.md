@@ -3,9 +3,9 @@ topic: ISA-95 Levels
 created: 2026-01-14
 ---
 
-> **Related:** [[quick-context/oee-overall-equipment-effectiveness]] | [[quick-context/plc-vs-software-control]]
+> **Related:** [[learning/notes/quick-context/robotic-arm-api-levels]]
 
-> **TL;DR:** ISA-95 defines a five-level hierarchy that standardizes communication between factory floor systems and business systems, solving the integration chaos between ERPs and manufacturing equipment.
+> **TL;DR:** ISA-95 de[[learning/notes/micro-context/thread-pitch-screws|fine]]s a five-level hierarchy that standardizes communication between factory floor systems and business systems, solving the integration chaos between ERPs and manufacturing equipment.
 
 # ISA-95 Levels
 
@@ -43,7 +43,7 @@ Data flows up (actual production results) and down (production orders), with ISA
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
 The central tension practitioners navigate is where to draw the Level 3/Level 4 boundary—and this is where religious wars happen. Purists want a clean separation: ERP should never talk directly to machines, everything flows through MES as an intermediary that handles the translation between "make 10,000 units" (business-speak) and "run recipe R-47 on Line 3 for 6 hours" (operations-speak).
 
@@ -66,15 +66,15 @@ The other perpetual argument is about the data model: ISA-95 defines standard ob
 
 When the batch completes, data flows back up: actual temperatures, durations, and quality results recorded in MES, production confirmation sent to SAP to update inventory and mark the order ready for fulfillment.
 
-**The one thing most outsiders get wrong about this is...** thinking ISA-95 prescribes specific software products or architectures. It doesn't—it's a vocabulary and conceptual framework. The levels aren't about which vendor's system you buy; they're about creating a shared language so automation engineers, IT architects, and business analysts can actually communicate about integration boundaries without talking past each other.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** thinking ISA-95 prescribes specific software products or architectures. It doesn't—it's a vocabulary and conceptual framework. The levels aren't about which vendor's system you buy; they're about creating a shared language so automation engineers, IT architects, and business analysts can actually communicate about integration boundaries without talking past each other.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/oee-overall-equipment-effectiveness]]** - The key metric that Level 3 MES systems calculate from production data
-- **[[quick-context/plc-vs-software-control]]** - Understanding what happens at Level 2 and the tradeoffs in control architectures
+- **[[learning/notes/quick-context/oee-overall-equipment-effectiveness]]** - The key metric that Level 3 MES systems calculate from production data
+- **[[learning/notes/quick-context/plc-vs-software-control]]** - Understanding what happens at Level 2 and the tradeoffs in control architectures
 
 </details>
 
@@ -90,7 +90,7 @@ This bypasses Level 3 (MOM/MES). Problems include: ERP systems operate on differ
 **Q2:** Why does ISA-95 intentionally avoid prescribing specific system architectures?
 <details>
 <summary>Answer</summary>
-Because manufacturing contexts vary enormously—a semiconductor fab with thousands of process steps needs different Level 3 capabilities than a craft brewery or a packaging line. The standard provides vocabulary and conceptual frameworks so different stakeholders (automation engineers, IT architects, ERP consultants) can communicate, not a one-size-fits-all blueprint.
+Because manufacturing contexts vary enormously—a semiconductor fab with thousands of process steps needs different Level 3 capabilities than a craft brewery or a packaging line. The standard provides vocabulary and conceptual frameworks so different stakeholders (automation engineers, IT architects, ERP consultants) can communicate, [[learning/notes/micro-context/can-bus-termination|not]] a one-size-fits-all blueprint.
 </details>
 
 **Q3:** What's the difference between a "Work Order" and a "Recipe" in ISA-95 terms?

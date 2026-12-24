@@ -4,15 +4,15 @@ created: 2026-01-20
 updated: 2026-01-21
 ---
 
-> **Related:** [[quick-context/polymer-chemical-bonds]]
+> **Related:** [[learning/notes/quick-context/dipole-dipole-interactions]] | [[learning/notes/quick-context/chemical-bonds-spectrum]] | [[learning/notes/quick-context/electrolysis]] | [[learning/notes/quick-context/hydrogen-bonds-beginners]] | [[learning/notes/quick-context/pi-pi-stacking-aromatic-interactions]]
 
-> **TL;DR:** Van der Waals forces are weak, universal attractions between all molecules caused by temporary electron fluctuations—individually trivial but collectively powerful enough to let geckos walk on walls.
+> **TL;DR:** [[learning/notes/quick-context/polymer-chemical-bonds|Van der Waals forces]] are weak, universal attractions between all [[learning/notes/quick-context/atoms-molecules-polymers-basics|molecule]]s caused by temporary electron fluctuations—individually trivial but collectively powerful enough to let geckos walk on walls.
 
 # Van der Waals Forces
 
 ## The Core Problem: Why Stuff Sticks Together (Even When It Shouldn't)
 
-Imagine you have two neutral atoms—no positive or negative charge, just sitting there. Logic says they shouldn't attract each other at all. Yet geckos climb walls, plastic wrap clings to bowls, and noble gases (which refuse to bond chemically) still become liquids when cold enough. **Van der Waals forces are the "background attraction" that explains why neutral molecules still feel each other's presence.** Without these forces, there would be no liquid helium, no sticky tape, and proteins couldn't fold into their proper shapes. These forces are the weakest of all intermolecular attractions, but they're *universal*—every atom and molecule experiences them, making them the glue that holds together things that shouldn't stick.
+Imagine you have [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] neutral atoms—no positive or negative charge, just sitting there. Logic says they shouldn't attract each other at all. Yet geckos climb walls, plastic wrap clings to bowls, and noble gases (which refuse to bond chemically) still become liquids when cold enough. **Van der Waals forces are the "background attraction" that explains why neutral molecules still feel each other's presence.** Without these forces, there would be no liquid helium, no sticky tape, and proteins couldn't fold into their proper shapes. These forces are the weakest of all intermolecular attractions, but they're *universal*—every atom and molecule experiences them, making them the glue that holds together things that shouldn't stick.
 
 ## 5 Essential Terms
 
@@ -351,7 +351,7 @@ So to answer directly: **Yes, electron-electron repulsion exists, but it only wi
 <details>
 <summary><strong>The Key Tension</strong></summary>
 
-The central tradeoff practitioners navigate is that van der Waals forces are **individually pathetically weak but collectively significant**. A single van der Waals interaction might be 100x weaker than a [[quick-context/hydrogen-bonds-beginners|hydrogen bond]]. But because *every* atom contributes, large molecules or surfaces can accumulate thousands of these tiny attractions. This is why geckos—with millions of tiny hair-like structures on their feet—can support their body weight on glass. The debate centers on: when do you need to account for these forces (drug design, nanotech, adhesives) vs. when can you safely ignore them (most everyday chemistry)? In computational chemistry, including van der Waals interactions accurately is expensive, so there's constant optimization between precision and computational cost.
+The central tradeoff practitioners navigate is that van der Waals forces are **individually pathetically weak but collectively significant**. A single van der Waals interaction might be 100x weaker than a [[learning/notes/quick-context/hydrogen-bonds-beginners|hydrogen bond]]. But because *every* atom contributes, large molecules or surfaces can accumulate thousands of these tiny attractions. This is why geckos—with millions of tiny hair-like structures on their feet—can support their body weight on glass. The debate centers on: when do you need to account for these forces (drug design, na[[learning/notes/micro-context/can-bus-termination|not]]ech, adhesives) vs. when can you safely ignore them (most everyday chemistry)? In computational chemistry, including van der Waals interactions accurately is expensive, so there's constant optimization between precision and computational cost.
 
 </details>
 
@@ -377,24 +377,24 @@ Boiling point: 100°C            Boiling point: ~300°C
 
 The same principle explains why waxes (even longer carbon chains) are solid at room temperature, while short-chain hydrocarbons like methane are gases.
 
-**The one thing most outsiders get wrong about this is...** thinking van der Waals forces only matter for exotic physics or chemistry problems. In reality, they're everywhere: they're why your cooking oil is liquid at room temperature (bigger molecules = more van der Waals = higher boiling point), why plastic wrap sticks, why proteins fold correctly, and why drug molecules bind to their targets. The "weakness" is misleading—what makes them special isn't individual strength but their *universality*. Every atom, every molecule, every surface experiences them. They're the background hum of molecular interaction that makes the material world behave the way it does.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** thinking van der Waals forces only matter for exotic physics or chemistry problems. In reality, they're everywhere: they're why your cooking oil is liquid at room temperature (bigger molecules = more van der Waals = higher boiling point), why plastic wrap sticks, why proteins fold correctly, and why drug molecules bind to their targets. The "weakness" is misleading—what makes them special isn't individual strength but their *universality*. Every atom, every molecule, every surface experiences them. They're the background hum of molecular interaction that makes the material world behave the way it does.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-1. **[[quick-context/dipole-dipole-interactions]]** — Dipole-dipole interactions are the "stronger cousin" of van der Waals forces, occurring between molecules with permanent dipoles rather than temporary ones.
+1. **[[learning/notes/quick-context/dipole-dipole-interactions]]** — [[learning/notes/quick-context/dipole-dipole-interactions|Dipole-dipole interactions]] are the "stronger cousin" of van der Waals forces, occurring between molecules with permanent dipoles rather than temporary ones.
 
-2. **[[quick-context/hydrogen-bonds-beginners]]** — Hydrogen bonds are a special, much stronger type of dipole interaction; understanding van der Waals forces helps you appreciate why hydrogen bonds are exceptionally powerful by comparison.
+2. **[[learning/notes/quick-context/hydrogen-bonds-beginners]]** — Hydrogen bonds are a special, much stronger type of dipole interaction; understanding van der Waals forces helps you appreciate why hydrogen bonds are exceptionally powerful by comparison.
 
-3. **[[quick-context/pi-pi-stacking-aromatic-interactions]]** — Pi-pi stacking in aromatic rings relies heavily on van der Waals forces between the electron clouds of flat ring structures, explaining why molecules like DNA bases stack so neatly.
+3. **[[learning/notes/quick-context/pi-pi-stacking-aromatic-interactions]]** — Pi-pi stacking in aromatic rings relies heavily on van der Waals forces between the electron clouds of flat ring structures, explaining why molecules like DNA bases stack so neatly.
 
-4. **[[quick-context/polymer-chemical-bonds]]** — In polymers, van der Waals forces between chains determine properties like flexibility and melting point—chains held only by van der Waals are easier to pull apart than those with stronger intermolecular bonds.
+4. **[[learning/notes/quick-context/polymer-chemical-bonds]]** — In polymers, van der Waals forces between chains determine properties like flexibility and melting point—chains held only by van der Waals are easier to pull apart than those with stronger intermolecular bonds.
 
-5. **[[quick-context/glass-transition-temperature]]** — The glass transition temperature is influenced by how strongly polymer chains interact via van der Waals forces; weaker interactions mean chains can slide past each other at lower temperatures.
+5. **[[learning/notes/quick-context/glass-transition-temperature]]** — The [[learning/notes/quick-context/3d-printing-filament-types|glass transition temperature]] is influenced by how strongly polymer chains interact via van der Waals forces; weaker interactions mean chains can slide past each other at lower temperatures.
 
-6. **[[quick-context/biology-fundamentals]]** — Van der Waals forces contribute to protein folding (hydrophobic core formation), membrane structure, and the precise molecular recognition between enzymes and substrates.
+6. **biology-fundamentals** — Van der Waals forces contribute to protein folding (hydrophobic core formation), membrane structure, and the precise molecular recognition between enzymes and substrates.
 
 </details>
 
@@ -416,7 +416,7 @@ An instantaneous dipole forms spontaneously when electrons randomly cluster on o
 **Q3:** Why do van der Waals forces decrease so rapidly with distance (following a 1/r^6 relationship)?
 <details>
 <summary>Answer</summary>
-Because the dipoles are temporary and partial (not full charges), and the interaction depends on both atoms simultaneously having aligned dipoles. The effect compounds: both the creation of the instantaneous dipole and the induction of the response weaken with distance, making the overall force fall off extremely fast. See: "Why Are These the WEAKEST Forces?"
+Because the dipoles are temporary and partial ([[learning/notes/micro-context/jst-connector-families|not]] full charges), and the interaction depends on both atoms simultaneously having aligned dipoles. The effect compounds: both the creation of the instantaneous dipole and the induction of the response weaken with distance, making the overall force fall off extremely fast. See: "Why Are These the WEAKEST Forces?"
 </details>
 
 **Q4:** A large molecule and a small molecule are both non-polar. Which will have stronger van der Waals forces, and why?

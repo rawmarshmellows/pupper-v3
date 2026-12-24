@@ -3,7 +3,7 @@ topic: BGA (Ball Grid Array)
 created: 2026-01-25
 ---
 
-> **Related:** [[quick-context/pcb-chip-transistor-hierarchy]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/quick-context/pcb-chip-transistor-hierarchy]] | [[learning/notes/quick-context/pcb-printed-circuit-board]] | [[learning/notes/quick-context/common-ic-packages]] | [[learning/notes/quick-context/flip-chip]] | [[learning/notes/quick-context/metal-interconnect-layers]]
 
 > **TL;DR:** BGA (Ball Grid Array) solves the problem of connecting chips with hundreds or thousands of electrical connections by placing solder balls in a grid underneath the chip instead of metal pins around the edges, enabling far higher connection density for modern processors, memory, and graphics cards.
 
@@ -26,7 +26,7 @@ Imagine you have a computer chip containing millions of microscopic circuits, an
 <details>
 <summary><strong>How It Works</strong></summary>
 
-Think of BGA like a bed of nails, but upside down and made of metal. The chip package has a flat bottom covered with a precise grid of solder balls—hundreds of tiny spheres arranged in rows and columns. The circuit board ([[quick-context/pcb-chip-transistor-hierarchy|PCB]]) has matching copper pads in exactly the same pattern. During assembly, the chip is placed ball-side-down onto the board, and the whole thing goes into a special oven. As temperature rises, the solder balls melt, surface tension pulls them into alignment with the pads, and when cooled, each ball forms a solid electrical bridge. Every ball carries either power, ground, or a data signal between the chip and the board.
+Think of BGA like a bed of nails, but upside down and made of metal. The chip package has a flat bottom covered with a precise grid of solder balls—hundreds of tiny spheres arranged in rows and columns. The circuit board ([[learning/notes/quick-context/pcb-chip-transistor-hierarchy|PCB]]) has matching copper pads in exactly the same pattern. During assembly, the chip is placed ball-side-down onto the board, and the whole thing goes into a special oven. As temperature rises, the solder balls melt, surface tension pulls them into alignment with the pads, and when cooled, each ball forms a solid electrical bridge. Every ball carries either power, ground, or a data signal between the chip and the board.
 
 ```
 WHAT IS A BGA? - Side-by-side Comparison
@@ -127,9 +127,9 @@ STEP 3: Reflow Oven                  STEP 4: Finished Joint
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
-The fundamental tradeoff in BGA is **connection density vs. accessibility**. BGA enables fitting 2000+ connections on a single chip, which is impossible with edge pins—but those connections are completely hidden underneath. If a single solder ball fails (crack, cold joint, or bridge to a neighbor), you can't see it without X-rays. You can't easily touch up one bad joint with a soldering iron like you could with through-hole components. Rework requires specialized equipment to heat the entire package evenly, remove it, clean both surfaces, and attach a replacement with fresh solder balls. Hobbyists and repair shops debate: is the density worth the nightmare of repair? For consumer electronics, manufacturers say yes—the performance gain justifies treating failures as board-level replacements. For aerospace and medical, extensive X-ray inspection and expensive rework capability are factored in from the start.
+The fundamental tradeoff in BGA is **connection density vs. accessibility**. BGA enables fitting 2000+ connections on a single chip, which is impossible with edge pins—but those connections are completely hidden underneath. If a single solder ball fails (crack, cold joint, or bridge to a neighbor), you can't see it without X-rays. You can't easily touch up one bad joint with a [[learning/notes/quick-context/soldering|soldering]] iron like you could with through-hole components. Rework requires specialized equipment to heat the entire package evenly, remove it, clean both surfaces, and attach a replacement with fresh solder balls. Hobbyists and repair shops debate: is the density worth the nightmare of repair? For consumer electronics, manufacturers say yes—the performance gain justifies treating failures as board-level replacements. For aerospace and medical, extensive X-ray inspection and expensive rework capability are factored in from the start.
 
 </details>
 
@@ -214,20 +214,20 @@ X-RAY VIEW: What Inspectors See
     Real X-ray machines detect these at 1000+ joints per second
 ```
 
-**The one thing most outsiders get wrong about this is...** assuming solder balls are placed individually during assembly. They're not—the balls are permanently attached to the chip package during manufacturing (by the chip vendor), and they stay there during shipping and storage. When you buy a BGA chip, it comes with balls already in place. During PCB assembly, you just add solder paste to the board, place the component, and reflow. The existing balls melt and merge with the paste to form the final joint. The balls are pre-attached to the package, not to the board.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** assuming solder balls are placed individually during assembly. They're [[learning/notes/micro-context/can-bus-termination|not]]—the balls are permanently attached to the chip package during manufacturing (by the chip vendor), and they stay there during shipping and storage. When you buy a BGA chip, it comes with balls already in place. During PCB assembly, you just add solder paste to the board, place the component, and reflow. The existing balls melt and merge with the paste to form the final joint. The balls are pre-attached to the package, [[learning/notes/micro-context/jst-connector-families|not]] to the board.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/pcb-chip-transistor-hierarchy|PCB/Chip Packaging Hierarchy]]** — BGAs are one package type in the larger system that connects silicon dies to circuit boards; understanding the full hierarchy shows where BGA fits in the scale from transistors to systems.
+- **[[learning/notes/quick-context/pcb-chip-transistor-hierarchy|PCB/Chip Packaging Hierarchy]]** — BGAs are one package type in the larger system that connects [[learning/notes/quick-context/silicon-die|silicon die]]s to circuit boards; understanding the full hierarchy shows where BGA fits in the scale from [[learning/notes/quick-context/transistor|transistor]]s to systems.
 
 - **Surface Mount Technology (SMT)** — The broader manufacturing process that includes BGA; covers how pick-and-place machines, stencils, and reflow ovens work together to assemble entire circuit boards.
 
 - **Thermal Management** — BGA packages often include thermal balls (larger balls for heat transfer) or exposed metal pads on top; understanding heat flow explains many BGA design decisions.
 
-- **Signal Integrity** — At high frequencies, the path from die through BGA ball to PCB trace matters; shorter connections (one advantage of BGA) mean less signal degradation.
+- **[[learning/notes/quick-context/pcb-printed-circuit-board|Signal Integrity]]** — At high frequencies, the path from die through BGA ball to PCB trace matters; shorter connections (one advantage of BGA) mean less signal degradation.
 
 - **Lead-Free Solder (RoHS)** — Modern BGAs use lead-free alloys (typically SAC305: tin-silver-copper) which melt at higher temperatures than traditional lead solder, affecting reflow profiles and reliability.
 
@@ -248,10 +248,10 @@ The solder balls are located underneath the chip package, completely hidden from
 Pitch is the distance from the center of one solder ball to the center of the adjacent ball. Typical BGA pitches range from 0.5 mm to 0.8 mm (500-800 micrometers). Smaller pitch allows more connections but is harder to manufacture and inspect. See: 5 Essential Terms and How It Works diagram
 </details>
 
-**Q3:** Why do BGA packages often have many balls dedicated to power (VCC) and ground (GND) rather than using just one or two?
+**Q3:** Why do BGA packages often have many balls dedicated to power (VCC) and [[learning/notes/quick-context/grounding-and-return-paths|ground (GND)]] rather than using just one or [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]]?
 <details>
 <summary>Answer</summary>
-Modern chips consume enormous amounts of current (sometimes 100+ amps) at very low voltages. A single ball can only carry limited current and has some resistance/inductance. Multiple parallel power and ground balls provide lower resistance paths, better current distribution, and cleaner power delivery with less electrical noise. See: Concrete Example (Ball Function Map)
+Modern chips consume enormous amounts of current (sometimes 100+ amps) at very low [[learning/notes/quick-context/voltage|voltage]]s. A single ball can only carry limited current and has some resistance/inductance. Multiple parallel power and ground balls provide lower resistance paths, better current distribution, and cleaner power delivery with less electrical noise. See: Concrete Example (Ball Function Map)
 </details>
 
 **Q4:** Someone claims: "If one BGA solder joint fails, you can just touch it up with a regular soldering iron." What's wrong with this?
