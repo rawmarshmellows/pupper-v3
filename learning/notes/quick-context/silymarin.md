@@ -9,22 +9,22 @@ created: 2026-04-06
 
 ## The Core Problem
 
-The liver is the body's primary detoxification organ, constantly exposed to drugs, alcohol, environmental toxins, and metabolic byproducts that generate reactive oxygen species (ROS). Once ROS overwhelm the liver's built-in antioxidant defenses, a cascade of lipid peroxidation, inflammation, and fibrosis begins — potentially progressing to cirrhosis or liver failure. Silymarin intervenes at multiple points in that cascade, which is why it has been used medicinally for over 2,000 years and remains one of the most-prescribed hepatoprotective agents worldwide.
+The liver is the body's primary detoxification organ, constantly exposed to drugs, alcohol, environmental toxins, and metabolic byproducts that generate reactive oxygen species (ROS). Once ROS overwhelm the liver's built-in antioxidant defenses, a cascade of lipid per[[learning/notes/micro-context/oxidation|oxidation]], inflammation, and fibrosis begins — potentially progressing to cirrhosis or liver failure. Silymarin intervenes at multiple points in that cascade, which is why it has been used medicinally for over 2,000 years and remains one of the most-prescribed hepatoprotective agents worldwide.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
-| **Flavonolignan** | A hybrid molecule formed by oxidative coupling of a flavonoid (taxifolin) and a phenylpropanoid (coniferyl alcohol) — the chemical class that all silymarin components belong to |
-| **Silybin (silibinin)** | The most abundant and pharmacologically active flavonolignan in silymarin (~50-70% of the extract), existing as two diastereomers: silybin A and silybin B |
+| **Flavonolignan** | A hybrid [[learning/notes/quick-context/atoms-molecules-polymers-basics|molecule]] formed by oxidative coupling of a flavonoid (taxifolin) and a phenylpropanoid (coniferyl alcohol) — the chemical class that all silymarin components belong to |
+| **Silybin (silibinin)** | The most abundant and pharmacologically active flavonolignan in silymarin (~50-70% of the extract), existing as [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] diastereomers: silybin A and silybin B |
 | **Nrf2 pathway** | The master transcription factor pathway that silymarin activates to upregulate endogenous antioxidant enzymes (SOD, CAT, GPx, HO-1) — the primary driver of its antioxidant effect |
 | **NF-$\kappa$B pathway** | The inflammatory transcription factor pathway that silymarin inhibits, reducing production of pro-inflammatory cytokines (TNF-$\alpha$, IL-1$\beta$, IL-6) |
-| **Bioavailability** | The fraction of ingested silymarin that reaches systemic circulation — notoriously low (23-47%) due to poor water solubility, low gut permeability, and extensive first-pass metabolism |
+| **Bioavailability** | The fraction of ingested silymarin that reaches systemic circulation — [[learning/notes/micro-context/can-bus-termination|not]]oriously low (23-47%) due to poor water solubility, low gut permeability, and extensive first-pass metabolism |
 
 <details>
 <summary><strong>How It Works</strong> — Multi-target hepatoprotection</summary>
 
-Silymarin is not a single compound but a mixture of at least seven flavonolignans plus one flavonoid (taxifolin). The major components are silybin A, silybin B, isosilybin A, isosilybin B, silychristin, isosilychristin, and silydianin. Most share the molecular formula $C_{25}H_{22}O_{10}$. Some pairs (e.g., silybin vs. silychristin) are constitutional isomers (different connectivity), while others (e.g., silybin A vs. silybin B) are diastereomers (same connectivity, different 3D arrangement).
+Silymarin is [[learning/notes/micro-context/jst-connector-families|not]] a single compound but a mixture of at least seven flavonolignans plus one flavonoid (taxifolin). The major components are silybin A, silybin B, isosilybin A, isosilybin B, silychristin, isosilychristin, and silydianin. Most share the molecular formula $C_{25}H_{22}O_{10}$. Some pairs (e.g., silybin vs. silychristin) are constitutional isomers (different connectivity), while others (e.g., silybin A vs. silybin B) are diastereomers (same connectivity, different 3D arrangement).
 
 **Biosynthesis in the plant:**
 
@@ -83,7 +83,7 @@ Silymarin is not a single compound but a mixture of at least seven flavonolignan
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> — Potent in vitro, underwhelming in vivo</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> — Potent in vitro, underwhelming in vivo</summary>
 
 The central debate around silymarin is the gap between its impressive mechanistic data and its inconsistent clinical outcomes.
 
@@ -128,7 +128,7 @@ The more common (and more debated) use case:
 - The mechanism is primarily via Nrf2 activation (reducing oxidative stress) and NF-$\kappa$B inhibition (reducing inflammation)
 - Inconsistent results across trials, likely due to variable bioavailability of different preparations
 
-**The one thing most outsiders get wrong about this is...** that silymarin is a single molecule. It's actually a complex mixture of at least seven flavonolignans with different potencies and pharmacokinetics. Clinical trials using different extract preparations with different ratios of these components are not directly comparable — this single fact explains much of the inconsistency in the literature.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** that silymarin is a single molecule. It's actually a complex mixture of at least seven flavonolignans with different potencies and pharmacokinetics. Clinical trials using different extract preparations with different ratios of these components are not directly comparable — this single fact explains much of the inconsistency in the literature.
 
 </details>
 
@@ -161,7 +161,7 @@ Silymarin is a mixture of flavonolignans, formed by oxidative coupling of the fl
 **Q3:** Why does silymarin accumulate preferentially in the liver, and why does this matter clinically?
 <details>
 <summary>Answer</summary>
-The liver has active concentrating mechanisms that achieve biliary silybin levels up to 100-fold higher than plasma. This hepatotropic distribution means the drug naturally reaches therapeutic concentrations in the target organ despite low systemic bioavailability — partially compensating for its poor oral absorption.
+The liver has active concentrating mechanisms that achieve biliary silybin levels up to 100-fold higher than plasma. This hepatotropic distribution means the drug naturally reaches therapeutic concentrations in the target organ de[[learning/notes/micro-context/spi|spi]]te low systemic bioavailability — partially compensating for its poor oral absorption.
 </details>
 
 **Q4:** A colleague claims "silymarin doesn't work because it has terrible bioavailability." What's wrong with this argument?

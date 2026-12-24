@@ -5,13 +5,13 @@ created: 2026-02-10
 
 # Post-Sale Account Engagement
 
-> **Related:** [[quick-context/sales-methodology-layering]] | [[quick-context/mcdonald-kam-model]] | [[quick-context/sandler-kare-segmentation]] | [[quick-context/miller-heiman-strategic-selling-lamp]]
+> **Related:** [[learning/notes/quick-context/sandler-kare-segmentation]] | [[learning/notes/quick-context/mcdonald-kam-model]] | [[learning/notes/quick-context/miller-heiman-strategic-selling-lamp]] | [[learning/notes/quick-context/sales-methodology-layering]] | [[learning/notes/quick-context/existing-account-management-playbook]]
 
-> **TL;DR:** Winning an account is the starting line, not the finish—effective post-sale engagement requires segmenting accounts by strategic potential and relationship maturity, then applying differentiated playbooks: high-touch for strategic accounts, scaled engagement for growth accounts, and efficient automation for transactional accounts.
+> **TL;DR:** Winning an account is the starting line, [[learning/notes/micro-context/can-bus-termination|not]] the finish—effective post-sale engagement requires segmenting accounts by strategic potential and [[learning/notes/quick-context/mcdonald-kam-model|relationship maturity]], then applying differentiated playbooks: high-touch for strategic accounts, scaled engagement for growth accounts, and efficient automation for transactional accounts.
 
 ## The Core Problem
 
-Most organizations treat post-sale like a handoff: sales closes, success onboards, and then... reactive support until renewal. This leaves expansion revenue on the table, creates churn risk, and turns strategic accounts into transactional ones. The challenge is that not every account deserves the same investment—white-glove treatment for 500 accounts isn't sustainable, but neglecting your future enterprise accounts is equally costly. Without a segmented engagement model, teams either over-invest in low-potential accounts or under-invest in high-potential ones.
+Most organizations treat post-sale like a handoff: sales closes, success onboards, and then... reactive support until renewal. This leaves expansion revenue on the table, creates churn risk, and turns strategic accounts into transactional ones. The challenge is that [[learning/notes/micro-context/jst-connector-families|not]] every account deserves the same investment—white-glove treatment for 500 accounts isn't sustainable, but neglecting your future enterprise accounts is equally costly. Without a segmented engagement model, teams either over-invest in low-potential accounts or under-invest in high-potential ones.
 
 ## 5 Essential Terms
 
@@ -19,16 +19,16 @@ Most organizations treat post-sale like a handoff: sales closes, success onboard
 |------|------------|
 | **Account Segmentation** | Categorizing accounts by characteristics (revenue potential, strategic value, relationship maturity) to determine engagement intensity |
 | **Time-to-Value (TTV)** | How quickly a customer realizes the core benefit of your product; the primary goal of early engagement |
-| **Expansion Revenue** | Additional revenue from existing customers through upsells (higher tiers), cross-sells (new products), and seat expansion—identified via [[quick-context/whitespace-mapping|whitespace mapping]] |
+| **Expansion Revenue** | Additional revenue from existing customers through upsells (higher tiers), cross-sells (new products), and seat expansion—identified via [[learning/notes/quick-context/whitespace-mapping|whitespace mapping]] |
 | **Customer Health Score** | A composite metric combining usage, engagement, support patterns, and satisfaction signals to predict retention and growth |
-| **Relationship Maturity** | The depth of partnership, from transactional vendor-buyer to strategic business partner (see [[quick-context/mcdonald-kam-model|KAM Model]]) |
+| **Relationship Maturity** | The depth of partnership, from transactional vendor-buyer to strategic business partner (see [[learning/notes/quick-context/mcdonald-kam-model|KAM Model]]) |
 
 <details>
 <summary><strong>How It Works</strong> — The Account Engagement Model</summary>
 
 Effective post-sale engagement starts with segmentation, then applies appropriate playbooks.
 
-**Note:** This matrix determines *engagement intensity* for existing customers. It layers on top of [[quick-context/sandler-kare-segmentation|KARE]], which determines *portfolio motion*. KEEP accounts typically land in Protect/Maintain; EXPAND accounts in Strategic/Growth. See [[quick-context/playbook-main|Playbook]] section 1.4 for how these frameworks work together.
+**Note:** This matrix determines *engagement intensity* for existing customers. It layers on top of [[learning/notes/quick-context/sandler-kare-segmentation|KARE]], which determines *portfolio motion*. KEEP accounts typically land in Protect/Maintain; EXPAND accounts in Strategic/Growth. See [[learning/notes/quick-context/playbook-main|Playbook]] section 1.4 for how these frameworks work together.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -249,7 +249,7 @@ Beyond the 2x2 matrix, account characteristics influence engagement tactics:
 
 | Origin | Engagement Implication |
 |--------|------------------------|
-| **Champion-led sale** | Protect the champion; they're your internal advocate; their success = your retention |
+| **[[learning/notes/quick-context/meddpicc-qualification-framework|Champion]]-led sale** | Protect the champion; they're your internal advocate; their success = your retention |
 | **Executive mandate** | Find operational champions fast; exec sponsorship is necessary but not sufficient for adoption |
 | **Bottom-up adoption** | Expand footprint before formalizing; usage is your leverage; beware of shadow IT concerns |
 | **RFP/Procurement-led** | Often transactional mindset; work to establish relationships beyond purchasing; value realization messaging critical |
@@ -266,7 +266,7 @@ Beyond the 2x2 matrix, account characteristics influence engagement tactics:
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> — Personalization vs. scale</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> — Personalization vs. scale</summary>
 
 The fundamental tension in post-sale engagement:
 
@@ -476,7 +476,7 @@ FRIDAY — PORTFOLIO REVIEW & PLANNING
   → Decision: Yes, treat as new logo opportunities, not expansions
 ```
 
-**The one thing most outsiders get wrong about this is...** they think the segments are about how much you *like* the customer. They're not—they're about matching investment to expected return. A $20K consultancy with a fantastic champion still can't justify monthly on-site visits. A difficult $300K rail authority with expansion potential still warrants flying to Wellington for QBRs. The model is economic, not emotional.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** they think the segments are about how much you *like* the customer. They're not—they're about matching investment to expected return. A $20K consultancy with a fantastic champion still can't justify monthly on-site visits. A difficult $300K rail authority with expansion potential still warrants flying to Wellington for QBRs. The model is economic, not emotional.
 
 **Asset owner-specific nuances:**
 - **Government/public sector:** Budget cycles are annual and rigid; multi-year deals need Treasury approval; political changes can restructure your buyer overnight
@@ -488,12 +488,12 @@ FRIDAY — PORTFOLIO REVIEW & PLANNING
 <details>
 <summary><strong>Peripheral Knowledge</strong> — Related topics to explore</summary>
 
-- **[[quick-context/sales-methodology-layering]]** — How pre-sale methodology connects to post-sale engagement
-- **[[quick-context/mcdonald-kam-model]]** — Relationship maturity framework for deepening strategic partnerships
-- **[[quick-context/sandler-kare-segmentation]]** — KARE model that informs growth vs. protect designations
-- **[[quick-context/miller-heiman-strategic-selling-lamp]]** — Account planning for strategic accounts continues post-sale
+- **[[learning/notes/quick-context/sales-methodology-layering]]** — How pre-sale methodology connects to post-sale engagement
+- **[[learning/notes/quick-context/mcdonald-kam-model]]** — Relationship maturity framework for deepening strategic partnerships
+- **[[learning/notes/quick-context/sandler-kare-segmentation]]** — KARE model that informs growth vs. protect designations
+- **[[learning/notes/quick-context/miller-heiman-strategic-selling-lamp]]** — Account planning for strategic accounts continues post-sale
 - **Customer Health Scoring** — Building the metrics that trigger engagement actions
-- **[[quick-context/whitespace-mapping]]** — The visual tool for identifying which products can be sold to which buying centers
+- **[[learning/notes/quick-context/whitespace-mapping]]** — The visual tool for identifying which products can be sold to which buying centers
 - **Expansion Playbooks** — Structured approaches to upsell and cross-sell within accounts
 - **Renewal Management** — The specialized discipline of protecting existing revenue
 - **Customer Marketing** — Advocacy, references, and community programs that complement CSM work
@@ -530,7 +530,7 @@ Consider segment migration to Protect or Maintain. Stable usage with repeated ex
 **Q5:** A Maintain account suddenly shows 3x usage increase and requests a call with your CEO. What's happening, and how should you respond?
 <details>
 <summary>Answer</summary>
-This is a segment migration signal—possibly from Maintain directly to Strategic. The usage spike indicates they've found significant value; the CEO request suggests they want a partnership conversation, not just support. Immediate actions: (1) Research what changed at their company (funding, growth, new initiative); (2) Upgrade engagement immediately—assign a named CSM; (3) Prep your exec for the conversation—this could be a major expansion or strategic partnership opportunity. Don't treat this like a routine Maintain touchpoint.
+This is a segment migration signal—possibly from Maintain directly to Strategic. The usage [[learning/notes/micro-context/spi|spi]]ke indicates they've found significant value; the CEO request suggests they want a partnership conversation, not just support. Immediate actions: (1) Research what changed at their company (funding, growth, new initiative); (2) Upgrade engagement immediately—assign a named CSM; (3) Prep your exec for the conversation—this could be a major expansion or strategic partnership opportunity. Don't treat this like a routine Maintain touchpoint.
 </details>
 
 </details>

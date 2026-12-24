@@ -3,7 +3,7 @@ topic: Different Levels of APIs for Controlling Robotic Arms
 created: 2026-01-16
 ---
 
-> **Related:** [[quick-context/epson-rc-plus-programming]] | [[quick-context/robot-cell-integration-best-practices]] | [[quick-context/plc-vs-software-control]]
+> **Related:** [[learning/notes/quick-context/plc-vs-software-control]] | [[learning/notes/quick-context/plc-vs-software]] | [[learning/notes/quick-context/hydrogen-bonds-beginners]] | [[learning/notes/quick-context/integration-failure-modes-solutions]] | [[learning/notes/quick-context/isa-95-levels]]
 
 > **TL;DR:** Robotic arm APIs exist at multiple abstraction levels from raw servo control (1kHz real-time) to high-level task planners, with each level trading control granularity for ease of use.
 
@@ -19,10 +19,10 @@ The abstraction layers exist because manufacturing needs both determinism (a wel
 
 | Term | Definition |
 |------|------------|
-| **Inverse Kinematics (IK)** | Math that converts a desired end-effector pose (position + orientation) into the joint angles needed to achieve it—the fundamental translation between "where" and "how." |
+| **[[learning/notes/quick-context/pupper-v3-labs|Inverse Kinematics (IK)]]** | Math that converts a desired end-effector pose (position + orientation) into the joint angles needed to achieve it—the fundamental translation between "where" and "how." |
 | **Teach Pendant** | The handheld device operators use to manually jog the robot and record waypoints; the "no-code" interface to industrial arms. |
 | **Motion Primitive** | A reusable building block (linear move, circular arc, spline) that the motion planner stitches together into complete trajectories. |
-| **Real-Time Bus** | The deterministic communication layer (EtherCAT, PROFINET IRT, Sercos) that guarantees joint commands arrive within microseconds—lose this timing and the arm stutters or faults. |
+| **Real-Time Bus** | The deterministic communication layer (EtherCAT, PRO[[learning/notes/micro-context/thread-pitch-screws|FINE]]T IRT, Sercos) that guarantees joint commands arrive within microseconds—lose this timing and the arm stutters or faults. |
 | **MoveGroup** | In ROS/MoveIt, the logical grouping of joints that move together (e.g., "arm" vs. "gripper"), the unit of motion planning. |
 
 <details>
@@ -30,7 +30,7 @@ The abstraction layers exist because manufacturing needs both determinism (a wel
 
 The API stack for robotic arms typically has three main levels:
 
-**Level 1: Vendor High-Level Scripts**
+**[[learning/notes/quick-context/isa-95-levels|Level 1]]: Vendor High-Level Scripts**
 - Languages like KUKA KRL, Fanuc TP, ABB RAPID
 - Teach pendant programmable
 - Motion primitives like PTP (point-to-point), LIN (linear), CIRC (circular)
@@ -56,7 +56,7 @@ Most production systems use multiple levels: high-level for task sequencing, dro
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
 The central tradeoff is **abstraction vs. control latency**.
 
@@ -130,17 +130,17 @@ void realtime_loop() {
 }
 ```
 
-**The one thing most outsiders get wrong about this is...** assuming these API levels are cleanly separated like a web stack. In practice, they're deeply intertwined—a "high-level" vendor script might need inline low-level overrides for timing-critical sections, and "low-level" EtherCAT applications still rely on vendor-specific motion kernels running on the drive itself. The real skill isn't picking a level, it's knowing when to punch through the abstraction.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** assuming these API levels are cleanly separated like a web stack. In practice, they're deeply intertwined—a "high-level" vendor script might need inline low-level overrides for timing-critical sections, and "low-level" EtherCAT applications still rely on vendor-specific motion kernels running on the drive itself. The real skill isn't picking a level, it's knowing when to punch through the abstraction.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/epson-rc-plus-programming]]** - Specific example of a vendor high-level API for SCARA robots
-- **[[quick-context/robot-cell-integration-best-practices]]** - How robots at any API level integrate with the broader manufacturing cell
-- **[[quick-context/plc-vs-software-control]]** - The PLC side of the robot-to-cell coordination problem
-- **[[quick-context/preempt-rt]]** - Linux real-time extensions for running Level 3 control on commodity hardware
+- **[[learning/notes/quick-context/epson-rc-plus-programming]]** - Specific example of a vendor high-level API for SCARA robots
+- **[[learning/notes/quick-context/robot-cell-integration-best-practices]]** - How robots at any API level integrate with the broader manufacturing cell
+- **[[learning/notes/quick-context/plc-vs-software-control]]** - The PLC side of the robot-to-cell coordination problem
+- **[[learning/notes/quick-context/preempt-rt]]** - Linux real-time extensions for running Level 3 control on commodity hardware
 
 </details>
 

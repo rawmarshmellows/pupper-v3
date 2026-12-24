@@ -3,7 +3,7 @@ topic: EPSON RC+ Programming
 created: 2026-01-16
 ---
 
-> **Related:** [[quick-context/robotic-arm-api-levels]] | [[quick-context/robot-cell-integration-best-practices]] | [[quick-context/plc-vs-software-control]]
+> **Related:** [[learning/notes/quick-context/from-vacuum-tubes-to-coding-on-screens]] | [[learning/notes/quick-context/plc-vs-software-control]] | [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement]] | [[learning/notes/quick-context/robot-cell-integration-best-practices]]
 
 > **TL;DR:** EPSON RC+ is the IDE and SPEL+ programming language for Epson robots, enabling motion control through commands like Go, Move, and Jump with careful tuning of speed, accuracy, and path smoothness tradeoffs.
 
@@ -19,8 +19,8 @@ The IDE bundles simulation, I/O configuration, vision integration, and the SPEL+
 
 | Term | Definition |
 |------|------------|
-| **SPEL+** | Epson's BASIC-like robot programming language; not intuitive if you're expecting Python, but straightforward once you accept the syntax. |
-| **Point** | A stored position (X, Y, Z, U, V, W or joint angles) that the robot moves to; points live in a point file, not inline in code. |
+| **SPEL+** | Epson's BASIC-like robot programming language; [[learning/notes/micro-context/can-bus-termination|not]] intuitive if you're expecting Python, but straightforward once you accept the syntax. |
+| **Point** | A stored position (X, Y, Z, U, V, W or joint angles) that the robot moves to; points live in a point file, [[learning/notes/micro-context/jst-connector-families|not]] inline in code. |
 | **Go/Move/Jump** | The three motion commands: `Go` for joint interpolation (fastest, but unpredictable path), `Move` for linear interpolation (straight line in Cartesian space), `Jump` for pick-place arcs with Z-axis retract. |
 | **Tool** | A coordinate frame offset from the robot's flange to the actual end-effector tip; get this wrong and your positions are all shifted. |
 | **CP (Continuous Path)** | A mode where the robot blends through waypoints without stopping, trading positional accuracy for speed. |
@@ -30,7 +30,7 @@ The IDE bundles simulation, I/O configuration, vision integration, and the SPEL+
 
 EPSON RC+ provides a complete workflow for robot programming:
 
-1. **Point Teaching**: Define positions using the teach pendant or 3D simulation, storing them as point numbers (P1, P2, etc.) in a point file separate from code.
+1. **Point Teaching**: De[[learning/notes/micro-context/thread-pitch-screws|fine]] positions using the teach pendant or 3D simulation, storing them as point numbers (P1, P2, etc.) in a point file separate from code.
 
 2. **Motion Programming**: Write SPEL+ code that references these points using motion commands:
    - `Go` - Joint interpolation (fastest, curved path)
@@ -48,7 +48,7 @@ EPSON RC+ provides a complete workflow for robot programming:
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
 The core tension in EPSON robot programming is **cycle time vs. motion smoothness vs. positional accuracy**.
 
@@ -104,10 +104,10 @@ The `Jump` command is doing the heavy lifting here—it automatically retracts i
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/robotic-arm-api-levels]]** - Understanding where EPSON RC+ fits in the hierarchy from low-level servo control to high-level task planning
-- **[[quick-context/robot-cell-integration-best-practices]]** - How to integrate EPSON robots with PLCs, vision systems, and other cell equipment
-- **[[quick-context/plc-vs-software-control]]** - When to use PLC logic vs. robot-native programming for cell coordination
-- **[[quick-context/sil-rated-safety-functions]]** - Safety considerations for industrial robot programming
+- **[[learning/notes/quick-context/robotic-arm-api-levels]]** - Understanding where EPSON RC+ fits in the hierarchy from low-level servo control to high-level task planning
+- **[[learning/notes/quick-context/robot-cell-integration-best-practices]]** - How to integrate EPSON robots with PLCs, vision systems, and other cell equipment
+- **[[learning/notes/quick-context/plc-vs-software-control]]** - When to use PLC logic vs. robot-native programming for cell coordination
+- **[[learning/notes/quick-context/sil-rated-safety-functions]]** - Safety considerations for industrial robot programming
 
 </details>
 

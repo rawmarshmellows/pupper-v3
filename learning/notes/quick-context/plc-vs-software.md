@@ -3,7 +3,7 @@ topic: PLC and why it's different to software and how it's implemented
 created: 2026-01-14
 ---
 
-> **Related:** [[quick-context/plc-vs-software-control]] | [[quick-context/preempt-rt]] | [[quick-context/sil-rated-safety-functions]]
+> **Related:** [[learning/notes/quick-context/plc-vs-software-control]] | [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement]] | [[learning/notes/quick-context/robotic-arm-api-levels]] | [[learning/notes/micro-context/plc-programmable-logic-controller]] | [[learning/notes/quick-context/coil-magnetic-field]]
 
 > **TL;DR:** PLCs are purpose-built for deterministic, fail-safe control in harsh industrial environments where general-purpose computers would crash, freeze, or get people killed.
 
@@ -20,7 +20,7 @@ Before PLCs, factories used massive relay panels with hundreds of physical switc
 | Term | Definition |
 |------|------------|
 | **Scan Cycle** | The fixed-interval loop where a PLC reads inputs, runs logic, and writes outputs—typically 10-50ms, absolutely predictable. |
-| **Ladder Logic** | Visual programming language resembling electrical relay diagrams, designed for electricians who understood relays, not programmers. |
+| **Ladder Logic** | Visual programming language resembling electrical relay diagrams, designed for electricians who understood relays, [[learning/notes/micro-context/can-bus-termination|not]] programmers. |
 | **I/O Modules** | Hardware cards that connect PLCs to real-world sensors and actuators—the physical interface to the plant. |
 | **HMI** | Human-Machine Interface—the touchscreen operators use to monitor and control the process. |
 | **Fail-safe** | The designed behavior when something goes wrong, always defaulting to the safest state (usually: stop everything). |
@@ -46,15 +46,15 @@ The PLC executes in a **scan cycle**: read all inputs, execute all logic top-to-
 
 Modern PLCs support IEC 61131-3 languages:
 - **Ladder Logic** - Visual, looks like relay circuits
-- **Structured Text (ST)** - Looks like Pascal, closest to "real programming"
+- **[[learning/notes/quick-context/plc-vs-software-control|Structured Text (ST)]]** - Looks like Pascal, closest to "real programming"
 - **Function Block Diagram (FBD)** - Visual dataflow
 
-The key difference from software: a PLC doesn't "crash" in the traditional sense. If the program has a bug, the scan cycle still runs. If hardware fails, the system goes to a defined fail-safe state. There's no blue screen, no segfault, no "application not responding."
+The key difference from software: a PLC doesn't "crash" in the traditional sense. If the program has a bug, the scan cycle still runs. If hardware fails, the system goes to a de[[learning/notes/micro-context/thread-pitch-screws|fine]]d fail-safe state. There's no blue screen, no segfault, no "application [[learning/notes/micro-context/jst-connector-families|not]] responding."
 
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
 The central tension in PLC work is **determinism vs. flexibility**. Traditional PLC programming uses Ladder Logic, which executes in a fixed scan cycle making timing behavior absolutely predictable—but makes complex algorithms painful.
 
@@ -96,18 +96,18 @@ The Python version:
 - Requires a software engineer to debug
 - Needs updates for security patches, dependency changes
 
-**The one thing most outsiders get wrong about this is...** thinking PLCs are just "embedded systems" or "slow computers running simple code." The entire paradigm is inverted: in software, you optimize for features and fix bugs with patches; in PLC programming, you optimize for *never needing to change it* and for *any failure to be obvious and recoverable*. The code isn't clever—it's deliberately simple, because cleverness kills people when a maintenance tech has to debug it during an emergency at 2am with the plant manager screaming.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** thinking PLCs are just "embedded systems" or "slow computers running simple code." The entire paradigm is inverted: in software, you optimize for features and fix bugs with patches; in PLC programming, you optimize for *never needing to change it* and for *any failure to be obvious and recoverable*. The code isn't clever—it's deliberately simple, because cleverness kills people when a maintenance tech has to debug it during an emergency at 2am with the plant manager screaming.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/plc-vs-software-control]]** - How PLCs and software divide responsibilities in modern robotic systems
-- **[[quick-context/preempt-rt]]** - Linux kernel patches that let software approach (but not match) PLC determinism
-- **[[quick-context/preempt-rt-ros2-plc-replacement]]** — The 2025-2026 state of replacing PLCs entirely with PREEMPT_RT + ROS2, including production hardware and real factory deployments
-- **[[quick-context/sil-rated-safety-functions]]** - The certification framework that makes PLCs mandatory for safety-critical functions
-- **[[quick-context/isa-95-levels]]** - Where PLCs fit in the automation hierarchy (Level 1-2)
+- **[[learning/notes/quick-context/plc-vs-software-control]]** - How PLCs and software divide responsibilities in modern robotic systems
+- **[[learning/notes/quick-context/preempt-rt]]** - Linux kernel patches that let software approach (but not match) PLC determinism
+- **[[learning/notes/quick-context/preempt-rt-ros2-plc-replacement]]** — The 2025-2026 state of replacing PLCs entirely with [[learning/notes/quick-context/preempt-rt|PREEMPT_RT]] + ROS2, including production hardware and real factory deployments
+- **[[learning/notes/quick-context/sil-rated-safety-functions]]** - The certification framework that makes PLCs mandatory for safety-critical functions
+- **[[learning/notes/quick-context/isa-95-levels]]** - Where PLCs fit in the automation hierarchy ([[learning/notes/quick-context/isa-95-levels|Level 1]]-2)
 
 </details>
 

@@ -3,9 +3,9 @@ topic: Robot Cell Integration Best Practices, Tools, Methods, and VLM Potential
 created: 2026-01-16
 ---
 
-> **Related:** [[quick-context/epson-rc-plus-programming]] | [[quick-context/robotic-arm-api-levels]] | [[quick-context/plc-vs-software-control]] | [[quick-context/integration-failure-modes-solutions]]
+> **Related:** [[learning/notes/quick-context/integration-failure-modes-solutions]] | [[learning/notes/quick-context/epson-rc-plus-programming]] | [[learning/notes/quick-context/plc-vs-software-control]] | [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement]] | [[learning/notes/quick-context/ros2-architecture]]
 
-> **TL;DR:** Robot cell integration requires structured handshakes, state machines (PackML), virtual commissioning, and rigorous I/O documentation to prevent deadlocks, race conditions, and unrecoverable states that halt production.
+> **TL;DR:** Robot cell integration requires structured handshakes, state machines (PackML), virtual commissioning, and rigorous I/O documentation to prevent deadlocks, race conditions, and [[learning/notes/quick-context/integration-failure-modes-solutions|unrecoverable states]] that halt production.
 
 # Robot Cell Integration Best Practices, Tools, and VLM Applications
 
@@ -15,7 +15,7 @@ Robot cell integration best practices exist to solve the coordination problem: m
 
 Without disciplined integration practices, you get deadlocks (robot waits for PLC, PLC waits for robot, line stops), race conditions (conveyor starts before gripper clears), unrecoverable states (after e-stop, nobody knows what's gripped or where parts are), and debugging sessions that cost $10K/hour in lost production.
 
-The core methods are: **structured handshakes** (explicit signal exchanges where both parties acknowledge state transitions), **state machines** (PackML-style models where the cell is always in a defined state with defined transitions), **simulation-first development** (virtual commissioning in tools like RoboDK, Visual Components, or vendor simulators before touching hardware), and **standardized I/O mapping** (documents that become the single source of truth for every signal between devices).
+The core methods are: **structured handshakes** (explicit signal exchanges where both parties acknowledge state transitions), **state machines** (PackML-style models where the cell is always in a de[[learning/notes/micro-context/thread-pitch-screws|fine]]d state with defined transitions), **simulation-first development** (virtual commissioning in tools like RoboDK, Visual Components, or vendor simulators before touching hardware), and **standardized I/O mapping** (documents that become the single source of truth for every signal between devices).
 
 ## 5 Essential Terms
 
@@ -25,7 +25,7 @@ The core methods are: **structured handshakes** (explicit signal exchanges where
 | **PackML** | The ISA-TR88 standard state model (Execute, Stopped, Held, Aborted, etc.) that gives every cell a common vocabulary for operating modes. |
 | **Virtual Commissioning** | Debugging integration logic in simulation before hardware arrives, catching handshake errors and collision paths early. |
 | **I/O Mapping** | The document listing every signal, its source, destination, and meaning; without this, integration debugging is archaeology. |
-| **OPC-UA** | The emerging unified communication standard that lets devices from different vendors exchange structured data, not just discrete signals. |
+| **OPC-UA** | The emerging unified communication standard that lets devices from different vendors exchange structured data, [[learning/notes/micro-context/can-bus-termination|not]] just discrete signals. |
 
 <details>
 <summary><strong>How It Works</strong></summary>
@@ -49,7 +49,7 @@ The core methods are: **structured handshakes** (explicit signal exchanges where
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
 The central tension practitioners navigate is **upfront design rigor vs. commissioning flexibility**.
 
@@ -119,18 +119,18 @@ END_CASE
 
 This pattern includes explicit timeout handling (2 seconds), retry logic (3 attempts before faulting), clear fault codes for diagnostics, and a defined recovery path. Contrast with naive integration that just does `WAIT Robot_Ready`—which hangs forever if the robot doesn't respond.
 
-**The one thing most outsiders get wrong about this is...** thinking integration is a one-time commissioning task. In reality, cells drift: sensors degrade, timing margins erode, operators develop workarounds, and software updates change behavior. The best-practice approach treats integration as ongoing operations—continuous monitoring of handshake timing, automatic detection of near-misses (timeouts that almost triggered), and documentation that stays synchronized with the running system.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** thinking integration is a one-time commissioning task. In reality, cells drift: sensors degrade, timing margins erode, operators develop workarounds, and software updates change behavior. The best-practice approach treats integration as ongoing operations—continuous monitoring of handshake timing, automatic detection of near-misses (timeouts that almost triggered), and documentation that stays synchronized with the running system.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/epson-rc-plus-programming]]** - Example of robot-side programming that must integrate with PLC handshakes
-- **[[quick-context/robotic-arm-api-levels]]** - Understanding which API level handles integration vs. motion
-- **[[quick-context/plc-vs-software-control]]** - When to put coordination logic in PLC vs. robot vs. external software
-- **[[quick-context/integration-failure-modes-solutions]]** - Common integration failures and how to prevent them
-- **[[quick-context/oee-overall-equipment-effectiveness]]** - Metrics for measuring how well integration is working in production
+- **[[learning/notes/quick-context/epson-rc-plus-programming]]** - Example of robot-side programming that must integrate with PLC handshakes
+- **[[learning/notes/quick-context/robotic-arm-api-levels]]** - Understanding which API level handles integration vs. motion
+- **[[learning/notes/quick-context/plc-vs-software-control]]** - When to put coordination logic in PLC vs. robot vs. external software
+- **[[learning/notes/quick-context/integration-failure-modes-solutions]]** - Common integration failures and how to prevent them
+- **[[learning/notes/quick-context/oee-overall-equipment-effectiveness]]** - Metrics for measuring how well integration is working in production
 
 </details>
 
@@ -161,7 +161,7 @@ Virtual commissioning catches logic errors early and reduces on-site debugging t
 VLM inference latency is too slow for real-time control loops that require millisecond or sub-millisecond response times. VLMs work as supervisors providing high-level guidance, anomaly detection, or analysis, while traditional deterministic systems handle the actual real-time control.
 </details>
 
-**Q5:** What does the example handshake code do that naive integration (`WAIT Robot_Ready`) does not?
+**Q5:** What does the example handshake code do that naive integration (`WAIT Robot_Ready`) does [[learning/notes/micro-context/jst-connector-families|not]]?
 <details>
 <summary>Answer</summary>
 The example includes timeout handling (2 second limit), retry logic (3 attempts before faulting), clear fault codes for diagnostics, and a defined recovery path. Naive integration would hang forever if the robot never responds, with no timeout, no fault state, and no way to recover.

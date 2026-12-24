@@ -3,7 +3,7 @@ topic: TEEP (Total Effective Equipment Performance)
 created: 2026-01-14
 ---
 
-> **Related:** [[quick-context/oee-overall-equipment-effectiveness]] | [[quick-context/isa-95-levels]]
+> **Related:** [[learning/notes/quick-context/oee-overall-equipment-effectiveness]] | [[learning/notes/quick-context/plc-vs-software]] | [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement]]
 
 > **TL;DR:** TEEP extends OEE by measuring against all calendar time (24/7/365), revealing the true utilization of capital assets and exposing capacity hidden in unscheduled shifts.
 
@@ -11,11 +11,11 @@ created: 2026-01-14
 
 ## The Core Problem: OEE Hides Unused Capacity
 
-TEEP exists because OEE lies to you by omission. OEE measures how well you use equipment *during scheduled production time*, but says nothing about the other 8,760 hours in a year. A line running one shift with 85% OEE looks great on paper, but you're only using 28% of your theoretical capacity.
+TEEP exists because OEE lies to you by omission. OEE measures how well you use equipment *during scheduled production time*, but says [[learning/notes/micro-context/can-bus-termination|not]]hing about the other 8,760 hours in a year. A line running one shift with 85% OEE looks great on paper, but you're only using 28% of your theoretical capacity.
 
 TEEP exposes this by measuring against *all calendar time*—24 hours a day, 365 days a year. The formula is simple: TEEP = OEE x Utilization, where Utilization is scheduled time divided by total calendar time.
 
-If this metric doesn't exist, you get capital planning disasters: companies buy new equipment when they could run a second shift, or they benchmark facilities without accounting for different scheduling practices. A plant running two shifts at 70% OEE might actually be outperforming one running a single shift at 90% OEE, and without TEEP you'd never see it.
+If this metric doesn't exist, you get capital planning disasters: companies buy new equipment when they could run a second shift, or they benchmark facilities without accounting for different scheduling practices. A plant running [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] shifts at 70% OEE might actually be outperforming one running a single shift at 90% OEE, and without TEEP you'd never see it.
 
 ## 5 Essential Terms
 
@@ -49,7 +49,7 @@ Where:
 Utilization = 40/168 = 23.8%
 TEEP = 85% x 23.8% = **20.2%**
 
-This reveals that despite "excellent" 85% OEE, the company uses only 20% of the equipment's theoretical capacity. Adding a second shift would nearly double output without capital investment.
+This reveals that de[[learning/notes/micro-context/spi|spi]]te "excellent" 85% OEE, the company uses only 20% of the equipment's theoretical capacity. Adding a second shift would nearly double output without capital investment.
 
 **Comparison:**
 | Scenario | OEE | Utilization | TEEP | Actual Output |
@@ -62,9 +62,9 @@ Plant B produces 2.3x more despite "worse" OEE.
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
-The central tension is **demonstrated capacity vs. theoretical capacity** and what counts as "avoidable" downtime. Purists argue TEEP should be the primary metric because it reveals all hidden capacity—every holiday, every weekend, every maintenance window is time you *chose* not to produce.
+The central tension is **demonstrated capacity vs. theoretical capacity** and what counts as "avoidable" downtime. Purists argue TEEP should be the primary metric because it reveals all hidden capacity—every holiday, every weekend, every maintenance window is time you *chose* [[learning/notes/micro-context/jst-connector-families|not]] to produce.
 
 Pragmatists counter that not all calendar time is actually available: you can't run during legally mandated shutdowns, market demand might not justify additional shifts, and some processes require cooldown periods. The debate gets contentious around planned downtime: if you schedule a maintenance day, does that represent lost capacity (TEEP says yes) or responsible asset management (operations says yes)?
 
@@ -96,15 +96,15 @@ At 19% TEEP, the plant uses less than one-fifth of its theoretical capacity. Add
 
 The new line isn't needed—the hidden capacity was always there. Without TEEP, leadership would have spent $2M solving a problem that required only hiring and training.
 
-**The one thing most outsiders get wrong about this is...** thinking low TEEP is always bad. A single-shift operation with 20% TEEP has 80% of its capacity available for growth without capital investment—that's a strategic reserve, not a failure. TEEP becomes a problem only when you're buying new equipment while existing assets sit idle, or when you're benchmarking plants without accounting for scheduling differences.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** thinking low TEEP is always bad. A single-shift operation with 20% TEEP has 80% of its capacity available for growth without capital investment—that's a strategic reserve, not a failure. TEEP becomes a problem only when you're buying new equipment while existing assets sit idle, or when you're benchmarking plants without accounting for scheduling differences.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/oee-overall-equipment-effectiveness]]** - The foundation metric that TEEP extends; must understand OEE's three factors before TEEP makes sense
-- **[[quick-context/isa-95-levels]]** - Where capacity planning decisions (Level 4) meet production execution (Level 3)
+- **[[learning/notes/quick-context/oee-overall-equipment-effectiveness]]** - The foundation metric that TEEP extends; must understand OEE's three factors before TEEP makes sense
+- **[[learning/notes/quick-context/isa-95-levels]]** - Where capacity planning decisions (Level 4) meet production execution ([[learning/notes/quick-context/isa-95-levels|Level 3]])
 
 </details>
 

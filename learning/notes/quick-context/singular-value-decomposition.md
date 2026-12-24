@@ -5,13 +5,13 @@ created: 2026-04-04
 
 # Singular Value Decomposition (SVD)
 
-> **Related:** [[quick-context/helmert-transform|Helmert Transform]] | [[quick-context/covariance-matrix|Covariance Matrix]] | [[quick-context/absolute-orientation|Absolute Orientation]] | [[quick-context/similarity-transform|Similarity Transform]]
+> **Related:** [[learning/notes/quick-context/absolute-orientation]] | [[learning/notes/quick-context/covariance-matrix]] | [[learning/notes/quick-context/helmert-transform]] | [[learning/notes/quick-context/similarity-transform]]
 
-> **TL;DR:** SVD factorizes any $m \times n$ matrix into $U\Sigma V^T$ -- three matrices revealing the geometry of the linear map as a rotation, a scaling along orthogonal axes, and another rotation. It's the Swiss Army knife of linear algebra.
+> **TL;DR:** SVD factorizes any $m \times n$ matrix into $U\Sigma V^T$ -- three matrices revealing the geometry of the linear map as a rotation, a scaling along orthogonal axes, and a[[learning/notes/micro-context/can-bus-termination|not]]her rotation. It's the Swiss Army knife of linear algebra.
 
 ## The Core Problem
 
-Every matrix encodes a linear transformation, but looking at the raw numbers tells you almost nothing about *what that transformation does geometrically*. Is it stretching space? Rotating it? Collapsing dimensions? SVD answers all of these by decomposing any matrix -- any shape, any rank -- into its anatomical parts: the directions it acts on, how much it stretches along each, and where those stretched directions end up. Without SVD, problems like finding optimal rotations between point clouds, computing stable pseudoinverses, or compressing data by discarding negligible dimensions would require ad-hoc solutions instead of one universal tool.
+Every matrix encodes a linear transformation, but looking at the raw numbers tells you almost [[learning/notes/micro-context/jst-connector-families|not]]hing about *what that transformation does geometrically*. Is it stretching space? Rotating it? Collapsing dimensions? SVD answers all of these by decomposing any matrix -- any shape, any rank -- into its anatomical parts: the directions it acts on, how much it stretches along each, and where those stretched directions end up. Without SVD, problems like finding optimal rotations between point clouds, computing stable pseudoinverses, or compressing data by discarding negligible dimensions would require ad-hoc solutions instead of one universal tool.
 
 ## 5 Essential Terms
 
@@ -118,7 +118,7 @@ where $r = \text{rank}(A)$ and $k < r$.
 
 ### SVD in the Helmert Transform Context
 
-In the [[quick-context/helmert-transform|Helmert Transform]] and [[quick-context/absolute-orientation|absolute orientation]] problem, you compute the [[quick-context/covariance-matrix|cross-covariance matrix]] $H$ between two centered point sets, then decompose it:
+In the [[learning/notes/quick-context/helmert-transform|Helmert Transform]] and [[learning/notes/quick-context/absolute-orientation|absolute orientation]] problem, you compute the [[learning/notes/quick-context/covariance-matrix|cross-covariance matrix]] $H$ between [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] centered point sets, then decompose it:
 
 $$H = U \Sigma V^T$$
 
@@ -137,7 +137,7 @@ This is the Kabsch-Umeyama algorithm, and it guarantees a proper rotation ($\det
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> -- Computational cost vs universality</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> -- Computational cost vs universality</summary>
 
 SVD's universality comes at a price: it is one of the most expensive matrix decompositions.
 
@@ -157,7 +157,7 @@ For an $m \times n$ matrix, the full SVD costs roughly $O(mn^2)$ when $m \geq n$
 
 $$A_k = U_k \Sigma_k V_k^T = \sum_{i=1}^{k} \sigma_i \mathbf{u}_i \mathbf{v}_i^T$$
 
-This is the theoretical foundation behind Principal Component Analysis (PCA), latent semantic analysis, and image compression. You keep only the $k$ largest singular values and discard the rest, optimally compressing the matrix.
+This is the theoretical foundation behind [[learning/notes/quick-context/covariance-matrix|Principal Component Analysis (PCA)]], latent semantic analysis, and image compression. You keep only the $k$ largest singular values and discard the rest, optimally compressing the matrix.
 
 **Randomized SVD:** For very large matrices where even $O(mn^2)$ is too slow, randomized algorithms (Halko, Martinsson, Tropp 2011) compute an approximate truncated SVD in $O(mnk)$ time, where $k \ll \min(m,n)$.
 
@@ -246,17 +246,17 @@ print("Rotation error:", np.linalg.norm(R_true - R_estimated))
 
 **Note:** `np.linalg.svd` returns $V^T$ (not $V$), so the rotation formula becomes `Vt.T @ D @ U.T` rather than `V @ D @ U.T`. This is the most common source of bugs.
 
-**The one thing most outsiders get wrong about this is...** that SVD finds the rotation by "decomposing" the rotation matrix. It doesn't. The [[quick-context/covariance-matrix|cross-covariance matrix]] $H$ is not a rotation matrix -- it encodes how the source and target coordinates co-vary. SVD decomposes *that* matrix into its rotation and stretching components, and by discarding the stretching ($\Sigma$) and recombining the two rotations ($VU^T$), you recover the rotation that best aligns the two point sets in the least-squares sense. The stretching you throw away represents the noise and scale mismatch in the data.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** that SVD finds the rotation by "decomposing" the rotation matrix. It doesn't. The [[learning/notes/quick-context/covariance-matrix|cross-covariance matrix]] $H$ is not a rotation matrix -- it encodes how the source and target coordinates co-vary. SVD decomposes *that* matrix into its rotation and stretching components, and by discarding the stretching ($\Sigma$) and recombining the two rotations ($VU^T$), you recover the rotation that best aligns the two point sets in the least-squares sense. The stretching you throw away represents the noise and scale mismatch in the data.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong> -- Related topics to explore</summary>
 
-- **[[quick-context/helmert-transform|Helmert Transform]]** -- Uses SVD to extract the optimal rotation matrix from the cross-covariance matrix of corresponding point sets
-- **[[quick-context/similarity-transform|Similarity Transform]]** -- SVD helps estimate the rotation component of a similarity transform (rotation + scale + translation)
-- **[[quick-context/absolute-orientation|Absolute Orientation]]** -- The SVD-based Kabsch-Umeyama method is one of three main approaches to solving the absolute orientation problem
-- **[[quick-context/covariance-matrix|Covariance Matrix]]** -- SVD of the cross-covariance matrix is central to point cloud alignment; SVD of the covariance matrix yields PCA
+- **[[learning/notes/quick-context/helmert-transform|Helmert Transform]]** -- Uses SVD to extract the optimal rotation matrix from the cross-covariance matrix of corresponding point sets
+- **[[learning/notes/quick-context/similarity-transform|Similarity Transform]]** -- SVD helps estimate the rotation component of a [[learning/notes/quick-context/similarity-transform|similarity transform]] (rotation + scale + translation)
+- **[[learning/notes/quick-context/absolute-orientation|Absolute Orientation]]** -- The SVD-based Kabsch-Umeyama method is one of three main approaches to solving the [[learning/notes/quick-context/absolute-orientation|absolute orientation problem]]
+- **[[learning/notes/quick-context/covariance-matrix|Covariance Matrix]]** -- SVD of the cross-covariance matrix is central to point cloud alignment; SVD of the covariance matrix yields PCA
 - **Principal Component Analysis (PCA)** -- PCA is SVD applied to the centered data matrix; the principal components are the right singular vectors, and the explained variance comes from the squared singular values
 - **Polar decomposition** -- Every matrix factors as $A = QS$ (orthogonal times symmetric positive semi-definite); SVD gives you this directly since $Q = UV^T$ and $S = V\Sigma V^T$
 - **Condition number** -- $\kappa(A) = \sigma_1 / \sigma_r$, the ratio of largest to smallest singular value; measures how sensitive $Ax = b$ is to perturbations
@@ -278,13 +278,13 @@ The rank is 2 (number of non-zero singular values). Geometrically, the zero sing
 **Q2:** Why can't you use eigendecomposition instead of SVD to factorize a $5 \times 3$ matrix?
 <details>
 <summary>Answer</summary>
-Eigendecomposition requires a square matrix (it solves $A\mathbf{v} = \lambda\mathbf{v}$, which only makes sense when $A$ maps a space to itself). A $5 \times 3$ matrix maps $\mathbb{R}^3$ to $\mathbb{R}^5$ -- these are different spaces, so eigenvalues are undefined. SVD handles rectangular matrices by using *two* sets of orthogonal vectors ($U$ for the output space, $V$ for the input space) instead of one. See: How It Works, connection to eigendecomposition.
+Eigendecomposition requires a square matrix (it solves $A\mathbf{v} = \lambda\mathbf{v}$, which only makes sense when $A$ maps a space to itself). A $5 \times 3$ matrix maps $\mathbb{R}^3$ to $\mathbb{R}^5$ -- these are different spaces, so eigenvalues are unde[[learning/notes/micro-context/thread-pitch-screws|fine]]d. SVD handles rectangular matrices by using *two* sets of orthogonal vectors ($U$ for the output space, $V$ for the input space) instead of one. See: How It Works, connection to eigendecomposition.
 </details>
 
 **Q3:** In the Kabsch algorithm, you compute $R = VU^T$ from the SVD of the cross-covariance matrix $H$. Why do you multiply $V$ and $U^T$ rather than, say, $UV^T$ or some other combination?
 <details>
 <summary>Answer</summary>
-The SVD gives $H = U\Sigma V^T$. The matrix $H$ encodes the correlation between source and target coordinates. The optimal rotation must map the principal directions of the source (captured by $V$) to the principal directions of the target (captured by $U$). Since $VU^T = V(U^T)$ composes "rotate from standard axes to source directions" with "rotate from target directions to standard axes," the product $VU^T$ is the rotation from source to target. The alternative $UV^T$ would give the transpose (inverse) rotation. The $\Sigma$ is discarded because it only encodes stretching magnitudes, not direction. See: How It Works, SVD in the Helmert Transform context.
+The SVD gives $H = U\Sigma V^T$. The matrix $H$ encodes the correlation between source and target coordinates. The optimal rotation must map the principal directions of the source (captured by $V$) to the principal directions of the target (captured by $U$). Since $VU^T = V(U^T)$ composes "rotate from standard axes to source directions" with "rotate from target directions to standard axes," the product $VU^T$ is the rotation from source to target. The alternative $UV^T$ would give the transpose (inverse) rotation. The $\Sigma$ is discarded because it only encodes stretching magnitudes, not direction. See: How It Works, SVD in the [[learning/notes/quick-context/helmert-transform|Helmert Transform]] context.
 </details>
 
 **Q4:** You compute $R = VU^T$ and get $\det(R) = -1$. Someone suggests "just negate $R$." Why is this wrong, and what is the correct fix?

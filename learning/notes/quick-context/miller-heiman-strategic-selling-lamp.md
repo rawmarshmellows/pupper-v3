@@ -6,7 +6,7 @@ updated: 2026-02-10
 
 # Miller Heiman Strategic Selling / LAMP
 
-> **Related:** [[quick-context/meddpicc-qualification-framework]] | [[quick-context/mcdonald-kam-model]] | [[quick-context/sandler-kare-segmentation]]
+> **Related:** [[learning/notes/quick-context/strategic-selling-buyer-roles]] | [[learning/notes/quick-context/playbook-main]] | [[learning/notes/quick-context/post-sale-account-engagement]] | [[learning/notes/quick-context/sales-methodology-layering]] | [[learning/notes/quick-context/sandler-kare-segmentation]]
 
 > **TL;DR:** Miller Heiman Strategic Selling is an account planning methodology that maps stakeholder roles and builds 1-3 year strategic plans through its LAMP (Large Account Management Process) framework, using the "Gold Sheet" to systematically research, strategize, and execute complex B2B deals.
 
@@ -25,8 +25,8 @@ Complex B2B sales involve multiple stakeholders with different priorities, and r
 | **Gold Sheet** | A structured multi-page document that captures the complete strategic picture of a large account—situation appraisal, charter statement, stakeholder map, goals, focus/stop investments, and revenue targets |
 | **Economic Buyer** | The person with final authority to release funds and approve the purchase; they can say "yes" when everyone else says "no" |
 | **User Buyer** | The person(s) who will actually use your product day-to-day and judge success based on job impact |
-| **Technical Buyer** | The gatekeeper who screens vendors against specifications, compliance, or technical requirements—they can't approve but can veto |
-| **Coach** | An internal advocate who provides intelligence about the organization's decision process and guides your strategy |
+| **[[learning/notes/quick-context/strategic-selling-buyer-roles|Technical Buyer]]** | The gatekeeper who screens vendors against specifications, compliance, or technical requirements—they can't approve but can veto |
+| **Coach** | An internal advocate who provides intelligence about the organization's [[learning/notes/quick-context/meddpicc-qualification-framework|decision process]] and guides your strategy |
 
 <details>
 <summary><strong>How It Works</strong> — The LAMP three-phase process</summary>
@@ -84,7 +84,7 @@ The Gold Sheet captures all four roles plus their current stance (growth, troubl
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> — Depth vs. scalability</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> — Depth vs. scalability</summary>
 
 LAMP's comprehensive approach creates an inherent tension:
 
@@ -174,7 +174,7 @@ FIELD OF PLAY OPPORTUNITIES
 
 #### SECTION 3: CHARTER STATEMENT
 
-*A Charter Statement defines what you're committing to achieve FOR the customer—not your sales quota.*
+*A Charter Statement de[[learning/notes/micro-context/thread-pitch-screws|fine]]s what you're committing to achieve FOR the customer—[[learning/notes/micro-context/can-bus-termination|not]] your sales quota.*
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -201,7 +201,7 @@ WHY THIS CHARTER WORKS:
 **Bad Charter Example (for contrast):**
 > "We will sell Precision Manufacturing $180K of monitoring software that will transform their operations and help us exceed Q4 quota."
 
-This fails because it's about *us*, not *them*.
+This fails because it's about *us*, [[learning/notes/micro-context/jst-connector-families|not]] *them*.
 
 ---
 
@@ -394,18 +394,18 @@ ACCOUNT HEALTH: YELLOW (Winnable but requires active management)
 
 ---
 
-**The one thing most outsiders get wrong about this is...** they think the four buyer roles are job titles. They're not—they're *functions*. A single person can be both Economic and User Buyer in a small company. In large enterprises, you might have three User Buyers across different departments. The roles describe decision-making power, not org chart positions.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** they think the four buyer roles are job titles. They're not—they're *functions*. A single person can be both Economic and User Buyer in a small company. In large enterprises, you might have three User Buyers across different departments. The roles describe decision-making power, not org chart positions.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong> — Related topics to explore</summary>
 
-- **[[quick-context/meddpicc-qualification-framework]]** — MEDDPICC is a qualification complement to LAMP; use MEDDPICC to validate deal viability, LAMP to plan account strategy
-- **[[quick-context/challenger-sale-methodology]]** — Challenger provides the *how* of customer interactions; LAMP provides the *who* and *when*
-- **[[quick-context/mcdonald-kam-model]]** — McDonald's relationship maturity model adds a diagnostic layer to LAMP's stakeholder mapping
-- **[[quick-context/sandler-kare-segmentation]]** — KARE helps decide which accounts deserve full LAMP treatment vs. lighter touch
-- **[[quick-context/whitespace-mapping]]** — Visual tool for identifying expansion opportunities; feeds into LAMP's situation appraisal
+- **[[learning/notes/quick-context/meddpicc-qualification-framework]]** — MEDDPICC is a qualification complement to LAMP; use MEDDPICC to validate deal viability, LAMP to plan account strategy
+- **[[learning/notes/quick-context/challenger-sale-methodology]]** — Challenger provides the *how* of customer interactions; LAMP provides the *who* and *when*
+- **[[learning/notes/quick-context/mcdonald-kam-model]]** — McDonald's [[learning/notes/quick-context/mcdonald-kam-model|relationship maturity]] model adds a diagnostic layer to LAMP's stakeholder mapping
+- **[[learning/notes/quick-context/sandler-kare-segmentation]]** — KARE helps decide which accounts deserve full LAMP treatment vs. lighter touch
+- **[[learning/notes/quick-context/whitespace-mapping]]** — Visual tool for identifying expansion opportunities; feeds into LAMP's situation appraisal
 - **Value Selling** — Complementary methodology for quantifying the business case LAMP identifies
 
 </details>

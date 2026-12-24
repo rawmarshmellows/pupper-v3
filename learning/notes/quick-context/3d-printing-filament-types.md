@@ -4,7 +4,7 @@ created: 2026-01-20
 updated: 2026-01-21
 ---
 
-> **Related:** [[quick-context/3d-printing-slicer-settings]] | [[quick-context/3d-printer-hotends]] | [[quick-context/polymer-chemical-bonds]] | [[quick-context/glass-transition-temperature]] | [[quick-context/bambu-p2s-print-quality]]
+> **Related:** [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool]] | [[learning/notes/quick-context/3d-printing-slicer-settings]] | [[learning/notes/quick-context/hydrogen-bonds-beginners]] | [[learning/notes/quick-context/polymer-chemical-bonds]] | [[learning/notes/micro-context/ac-dc-current]]
 
 > **TL;DR:** Different 3D printing filaments (PLA, PETG, ABS, TPU) offer distinct tradeoffs between printability and performance—PLA prints easily but fails under heat/stress, while ABS and TPU offer better performance at the cost of printing difficulty.
 
@@ -12,14 +12,14 @@ updated: 2026-01-21
 
 ## The Core Problem
 
-**The core problem filament choice solves** is matching material properties to your part's requirements—mechanical stress, temperature exposure, aesthetics, flexibility, and printability. Choose wrong and your part warps off the bed mid-print, becomes brittle in sunlight, deforms in a hot car, or looks terrible despite perfect settings. PLA is the easy-mode default (low temp, minimal [[quick-context/polymer-crystallinity-vs-amorphous|warping]], biodegradable), but it fails above ~55°C and is relatively brittle. PETG sits in the middle—better heat resistance (~75°C), more flexible, food-safe variants exist—but strings like crazy and scratches easily. ABS is the old-school industrial choice (heat resistant to ~100°C, tough, acetone-smoothable) but requires an enclosure, smells toxic, and warps aggressively without proper bed adhesion. TPU (thermoplastic polyurethane) is the flexible/rubber-like option—excellent impact resistance, bends without breaking, great for gaskets and grips—but requires a direct drive extruder, painfully slow print speeds, and fights retraction settings.
+**The core problem filament choice solves** is matching material properties to your part's requirements—mechanical stress, temperature exposure, aesthetics, flexibility, and printability. Choose wrong and your part warps off the bed mid-print, becomes brittle in sunlight, deforms in a hot car, or looks terrible de[[learning/notes/micro-context/spi|spi]]te perfect settings. PLA is the easy-mode default (low temp, minimal [[learning/notes/quick-context/polymer-crystallinity-vs-amorphous|warping]], biodegradable), but it fails above ~55°C and is relatively brittle. PETG sits in the middle—better heat resistance (~75°C), more flexible, food-safe variants exist—but strings like crazy and scratches easily. ABS is the old-school industrial choice (heat resistant to ~100°C, tough, acetone-smoothable) but requires an enclosure, smells toxic, and warps aggressively without proper bed adhesion. TPU ([[learning/notes/quick-context/atoms-molecules-polymers-basics|thermoplastic]] polyurethane) is the flexible/rubber-like option—excellent impact resistance, bends without breaking, great for gaskets and grips—but requires a direct drive extruder, painfully slow print speeds, and fights retraction settings.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
-| **[[quick-context/glass-transition-temperature|Glass transition temperature]] (Tg)** | The temp where plastic softens—PLA ~55°C, PETG ~75°C, ABS ~100°C |
-| **Warping** | Corners lifting off the bed due to uneven cooling/shrinkage—ABS is notorious, PLA is forgiving |
+| **[[learning/notes/quick-context/glass-transition-temperature|Glass transition temperature]] (Tg)** | The temp where plastic softens—PLA ~55°C, PETG ~75°C, ABS ~100°C |
+| **Warping** | Corners lifting off the bed due to uneven cooling/shrinkage—ABS is [[learning/notes/micro-context/can-bus-termination|not]]orious, PLA is forgiving |
 | **Stringing** | Thin wisps of plastic between travel moves—PETG's nemesis, requires retraction tuning |
 | **Hygroscopic** | Absorbs moisture from air, degrading print quality—PETG, Nylon, and TPU are worst offenders |
 | **Layer adhesion** | How well layers bond together—affects part strength; ABS and PETG excel, PLA is adequate |
@@ -27,9 +27,9 @@ updated: 2026-01-21
 <details>
 <summary><strong>How It Works</strong></summary>
 
-Filament printing is fundamentally a controlled melting and re-solidification process. Solid plastic enters the hotend as a rigid rod, gets heated past its [[quick-context/glass-transition-temperature|glass transition temperature]] (Tg) where the polymer chains gain enough energy to slide past each other, and exits the nozzle as a viscous fluid that immediately begins cooling. The cooling rate and ambient temperature determine how the material re-solidifies—too fast and you get internal stresses (warping), too slow and the part sags before setting. Each filament type has different molecular structures that dictate how much energy is needed to achieve flow and how the material behaves during cooling.
+Filament printing is fundamentally a controlled melting and re-solidification process. Solid plastic enters the hotend as a rigid rod, gets heated past its [[learning/notes/quick-context/glass-transition-temperature|glass transition temperature]] (Tg) where the polymer chains gain enough energy to slide past each other, and exits the nozzle as a viscous fluid that immediately begins cooling. The cooling rate and ambient temperature determine how the material re-solidifies—too fast and you get internal stresses (warping), too slow and the part sags before setting. Each filament type has different molecular structures that dictate how much energy is needed to achieve flow and how the material behaves during cooling.
 
-The key to understanding filament differences lies in their polymer chain architecture and intermolecular forces. PLA has short, relatively simple chains with weak intermolecular attractions—easy to melt, quick to solidify, minimal shrinkage. ABS contains aromatic styrene rings that engage in [[quick-context/pi-pi-stacking-aromatic-interactions|pi-pi stacking]], creating stronger inter-chain attractions that require more heat to overcome and cause significant shrinkage when those attractions reform during cooling. PETG has a balance of chain flexibility and polar groups that make it sticky when molten (hence stringing) but dimensionally stable. TPU's elasticity comes from alternating hard and soft polymer segments—the soft segments stay flexible while hard segments provide structure.
+The key to understanding filament differences lies in their polymer chain architecture and [[learning/notes/quick-context/chemical-bonds-spectrum|intermolecular forces]]. PLA has short, relatively simple chains with weak intermolecular attractions—easy to melt, quick to solidify, minimal shrinkage. ABS contains aromatic styrene rings that engage in [[learning/notes/quick-context/pi-pi-stacking-aromatic-interactions|pi-pi stacking]], creating stronger inter-chain attractions that require more heat to overcome and cause significant shrinkage when those attractions reform during cooling. PETG has a balance of chain flexibility and polar groups that make it sticky when molten (hence stringing) but dimensionally stable. TPU's elasticity comes from alternating hard and soft polymer segments—the soft segments stay flexible while hard segments provide structure.
 
 ```
 FILAMENT PRINTING PROCESS:
@@ -90,7 +90,7 @@ WHY TEMPERATURE MATTERS:
 <details>
 <summary><strong>The Key Tension</strong></summary>
 
-**The key tension** is the printability-vs-performance tradeoff. PLA prints beautifully but performs poorly under stress or heat. ABS performs well but fights you the entire print. PETG is the compromise that's "good enough" at both but excels at neither. TPU opens up an entirely different axis—flexibility—but at the cost of print speed and extruder requirements. Within PLA variants: Basic is cheap and functional; Matte hides layer lines but may be slightly weaker; Silk+ has a shiny metallic finish but is more brittle and harder to tune; Translucent enables light-diffusing applications but shows every internal flaw. PETG HF (High Flow) prints faster with larger nozzles but sacrifices fine detail. TPU comes in different Shore hardnesses (95A is common, lower = softer)—softer is more flexible but exponentially harder to print. Practitioners argue endlessly about whether PETG has truly replaced ABS for functional parts, and whether TPU is "worth the hassle" vs. just buying rubber parts.
+**The key tension** is the printability-vs-performance tradeoff. PLA prints beautifully but performs poorly under stress or heat. ABS performs well but fights you the entire print. PETG is the compromise that's "good enough" at both but excels at neither. TPU opens up an entirely different axis—flexibility—but at the cost of print speed and extruder requirements. Within PLA variants: Basic is cheap and functional; Matte hides layer lines but may be slightly weaker; Silk+ has a shiny metallic finish but is more brittle and harder to tune; Translucent enables light-diffusing applications but shows every internal flaw. PETG HF (High Flow) prints faster with larger nozzles but sacrifices [[learning/notes/micro-context/thread-pitch-screws|fine]] detail. TPU comes in different Shore hardnesses (95A is common, lower = softer)—softer is more flexible but exponentially harder to print. Practitioners argue endlessly about whether PETG has truly replaced ABS for functional parts, and whether TPU is "worth the hassle" vs. just buying rubber parts.
 
 </details>
 
@@ -123,7 +123,7 @@ TPU 95A         | 220-250°C   | 40-60°C  | Optional  | 50-100%      | 15-30mm/
 - **ABS**: Automotive parts, enclosures near heat sources, anything needing acetone smoothing
 - **TPU**: Phone cases, drone bumpers, gaskets, vibration dampeners, watch bands, anything that needs to flex or absorb impact
 
-The one thing most outsiders get wrong about this is **assuming "stronger" or "more advanced" filaments are always better**. A PLA part printed with good layer adhesion often outperforms a poorly-printed ABS part, and the dimensional accuracy of easy-printing PLA frequently matters more than raw material strength. Similarly, people try TPU expecting rubber-like flexibility and get frustrated when their Bowden setup jams constantly—check your hardware first. The best filament is the one you can actually print well on your machine.
+[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is **assuming "stronger" or "more advanced" filaments are always better**. A PLA part printed with good layer adhesion often outperforms a poorly-printed ABS part, and the dimensional accuracy of easy-printing PLA frequently matters more than raw material strength. Similarly, people try TPU expecting rubber-like flexibility and get frustrated when their Bowden setup jams constantly—check your hardware first. The best filament is the one you can actually print well on your machine.
 
 </details>
 
@@ -132,11 +132,11 @@ The one thing most outsiders get wrong about this is **assuming "stronger" or "m
 
 Related concepts that deepen understanding of filament types:
 
-- [[quick-context/glass-transition-temperature]] — Why PLA fails in hot cars and ABS survives; the critical temperature threshold for each material
-- [[quick-context/polymer-crystallinity-vs-amorphous]] — Explains warping behavior differences between materials and why some filaments shrink more than others
-- [[quick-context/melt-index]] — How filament flow characteristics affect printability and why PETG HF exists
-- [[quick-context/3d-printer-hotends]] — Hardware requirements for different filaments; why all-metal hotends matter for PETG/ABS temps
-- [[quick-context/3d-printing-slicer-settings]] — Translating filament properties into actual print profiles
+- [[learning/notes/quick-context/glass-transition-temperature]] — Why PLA fails in hot cars and ABS survives; the critical temperature threshold for each material
+- [[learning/notes/quick-context/polymer-crystallinity-vs-amorphous]] — Explains warping behavior differences between materials and why some filaments shrink more than others
+- [[learning/notes/quick-context/melt-index]] — How filament flow characteristics affect printability and why PETG HF exists
+- [[learning/notes/quick-context/3d-printer-hotends]] — Hardware requirements for different filaments; why all-metal hotends matter for PETG/ABS temps
+- [[learning/notes/quick-context/3d-printing-slicer-settings]] — Translating filament properties into actual print profiles
 
 </details>
 
@@ -164,7 +164,7 @@ PLA Matte hides layer lines without requiring post-processing like sanding or pa
 **Q4:** You want to print flexible phone bumpers but your printer has a Bowden tube setup. What problems will you encounter?
 <details>
 <summary>Answer</summary>
-TPU will likely jam. Bowden setups have a long, flexible path between the extruder motor and hotend, and soft TPU compresses and buckles in this tube instead of being pushed forward. You need a direct drive extruder where the motor sits directly on the hotend. See the TPU row in the settings table (footnote **) and the final paragraph about hardware requirements.
+TPU will likely jam. Bowden setups have a long, flexible path between the extruder motor and hotend, and soft TPU compresses and buckles in this tube instead of being pushed forward. You need a direct drive extruder where the motor sits directly on the hotend. See the TPU row in the settings table (foot[[learning/notes/micro-context/jst-connector-families|not]]e **) and the final paragraph about hardware requirements.
 </details>
 
 **Q5:** A friend claims ABS is "better" than PLA because it's stronger. How would you respond?

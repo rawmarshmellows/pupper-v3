@@ -3,22 +3,22 @@ topic: Metal Interconnect Layers
 created: 2026-01-25
 ---
 
-> **Related:** [[quick-context/pcb-chip-transistor-hierarchy]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/quick-context/pcb-layers]] | [[learning/notes/quick-context/bga-ball-grid-array]] | [[learning/notes/quick-context/bond-pad]] | [[learning/notes/quick-context/capacitor]] | [[learning/notes/quick-context/common-ic-packages]]
 
 > **TL;DR:** Metal interconnect layers are stacked wiring levels built on top of transistors that route signals and power throughout a chip—they've become the limiting factor in chip performance as transistors shrink faster than wires can scale.
 
 ## The Core Problem
 
-Metal interconnect layers are the "parking garage" of wiring built on top of the transistors inside a computer chip—stacked layers of metal wiring (typically copper) that route electrical signals between transistors. Without metal interconnect layers, you'd have billions of transistors sitting in silence, unable to do anything: no way to deliver power, no way to get signals in or out, no way to build complex circuits.
+Metal interconnect layers are the "parking garage" of wiring built on top of the transistors inside a computer chip—stacked layers of metal wiring (typically copper) that route electrical signals between transistors. Without metal interconnect layers, you'd have [[learning/notes/quick-context/bond-pad|billions of transistors]] sitting in silence, unable to do anything: no way to deliver power, no way to get signals in or out, no way to build complex circuits.
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
-| **Via** | A vertical metal plug that connects one layer to another—like an elevator between floors |
+| **Via** | A vertical metal plug that connects one layer to a[[learning/notes/micro-context/can-bus-termination|not]]her—like an elevator between floors |
 | **Metal Layer (M1, M2... M10+)** | Horizontal wiring levels stacked above the transistors; M1 is closest to transistors, M10 is near the top |
 | **Pitch** | The spacing between adjacent wires; tighter pitch = more wires, but harder to manufacture |
-| **Dielectric** | The insulating material between wires that prevents short circuits (usually silicon dioxide or low-k materials) |
+| **Dielectric** | The insulating material between wires that prevents [[learning/notes/micro-context/short-circuit|short circuit]]s (usually silicon dioxide or low-k materials) |
 | **Bond Pad** | Large metal squares at the top interconnect layer where the chip connects to the outside world |
 
 <details>
@@ -26,7 +26,7 @@ Metal interconnect layers are the "parking garage" of wiring built on top of the
 
 Building the Wiring Layer Cake
 
-Think of chip manufacturing in two phases:
+Think of chip manufacturing in [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] phases:
 
 ```
 CHIP FABRICATION: Two Distinct Phases
@@ -160,7 +160,7 @@ METAL LAYER HIERARCHY: The "Street Network" Analogy
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
 Resistance vs. Density
 
@@ -199,7 +199,7 @@ THE FUNDAMENTAL TRADEOFF
 | How many metal layers? | More layers = more routing flexibility but higher cost |
 | What metal to use? | Copper (fast) vs. newer materials like ruthenium/cobalt at tiny scales |
 | How tight a pitch? | Tighter = more density but manufacturing challenges |
-| Low-k dielectrics? | Lower capacitance (faster signals) but mechanically fragile |
+| Low-k dielectrics? | Lower [[learning/notes/quick-context/capacitance|capacitance]] (faster signals) but mechanically fragile |
 
 </details>
 
@@ -255,26 +255,26 @@ VISUALIZATION: If M1 wires were roads:
     • The whole chip would span from LA to New York
 ```
 
-**The one thing most outsiders get wrong about this is...** assuming the transistors are the hard part. In reality, interconnects have become the *limiting factor* in modern chip performance. As transistors shrink to 5nm and below, the wires connecting them don't scale as well—resistance increases dramatically, signals slow down, and power consumption from wiring can exceed the transistors themselves.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** assuming the transistors are the hard part. In reality, interconnects have become the *limiting factor* in modern chip performance. As transistors shrink to 5nm and below, the wires connecting them don't scale as well—resistance increases dramatically, signals slow down, and power consumption from wiring can exceed the transistors themselves.
 
-This is called the "interconnect bottleneck." Engineers spend enormous effort on interconnect optimization: new materials (cobalt, ruthenium), new architectures (backside power delivery), and new design techniques (local computing to minimize long wires). The transistors might be fast, but if the wires can't keep up, the chip is slow.
+This is called the "interconnect bottleneck." Engineers spend enormous effort on interconnect optimization: new materials (cobalt, ruthenium), new architectures ([[learning/notes/quick-context/electromigration|backside power delivery]]), and new design techniques (local computing to minimize long wires). The transistors might be fast, but if the wires can't keep up, the chip is slow.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it (the fabrication basement).
+- **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this [[learning/notes/micro-context/jst-connector-families|not]]e is one rung of it (the fabrication basement).
 
-- **[[quick-context/pcb-chip-transistor-hierarchy|PCB-Chip-Transistor Hierarchy]]** — The broader context of how metal interconnects fit into the full packaging stack from transistors to PCB; metal interconnects are the first level of "fanning out" connections from billions of transistors to thousands of bond pads.
+- **[[learning/notes/quick-context/pcb-chip-transistor-hierarchy|PCB-Chip-Transistor Hierarchy]]** — The broader context of how metal interconnects fit into the full packaging stack from transistors to PCB; metal interconnects are the first level of "fanning out" connections from [[learning/notes/quick-context/transistor|billions of transistors]] to thousands of bond pads.
 
 - **Photolithography** — The process used to pattern each metal layer; understanding lithography explains why wire pitch has physical limits and why each new "nm node" is a manufacturing breakthrough.
 
 - **RC Delay** — Resistance (R) × Capacitance (C) determines signal delay; this is the key equation for why thinner wires and tighter spacing hurt performance.
 
-- **Power Delivery Network (PDN)** — The top metal layers form a grid delivering power to transistors; poor PDN design causes voltage droop and chip failure.
+- **Power Delivery Network (PDN)** — The top metal layers form a grid delivering power to transistors; poor PDN design causes [[learning/notes/quick-context/voltage|voltage]] droop and chip failure.
 
-- **[[quick-context/electromigration|Electromigration]]** — The phenomenon where current flowing through thin wires physically moves metal atoms, eventually breaking the wire; this limits how much current each wire can safely carry and becomes more critical as wire cross-sections shrink.
+- **[[learning/notes/quick-context/electromigration|Electromigration]]** — The phenomenon where current flowing through thin wires physically moves metal atoms, eventually breaking the wire; this limits how much current each wire can safely carry and becomes more critical as wire cross-sections shrink.
 
 </details>
 
@@ -308,7 +308,7 @@ More metal layers don't automatically mean faster. While extra layers provide mo
 **Q5:** How does the interconnect bottleneck relate to the broader trend of "More than Moore" packaging innovations like chiplets and 3D stacking mentioned in the PCB-chip hierarchy?
 <details>
 <summary>Answer</summary>
-As interconnects within a single die hit scaling limits, designers are moving communication *between* dies (chiplets connected via interposers or stacked vertically) rather than trying to cram everything onto one die with impossibly long wires. This "More than Moore" approach uses packaging innovation (multiple dies with shorter interconnects each) rather than fighting physics by making wires ever thinner. The interconnect bottleneck on a single die directly motivates splitting designs across multiple dies. See: What Outsiders Get Wrong and [[quick-context/pcb-chip-transistor-hierarchy]] (The Key Tension section)
+As interconnects within a single die hit scaling limits, designers are moving communication *between* dies (chiplets connected via interposers or stacked vertically) rather than trying to cram everything onto one die with impossibly long wires. This "More than Moore" approach uses packaging innovation (multiple dies with shorter interconnects each) rather than fighting physics by making wires ever thinner. The interconnect bottleneck on a single die directly motivates splitting designs across multiple dies. See: What Outsiders Get Wrong and [[learning/notes/quick-context/pcb-chip-transistor-hierarchy]] (The Key Tension section)
 </details>
 
 </details>

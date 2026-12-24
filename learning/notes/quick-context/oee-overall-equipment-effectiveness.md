@@ -3,7 +3,7 @@ topic: OEE (Overall Equipment Effectiveness)
 created: 2026-01-14
 ---
 
-> **Related:** [[quick-context/teep]] | [[quick-context/isa-95-levels]]
+> **Related:** [[learning/notes/quick-context/teep]] | [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool]] | [[learning/notes/quick-context/bond-pad]] | [[learning/notes/quick-context/d-flip-flop]] | [[learning/notes/quick-context/plc-vs-software]]
 
 > **TL;DR:** OEE decomposes equipment losses into Availability, Performance, and Quality—multiplied together—revealing whether you're losing capacity to breakdowns, slow cycles, or defects.
 
@@ -61,7 +61,7 @@ OEE = 90% x 92.6% x 95% = **79.2%**
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
 The central tension is between OEE as a diagnostic tool versus OEE as a target to be gamed. When you tie bonuses or plant rankings to OEE numbers, Goodhart's Law kicks in hard. Operators learn to run slightly under ideal cycle time to avoid jams (sacrificing performance to protect availability), maintenance teams classify changeovers as "planned downtime" to exclude them from availability losses, and quality inspectors get pressure to pass borderline product.
 
@@ -77,7 +77,7 @@ World-class OEE is often cited as 85%, but this is nearly meaningless across ind
 **Bottling Line Analysis:**
 
 A beverage company's bottling line shows 68% OEE. Breaking it down:
-- Availability: 85% (15% lost to changeovers between SKUs and two breakdown events)
+- Availability: 85% (15% lost to changeovers between SKUs and [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] breakdown events)
 - Performance: 88% (minor jams causing micro-stops, running 10% under ideal speed)
 - Quality: 91% (startup losses after each changeover, occasional fill-level rejects)
 
@@ -89,15 +89,15 @@ A beverage company's bottling line shows 68% OEE. Breaking it down:
 
 Without OEE decomposition, management might have blamed "old equipment" and requested capital for a new line. The data showed the existing line could reach 80%+ OEE with changeover reduction and jam elimination—no capital required.
 
-**The one thing most outsiders get wrong about this is...** thinking 85% OEE is a universal target. World-class for a dedicated single-product line might be 95%; world-class for a high-mix job shop with 50 changeovers per day might be 55%. The number is meaningless without context—OEE is a diagnostic tool for identifying loss categories, not a leaderboard for comparing dissimilar operations.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** thinking 85% OEE is a universal target. World-class for a dedicated single-product line might be 95%; world-class for a high-mix job shop with 50 changeovers per day might be 55%. The number is meaningless without context—OEE is a diagnostic tool for identifying loss categories, [[learning/notes/micro-context/can-bus-termination|not]] a leaderboard for comparing dissimilar operations.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/teep]]** - Extends OEE to measure against all calendar time, revealing hidden capacity in unscheduled hours
-- **[[quick-context/isa-95-levels]]** - Level 3 MES systems are where OEE calculations typically live and get reported
+- **[[learning/notes/quick-context/teep]]** - Extends OEE to measure against all calendar time, revealing [[learning/notes/quick-context/teep|hidden capacity]] in unscheduled hours
+- **[[learning/notes/quick-context/isa-95-levels]]** - [[learning/notes/quick-context/isa-95-levels|Level 3]] MES systems are where OEE calculations typically live and get reported
 
 </details>
 
@@ -113,7 +113,7 @@ OEE = 95% x 70% x 98% = 65.2%. Focus on Performance—it's the weakest factor at
 **Q2:** Why might a plant with 60% OEE actually be performing well, while one at 80% OEE is underperforming?
 <details>
 <summary>Answer</summary>
-Context matters enormously. A high-mix job shop with 200 SKUs and constant changeovers at 60% OEE might be excellent—changeovers are inherent to the business model. A dedicated single-product line at 80% OEE might be underperforming if similar lines in the industry achieve 90%+. OEE must be benchmarked against comparable operations, not arbitrary targets.
+Context matters enormously. A high-mix job shop with 200 SKUs and constant changeovers at 60% OEE might be excellent—changeovers are inherent to the business model. A dedicated single-product line at 80% OEE might be underperforming if similar lines in the industry achieve 90%+. OEE must be benchmarked against comparable operations, [[learning/notes/micro-context/jst-connector-families|not]] arbitrary targets.
 </details>
 
 **Q3:** How does Goodhart's Law manifest when OEE is tied to bonuses?

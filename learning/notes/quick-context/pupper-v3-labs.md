@@ -5,9 +5,9 @@ created: 2026-03-10
 
 # Pupper v3 Labs — CS123 Robotics Curriculum (Labs 1-7)
 
-> **Related:** [[quick-context/pupper-brain]] | [[quick-context/pupper-bom-control-board]] | [[quick-context/ros2-architecture]]
+> **Related:** [[learning/notes/quick-context/pupper-bom-control-board]] | [[learning/notes/quick-context/pupper-lab3-inverse-kinematics]] | [[learning/notes/quick-context/pupper-lab5-neural-controller]] | [[learning/notes/quick-context/pupper-lab7-vision-tracking]] | [[learning/notes/quick-context/ros2-architecture]]
 >
-> **Individual Labs:** [[quick-context/pupper-lab1-pid-control]] | [[quick-context/pupper-lab2-forward-kinematics]] | [[quick-context/pupper-lab3-inverse-kinematics]] | [[quick-context/pupper-lab4-gait-control]] | [[quick-context/pupper-lab5-neural-controller]] | [[quick-context/pupper-lab6-llm-voice-control]] | [[quick-context/pupper-lab7-vision-tracking]]
+> **Individual Labs:** [[learning/notes/quick-context/pupper-lab1-pid-control]] | [[learning/notes/quick-context/pupper-lab2-forward-kinematics]] | [[learning/notes/quick-context/pupper-lab3-inverse-kinematics]] | [[learning/notes/quick-context/pupper-lab4-gait-control]] | [[learning/notes/quick-context/pupper-lab5-neural-controller]] | [[learning/notes/quick-context/pupper-lab6-llm-voice-control]] | [[learning/notes/quick-context/pupper-lab7-vision-tracking]]
 
 > **TL;DR:** Seven progressive labs that take you from controlling a single motor joint with PID to a fully autonomous voice-controlled quadruped that sees, tracks, and responds to spoken commands. Labs 1-4 build classical robotics foundations (PID, forward kinematics, inverse kinematics, gait control), Lab 5 replaces hand-tuned control with RL-trained neural policies, and Labs 6-7 add LLM voice control and computer vision for a complete autonomy stack.
 
@@ -20,8 +20,8 @@ Building a walking, seeing, talking robot requires knowledge spanning control th
 | Term | Definition |
 |------|------------|
 | **PD Control** | Proportional-Derivative controller that computes torque as $\tau = K_p(q_{target} - q) + K_d(\dot{q}_{target} - \dot{q})$ — the foundation of Labs 1, 3, and 4 |
-| **Forward Kinematics (FK)** | Computing end-effector (foot) position from joint angles using chained 4x4 homogeneous transformation matrices — Lab 2's core concept, reused in every subsequent lab |
-| **Inverse Kinematics (IK)** | Finding joint angles that place the foot at a desired position — Lab 3 solves this via gradient descent on the FK cost function |
+| **Forward Kinematics (FK)** | Computing end-effector (foot) position from joint angles using chained [[learning/notes/quick-context/pupper-lab2-forward-kinematics|4x4 homogeneous transformation matrices]] — Lab 2's core concept, reused in every subsequent lab |
+| **[[learning/notes/quick-context/robotic-arm-api-levels|Inverse Kinematics (IK)]]** | Finding joint angles that place the foot at a desired position — Lab 3 solves this via gradient descent on the FK cost function |
 | **Karel** | The `KarelPupper` class (Labs 6-7) that wraps ROS2 Twist commands into simple actions (`move_forward`, `bark`, `begin_tracking`) so an LLM can control the robot through function calls |
 | **State Machine** | Lab 7's IDLE/SEARCH/TRACK controller that transitions between rotating to find a target, and using proportional control to follow it based on camera detections |
 
@@ -90,7 +90,7 @@ Runs a 200 Hz PD loop for joint tracking and a 20 Hz IK loop for trajectory upda
 Extends Labs 2-3 to all 4 legs for coordinated walking. Key tasks:
 
 - Implement FK for all 4 legs (front-right, front-left, back-right, back-left) with correct hip offsets
-- Define trotting gait: diagonal leg pairs move in sync (FR+BL swing while FL+BR stance)
+- De[[learning/notes/micro-context/thread-pitch-screws|fine]] trotting gait: diagonal leg pairs move in sync (FR+BL swing while FL+BR stance)
 - Pre-cache all target joint positions for one gait cycle to avoid real-time IK cost
 - Interpolate triangle trajectories per leg with phase offsets
 
@@ -140,7 +140,7 @@ Adds computer vision for autonomous object tracking, combining everything from p
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> — Classical control vs. learned control</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> — Classical control vs. learned control</summary>
 
 The lab sequence reveals a fundamental tension in robotics:
 
@@ -227,16 +227,16 @@ The ROS2 topic graph for the full Lab 7 system:
                                  ──> CAN bus → motors
 ```
 
-**The one thing most outsiders get wrong about this is...** thinking the LLM directly controls the motors. It doesn't. The LLM is three abstraction layers removed from the hardware: it outputs text commands → parsed into Karel function calls → which publish ROS2 Twist messages → which the neural controller converts to joint angles. This layering is essential — an LLM operating at ~500ms latency can't control a 1kHz motor loop, but it can make high-level decisions that the real-time layers execute reliably.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** thinking the LLM directly controls the motors. It doesn't. The LLM is three abstraction layers removed from the hardware: it outputs text commands → parsed into Karel function calls → which publish ROS2 Twist messages → which the neural controller converts to joint angles. This layering is essential — an LLM operating at ~500ms latency can't control a 1kHz motor loop, but it can make high-level decisions that the real-time layers execute reliably.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/pupper-brain]]** — The [[micro-context/stm32-microcontroller|dual-STM32]] + Raspberry Pi hardware architecture that Labs 1-4 run on directly. The 1kHz control loop described there is what executes the PD control from Lab 1 and the joint targets from Labs 3-5.
-- **[[quick-context/pupper-bom-control-board]]** — Every physical component on the board: the [[micro-context/can-bus-transceiver|CAN transceivers]] that carry joint commands, the [[small-context/imu-robot-balance-sensing|BNO086 IMU]] that Lab 5's neural policy reads for balance, and the [[micro-context/buck-converter|buck converter]] powering it all.
-- **[[quick-context/ros2-architecture|ROS2 (Robot Operating System 2)]]** — The middleware framework all labs use. Nodes communicate via topics (pub/sub), services, and actions. Key message types: `JointState`, `Float64MultiArray`, `Twist`, `Detection2DArray`. See the dedicated quick-context for the full node graph and topic map.
+- **[[learning/notes/quick-context/pupper-brain]]** — The [[learning/notes/micro-context/stm32-microcontroller|dual-STM32]] + Raspberry Pi hardware architecture that Labs 1-4 run on directly. The 1kHz control loop described there is what executes the PD control from Lab 1 and the joint targets from Labs 3-5.
+- **[[learning/notes/quick-context/pupper-bom-control-board]]** — Every physical component on the board: the [[learning/notes/micro-context/can-bus-transceiver|CAN transceivers]] that carry joint commands, the BNO086 IMU that Lab 5's neural policy reads for balance, and the [[learning/notes/micro-context/buck-converter|buck converter]] powering it all.
+- **[[learning/notes/quick-context/ros2-architecture|ROS2 (Robot Operating System 2)]]** — The middleware framework all labs use. Nodes communicate via topics (pub/sub), services, and actions. Key message types: `JointState`, `Float64MultiArray`, `Twist`, `Detection2DArray`. See the dedicated quick-context for the full node graph and topic map.
 - **MuJoCo** — Physics simulator used in Lab 5 for training RL policies before transferring to the real robot (sim-to-real).
 - **Hailo AI Accelerator** — Edge AI chip used in Lab 7 for running YOLOv5 object detection at low power on the robot.
 - **OpenAI Realtime API** — WebSocket-based voice API used in Labs 6-7, replacing the traditional Whisper + GPT + TTS pipeline with a single low-latency connection.
@@ -249,7 +249,7 @@ The ROS2 topic graph for the full Lab 7 system:
 **Q1:** Why does Lab 3 use gradient descent for inverse kinematics instead of an analytical (closed-form) solution?
 <details>
 <summary>Answer</summary>
-Numerical IK via gradient descent generalizes to any robot geometry without requiring derivation of closed-form equations (which may not exist for some configurations). It also naturally handles the cost-function formulation where you can add constraints (joint limits, obstacle avoidance) by adding penalty terms. The tradeoff is speed — gradient descent requires many FK evaluations per IK solve, which is why Lab 3 runs IK at only 20 Hz while the PD loop runs at 200 Hz.
+Numerical IK via gradient descent generalizes to any robot geometry without requiring derivation of closed-form equations (which may [[learning/notes/micro-context/can-bus-termination|not]] exist for some configurations). It also naturally handles the cost-function formulation where you can add constraints (joint limits, obstacle avoidance) by adding penalty terms. The tradeoff is speed — gradient descent requires many FK evaluations per IK solve, which is why Lab 3 runs IK at only 20 Hz while the PD loop runs at 200 Hz.
 </details>
 
 **Q2:** In Lab 4's trotting gait, why do diagonal leg pairs (FR+BL, FL+BR) swing together rather than adjacent legs?
@@ -258,7 +258,7 @@ Numerical IK via gradient descent generalizes to any robot geometry without requ
 Diagonal pairing (trotting) keeps the robot statically stable — at any instant, two diagonally opposite feet are on the ground, forming a support line that passes under the center of mass. If same-side (ipsilateral) legs swung together (pacing), the robot would rock side to side. If both front legs and both hind legs swung together (bounding), the robot would pitch forward and backward. Trotting is the most stable two-phase gait for quadrupeds.
 </details>
 
-**Q3:** Lab 5's neural controller uses `repeat_action: 10` at a 520 Hz update rate. What effective control frequency does the neural network run at, and why not run it faster?
+**Q3:** Lab 5's neural controller uses `repeat_action: 10` at a 520 Hz update rate. What effective control frequency does the neural network run at, and why [[learning/notes/micro-context/jst-connector-families|not]] run it faster?
 <details>
 <summary>Answer</summary>
 $520 / 10 = 52$ Hz (the config intentionally runs slightly above 500 Hz to land at exactly ~50 Hz for the neural controller). The neural network doesn't run faster because: (1) RL policies are trained at a specific frequency in simulation — running at a different frequency changes the dynamics and the policy may fail, (2) neural network inference has non-trivial compute cost on the Pi, and (3) the policy outputs position targets that the lower-level PD controller tracks at full rate, so ~50 Hz is sufficient for locomotion commands.
@@ -267,7 +267,7 @@ $520 / 10 = 52$ Hz (the config intentionally runs slightly above 500 Hz to land 
 **Q4:** In Lab 7's state machine, why use a timeout-based transition to SEARCH instead of immediately switching when no detection is found in a single frame?
 <details>
 <summary>Answer</summary>
-Object detection is noisy — the detector can miss the target for a few frames even when it's clearly visible (occlusion, motion blur, inference latency). Immediately switching to SEARCH on a single missed frame would cause erratic behavior: the robot would start spinning every time the detector blinks. The timeout (typically 1-2 seconds) provides hysteresis, keeping the robot in TRACK mode through brief detection dropouts and only switching to SEARCH when the target is genuinely lost.
+Object detection is noisy — the detector can miss the target for a few frames even when it's clearly visible (occlusion, motion blur, inference latency). Immediately switching to SEARCH on a single missed frame would cause erratic behavior: the robot would start [[learning/notes/micro-context/spi|spi]]nning every time the detector blinks. The timeout (typically 1-2 seconds) provides [[learning/notes/micro-context/schmitt-trigger-hysteresis|hysteresis]], keeping the robot in TRACK mode through brief detection dropouts and only switching to SEARCH when the target is genuinely lost.
 </details>
 
 **Q5:** The system prompt in Lab 6's `realtime_voice.py` must instruct the LLM to output specific action phrases that match Karel's command parser. Why is this prompt engineering critical, and what happens if the LLM outputs free-form text instead?

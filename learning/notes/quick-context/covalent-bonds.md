@@ -4,7 +4,7 @@ created: 2026-01-20
 updated: 2026-01-21
 ---
 
-> **Related:** [[quick-context/polymer-chemical-bonds]], [[quick-context/3d-printing-filament-types]]
+> **Related:** [[learning/notes/quick-context/atoms-molecules-polymers-basics]] | [[learning/notes/quick-context/bambu-p2s-print-quality]] | [[learning/notes/quick-context/3d-printing-filament-types]] | [[learning/notes/quick-context/chemical-bonds-spectrum]] | [[learning/notes/quick-context/hydrogen-bonds-beginners]]
 
 > **TL;DR:** Covalent bonds form when atoms share electrons to complete their outer shells, creating the strong intra-molecular connections that hold polymer chains together—these bonds never break during normal 3D printing.
 
@@ -12,7 +12,7 @@ updated: 2026-01-21
 
 ## The Core Problem: Why Atoms Need to Share
 
-Everything around you—your desk, your skin, your 3D printer filament—is made of atoms that need to stick together somehow. Covalent bonds solve the fundamental problem of **how atoms hold onto each other strongly enough to form stable molecules and materials**. Without covalent bonds, there would be no water, no plastics, no DNA, no you. Atoms have electrons orbiting them, and most atoms are "unhappy" (unstable) unless they have a specific number of electrons in their outer shell—typically 8, called the "octet rule." The problem: most atoms don't naturally have 8. The solution: **share electrons with a neighbor**. When two atoms share electrons, both get to "count" those shared electrons toward their octet, and the sharing creates an attractive force that locks them together. If covalent bonds didn't exist, matter would only exist as isolated atoms or the relatively weak arrangements formed by other bond types—no complex molecules, no polymers, no life.
+Everything around you—your desk, your skin, your 3D printer filament—is made of atoms that need to stick together somehow. Covalent bonds solve the fundamental problem of **how atoms hold onto each other strongly enough to form stable molecules and materials**. Without covalent bonds, there would be no water, no plastics, no DNA, no you. Atoms have electrons orbiting them, and most atoms are "unhappy" (unstable) unless they have a specific number of electrons in their outer shell—typically 8, called the "octet rule." The problem: most atoms don't naturally have 8. The solution: **share electrons with a neighbor**. When [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] atoms share electrons, both get to "count" those shared electrons toward their octet, and the sharing creates an attractive force that locks them together. If covalent bonds didn't exist, matter would only exist as isolated atoms or the relatively weak arrangements formed by other bond types—no complex molecules, no polymers, no life.
 
 ```
     LONELY ATOMS (UNSTABLE)              BONDED ATOMS (STABLE)
@@ -33,11 +33,11 @@ Everything around you—your desk, your skin, your 3D printer filament—is made
 
 | Term | Definition |
 |------|------------|
-| **[[quick-context/subatomic-particles\|Electron]]** | A tiny negatively-charged [[quick-context/subatomic-particles\|subatomic particle]] that orbits atoms and gets shared in covalent bonds |
-| **[[quick-context/atoms-molecules-polymers-basics\|Polymer]]** | A long chain molecule made of repeating units (monomers) connected by covalent bonds—what your 3D printer filament is made of |
+| **Electron** | A tiny negatively-charged subatomic particle that orbits atoms and gets shared in covalent bonds |
+| **Polymer** | A long chain molecule made of repeating units (monomers) connected by covalent bonds—what your 3D printer filament is made of |
 | **Monomer** | The single repeating unit that links together to form a polymer chain (like a single LEGO brick) |
 | **Cross-linking** | When polymer chains form covalent bonds sideways to neighboring chains, creating a rigid network |
-| **Thermoplastic** | A polymer that softens when heated and hardens when cooled (reversible)—what FDM 3D printing uses |
+| **[[learning/notes/quick-context/atoms-molecules-polymers-basics|Thermoplastic]]** | A polymer that softens when heated and hardens when cooled (reversible)—what FDM 3D printing uses |
 
 <details>
 <summary><strong>How It Works</strong></summary>
@@ -174,7 +174,7 @@ Carbon has 4 outer electrons, needs 4 more → forms 4 bonds
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong></summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong></summary>
 
 Practitioners in materials science and polymer chemistry constantly wrestle with the tradeoff between **bond strength and material flexibility**. Stronger covalent bonds (like triple bonds) or more cross-linking between polymer chains creates harder, more rigid, more heat-resistant materials—but also more brittle ones that crack under stress. Fewer bonds or single bonds create flexible, stretchy materials—but they melt easier and can deform permanently. In 3D printing, this shows up directly: **PLA** (polylactic acid) has relatively simple polymer chains with limited cross-linking, making it easy to print at low temperatures but brittle. **ABS** has a more complex structure that's tougher but needs higher temps and tends to warp. The holy grail is engineering polymers that balance these properties—strong where needed, flexible where needed, printable at reasonable temperatures.
 
@@ -247,7 +247,7 @@ Here's the chemical reality in a simplified molecular view:
     Before heating:
     ========================================
     Chain A: --[*]--[*]--[*]--[*]--[*]--
-                ↕↕↕  ↕↕↕  ↕↕↕  ↕↕↕        ← weak attractions ([[quick-context/van-der-waals-forces|van der Waals]])
+                ↕↕↕  ↕↕↕  ↕↕↕  ↕↕↕        ← weak attractions ([[learning/notes/quick-context/van-der-waals-forces|van der Waals]])
     Chain B: --[*]--[*]--[*]--[*]--[*]--
                 ↕↕↕  ↕↕↕  ↕↕↕  ↕↕↕
     Chain C: --[*]--[*]--[*]--[*]--[*]--
@@ -268,7 +268,7 @@ Here's the chemical reality in a simplified molecular view:
     ↕↕↕      = WEAK FORCES (easily overcome by heat, ~5 kJ/mol)
 ```
 
-**The one thing most outsiders get wrong about this is...** thinking that melting plastic "breaks" the molecular bonds. It doesn't. When you heat PLA in your 3D printer, you're only overcoming the weak attractions *between* polymer chains, letting them slide past each other. The strong covalent bonds *within* each chain stay completely intact. That's why you can melt and re-solidify thermoplastics repeatedly—you're never actually breaking and reforming the covalent bonds, just letting the chains move around. (This is also why recycling thermoplastics works, but why you can't "un-cure" epoxy or vulcanized rubber—those have permanent cross-links.)
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** thinking that melting plastic "breaks" the molecular bonds. It doesn't. When you heat PLA in your 3D printer, you're only overcoming the weak attractions *between* polymer chains, letting them slide past each other. The strong covalent bonds *within* each chain stay completely intact. That's why you can melt and re-solidify thermoplastics repeatedly—you're never actually breaking and reforming the covalent bonds, just letting the chains move around. (This is also why recycling thermoplastics works, but why you can't "un-cure" epoxy or vulcanized rubber—those have permanent cross-links.)
 
 </details>
 
@@ -277,14 +277,14 @@ Here's the chemical reality in a simplified molecular view:
 
 Related concepts that connect to covalent bonds:
 
-- [[quick-context/atoms-molecules-polymers-basics]] — Foundation for understanding what atoms and molecules are and how they build into larger structures like polymers
-- [[quick-context/polymer-chemical-bonds]] — Deeper dive into how covalent bonds specifically work within polymer chains and determine material properties
-- [[quick-context/hydrogen-bonds-beginners]] — A weaker type of bond that works alongside covalent bonds to influence material behavior (like water's unique properties)
-- [[quick-context/van-der-waals-forces]] — The weak attractions between polymer chains that you overcome when melting thermoplastics
-- [[quick-context/dipole-dipole-interactions]] — Another type of intermolecular force that affects how polymer chains interact with each other
-- [[quick-context/biology-fundamentals]] — Covalent bonds form the backbone of all biological molecules: peptide bonds in proteins, phosphodiester bonds in DNA, glycosidic bonds in carbohydrates
-- [[quick-context/subatomic-particles]] — Explains what electrons are, why atoms have specific numbers of them in outer shells, and why carbon with 4 outer electrons can form 4 bonds
-- [[small-context/glass-vs-plastic-uv-degradation]] — Bond dissociation energy in action: UV photons break C–C covalent bonds (346 kJ/mol) in plastics but can't reach Si–O bonds (452 kJ/mol) in glass
+- [[learning/notes/quick-context/atoms-molecules-polymers-basics]] — Foundation for understanding what atoms and molecules are and how they build into larger structures like polymers
+- [[learning/notes/quick-context/polymer-chemical-bonds]] — Deeper dive into how covalent bonds specifically work within polymer chains and determine material properties
+- [[learning/notes/quick-context/hydrogen-bonds-beginners]] — A weaker type of bond that works alongside covalent bonds to influence material behavior (like water's unique properties)
+- [[learning/notes/quick-context/van-der-waals-forces]] — The weak attractions between polymer chains that you overcome when melting thermoplastics
+- [[learning/notes/quick-context/dipole-dipole-interactions]] — A[[learning/notes/micro-context/can-bus-termination|not]]her type of intermolecular force that affects how polymer chains interact with each other
+- biology-fundamentals — Covalent bonds form the backbone of all biological molecules: peptide bonds in proteins, phosphodiester bonds in DNA, glycosidic bonds in carbohydrates
+- [[learning/notes/quick-context/subatomic-particles]] — Explains what electrons are, why atoms have specific numbers of them in outer shells, and why carbon with 4 outer electrons can form 4 bonds
+- glass-vs-plastic-uv-degradation — Bond dissociation energy in action: UV photons break C–C covalent bonds (346 kJ/mol) in plastics but can't reach Si–O bonds (452 kJ/mol) in glass
 
 </details>
 
@@ -294,7 +294,7 @@ Related concepts that connect to covalent bonds:
 **Q1:** Why don't covalent bonds break when you melt PLA filament in a 3D printer?
 <details>
 <summary>Answer</summary>
-Covalent bonds are extremely strong (~350 kJ/mol) compared to the weak intermolecular forces between polymer chains (~5 kJ/mol). The heat from your printer (around 200C) provides enough energy to overcome the weak van der Waals forces between chains, allowing them to slide past each other, but nowhere near enough energy to break the covalent bonds within the chains themselves. This is why thermoplastics can be melted and re-solidified repeatedly without degrading—the polymer chains stay intact.
+Covalent bonds are extremely strong (~350 kJ/mol) compared to the weak [[learning/notes/quick-context/chemical-bonds-spectrum|intermolecular forces]] between polymer chains (~5 kJ/mol). The heat from your printer (around 200C) provides enough energy to overcome the weak [[learning/notes/quick-context/polymer-chemical-bonds|van der Waals forces]] between chains, allowing them to slide past each other, but nowhere near enough energy to break the covalent bonds within the chains themselves. This is why thermoplastics can be melted and re-solidified repeatedly without degrading—the polymer chains stay intact.
 </details>
 
 **Q2:** What is the "octet rule" and why does it drive covalent bond formation?
@@ -306,7 +306,7 @@ The octet rule states that atoms are most stable when they have 8 electrons in t
 **Q3:** Why are cross-linked polymers more rigid and heat-resistant than linear polymers?
 <details>
 <summary>Answer</summary>
-In linear polymers, chains can slide past each other when heated because they're only held together by weak intermolecular forces. Cross-linked polymers have covalent bonds connecting chains sideways to each other, creating a rigid 3D network. Since these cross-links are covalent bonds (not weak forces), they don't break when heated—the chains can't slide, so the material stays rigid. This is why you can't melt vulcanized rubber or cured epoxy.
+In linear polymers, chains can slide past each other when heated because they're only held together by weak [[learning/notes/quick-context/glass-transition-temperature|intermolecular forces]]. Cross-linked polymers have covalent bonds connecting chains sideways to each other, creating a rigid 3D network. Since these cross-links are covalent bonds ([[learning/notes/micro-context/jst-connector-families|not]] weak forces), they don't break when heated—the chains can't slide, so the material stays rigid. This is why you can't melt vulcanized rubber or cured epoxy.
 </details>
 
 **Q4:** Carbon can form 4 covalent bonds. How does this relate to its role in polymers?

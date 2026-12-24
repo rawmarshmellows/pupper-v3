@@ -5,13 +5,13 @@ created: 2026-03-10
 
 # Pupper Lab 4 — Gait Control (Trotting Quadruped)
 
-> **Related:** [[quick-context/pupper-v3-labs]] | [[quick-context/pupper-lab3-inverse-kinematics]] | [[quick-context/pupper-lab5-neural-controller]]
+> **Related:** [[learning/notes/quick-context/pupper-lab1-pid-control]] | [[learning/notes/quick-context/pupper-lab6-llm-voice-control]] | [[learning/notes/quick-context/pupper-bom-control-board]] | [[learning/notes/quick-context/pupper-lab2-forward-kinematics]] | [[learning/notes/quick-context/pupper-lab3-inverse-kinematics]]
 
 > **TL;DR:** Lab 4 extends single-leg FK/IK from Labs 2-3 to all four legs simultaneously, coordinating them into a trotting gait where diagonal leg pairs (FR+BL, FL+BR) move in anti-phase. All target joint positions for one complete gait cycle are pre-cached via IK at startup to avoid real-time computational cost, then the 200 Hz control loop simply indexes into the cached trajectory with per-leg phase offsets.
 
 ## The Core Problem
 
-Making a quadruped robot walk requires solving three problems simultaneously: where each foot should be at every instant (trajectory planning), what joint angles achieve those foot positions (inverse kinematics), and how to coordinate four legs so the robot stays balanced (gait timing). Labs 2 and 3 solved the first two problems for a single leg — Lab 2 gave us forward kinematics to know where the foot is, Lab 3 gave us inverse kinematics to command where it should go, and a triangle trajectory to step. Lab 4's challenge is scaling this to four legs that must work in concert.
+Making a quadruped robot walk requires solving three problems simultaneously: where each foot should be at every instant (trajectory planning), what joint angles achieve those foot positions (inverse kinematics), and how to coordinate four legs so the robot stays balanced (gait timing). Labs 2 and 3 solved the first [[learning/notes/micro-context/schmitt-trigger-hysteresis|two]] problems for a single leg — Lab 2 gave us forward kinematics to know where the foot is, Lab 3 gave us inverse kinematics to command where it should go, and a triangle trajectory to step. Lab 4's challenge is scaling this to four legs that must work in concert.
 
 The trotting gait is the natural starting point for quadruped locomotion because it is the simplest dynamically stable two-phase gait. At any instant during a trot, two diagonally opposite feet are on the ground while the other two are swinging through the air. This diagonal pairing ensures the support polygon — the line connecting the two grounded feet — passes roughly under the robot's center of mass, preventing roll or pitch instability. Compare this to pacing (same-side legs swing together), which causes lateral rocking, or bounding (front pair and rear pair alternate), which causes fore-aft pitching. Trotting minimizes both failure modes, making it the most forgiving gait for a student-built controller.
 
@@ -145,7 +145,7 @@ PRE-CACHE STRUCTURE (conceptual)
 </details>
 
 <details>
-<summary><strong>The Key Tension</strong> — Pre-cached vs. real-time IK</summary>
+<summary><strong>[[learning/notes/quick-context/3d-printing-filament-types|The Key Tension]]</strong> — Pre-cached vs. real-time IK</summary>
 
 Lab 4's pre-caching strategy is a deliberate engineering tradeoff that reveals a fundamental tension in robot control: **determinism vs. adaptability**.
 
@@ -155,11 +155,11 @@ Lab 4's pre-caching strategy is a deliberate engineering tradeoff that reveals a
 
 **Determinism.** Gradient descent is iterative and its convergence time varies depending on the initial guess and target proximity. In real time, an IK solve that takes 3x longer than average could cause a missed control deadline, producing a visible hitch in the gait. Pre-cached trajectories eliminate this variability entirely — every timestep costs exactly one array lookup.
 
-**Reproducibility.** The same cache produces the same gait every time. This makes debugging straightforward: if the robot stumbles, the problem is in PD tuning or hardware, not in a non-deterministic IK solution that happened to converge to a different local minimum.
+**Reproducibility.** The same cache produces the same gait every time. This makes debugging straightforward: if the robot stumbles, the problem is in PD tuning or hardware, [[learning/notes/micro-context/can-bus-termination|not]] in a non-deterministic IK solution that happened to converge to a different local minimum.
 
 ### What You Lose
 
-**Terrain adaptation.** If the robot encounters a slope, a step, or an obstacle, the pre-cached trajectory cannot adjust. The feet will follow the same path regardless of ground contact, potentially causing slipping or stumbling.
+**Terrain adaptation.** If the robot encounters a slope, a step, or an obstacle, the pre-cached trajectory can[[learning/notes/micro-context/jst-connector-families|not]] adjust. The feet will follow the same path regardless of ground contact, potentially causing slipping or stumbling.
 
 **Velocity changes.** Changing walking speed requires either recomputing the entire cache (expensive) or interpolating between pre-computed caches at different speeds (complex). A real-time IK system could simply adjust foot targets on the fly.
 
@@ -258,19 +258,19 @@ FR JOINT ANGLES OVER ONE GAIT CYCLE
       0%    25%    50%    75%    100%
 ```
 
-**The one thing most outsiders get wrong about this is...** assuming gait control is primarily about leg trajectories. In practice, the hard part is timing coordination. A single leg following a perfect triangle trajectory is easy (Lab 3 already does it). Making four legs share a single clock, maintain precise phase relationships, and transition cleanly between stance and swing without the PD controllers fighting each other — that is where Lab 4's real complexity lives. The pre-caching strategy elegantly sidesteps per-leg IK timing jitter, but the phase offset math and hip offset transforms are where students spend most of their debugging time.
+**[[learning/notes/quick-context/epson-rc-plus-programming|The one thing most outsiders get wrong]] about this is...** assuming gait control is primarily about leg trajectories. In practice, the hard part is timing coordination. A single leg following a perfect triangle trajectory is easy (Lab 3 already does it). Making four legs share a single clock, maintain precise phase relationships, and transition cleanly between stance and swing without the PD controllers fighting each other — that is where Lab 4's real complexity lives. The pre-caching strategy elegantly sidesteps per-leg IK timing jitter, but the phase offset math and hip offset transforms are where students spend most of their debugging time.
 
 </details>
 
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[quick-context/pupper-v3-labs]]** — The full 7-lab progression. Lab 4 sits at the pivot point between single-leg control (Labs 1-3) and full-system intelligence (Labs 5-7). Everything after Lab 4 assumes a working trotting gait.
-- **[[quick-context/pupper-brain]]** — The dual-STM32 + Raspberry Pi hardware that runs this gait. The 200 Hz PD loop executes on the Pi's ROS2 stack, while the 1 kHz motor control loop runs on the STM32, meaning Lab 4's cached joint targets are downsampled and interpolated by the microcontroller firmware.
+- **[[learning/notes/quick-context/pupper-v3-labs]]** — The full 7-lab progression. Lab 4 sits at the pivot point between single-leg control (Labs 1-3) and full-system intelligence (Labs 5-7). Everything after Lab 4 assumes a working trotting gait.
+- **[[learning/notes/quick-context/pupper-brain]]** — The dual-STM32 + Raspberry Pi hardware that runs this gait. The 200 Hz PD loop executes on the Pi's ROS2 stack, while the 1 kHz motor control loop runs on the STM32, meaning Lab 4's cached joint targets are downsampled and interpolated by the [[learning/notes/micro-context/microcontroller|microcontroller]] firmware.
 - **Other quadruped gaits** — Trotting is one of many: *walking* (3 feet always grounded, slowest but most stable), *pacing* (ipsilateral pairs, used by camels), *bounding* (front/back pairs, fast but unstable), *galloping* (asymmetric, fastest). Each has different duty factors and phase relationships.
 - **Static vs. dynamic stability** — A statically stable gait keeps the center of mass within the support polygon at all times (requires 3+ feet on the ground). Trotting is only *dynamically* stable — with just 2 feet down, the robot relies on momentum and fast gait cycling to avoid falling. This is why trot speed matters: too slow and the robot tips between steps.
 - **Zero Moment Point (ZMP)** — A formal stability criterion used in humanoid and quadruped robotics. The ZMP is the point on the ground where the net moment of inertial and gravitational forces is zero. If the ZMP stays within the support polygon, the robot won't tip. Lab 4's trot doesn't explicitly compute ZMP, but the diagonal pairing implicitly keeps it near the body center.
-- **Central Pattern Generators (CPGs)** — Biological approach to gait generation inspired by neural circuits in animal spinal cords. CPGs use coupled oscillators to produce rhythmic leg motion with tunable phase relationships, offering a more biologically plausible alternative to Lab 4's waypoint interpolation.
+- **Central Pattern Generators (CPGs)** — Biological approach to gait generation in[[learning/notes/micro-context/spi|spi]]red by neural circuits in animal spinal cords. CPGs use coupled oscillators to produce rhythmic leg motion with tunable phase relationships, offering a more biologically plausible alternative to Lab 4's waypoint interpolation.
 
 </details>
 
