@@ -3,6 +3,8 @@ term: Full-Wave Bridge Rectifier
 created: 2026-02-08
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/quick-context/chemical-bonds-spectrum]] | [[learning/notes/quick-context/code-to-gates-and-bootstrapping]]
+
 
 # Full-Wave Bridge Rectifier
 

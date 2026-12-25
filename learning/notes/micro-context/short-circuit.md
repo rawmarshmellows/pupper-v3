@@ -2,6 +2,8 @@
 term: Short Circuit
 created: 2026-04-17
 ---
+> **Related:** [[learning/notes/quick-context/bare-minimal-data-storage-circuit]] | [[learning/notes/quick-context/fundamental-electronic-parts-index]] | [[learning/notes/quick-context/op-amp]] | [[learning/notes/quick-context/parallel-vs-series-voltage]] | [[learning/notes/quick-context/pcb-printed-circuit-board]]
+
 
 # Short Circuit
 

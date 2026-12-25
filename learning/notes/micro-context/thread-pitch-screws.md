@@ -2,6 +2,8 @@
 term: Thread Pitch (Screws)
 created: 2026-05-04
 ---
+> **Related:** [[learning/notes/quick-context/bga-ball-grid-array]] | [[learning/notes/quick-context/common-ic-packages]] | [[learning/notes/quick-context/dupont-jumper-wires]] | [[learning/notes/quick-context/metal-interconnect-layers]] | [[learning/notes/quick-context/substrate-ic-packaging]]
+
 
 # Thread Pitch (Screws)
 

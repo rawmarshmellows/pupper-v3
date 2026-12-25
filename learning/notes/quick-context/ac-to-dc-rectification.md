@@ -5,7 +5,7 @@ created: 2026-03-29
 
 # AC-to-DC Rectification
 
-> **Related:** [[quick-context/diode]] | [[quick-context/capacitor]] | [[quick-context/electric-current]]
+> **Related:** [[learning/notes/quick-context/diode]] | [[learning/notes/micro-context/reverse-and-forward-bias]] | [[learning/notes/quick-context/electric-current]] | [[learning/notes/micro-context/input-bias-current]] | [[learning/notes/quick-context/high-gain-amplifier-stage]]
 
 > **TL;DR:** The power grid delivers AC because transformers make it efficient to transmit, but electronics need DC -- so every power supply uses diodes (one-way valves built from PN junctions) to rectify AC into DC, then smoothing capacitors to flatten the ripple into steady voltage.
 
@@ -172,7 +172,7 @@ outlet         to ~7V AC)       (4 diodes)     (smooth)     (steady 5V)
 1. **120V AC from the wall** -- alternating 60 times/second
 2. **Transformer steps down** to ~7V AC (modern chargers use high-frequency switching instead)
 3. **Bridge rectifier** flips both halves positive: ~7V pulsating DC, minus 1.4V diode drop = ~5.6V pulsating
-4. **Filter capacitor** smooths the pulses into ~5.6V with small ripple
+4. **Filter [[learning/notes/quick-context/capacitor|capacitor]]** smooths the pulses into ~5.6V with small ripple
 5. **Voltage regulator** (linear or switching) locks the output at exactly 5.0V
 
 **The one thing most outsiders get wrong about this is...** that a "DC adapter" does not just magically change AC to DC. There is real power lost in every stage -- especially the diode drops. Two silicon diodes always in the current path means 1.4V gone as heat before you even start regulating. This is why cheap chargers get warm and why the industry moved to switch-mode power supplies with synchronous rectification (MOSFETs replacing diodes) for better efficiency.
@@ -182,7 +182,7 @@ outlet         to ~7V AC)       (4 diodes)     (smooth)     (steady 5V)
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
+- **How a Computer Works — Index-Spine** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
 
 ### Source Micro-Contexts (Glossary Stubs)
 

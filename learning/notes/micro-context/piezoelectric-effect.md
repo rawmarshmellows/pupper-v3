@@ -2,6 +2,8 @@
 term: Piezoelectric Effect
 created: 2026-03-27
 ---
+> **Related:** [[learning/notes/micro-context/coriolis-effect]] | [[learning/notes/quick-context/electricity-generation]]
+
 
 # Piezoelectric Effect
 
