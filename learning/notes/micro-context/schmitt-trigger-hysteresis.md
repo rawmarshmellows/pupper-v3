@@ -2,6 +2,8 @@
 term: Schmitt Trigger & Hysteresis
 created: 2026-06-07
 ---
+> **Related:** [[learning/notes/quick-context/comparator]] | [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement]] | [[learning/notes/quick-context/oscilloscope-and-multimeter]]
+
 
 # Schmitt Trigger & Hysteresis
 

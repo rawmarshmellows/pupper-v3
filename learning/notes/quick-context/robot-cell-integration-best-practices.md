@@ -3,7 +3,7 @@ topic: Robot Cell Integration Best Practices, Tools, Methods, and VLM Potential
 created: 2026-01-16
 ---
 
-> **Related:** [[quick-context/epson-rc-plus-programming]] | [[quick-context/robotic-arm-api-levels]] | [[quick-context/plc-vs-software-control]] | [[quick-context/integration-failure-modes-solutions]]
+> **Related:** [[learning/notes/quick-context/integration-failure-modes-solutions]] | [[learning/notes/quick-context/voltage-thermodynamics-electrolysis]] | [[learning/notes/quick-context/whitespace-mapping]] | [[learning/notes/quick-context/op-amp]] | [[learning/notes/quick-context/parallel-vs-series-voltage]]
 
 > **TL;DR:** Robot cell integration requires structured handshakes, state machines (PackML), virtual commissioning, and rigorous I/O documentation to prevent deadlocks, race conditions, and unrecoverable states that halt production.
 
@@ -33,7 +33,7 @@ The core methods are: **structured handshakes** (explicit signal exchanges where
 **Tools of the trade include:**
 
 - **PLC programming environments**: Rockwell Studio 5000, Siemens TIA Portal
-- **Robot IDEs**: Fanuc Roboguide, ABB RobotStudio, EPSON RC+
+- **Robot IDEs**: Fanuc Roboguide, ABB RobotStudio, [[learning/notes/quick-context/epson-rc-plus-programming|EPSON]] RC+
 - **Industrial protocol analyzers**: Wireshark with EtherNet/IP dissectors
 - **Digital twin platforms**: Visual Components, Siemens Process Simulate, RoboDK
 

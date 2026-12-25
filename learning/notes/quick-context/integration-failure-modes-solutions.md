@@ -3,7 +3,7 @@ topic: Solving Robot Cell Integration Failure Modes
 created: 2026-01-17
 ---
 
-> **Related:** [[quick-context/plc-vs-software-control]] | [[quick-context/robot-cell-integration-best-practices]]
+> **Related:** [[learning/notes/quick-context/robot-cell-integration-best-practices]] | [[learning/notes/quick-context/pupper-lab7-vision-tracking]] | [[learning/notes/quick-context/pupper-v3-labs]] | [[learning/notes/quick-context/bare-minimal-data-storage-circuit]] | [[learning/notes/quick-context/code-to-gates-and-bootstrapping]]
 
 > **TL;DR:** Five architectural patterns (watchdog timers, two-phase handshakes, debouncing, state persistence, and margin monitoring) prevent the deadlocks, race conditions, and cascade failures that plague robot cells in production.
 
@@ -495,7 +495,7 @@ analyzers:
 
 ## When to Use ROS2 vs. PLC for Failure Mode Handling
 
-| Failure Mode | ROS2 Good For | PLC Required For |
+| Failure Mode | [[learning/notes/quick-context/ros2-architecture|ROS2]] Good For | PLC Required For |
 |--------------|---------------|------------------|
 | **Deadlock** | Coordination timeouts, non-safety handshakes | Safety interlocks, E-stop circuits |
 | **Race Conditions** | High-level sequencing, goal management | Microsecond I/O timing, fieldbus sync |

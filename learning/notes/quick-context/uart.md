@@ -5,7 +5,7 @@ created: 2026-04-08
 
 # UART — Universal Asynchronous Receiver/Transmitter
 
-> **Related:** [[quick-context/embedded-communication-protocols]] | [[quick-context/from-vacuum-tubes-to-coding-on-screens]] | [[quick-context/usb-peripheral-hardware]]
+> **Related:** [[learning/notes/quick-context/embedded-communication-protocols]] | [[learning/notes/quick-context/switches-to-registers-storing-data]] | [[learning/notes/quick-context/3d-printer-hotends]] | [[learning/notes/quick-context/3d-printing-slicer-settings]] | [[learning/notes/quick-context/bare-minimal-data-storage-circuit]]
 
 > **TL;DR:** A UART is a hardware peripheral that converts between serial (one-bit-at-a-time on a wire) and parallel (a full byte on the CPU's data bus). It's the oldest and simplest serial protocol still in widespread use — two wires (TX and RX), no clock wire, and both sides must pre-agree on a baud rate. Internally, the key component is a **shift register**: a chain of flip-flops that captures bits one at a time from the wire and, once a full byte is assembled, latches it into a data register the CPU can read. UARTs were originally separate chips (the Western Digital WD1402A in 1971, then the National Semiconductor INS8250 and NS16550), but today they're built into virtually every [[micro-context/stm32-microcontroller|microcontroller]] as on-chip peripherals.
 
@@ -317,7 +317,7 @@ Under the hood, `HAL_UART_Receive_IT` enables the UART's RXNE interrupt. When a 
 2. The byte latches into the data register → RXNE flag set → IRQ fires
 3. The HAL's ISR reads the data register → clears RXNE → calls your callback
 
-**Baud rate generation on STM32:** The STM32's UART peripheral divides the peripheral bus clock (APB clock) to produce the baud rate. For 115200 baud with 16× oversampling on a 72 MHz APB clock:
+**Baud rate generation on [[learning/notes/micro-context/stm32-microcontroller|STM32]]:** The STM32's UART peripheral divides the peripheral bus clock (APB clock) to produce the baud rate. For 115200 baud with 16× oversampling on a 72 MHz APB clock:
 
 $$\text{USARTDIV} = \frac{f_{\text{APB}}}{16 \times \text{baud}} = \frac{72{,}000{,}000}{16 \times 115{,}200} = 39.0625$$
 
@@ -330,7 +330,7 @@ The integer part (39) goes in BRR[15:4], the fraction (0.0625 × 16 = 1) goes in
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
+- **How a Computer Works — Index-Spine** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
 
 - **[[quick-context/embedded-communication-protocols]]** — The full comparison of UART, I2C, SPI, CAN, RS-232, RS-485, 1-Wire, USB, and I3C. Covers when to choose each protocol and the tradeoffs between them. UART is the simplest entry in this comparison.
 

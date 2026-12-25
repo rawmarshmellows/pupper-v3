@@ -2,6 +2,8 @@
 term: Tail Current
 created: 2026-04-02
 ---
+> **Related:** [[learning/notes/quick-context/differential-pair]] | [[learning/notes/micro-context/ac-dc-current]] | [[learning/notes/micro-context/current-electrons-per-second]] | [[learning/notes/micro-context/current-inductor-capacitor-relationship]] | [[learning/notes/micro-context/current-mirror]]
+
 
 # Tail Current
 

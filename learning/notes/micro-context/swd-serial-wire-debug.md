@@ -3,6 +3,8 @@ term: SWD (Serial Wire Debug)
 created: 2026-03-25
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/micro-context/4-wire-kelvin-measurement]] | [[learning/notes/quick-context/bond-pad]] | [[learning/notes/quick-context/usb-peripheral-hardware]] | [[learning/notes/quick-context/wire-bonding]]
+
 
 # SWD (Serial Wire Debug)
 

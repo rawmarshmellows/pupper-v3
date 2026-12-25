@@ -2,10 +2,12 @@
 term: Common-Mode Rejection Ratio (CMRR)
 created: 2026-06-07
 ---
+> **Related:** [[learning/notes/micro-context/input-common-mode-range]] | [[learning/notes/quick-context/differential-pair]] | [[learning/notes/micro-context/power-supply-rejection-ratio]] | [[learning/notes/quick-context/bambu-p2s-print-quality]] | [[learning/notes/quick-context/bare-minimal-data-storage-circuit]]
+
 
 # Common-Mode Rejection Ratio ($CMRR$)
 
-> **See also:** [[quick-context/comparator-specification]] | [[micro-context/tail-current]] | [[quick-context/differential-pair]] | [[small-context/decibels-across-domains]]
+> **See also:** [[quick-context/comparator-specification]] | [[micro-context/tail-current]] | [[quick-context/differential-pair]] | 
 
 **Definition:** A measure (in dB) of how well a differential amplifier or comparator ignores a voltage applied *equally* to both inputs, responding only to the *difference* between them.
 

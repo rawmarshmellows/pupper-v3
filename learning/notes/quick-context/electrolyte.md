@@ -4,7 +4,7 @@ created: 2026-01-22
 updated: 2026-01-22
 ---
 
-> **Related:** [[quick-context/electrolysis]] | [[quick-context/making-electrolytes]] | [[quick-context/electrodes]]
+> **Related:** [[learning/notes/quick-context/making-electrolytes]] | [[learning/notes/quick-context/electrolysis]] | [[learning/notes/quick-context/subatomic-particles]]
 
 > **TL;DR:** Electrolytes are substances (acids, bases, or salts) that dissolve in water to release free ions, enabling the liquid to conduct electricity; pure water is essentially an insulator, but adding an electrolyte can increase conductivity by 500,000x.
 
@@ -217,7 +217,7 @@ Comparison of Common Electrolytes:
 
 - **[[quick-context/making-electrolytes]]** — Detailed guide on how acids, bases, and salts create electrolytes through dissociation.
 
-- **[[quick-context/electrodes]]** — The cathode and anode where ions exchange electrons; electrolytes deliver ions to these surfaces.
+- **[[quick-context/electrodes]]** — The [[learning/notes/micro-context/cathode|cathode]] and [[learning/notes/micro-context/anode|anode]] where ions exchange electrons; electrolytes deliver ions to these surfaces.
 
 - **[[quick-context/cations-and-reduction]]** — Positive ions (cations) in the electrolyte migrate to the cathode and gain electrons.
 
@@ -239,13 +239,13 @@ Chloride ions (Cl⁻) are easier to oxidize than water at the anode, so chlorine
 **Q2:** Pure distilled water has a conductivity of ~0.05 μS/cm, while seawater has ~50,000 μS/cm. What accounts for this million-fold difference?
 <details>
 <summary>Answer</summary>
-Seawater contains ~3.5% dissolved salts (primarily NaCl, plus MgCl₂, MgSO₄, etc.) that dissociate into free ions. These ions carry electric current through the solution. Distilled water has essentially no dissolved ions—only the tiny amount from water's autoionization (10⁻⁷ M). See: The Core Problem
+Seawater contains ~3.5% dissolved salts (primarily NaCl, plus MgCl₂, MgSO₄, etc.) that dissociate into free ions. These ions carry [[learning/notes/quick-context/electric-current|electric current]] through the solution. Distilled water has essentially no dissolved ions—only the tiny amount from water's autoionization (10⁻⁷ M). See: The Core Problem
 </details>
 
 **Q3:** Why is sodium sulfate considered a "better" electrolyte than sodium chloride for water electrolysis, even though both fully dissociate and provide similar conductivity?
 <details>
 <summary>Answer</summary>
-Selectivity, not conductivity, is the issue. Sulfate ions (SO₄²⁻) have a higher oxidation potential than water and remain inert at the anode. Chloride ions (Cl⁻) oxidize more easily than water, producing chlorine gas instead of oxygen. The electrolyte must conduct current without chemically participating in the electrode reactions. See: The Key Tension
+Selectivity, not conductivity, is the issue. Sulfate ions (SO₄²⁻) have a higher [[learning/notes/micro-context/oxidation|oxidation]] potential than water and remain inert at the anode. Chloride ions (Cl⁻) oxidize more easily than water, producing chlorine gas instead of oxygen. The electrolyte must conduct current without chemically participating in the electrode reactions. See: The Key Tension
 </details>
 
 **Q4:** Acetic acid (vinegar) is a weak electrolyte while hydrochloric acid is a strong electrolyte. If you made two solutions with equal molar concentrations, which would have higher conductivity and why?
