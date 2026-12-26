@@ -211,7 +211,7 @@ EMI FILTER
 **Q2:** A signal at 100 kHz is passed through a 1st-order low-pass filter with fc = 1 kHz. How much is it attenuated?
 <details>
 <summary>Answer</summary>
-**-40 dB (1/100th voltage).** The signal is 100× above the cutoff (2 decades). A 1st-order filter rolls off at -20 dB/decade, so 2 decades × -20 = -40 dB. In voltage, that's a factor of 100: a 1V signal would be reduced to 10 mV.
+**-40 dB (1/100th [[quick-context/voltage|voltage]]).** The signal is 100× above the cutoff (2 decades). A 1st-order filter rolls off at -20 dB/decade, so 2 decades × -20 = -40 dB. In voltage, that's a factor of 100: a 1V signal would be reduced to 10 mV.
 </details>
 
 **Q3:** What does "-3 dB" actually mean in practical terms?

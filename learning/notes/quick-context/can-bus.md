@@ -73,7 +73,7 @@ CAN BUS TOPOLOGY:
 
 CAN's genius is its electrical encoding. The bus has two states:
 
-- **Recessive (logic 1):** No node drives the bus. CANH and CANL both sit at ~2.5V. Differential voltage = 0V.
+- **Recessive (logic 1):** No node drives the bus. CANH and CANL both sit at ~2.5V. Differential [[quick-context/voltage|voltage]] = 0V.
 - **Dominant (logic 0):** A transmitting node drives CANH to ~3.5V and CANL to ~1.5V. Differential voltage = ~2V.
 
 If any node drives dominant, the bus goes dominant — regardless of what other nodes are doing. This is a "wired-AND" behavior: dominant (0) always wins over recessive (1).
@@ -293,7 +293,7 @@ CANH and CANL on a scope during one frame:
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
+- **How a Computer Works — Index-Spine** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
 
 - **[[micro-context/can-bus-transceiver]]** — The MAX3051 chip that converts the MCU's single-ended digital TX/RX into differential CANH/CANL signals. This micro-context covers the physical layer interface that CAN depends on.
 

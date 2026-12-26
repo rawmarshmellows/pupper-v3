@@ -46,7 +46,7 @@ See [[quick-context/making-electrolytes]] for detailed preparation methods.
 
 ## The Core Problem: Making Liquids Conduct Electricity
 
-Pure water is essentially an insulator—it has a conductivity of only ~0.05 μS/cm because water molecules barely split into ions (only 10⁻⁷ M H⁺ and OH⁻ from autoionization). Without an electrolyte, you cannot run [[quick-context/electrolysis|electrolysis]], batteries cannot function, and electrochemical processes halt completely. The ions physically move through the liquid—[[quick-context/cations-and-reduction|cations]] toward the [[quick-context/electrodes|cathode]], [[quick-context/anions-and-oxidation|anions]] toward the [[quick-context/electrodes|anode]]—carrying charge and enabling the electrode reactions. No electrolyte means no current flow through the liquid, which means no chemistry happens at the electrodes.
+Pure water is essentially an insulator—it has a conductivity of only ~0.05 μS/cm because water molecules barely split into ions (only 10⁻⁷ M H⁺ and OH⁻ from autoionization). Without an electrolyte, you cannot run [[quick-context/electrolysis|electrolysis]], [[quick-context/galvanic-cells-batteries|batteries]] cannot function, and electrochemical processes halt completely. The ions physically move through the liquid—[[quick-context/cations-and-reduction|cations]] toward the [[quick-context/electrodes|cathode]], [[quick-context/anions-and-oxidation|anions]] toward the [[quick-context/electrodes|anode]]—carrying charge and enabling the electrode reactions. No electrolyte means no current flow through the liquid, which means no chemistry happens at the electrodes.
 
 ## 5 Essential Terms
 
@@ -61,7 +61,7 @@ Pure water is essentially an insulator—it has a conductivity of only ~0.05 μS
 <details>
 <summary><strong>How It Works</strong></summary>
 
-The mechanism of electrolytic conduction is fundamentally different from how metals conduct electricity. In a metal wire, electrons flow freely while atoms stay fixed in place. In an electrolyte solution, the opposite happens: electrons stay bound to atoms, but the entire ions physically migrate through the liquid. When you apply voltage across two electrodes immersed in an electrolyte, you create an electric field that pushes positive ions (cations) toward the negative electrode (cathode) and negative ions (anions) toward the positive electrode (anode). This mass migration of charged particles IS the current.
+The mechanism of electrolytic conduction is fundamentally different from how metals conduct electricity. In a metal wire, electrons flow freely while atoms stay fixed in place. In an electrolyte solution, the opposite happens: electrons stay bound to atoms, but the entire ions physically migrate through the liquid. When you apply [[quick-context/voltage|voltage]] across two electrodes immersed in an electrolyte, you create an electric field that pushes positive ions (cations) toward the negative electrode ([[micro-context/cathode|cathode]]) and negative ions (anions) toward the positive electrode ([[micro-context/anode|anode]]). This mass migration of charged particles IS the current.
 
 The process begins with dissociation: when an ionic compound like NaCl dissolves in water, the polar water molecules surround and separate the Na⁺ and Cl⁻ ions that were locked together in the crystal lattice. Each ion becomes "solvated"—wrapped in a shell of water molecules with their opposite charges facing inward. These solvated ions are now free to move independently through the solution. The number of ions and how fast they can move determines the solution's conductivity. Temperature matters because warmer solutions have lower viscosity, allowing ions to migrate faster.
 
@@ -239,13 +239,13 @@ Chloride ions (Cl⁻) are easier to oxidize than water at the anode, so chlorine
 **Q2:** Pure distilled water has a conductivity of ~0.05 μS/cm, while seawater has ~50,000 μS/cm. What accounts for this million-fold difference?
 <details>
 <summary>Answer</summary>
-Seawater contains ~3.5% dissolved salts (primarily NaCl, plus MgCl₂, MgSO₄, etc.) that dissociate into free ions. These ions carry electric current through the solution. Distilled water has essentially no dissolved ions—only the tiny amount from water's autoionization (10⁻⁷ M). See: The Core Problem
+Seawater contains ~3.5% dissolved salts (primarily NaCl, plus MgCl₂, MgSO₄, etc.) that dissociate into free ions. These ions carry [[quick-context/electric-current|electric current]] through the solution. Distilled water has essentially no dissolved ions—only the tiny amount from water's autoionization (10⁻⁷ M). See: The Core Problem
 </details>
 
 **Q3:** Why is sodium sulfate considered a "better" electrolyte than sodium chloride for water electrolysis, even though both fully dissociate and provide similar conductivity?
 <details>
 <summary>Answer</summary>
-Selectivity, not conductivity, is the issue. Sulfate ions (SO₄²⁻) have a higher oxidation potential than water and remain inert at the anode. Chloride ions (Cl⁻) oxidize more easily than water, producing chlorine gas instead of oxygen. The electrolyte must conduct current without chemically participating in the electrode reactions. See: The Key Tension
+Selectivity, not conductivity, is the issue. Sulfate ions (SO₄²⁻) have a higher [[micro-context/oxidation|oxidation]] potential than water and remain inert at the anode. Chloride ions (Cl⁻) oxidize more easily than water, producing chlorine gas instead of oxygen. The electrolyte must conduct current without chemically participating in the electrode reactions. See: The Key Tension
 </details>
 
 **Q4:** Acetic acid (vinegar) is a weak electrolyte while hydrochloric acid is a strong electrolyte. If you made two solutions with equal molar concentrations, which would have higher conductivity and why?
