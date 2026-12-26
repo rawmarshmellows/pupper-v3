@@ -26,7 +26,7 @@ Imagine you have energy in one place (a battery, a power plant) and you need to 
 
 Electric current is the organized movement of [[quick-context/subatomic-particles|electrons]] through a conductor. In a metal wire, countless free electrons normally drift randomly in all directions—no net flow. When you connect a battery or power supply, it creates an electric field that pushes electrons in one direction. Each electron doesn't travel far (they actually move quite slowly, just millimeters per second), but when one electron enters one end of the wire, it immediately pushes on its neighbors, which push on their neighbors, creating a near-instantaneous chain reaction. The effect travels at close to the speed of light even though individual electrons crawl.
 
-The amount of current (measured in amperes) tells you how much charge passes a point per second. One ampere means one coulomb of charge (about 6.24 x 10^18 electrons) flows past every second. This rate directly determines how fast work gets done: more electrons flowing means more chemical reactions in electrolysis, more photons from a light bulb, more magnetic force in a motor. The relationship is linear—double the current, double the rate of work.
+The amount of current (measured in amperes) tells you how much charge passes a point per second. One ampere means one [[micro-context/coulomb-history|coulomb]] of charge (about 6.24 x 10^18 electrons) flows past every second. This rate directly determines how fast work gets done: more electrons flowing means more chemical reactions in electrolysis, more photons from a light bulb, more magnetic force in a motor. The relationship is linear—double the current, double the rate of work.
 
 ```
 HOW ELECTRONS ACTUALLY MOVE IN A WIRE
@@ -204,7 +204,7 @@ The central tradeoff practitioners navigate is between **high current for fast r
 
 1. **Heat generation**: Current flowing through resistance produces heat (P = I²R). Double the current, quadruple the heat. This wastes energy and can melt wires or damage components.
 2. **Larger conductors**: High current requires thicker wires to avoid overheating—copper for house wiring, massive aluminum busbars in industrial facilities.
-3. **Safety hazards**: While voltage is what causes shock, current is what kills. Just 0.1 amperes (100 milliamps) through the heart can be fatal.
+3. **Safety hazards**: While [[quick-context/voltage|voltage]] is what causes shock, current is what kills. Just 0.1 amperes (100 milliamps) through the heart can be fatal.
 
 In electrolysis specifically, pushing more current increases "overpotential" losses—you need extra voltage to maintain high current flow, which wastes energy as heat. Industrial plants optimize by finding the current density (amps per square centimeter of electrode) that balances production speed against energy efficiency.
 
@@ -330,7 +330,7 @@ battery              │ Low voltage          │ HUGE current = dangerous!
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
+- **How a Computer Works — Index-Spine** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
 
 - **[[quick-context/parallel-vs-series-voltage|Why Billions of Transistors Don't Need Billions of Volts]]** — Explains the critical difference between series circuits (voltages add) and parallel circuits (currents add). All transistors in a chip share the same voltage.
 
@@ -340,13 +340,13 @@ battery              │ Low voltage          │ HUGE current = dangerous!
 
 - **Ohm's Law (V = I x R)** — The fundamental relationship connecting voltage, current, and resistance. In electrolysis cells, this helps predict current flow given applied voltage and cell resistance.
 
-- **Electrical Power (P = I x V)** — Current multiplied by voltage gives power in watts. Essential for calculating energy costs of electrolysis: running at higher current costs more electricity.
+- **[[quick-context/power-watts-joules|Electrical Power]] (P = I x V)** — Current multiplied by voltage gives power in watts. Essential for calculating energy costs of electrolysis: running at higher current costs more electricity.
 
 - **Conductivity and Electrolytes** — Why some materials allow current to flow (conductors, ionic solutions) while others don't (insulators). Pure water has almost no conductivity, which is why electrolysis requires added [[quick-context/making-electrolytes|electrolyte]].
 
 - **Electrochemical Series** — The ranking of elements by how easily they gain/lose electrons. Combined with current, this determines what reactions happen and at what rates during electrolysis.
 
-- **[[quick-context/electricity-generation]]** — How electricity is created in the first place: electromagnetic induction (generators), chemical reactions (batteries), and photovoltaics (solar). Understanding current flow is essential for understanding all generation methods.
+- **[[quick-context/electricity-generation]]** — How electricity is created in the first place: [[micro-context/electromagnetic-induction|electromagnetic induction]] (generators), chemical reactions (batteries), and photovoltaics (solar). Understanding current flow is essential for understanding all generation methods.
 
 - **[[quick-context/coil-magnetic-field]]** — Why current through a coil creates a magnetic field. Moving charges create magnetic fields, and coiling the wire concentrates those fields into a powerful electromagnet.
 
@@ -362,7 +362,7 @@ battery              │ Low voltage          │ HUGE current = dangerous!
 **Q1:** You're running electrolysis at 5 amperes and producing hydrogen gas. If you increase to 15 amperes (keeping everything else the same), how does your hydrogen production rate change?
 <details>
 <summary>Answer</summary>
-**Production rate triples.** From Q = I x t, if you triple the current while keeping time constant, you triple the charge passed, which triples the moles of electrons delivered to the cathode, which triples the hydrogen produced. This linear relationship between current and production rate is the practical power of Faraday's laws. See: Concrete Example (the "What if we double the current?" section)
+**Production rate triples.** From Q = I x t, if you triple the current while keeping time constant, you triple the charge passed, which triples the moles of electrons delivered to the [[micro-context/cathode|cathode]], which triples the hydrogen produced. This linear relationship between current and production rate is the practical power of Faraday's laws. See: Concrete Example (the "What if we double the current?" section)
 </details>
 
 **Q2:** A battery is rated at 12 volts. Does this tell you how much current it can supply?
@@ -374,7 +374,7 @@ battery              │ Low voltage          │ HUGE current = dangerous!
 **Q3:** Why does electrolysis specifically require DC (direct current) rather than AC (alternating current)?
 <details>
 <summary>Answer</summary>
-**Electrolysis requires consistent electron flow direction.** At the cathode, positive ions must continuously gain electrons (reduction). At the anode, negative ions must continuously lose electrons (oxidation). With AC, the current reverses direction 60 times per second (in US)—the cathode becomes the anode and vice versa, constantly reversing the reactions. Any product formed in one half-cycle gets undone in the next. You'd produce nothing useful. DC maintains the cathode as always negative and anode as always positive, allowing continuous product accumulation. See: 5 Essential Terms (Direct Current definition)
+**Electrolysis requires consistent electron flow direction.** At the cathode, positive ions must continuously gain electrons (reduction). At the [[micro-context/anode|anode]], negative ions must continuously lose electrons ([[micro-context/oxidation|oxidation]]). With AC, the current reverses direction 60 times per second (in US)—the cathode becomes the anode and vice versa, constantly reversing the reactions. Any product formed in one half-cycle gets undone in the next. You'd produce nothing useful. DC maintains the cathode as always negative and anode as always positive, allowing continuous product accumulation. See: 5 Essential Terms (Direct Current definition)
 </details>
 
 **Q4:** Two electrolysis cells are connected in series (current passes through both). Cell A has electrode area of 10 cm², Cell B has electrode area of 100 cm². Which cell produces more product?

@@ -57,7 +57,7 @@ For computer vision workloads on the original AI HAT+ (13T or 26T):
 
 1. [[quick-context/camera-fundamentals|Camera]] captures a frame via MIPI CSI
 2. Pi CPU preprocesses the image (resize, normalize, color convert)
-3. Preprocessed tensor is sent to the Hailo NPU over PCIe
+3. Preprocessed [[quick-context/tensor|tensor]] is sent to the Hailo NPU over PCIe
 4. NPU executes the neural network (e.g., YOLOv8) in its internal pipeline
 5. Results (bounding boxes, class IDs, confidence scores) return over PCIe
 6. Pi CPU post-processes results (non-max suppression, coordinate mapping)
@@ -165,12 +165,12 @@ These boards connect ONLY via the FPC ribbon cable — zero GPIO contact, all 40
 - ~$15-20, M.2 M-Key slot (2230/2242/2260/2280)
 - Connects via FPC cable only, mounts on top without touching GPIO
 - Explicitly tested with Hailo-8 and Hailo-8L
-- No EEPROM → manually set `dtparam=pciex1_gen=3` in config.txt
+- No [[micro-context/eeprom|EEPROM]] → manually set `dtparam=pciex1_gen=3` in config.txt
 - Power: 5W from FPC only — fine for Hailo-8L (~1.5W typ, ~4W peak), tight for Hailo-8 (~8.25W peak)
 
 **Pineboards HatDrive! Bottom**
 - Mounts underneath the Pi 5 board
-- 40mm FPC cable, integrated 3A voltage regulator
+- 40mm FPC cable, integrated 3A [[quick-context/voltage|voltage]] regulator
 - M.2 M-Key, supports 2230/2242/2280
 - GPIO completely unobstructed on top
 
@@ -221,7 +221,7 @@ PINEBOARDS BOTTOM-MOUNT:
 
 ### Option 2: Stacking Header Workaround (If You Already Own the AI HAT+)
 
-If you already have the official AI HAT+, you can use extra-tall stacking headers (15mm pin length) so GPIO pins protrude above the HAT board. The HAT only electrically uses GPIO 0 & 1 (I2C EEPROM) — the other ~36 pins pass through and are fully usable. Physical access with jumper wires is the main challenge, not electrical incompatibility.
+If you already have the official AI HAT+, you can use extra-tall stacking headers (15mm pin length) so GPIO pins protrude above the HAT board. The HAT only electrically uses GPIO 0 & 1 ([[micro-context/i2c|I2C]] EEPROM) — the other ~36 pins pass through and are fully usable. Physical access with jumper wires is the main challenge, not electrical incompatibility.
 
 ### Option 3: USB-Based (Not Recommended for Pi 5)
 
@@ -244,11 +244,11 @@ For FPC-only adapters with no supplemental power, the **Hailo-8L is the safe cho
 
 **Geekworm M901 + Hailo-8L (M-key)** is the simplest path:
 - ~$15-20 for the adapter + ~$45-55 for the Hailo-8L M.2 module
-- FPC-only: all 40 GPIO pins free for motor control, IMU, CAN bus
+- FPC-only: all 40 GPIO pins free for motor control, IMU, [[quick-context/can-bus|CAN bus]]
 - 13 TOPS is sufficient for real-time YOLOv8 at ~15 FPS
 - Power draw stays well within FPC's 5W budget
 - One line in config.txt: `dtparam=pciex1_gen=3`
-- Trade-off: no auto-detect EEPROM (trivial) and the official AI HAT+ has slightly better thermal design (the soldered Hailo chip has a heatsink integrated into the PCB)
+- Trade-off: no auto-detect EEPROM (trivial) and the official AI HAT+ has slightly better thermal design (the soldered Hailo chip has a heatsink integrated into the [[quick-context/pcb-printed-circuit-board|PCB]])
 
 </details>
 
@@ -264,7 +264,7 @@ For FPC-only adapters with no supplemental power, the **Hailo-8L is the safe cho
 | AI HAT+ 26T | Oct 2024 | Hailo-8 (soldered) | 26 | INT8 | None | ~$110 | High-perf vision |
 | AI HAT+ 2 | Apr 2026 | Hailo-10H (soldered) | 40 | INT4 | 8GB DDR | $180 | LLMs + vision |
 
-The progression from AI Kit to AI HAT+ eliminated the M.2 module in favor of soldering the Hailo chip directly to the PCB — better thermals, simpler assembly, and a thinner stack.
+The progression from AI Kit to AI HAT+ eliminated the M.2 module in favor of [[quick-context/soldering|soldering]] the Hailo chip directly to the PCB — better thermals, simpler assembly, and a thinner stack.
 
 ### Which One to Buy?
 
@@ -463,8 +463,8 @@ The Pi AI HAT occupies a sweet spot: cheaper than Jetson, vastly more capable th
 - **[[quick-context/camera-fundamentals]]** — How cameras capture the frames that the AI HAT processes — sensors, lenses, intrinsics
 - **[[quick-context/pupper-lab5-neural-controller]]** — Neural network inference for locomotion — a different kind of on-device AI (policy networks vs. vision models)
 - **[[quick-context/embedded-communication-protocols]]** — PCIe is one of many protocols; understanding the communication layer between Pi and NPU
-- **[[quick-context/common-ic-packages]]** — The Hailo chips use BGA packages soldered to the HAT PCB
-- **[[quick-context/silicon-die]]** — What's inside the Hailo chip at the transistor level
+- **[[quick-context/common-ic-packages]]** — The Hailo chips use [[quick-context/bga-ball-grid-array|BGA]] packages soldered to the HAT PCB
+- **[[quick-context/silicon-die]]** — What's inside the Hailo chip at the [[quick-context/transistor|transistor]] level
 - **Model quantization** — The process of converting FP32 weights to INT8/INT4 for NPU deployment — a deep topic in its own right
 - **ONNX (Open Neural Network Exchange)** — The intermediate model format used as input to Hailo's compiler
 

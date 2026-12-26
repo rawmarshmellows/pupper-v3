@@ -90,7 +90,7 @@ The PFD calculation aggregates all failure rates and diagnostic coverages to pro
 
 The fundamental tradeoff is **safety assurance vs. development cost and flexibility**. Achieving SIL 2 or SIL 3 certification isn't about writing careful code—it's about proving, through rigorous process, that the entire lifecycle (requirements, design, implementation, testing, operation, modification) meets statistical reliability targets.
 
-This means: redundant hardware (dual-channel sensors, cross-monitoring CPUs), diagnostic coverage calculations for every failure mode, formal methods or extensive testing to demonstrate software correctness, third-party audits, and strict change control. A SIL 3 safety PLC costs 10x a standard PLC; the engineering process costs 5-20x normal development.
+This means: redundant hardware (dual-channel sensors, cross-monitoring CPUs), diagnostic coverage calculations for every failure mode, formal methods or extensive testing to demonstrate software correctness, third-party audits, and strict change control. A SIL 3 safety [[micro-context/plc-programmable-logic-controller|PLC]] costs 10x a standard PLC; the engineering process costs 5-20x normal development.
 
 Practitioners constantly argue about where to draw the safety boundary—what functions genuinely need SIL rating vs. what can be "standard" with operational controls? There's also tension between the functional safety world (IEC 61508 and sector standards like 62443 for cybersecurity, 61511 for process, 62061 for machinery) and the software world's move-fast culture. You cannot iterate your way to SIL 3; you must specify correctly upfront, because every change triggers revalidation.
 
