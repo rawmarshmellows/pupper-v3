@@ -358,9 +358,9 @@ This is the [[learning/notes/quick-context/code-to-gates-and-bootstrapping|fetch
 
 - **[[learning/notes/quick-context/transistor-analog-to-digital]]** — How the imperfect analog behavior of real transistors is forced to behave as clean digital switches. The clock-and-register discipline is one of the key tricks: by only sampling at edges, the circuit ignores messy analog transitions.
 
-- **[[learning/notes/micro-context/clock-edges]]** — The precise definition of rising/falling clock edges and why edge-triggered sampling is the foundation of synchronous digital design.
+- **[[learning/notes/micro-context/clock-edges]]** — The precise definition of rising/falling [[learning/notes/micro-context/clock-edges|clock edges]] and why edge-triggered sampling is the foundation of synchronous digital design.
 
-- **[[learning/notes/micro-context/clock-source]]** — Where clock signals come from in real systems: crystal oscillators, ceramic resonators, RC oscillators. The push button in the breadboard circuit is the simplest possible "clock source."
+- **[[learning/notes/micro-context/clock-source]]** — Where clock signals come from in real systems: crystal oscillators, ceramic resonators, RC oscillators. The push button in the breadboard circuit is the simplest possible "[[learning/notes/micro-context/clock-source|clock source]]."
 
 - **[[learning/notes/quick-context/from-vacuum-tubes-to-coding-on-screens]]** — Historical context: the earliest computers used vacuum tubes as switches and magnetic core memory (tiny ferrite rings) as registers. The 74HC574 on your breadboard does what a room-sized relay rack did in 1945.
 
@@ -374,13 +374,13 @@ This is the [[learning/notes/quick-context/code-to-gates-and-bootstrapping|fetch
 **Q1:** Why does the LED stay on after you flip the switch back to LOW (before pressing the clock button again)?
 <details>
 <summary>Answer</summary>
-The D flip-flop is **edge-triggered** — it only samples its D input at the rising edge of the clock. Between clock edges, it ignores all changes on D and holds its stored value at Q. The LED reflects Q (the stored value), not D (the current switch position). This is the fundamental property that makes it memory: capture once, hold until told otherwise. See: How It Works (Experiment 1).
+The D flip-flop is **edge-triggered** — it only samples its D input at the rising edge of the clock. Between [[learning/notes/micro-context/clock-edges|clock edges]], it ignores all changes on D and holds its stored value at Q. The LED reflects Q (the stored value), not D (the current switch position). This is the fundamental property that makes it memory: capture once, hold until told otherwise. See: How It Works (Experiment 1).
 </details>
 
 **Q2:** The 74HC574 has an Output Enable (OE) pin. What would happen if you connected OE to HIGH instead of GND?
 <details>
 <summary>Answer</summary>
-The outputs would go to a **high-impedance (tri-state)** condition — electrically disconnected from the circuit. The LEDs would turn off, but the flip-flops inside are still holding their data. Pulling OE back to LOW would make the outputs reappear with the stored values intact. This feature lets multiple registers share a single data bus: only one register drives the bus at a time (OE = LOW), while others disconnect (OE = HIGH), preventing voltage conflicts. See: 5 Essential Terms (Output Enable).
+The outputs would go to a **high-impedance (tri-state)** condition — electrically disconnected from the circuit. The LEDs would turn off, but the flip-flops inside are still holding their data. Pulling OE back to LOW would make the outputs reappear with the stored values intact. This feature lets multiple registers share a single data bus: only one register drives the bus at a time (OE = LOW), while others disconnect (OE = HIGH), preventing [[learning/notes/quick-context/voltage|voltage]] conflicts. See: 5 Essential Terms (Output Enable).
 </details>
 
 **Q3:** How is the 74HC574 register on your breadboard related to the register file inside an ARM CPU?

@@ -4,6 +4,7 @@ created: 2026-02-25
 updated: 2026-03-27
 ---
 
+> **Related:** [[learning/notes/micro-context/i2c]] | [[learning/notes/micro-context/spi]] | [[learning/notes/micro-context/ac-dc-current]] | [[learning/notes/micro-context/anode]] | [[learning/notes/micro-context/can-bus-termination]]
 # Oxidation
 
 > **See also:** [[quick-context/anions-and-oxidation]]

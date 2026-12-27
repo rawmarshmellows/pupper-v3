@@ -4,11 +4,12 @@ created: 2026-02-25
 updated: 2026-03-27
 ---
 
+> **Related:** [[learning/notes/micro-context/i2c]] | [[learning/notes/micro-context/spi]] | [[learning/notes/micro-context/ac-dc-current]] | [[learning/notes/micro-context/can-bus-termination]] | [[learning/notes/micro-context/can-bus-transceiver]]
 # Anode
 
 > **See also:** [[quick-context/electrodes]]
 
-**Definition:** The electrode where [[quick-context/anions-and-oxidation|oxidation]] occurs — species lose electrons here, and those electrons flow out through the external circuit. In electrolysis the anode is positive (+); in [[quick-context/galvanic-cells-batteries|batteries]] it's negative (−). The name comes from Greek *anodos* ("way up").
+**Definition:** The electrode where [[quick-context/anions-and-oxidation|oxidation]] occurs — species lose electrons here, and those electrons flow out through the external circuit. In [[learning/notes/quick-context/electrolysis|electrolysis]] the anode is positive (+); in [[quick-context/galvanic-cells-batteries|batteries]] it's negative (−). The name comes from Greek *anodos* ("way up").
 
 ## How It Works
 
