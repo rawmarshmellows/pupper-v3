@@ -3,6 +3,7 @@ term: Short Circuit
 created: 2026-04-17
 ---
 
+> **Related:** [[learning/notes/micro-context/i2c]] | [[learning/notes/micro-context/spi]] | [[learning/notes/micro-context/ac-dc-current]] | [[learning/notes/micro-context/anode]] | [[learning/notes/micro-context/can-bus-termination]]
 # Short Circuit
 
 > **See also:** [[learning/notes/quick-context/voltage-current-causality]] | [[learning/notes/quick-context/grounding-and-return-paths]]
