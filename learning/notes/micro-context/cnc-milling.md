@@ -3,6 +3,8 @@ term: CNC Milling
 created: 2026-01-27
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/quick-context/pcb-layers]] | [[learning/notes/micro-context/edm-machining]] | [[learning/notes/micro-context/cnc-turning]] | [[learning/notes/micro-context/cnc-process-selection]] | [[learning/notes/quick-context/transistor]]
+
 
 # CNC Milling
 

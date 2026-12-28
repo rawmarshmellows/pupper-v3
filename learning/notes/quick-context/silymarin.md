@@ -2,6 +2,8 @@
 topic: Silymarin
 created: 2026-04-06
 ---
+> **Related:** [[learning/notes/quick-context/butyric-acid]] | [[learning/notes/quick-context/ros2-architecture]] | [[learning/notes/quick-context/pupper-lab5-neural-controller]] | [[learning/notes/quick-context/comparator-specification]] | [[learning/notes/quick-context/electrolysis]]
+
 
 # Silymarin
 
