@@ -3,6 +3,8 @@ term: Clock Edge
 created: 2026-01-26
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/quick-context/d-flip-flop]] | [[learning/notes/quick-context/switches-to-registers-storing-data]] | [[learning/notes/quick-context/transistor-analog-to-digital]] | [[learning/notes/quick-context/capacitance]] | [[learning/notes/quick-context/uart]]
+
 
 # Clock Edge
 
@@ -12,7 +14,7 @@ updated: 2026-03-27
 
 ## How It Works
 
-- A clock oscillator generates a continuous square wave alternating between high and low voltage levels.
+- A clock oscillator generates a continuous square wave alternating between high and low [[learning/notes/quick-context/voltage|voltage]] levels.
 - On each transition (rising or falling edge), flip-flops and registers capture ("latch") their input signals.
 - Between edges, combinational logic computes new values that propagate and settle before the next edge arrives.
 - This edge-triggered discipline ensures all components read consistent, stable data simultaneously.

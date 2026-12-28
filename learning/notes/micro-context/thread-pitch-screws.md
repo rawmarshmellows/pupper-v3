@@ -2,6 +2,8 @@
 term: Thread Pitch (Screws)
 created: 2026-05-04
 ---
+> **Related:** [[learning/notes/quick-context/bjt-specifications]] | [[learning/notes/quick-context/camera-fundamentals]] | [[learning/notes/quick-context/comparator-specification]] | [[learning/notes/quick-context/melt-index]] | [[learning/notes/quick-context/capacitance]]
+
 
 # Thread Pitch (Screws)
 

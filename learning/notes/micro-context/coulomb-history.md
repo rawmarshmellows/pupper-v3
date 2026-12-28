@@ -3,6 +3,8 @@ term: Coulomb (Unit History)
 created: 2026-01-26
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/micro-context/mosfet]] | [[learning/notes/micro-context/current-electrons-per-second]] | [[learning/notes/micro-context/buck-converter]] | [[learning/notes/quick-context/electric-current]] | [[learning/notes/quick-context/capacitance]]
+
 
 # Coulomb (Unit History)
 

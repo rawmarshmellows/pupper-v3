@@ -3,6 +3,8 @@ term: Current and Electrons Per Second
 created: 2026-01-26
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/quick-context/physics-of-writing-data-to-memory]] | [[learning/notes/micro-context/mosfet]] | [[learning/notes/micro-context/tail-current]] | [[learning/notes/micro-context/reverse-and-forward-bias]] | [[learning/notes/micro-context/quiescent-supply-current]]
+
 
 # Current and Electrons Per Second
 
@@ -12,7 +14,7 @@ updated: 2026-03-27
 
 ## How It Works
 
-- An electric field (from a voltage source) pushes free electrons through the conductor in a coordinated drift.
+- An electric field (from a [[learning/notes/quick-context/voltage|voltage]] source) pushes free electrons through the conductor in a coordinated drift.
 - At any cross-section of the wire, the number of electrons passing per second determines the current in amperes.
 - One ampere equals one coulomb (6.24 × 10¹⁸ electrons) flowing past that point every second.
 
