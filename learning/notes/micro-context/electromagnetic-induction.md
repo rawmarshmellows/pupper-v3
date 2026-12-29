@@ -6,6 +6,8 @@ updated: 2026-03-27
 
 # Electromagnetic Induction
 
+> **Related:** [[learning/notes/quick-context/self-induction]]
+
 > **See also:** [[quick-context/electromagnetism]] | [[quick-context/electricity-generation]] | [[quick-context/inductor]]
 
 **Definition:** The phenomenon where a changing magnetic field through a conductor induces a voltage (and thus [[quick-context/electric-current|current]] if the circuit is closed). Discovered by Faraday in 1831, this single principle generates 99%+ of grid electricity—every coal, gas, nuclear, hydro, and wind plant uses it.
@@ -15,7 +17,7 @@ updated: 2026-03-27
 - A changing magnetic flux through a conductor loop induces an EMF (voltage) proportional to the rate of change ($EMF = -N \times d\Phi/dt$).
 - In a generator, rotating a coil in a magnetic field continuously changes the flux, producing AC voltage.
 - In a transformer, AC current in one coil creates a changing magnetic field that induces voltage in a nearby second coil.
-- The negative sign (Lenz's law) means the induced current always opposes the change that caused it.
+- The negative sign ([[quick-context/lenzs-law|Lenz's Law]]) means the induced current always opposes the change that caused it.
 
 ```
 FARADAY'S LAW

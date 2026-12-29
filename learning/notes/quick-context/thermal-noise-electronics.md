@@ -3,7 +3,7 @@ topic: Thermal Noise in Electronics
 created: 2026-01-26
 ---
 
-> **Related:** [[quick-context/transistor-analog-to-digital]] | [[quick-context/transistor]] | [[quick-context/doped-silicon]] | [[quick-context/electric-current]] | [[small-context/decibels-across-domains|Why decibels]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/micro-context/current-electrons-per-second]] | [[learning/notes/micro-context/thermal-runaway]] | [[learning/notes/quick-context/physics-of-writing-data-to-memory]] | [[learning/notes/quick-context/pi-pi-stacking-aromatic-interactions]] | [[learning/notes/quick-context/subatomic-particles]]
 
 > **TL;DR:** Thermal noise is the unavoidable random voltage fluctuation caused by electrons jiggling due to heat in any conductor above absolute zero, and it becomes increasingly problematic as transistors shrink and operate at lower voltages with tighter noise margins.
 
@@ -321,7 +321,7 @@ THIS IS WHY:
     • DRAM [[quick-context/capacitor|capacitors]] can't shrink indefinitely (noise floor)
     • Memory refresh cycles are needed (charge leaks, signal degrades)
     • ECC (Error Correcting Code) memory exists
-    • Server-grade RAM uses more conservative designs
+    • Server-grade [[quick-context/ram-addressing-decoder|RAM]] uses more conservative designs
 ```
 
 **The one thing most outsiders get wrong about this is...** thinking thermal noise can be eliminated with better engineering. It cannot. Thermal noise is a fundamental consequence of temperature—the same thermal energy that keeps matter from freezing solid also keeps electrons jiggling randomly. You can reduce it by cooling (lower T), using lower-resistance circuits (lower R), or narrowing bandwidth (lower Δf), but you can never reach zero without reaching absolute zero temperature, which is physically impossible. The engineering challenge isn't eliminating thermal noise—it's designing systems that work reliably despite it. Every digital circuit is a careful balance between signal levels (which must be large enough) and noise margins (which must accommodate thermal noise plus all other noise sources). This is why [[quick-context/transistor-analog-to-digital|digital circuits are really analog circuits]] with carefully designed thresholds—the digital abstraction is a choice to interpret noisy analog voltages as clean binary values.
@@ -375,7 +375,7 @@ Because noise margins have shrunk dramatically. The 180nm generation operated at
 **Q5:** How does the kT thermal energy scale connect thermal noise in electronics to completely different phenomena like [[quick-context/glass-transition-temperature|polymer glass transition]] and [[quick-context/doped-silicon|transistor leakage current]]?
 <details>
 <summary>Answer</summary>
-The kT energy (~26 meV at room temperature) is the fundamental "activation energy" for random thermal processes in all systems. In electronics, kT determines the average energy of random electron motion (thermal noise) and the probability of electrons crossing barriers (subthreshold leakage current ∝ e^(V/kT)). In polymers, thermal energy must exceed intermolecular bond strengths for chains to move; at Tg, thermal energy (~10-100 kT accumulated in chain segments) becomes sufficient to overcome van der Waals forces, enabling chain mobility. All these phenomena are governed by the Boltzmann distribution—temperature determines the probability of overcoming energy barriers, whether those barriers are in silicon transistors or polymer chains. See: The kT Energy Scale.
+The kT energy (~26 meV at room temperature) is the fundamental "activation energy" for random thermal processes in all systems. In electronics, kT determines the average energy of random electron motion (thermal noise) and the probability of electrons crossing barriers (subthreshold leakage current ∝ e^(V/kT)). In polymers, thermal energy must exceed intermolecular bond strengths for chains to move; at Tg, thermal energy (~10-100 kT accumulated in chain segments) becomes sufficient to overcome [[quick-context/van-der-waals-forces|Van der Waals forces]] forces, enabling chain mobility. All these phenomena are governed by the Boltzmann distribution—temperature determines the probability of overcoming energy barriers, whether those barriers are in silicon transistors or polymer chains. See: The kT Energy Scale.
 </details>
 
 </details>
