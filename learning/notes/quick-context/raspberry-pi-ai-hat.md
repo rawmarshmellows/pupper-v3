@@ -5,7 +5,7 @@ created: 2026-04-07
 
 # Raspberry Pi AI HAT+ — Edge AI Acceleration
 
-> **Related:** [[quick-context/raspberry-pi-5-components]] | [[quick-context/pupper-lab7-vision-tracking]] | [[quick-context/camera-fundamentals]]
+> **Related:** [[learning/notes/micro-context/clock-edges]] | [[learning/notes/quick-context/raspberry-pi-5-components]]
 
 > **TL;DR:** The Raspberry Pi AI HAT+ is a family of add-on boards that snap onto a [[quick-context/raspberry-pi-5-components|Raspberry Pi 5]] and provide a dedicated NPU (Neural Processing Unit) for running AI inference locally — 10-40x faster than the CPU alone at a fraction of the power. The lineup ranges from a 13 TOPS vision-focused board ($70) to the AI HAT+ 2 with 40 TOPS and its own 8GB RAM for running small LLMs on-device ($180).
 
@@ -17,7 +17,7 @@ Running AI models (object detection, pose estimation, image classification) on a
 
 | Term | Definition |
 |------|------------|
-| **HAT (Hardware Attached on Top)** | Official Raspberry Pi spec for add-on boards: 65 x 56 mm, 40-pin GPIO header, I2C EEPROM for auto-configuration — the mechanical and electrical standard that makes boards plug-and-play |
+| **HAT (Hardware Attached on Top)** | Official Raspberry Pi spec for add-on boards: 65 x 56 mm, 40-pin GPIO header, [[micro-context/i2c|I2C]] [[micro-context/eeprom|EEPROM]] for auto-configuration — the mechanical and electrical standard that makes boards plug-and-play |
 | **NPU (Neural Processing Unit)** | A chip designed specifically for the multiply-accumulate operations that dominate neural networks, with massively parallel datapaths that a general-purpose CPU cannot match |
 | **TOPS (Tera Operations Per Second)** | NPU throughput metric — how many trillion math operations per second the chip can perform. Caveat: TOPS depends on precision (INT4 vs INT8) and does not capture memory bandwidth or software efficiency |
 | **Hailo** | Israeli semiconductor company that manufactures the NPU chips used in all Pi AI HATs: Hailo-8L (13 TOPS), Hailo-8 (26 TOPS), and Hailo-10H (40 TOPS) |
@@ -62,7 +62,7 @@ For computer vision workloads on the original AI HAT+ (13T or 26T):
 5. Results (bounding boxes, class IDs, confidence scores) return over PCIe
 6. Pi CPU post-processes results (non-max suppression, coordinate mapping)
 
-The model weights live in the **Pi's system RAM** and are streamed to the NPU each inference pass. This works fine for vision models (a few MB of weights), but becomes a bottleneck for LLMs (hundreds of MB).
+The model weights live in the **Pi's system [[quick-context/ram-addressing-decoder|RAM]]** and are streamed to the NPU each inference pass. This works fine for vision models (a few MB of weights), but becomes a bottleneck for LLMs (hundreds of MB).
 
 ```
 DATA FLOW — VISION INFERENCE (AI HAT+ 13T/26T)
@@ -244,11 +244,11 @@ For FPC-only adapters with no supplemental power, the **Hailo-8L is the safe cho
 
 **Geekworm M901 + Hailo-8L (M-key)** is the simplest path:
 - ~$15-20 for the adapter + ~$45-55 for the Hailo-8L M.2 module
-- FPC-only: all 40 GPIO pins free for motor control, IMU, CAN bus
+- FPC-only: all 40 GPIO pins free for motor control, IMU, [[quick-context/can-bus|CAN bus]]
 - 13 TOPS is sufficient for real-time YOLOv8 at ~15 FPS
 - Power draw stays well within FPC's 5W budget
 - One line in config.txt: `dtparam=pciex1_gen=3`
-- Trade-off: no auto-detect EEPROM (trivial) and the official AI HAT+ has slightly better thermal design (the soldered Hailo chip has a heatsink integrated into the PCB)
+- Trade-off: no auto-detect EEPROM (trivial) and the official AI HAT+ has slightly better thermal design (the soldered Hailo chip has a heatsink integrated into the [[quick-context/pcb-printed-circuit-board|PCB]])
 
 </details>
 
@@ -291,7 +291,7 @@ DECISION TREE
 
 | Component | Cost |
 |-----------|------|
-| Raspberry Pi 5 (4GB) | $60 |
+| [[quick-context/raspberry-pi-5-components|Raspberry Pi 5]] (4GB) | $60 |
 | AI HAT+ 26T | $110 |
 | Camera Module 3 | $25 |
 | Power supply + SD card | $20 |
@@ -330,7 +330,7 @@ Paradoxically, the Pi 5's CPU can sometimes match or beat the Hailo-10H in raw L
 | Pi 5 CPU (llama.cpp) | ~10W | ~8-10 |
 | AI HAT+ 2 (Hailo Ollama) | ~3W | ~6-8 |
 
-The NPU is power-limited (3W thermal budget) while the CPU can burst up to 10W. The NPU's real advantage is **concurrency** — it runs inference without consuming any CPU cycles, so the Pi can simultaneously handle other tasks (camera capture, ROS 2 nodes, network I/O).
+The NPU is power-limited (3W thermal budget) while the CPU can burst up to 10W. The NPU's real advantage is **concurrency** — it runs inference without consuming any CPU cycles, so the Pi can simultaneously handle other tasks (camera capture, [[quick-context/ros2-architecture|ROS2]] nodes, network I/O).
 
 ### The PCIe Exclusivity Problem
 
@@ -463,7 +463,7 @@ The Pi AI HAT occupies a sweet spot: cheaper than Jetson, vastly more capable th
 - **[[quick-context/camera-fundamentals]]** — How cameras capture the frames that the AI HAT processes — sensors, lenses, intrinsics
 - **[[quick-context/pupper-lab5-neural-controller]]** — Neural network inference for locomotion — a different kind of on-device AI (policy networks vs. vision models)
 - **[[quick-context/embedded-communication-protocols]]** — PCIe is one of many protocols; understanding the communication layer between Pi and NPU
-- **[[quick-context/common-ic-packages]]** — The Hailo chips use BGA packages soldered to the HAT PCB
+- **[[quick-context/common-ic-packages]]** — The Hailo chips use [[quick-context/bga-ball-grid-array|BGA]] packages soldered to the HAT PCB
 - **[[quick-context/silicon-die]]** — What's inside the Hailo chip at the transistor level
 - **Model quantization** — The process of converting FP32 weights to INT8/INT4 for NPU deployment — a deep topic in its own right
 - **ONNX (Open Neural Network Exchange)** — The intermediate model format used as input to Hailo's compiler

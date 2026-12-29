@@ -5,7 +5,7 @@ created: 2026-06-07
 
 # Python to Machine Code — Compiling, Bytecode, the Virtual Machine, and the Machine Underneath
 
-> **Related:** [[learning/notes/quick-context/cpu-fetch-execute-cycle]] | [[learning/notes/quick-context/code-to-gates-and-bootstrapping]] | [[learning/notes/quick-context/from-code-to-running-firmware]] | [[learning/notes/quick-context/firmware]] | [[learning/notes/index/how-a-computer-works-index]]
+> **Related:** [[learning/notes/quick-context/code-to-gates-and-bootstrapping]] | [[learning/notes/quick-context/cpu-fetch-execute-cycle]] | [[learning/notes/quick-context/from-code-to-running-firmware]] | [[learning/notes/quick-context/how-source-code-is-stored]]
 
 > **TL;DR:** Your Python source never runs on the CPU. CPython first **compiles** it to **bytecode** (the `.pyc` cache) — instructions for an imaginary **stack machine**, not for any real processor. A loop inside the `python` program (conceptually `ceval`, the "evaluation loop") then reads those bytecodes one at a time and acts on a value stack — this is the **virtual machine**. The twist that closes the circle: that VM loop is *itself* a C program that was compiled **ahead of time** into real machine code (the `python` executable). So every route from any language — compiled, interpreted, JIT, or transpiled — bottoms out in the same place: **machine-code instructions the CPU fetch-executes**. That meeting point is exactly where the software tower lands on the hardware tower (the [[learning/notes/quick-context/cpu-fetch-execute-cycle|CPU rung]]).
 
@@ -237,7 +237,7 @@ NAND2TETRIS PIPELINE (the full Part 1 + Part 2 tower)
 ```
 
 **Honest scope note:** this repo only contains **Part 1 (the hardware)** —
-gates, ALU, registers, RAM, and the CPU. The compiler, VM translator, and
+gates, ALU, registers, [[quick-context/ram-addressing-decoder|RAM]], and the CPU. The compiler, VM translator, and
 assembler are **Part 2**, which is not in this repo. But Part 1 *does* contain
 the thing every route in this note ultimately targets: a CPU that fetch-executes
 machine code. That CPU is real, runnable Python at
@@ -255,7 +255,7 @@ No `if opcode == "ADD"` anywhere — the bits *are* the control wires (see
 [[learning/notes/quick-context/cpu-fetch-execute-cycle|the fetch-execute note]] for the full trace of how
 `D=D+A` becomes mux/ALU selects). Whether the machine code came from Jack via the
 full Part-2 chain, from C via gcc, or is the compiled `python` interpreter
-itself, **this `cpu.py`-style fetch-execute is the bottom of the tower.**
+itself, **this `cpu.py`-style [[quick-context/cpu-fetch-execute-cycle|fetch-execute cycle]] is the bottom of the tower.**
 
 **The one thing most outsiders get wrong about this is...** thinking "Python is
 interpreted" means there is no compilation. There absolutely is — CPython

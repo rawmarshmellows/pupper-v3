@@ -5,7 +5,7 @@ created: 2026-06-07
 
 # BJT Specifications — The 5 Numbers That Decide If a Transistor Survives
 
-> **Related:** [[quick-context/bjt]] | [[quick-context/transistor]] | [[quick-context/power-watts-joules]] | [[quick-context/resistor]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
+> **Related:** [[learning/notes/micro-context/bjt-mosfet-igbt]] | [[learning/notes/quick-context/bjt]] | [[learning/notes/quick-context/comparator-specification]] | [[learning/notes/quick-context/pcb-chip-transistor-hierarchy]] | [[learning/notes/quick-context/transistor-design-history]]
 >
 > **Companion note:** [[quick-context/bjt|BJT (how it works)]] explains the physics and operating regions. *This* note is the buyer's checklist — the datasheet numbers you check before you drop a part into a circuit.
 
@@ -13,7 +13,7 @@ created: 2026-06-07
 
 ## The Core Problem: A Transistor That Works on the Bench Can Still Burn Up
 
-A BJT that switches your LED perfectly at 5 V can be destroyed instantly by a 30 V inductive spike, cooked by a motor that pulls more current than rated, or simply fail to turn fully on because you starved its base. Every one of those failures is predicted by a number printed in the datasheet. Reading those numbers *before* you solder is the difference between a circuit that ships and one that releases [the magic smoke](https://en.wikipedia.org/wiki/Magic_smoke). This note is the five-item checklist.
+A [[quick-context/bjt|BJT]] that switches your LED perfectly at 5 V can be destroyed instantly by a 30 V inductive spike, cooked by a motor that pulls more current than rated, or simply fail to turn fully on because you starved its base. Every one of those failures is predicted by a number printed in the datasheet. Reading those numbers *before* you solder is the difference between a circuit that ships and one that releases [the magic smoke](https://en.wikipedia.org/wiki/Magic_smoke). This note is the five-item checklist.
 
 ## 5 Essential Terms
 
@@ -164,7 +164,7 @@ The five specs pull against each other; choosing a BJT is balancing them.
 | **$P_C$** | Bigger package or a heatsink — board area, cost | Heat capacity vs. size/cost |
 | **$\beta$** | High-$\beta$ parts trade off voltage and ruggedness | Easy drive vs. robustness |
 
-**The central design tension is saturation vs. speed vs. drive.** Overdriving the base (forced $\beta$ much smaller than the rated $\beta$) guarantees a low $V_{CE(sat)}$ — which *minimizes* $P_C$ heating — but stuffing the base full of charge makes the transistor **slow to turn off** (stored charge has to drain out, the "storage time"). So: more base drive → lower conduction loss but slower switching. This exact tradeoff is one reason [[quick-context/transistor|MOSFETs]] displaced BJTs for high-speed switching — a MOSFET gate is a [[quick-context/capacitor|capacitor]], not a current-hungry, charge-storing junction.
+**The central design tension is saturation vs. speed vs. drive.** Overdriving the base (forced $\beta$ much smaller than the rated $\beta$) guarantees a low $V_{CE(sat)}$ — which *minimizes* $P_C$ heating — but stuffing the base full of charge makes the transistor **slow to turn off** (stored charge has to drain out, the "storage time"). So: more base drive → lower conduction loss but slower switching. This exact tradeoff is one reason [[quick-context/transistor|MOSFETs]] displaced BJTs for high-speed switching — a [[micro-context/mosfet|MOSFET]] gate is a [[quick-context/capacitor|capacitor]], not a current-hungry, charge-storing junction.
 
 ```
 PICKING THE PART — the decision order

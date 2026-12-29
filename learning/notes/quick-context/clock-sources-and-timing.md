@@ -5,9 +5,9 @@ created: 2026-03-29
 
 # Clock Sources and Timing
 
-> **Related:** [[quick-context/rc-oscillator|RC Oscillator]] | [[micro-context/stm32-microcontroller|STM32 Microcontroller]] | [[quick-context/pupper-bom-control-board|Pupper BOM Control Board]]
+> **Related:** [[learning/notes/micro-context/clock-edges]] | [[learning/notes/micro-context/clock-source]] | [[learning/notes/micro-context/clock-speed-vs-temperature]] | [[learning/notes/micro-context/clock-speed]] | [[learning/notes/quick-context/bare-minimal-data-storage-circuit]]
 
-> **TL;DR:** A microcontroller's clock chain starts with a frequency source (RC oscillator, ceramic resonator, or quartz crystal), multiplied by a PLL to reach operating speed, then divided down for peripheral buses. Every rising clock edge triggers one step of computation, and each edge dissipates energy as heat ($P = CV^2f$), creating the fundamental speed-temperature tradeoff in all digital systems.
+> **TL;DR:** A microcontroller's clock chain starts with a frequency source ([[quick-context/rc-oscillator|RC oscillator]], [[micro-context/ceramic-resonator|ceramic resonator]], or quartz crystal), multiplied by a PLL to reach operating speed, then divided down for peripheral buses. Every rising clock edge triggers one step of computation, and each edge dissipates energy as heat ($P = CV^2f$), creating the fundamental speed-temperature tradeoff in all digital systems.
 
 ## The Core Problem
 
@@ -101,8 +101,8 @@ $$f_{SYSCLK} = f_{source} \times \frac{N}{M \times P}$$
 For the Pupper v3 STM32F446:
 - $f_{source} = 8\text{ MHz}$ (ceramic resonator)
 - PLL multiplies to: $8\text{ MHz} \times 22.5 = 180\text{ MHz}$
-- APB1 = $180 \div 4 = 45\text{ MHz}$ (timers, UART, I2C, CAN)
-- APB2 = $180 \div 2 = 90\text{ MHz}$ (SPI, ADC)
+- APB1 = $180 \div 4 = 45\text{ MHz}$ (timers, [[quick-context/uart|UART]], [[micro-context/i2c|I2C]], CAN)
+- APB2 = $180 \div 2 = 90\text{ MHz}$ ([[micro-context/spi|SPI]], [[micro-context/adc-analog-to-digital-converter|ADC]])
 
 ### Clock Edges and Signal Settling
 
@@ -170,9 +170,9 @@ The clock source selection is a four-way tradeoff between accuracy, cost, power,
 
 **Speed vs. Thermal Budget:** $P = CV^2f$ means every MHz of clock speed costs power and generates heat. The STM32F446 at 180 MHz consumes ~100 mA; at 90 MHz it would consume roughly half that. The Pupper runs at full 180 MHz because motor control at 1 kHz loop rate demands the throughput, but this means the thermal design must handle the heat.
 
-**Startup Speed vs. Accuracy:** The internal RC oscillator (HSI) is ready in microseconds; an external resonator takes ~0.1-0.5 ms; a crystal takes ~1-10 ms. The STM32 boots on HSI immediately, then switches to the external source once the PLL locks. If the external source fails, the MCU can fall back to HSI.
+**Startup Speed vs. Accuracy:** The internal RC oscillator (HSI) is ready in microseconds; an external resonator takes ~0.1-0.5 ms; a crystal takes ~1-10 ms. The [[micro-context/stm32-microcontroller|STM32]] boots on HSI immediately, then switches to the external source once the PLL locks. If the external source fails, the MCU can fall back to HSI.
 
-**Protocol Requirements Drive the Choice:** CAN bus tolerates ±1.58% clock error -- ceramic resonators (±0.5%) pass easily, even RC oscillators are marginal. USB requires ±0.25% -- only crystals and good resonators qualify. RF communication needs ±0.01% or better -- crystals with temperature compensation (TCXO) are mandatory.
+**Protocol Requirements Drive the Choice:** [[quick-context/can-bus|CAN bus]] tolerates ±1.58% clock error -- ceramic resonators (±0.5%) pass easily, even RC oscillators are marginal. USB requires ±0.25% -- only crystals and good resonators qualify. RF communication needs ±0.01% or better -- crystals with temperature compensation (TCXO) are mandatory.
 
 </details>
 
@@ -235,11 +235,11 @@ PUPPER V3 CLOCK CHAIN (per STM32)
 - **[[micro-context/ceramic-resonator|Ceramic Resonator]]** -- Piezoelectric ceramic resonance, ±0.5% accuracy, the muRata part on the Pupper v3 BOM.
 - **[[micro-context/clock-speed|Clock Speed]]** -- Frequency as edges per second, signal settling time constraints, why clock speed has a ceiling.
 - **[[micro-context/clock-speed-vs-temperature|Clock Speed vs Temperature]]** -- $P = CV^2f$, thermal throttling, the heat-speed feedback loop.
-- **[[micro-context/clock-edges|Clock Edges]]** -- Rising/falling edges as the atomic unit of digital computation, edge-triggered flip-flop discipline.
+- **[[micro-context/clock-edges|Clock Edges]]** -- Rising/falling edges as the atomic unit of digital computation, edge-triggered [[quick-context/d-flip-flop|D flip-flop]] discipline.
 
 **Related quick-context files:**
 
-- **[[quick-context/rc-oscillator|RC Oscillator]]** -- The simplest clock source type: resistor-capacitor charging loops. Covers the HSI internal oscillator and why it's "good enough" for PWM but not for CAN.
+- **[[quick-context/rc-oscillator|RC Oscillator]]** -- The simplest clock source type: resistor-capacitor charging loops. Covers the HSI internal oscillator and why it's "good enough" for [[micro-context/pwm-pulse-width-modulation|PWM]] but not for CAN.
 - **[[quick-context/pupper-bom-control-board|Pupper BOM Control Board]]** -- The full BOM including the two muRata CSTNE8M00G55A000R0 ceramic resonators (X1, X2).
 - **[[quick-context/can-bus|CAN Bus]]** -- The communication protocol that drives the Pupper's clock source choice: its ±1.58% tolerance makes ceramic resonators sufficient.
 - **[[quick-context/firmware|Firmware]]** -- The code that configures the clock tree at startup: selecting HSE, configuring PLL multipliers, switching SYSCLK.
@@ -260,7 +260,7 @@ PUPPER V3 CLOCK CHAIN (per STM32)
 <details>
 <summary>Answer</summary>
 
-8 MHz is far too slow for the Pupper's workload. At 1 kHz motor control loop rate, the MCU has only 1 ms per loop iteration to run PID control, read sensors via I2C/SPI, process CAN bus messages, and update PWM outputs. At 8 MHz that's only 8,000 clock cycles per iteration -- insufficient for floating-point sensor fusion and multi-axis PID. The PLL multiplies the 8 MHz reference to 180 MHz, giving 180,000 cycles per iteration. The resonator provides a *stable reference frequency*; the PLL provides *speed*. See: Concrete Example.
+8 MHz is far too slow for the Pupper's workload. At 1 kHz motor control loop rate, the MCU has only 1 ms per loop iteration to run [[quick-context/pupper-lab1-pid-control|PID control]], read sensors via I2C/SPI, process CAN bus messages, and update PWM outputs. At 8 MHz that's only 8,000 clock cycles per iteration -- insufficient for floating-point sensor fusion and multi-axis PID. The PLL multiplies the 8 MHz reference to 180 MHz, giving 180,000 cycles per iteration. The resonator provides a *stable reference frequency*; the PLL provides *speed*. See: Concrete Example.
 </details>
 
 **Q2:** The Pupper uses ceramic resonators (±0.5%) instead of quartz crystals (±0.002%). Under what condition would this be a problem?
@@ -290,10 +290,10 @@ About 3x more power -- nearly triple. The frequency doubling contributes 2x, and
 
 **Speed:** The RC oscillator (HSI) is ready in microseconds because it's purely electronic -- just transistors oscillating. The external ceramic resonator needs ~0.1-0.5 ms for the piezoelectric element to build up stable mechanical vibration, and the PLL needs additional time to lock onto that reference. The MCU can begin executing startup code immediately on HSI rather than waiting.
 
-**Reliability:** If the external resonator fails (bad solder joint, cracked component, PCB damage), the MCU can detect this and fall back to the HSI clock. It runs at reduced accuracy (±1% instead of ±0.5%) and lower speed (no PLL multiplication), but it still runs -- enough to blink an error LED or send a diagnostic message. If the MCU *required* the external source to start, a resonator failure would brick the board entirely. See: The Key Tension (startup speed).
+**Reliability:** If the external resonator fails (bad solder joint, cracked component, [[quick-context/pcb-printed-circuit-board|PCB]] damage), the MCU can detect this and fall back to the HSI clock. It runs at reduced accuracy (±1% instead of ±0.5%) and lower speed (no PLL multiplication), but it still runs -- enough to blink an error LED or send a diagnostic message. If the MCU *required* the external source to start, a resonator failure would brick the board entirely. See: The Key Tension (startup speed).
 </details>
 
-**Q5:** A colleague suggests replacing the Pupper's two ceramic resonators with a single quartz crystal oscillator module shared between both STM32s. What are the tradeoffs?
+**Q5:** A colleague suggests replacing the Pupper's two ceramic resonators with a single quartz [[micro-context/crystal-oscillator|crystal oscillator]] module shared between both STM32s. What are the tradeoffs?
 
 <details>
 <summary>Answer</summary>
