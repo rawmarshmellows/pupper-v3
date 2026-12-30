@@ -3,6 +3,7 @@ term: ADS1110 (Battery Voltage ADC)
 created: 2026-02-25
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/quick-context/pupper-bom-control-board]] | [[learning/notes/quick-context/pupper-brain]] | [[learning/notes/quick-context/comparator-specification]] | [[learning/notes/quick-context/comparator]] | [[learning/notes/quick-context/mcp6541-as-lmc7211-replacement]]
 
 # ADS1110 (Battery Voltage ADC)
 
@@ -12,9 +13,9 @@ updated: 2026-03-27
 
 ## How It Works
 
-- A resistor voltage divider scales the battery voltage (7–24V) down to the ADC's 0–2.048V input range.
+- A [[learning/notes/quick-context/resistor|resistor]] voltage divider scales the battery voltage (7–24V) down to the ADC's 0–2.048V input range.
 - The ADS1110's delta-sigma converter oversamples the input and digitally filters it, trading speed for high resolution (16-bit at 15 SPS).
-- The STM32 reads the digital result over I2C (address 0x48) and multiplies by the divider ratio to recover the true battery voltage.
+- The STM32 reads the digital result over [[learning/notes/micro-context/i2c|I2C]] (address 0x48) and multiplies by the divider ratio to recover the true battery voltage.
 
 ```
  VBAT (7-24V)

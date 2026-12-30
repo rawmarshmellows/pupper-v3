@@ -3,6 +3,7 @@ term: AC vs DC Current
 created: 2026-02-07
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/quick-context/ac-to-dc-rectification]] | [[learning/notes/quick-context/electricity-generation]] | [[learning/notes/quick-context/electric-current]] | [[learning/notes/quick-context/coil-magnetic-field]] | [[learning/notes/quick-context/galvanic-cells-batteries]]
 
 # AC vs DC Current
 
