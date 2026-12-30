@@ -3,6 +3,7 @@ term: STM32 Microcontroller
 created: 2026-01-27
 updated: 2026-04-05
 ---
+> **Related:** [[learning/notes/quick-context/embedded-communication-protocols]] | [[learning/notes/quick-context/pupper-brain]] | [[learning/notes/quick-context/pupper-bom-control-board]] | [[learning/notes/quick-context/ros2-architecture]] | [[learning/notes/quick-context/wifi-chip-arduino-uno-r4]]
 
 # STM32 Microcontroller
 
@@ -12,9 +13,9 @@ updated: 2026-04-05
 
 ## How It Works
 
-- The ARM Cortex-M4 core fetches instructions from on-chip flash, executes them in a pipelined architecture at up to 180MHz, and stores working data in SRAM.
-- Built-in hardware peripherals (CAN, SPI, I2C, USART, ADC, PWM timers) offload communication and I/O tasks so the CPU can focus on control algorithms.
-- Firmware runs bare-metal or under an RTOS, with microsecond-level interrupt response times essential for real-time motor control.
+- The ARM Cortex-M4 core fetches instructions from on-chip flash, executes them in a pipelined architecture at up to 180MHz, and stores working data in [[learning/notes/micro-context/sram|SRAM]].
+- Built-in hardware peripherals (CAN, [[learning/notes/micro-context/spi|SPI]], [[learning/notes/micro-context/i2c|I2C]], USART, ADC, PWM timers) offload communication and I/O tasks so the CPU can focus on control algorithms.
+- [[learning/notes/quick-context/firmware|Firmware]] runs bare-metal or under an RTOS, with microsecond-level interrupt response times essential for real-time motor control.
 
 ```
 STM32 MICROCONTROLLER BLOCK DIAGRAM:

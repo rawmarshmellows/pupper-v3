@@ -3,6 +3,7 @@ term: Current and Electrons Per Second
 created: 2026-01-26
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/quick-context/electric-current]] | [[learning/notes/quick-context/electricity-generation]] | [[learning/notes/quick-context/electric-magnetic-field-unification]] | [[learning/notes/quick-context/voltage]] | [[learning/notes/quick-context/transistor]]
 
 # Current and Electrons Per Second
 

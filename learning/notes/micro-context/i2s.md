@@ -2,6 +2,7 @@
 term: I2S (Inter-IC Sound)
 created: 2026-03-27
 ---
+> **Related:** [[learning/notes/quick-context/embedded-communication-protocols]] | [[learning/notes/quick-context/uart]] | [[learning/notes/quick-context/wifi-chip-arduino-uno-r4]] | [[learning/notes/quick-context/pupper-bom-control-board]] | [[learning/notes/quick-context/data-bus-and-arbitration]]
 
 # I2S (Inter-IC Sound)
 

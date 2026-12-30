@@ -2,6 +2,7 @@
 term: Piezoelectric Effect
 created: 2026-03-27
 ---
+> **Related:** [[learning/notes/quick-context/rc-oscillator]] | [[learning/notes/quick-context/capacitive-sensing-measurement]] | [[learning/notes/quick-context/capacitance]] | [[learning/notes/quick-context/comparator-specification]] | [[learning/notes/quick-context/electric-current]]
 
 # Piezoelectric Effect
 

@@ -3,6 +3,7 @@ term: Reverse and Forward Bias
 created: 2026-02-25
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/quick-context/diode]] | [[learning/notes/quick-context/ac-to-dc-rectification]] | [[learning/notes/quick-context/bjt-specifications]] | [[learning/notes/quick-context/physics-of-writing-data-to-memory]] | [[learning/notes/quick-context/comparator-specification]]
 
 # Reverse and Forward Bias
 
