@@ -4,6 +4,8 @@ created: 2026-03-25
 updated: 2026-03-27
 ---
 
+> **Related:** [[learning/notes/micro-context/cnc-milling]] | [[learning/notes/micro-context/cnc-process-selection]] | [[learning/notes/micro-context/cnc-turning]] | [[learning/notes/micro-context/edm-machining]] | [[learning/notes/micro-context/pick-and-place-file]]
+
 # JST Connector Families
 
 > **See also:** [[quick-context/pupper-bom-control-board]]
