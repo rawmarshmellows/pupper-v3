@@ -3,6 +3,7 @@ term: Clock Edge
 created: 2026-01-26
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/micro-context/clock-source]] | [[learning/notes/micro-context/clock-speed-vs-temperature]] | [[learning/notes/micro-context/clock-speed]] | [[learning/notes/micro-context/crystal-oscillator]] | [[learning/notes/micro-context/ceramic-resonator]]
 
 # Clock Edge
 
@@ -12,8 +13,8 @@ updated: 2026-03-27
 
 ## How It Works
 
-- A clock oscillator generates a continuous square wave alternating between high and low voltage levels.
-- On each transition (rising or falling edge), flip-flops and registers capture ("latch") their input signals.
+- A clock oscillator generates a continuous square wave alternating between high and low [[learning/notes/quick-context/voltage|voltage]] levels.
+- On each transition (rising or falling edge), [[learning/notes/quick-context/d-flip-flop|flip-flop]]s and registers capture ("latch") their input signals.
 - Between edges, combinational logic computes new values that propagate and settle before the next edge arrives.
 - This edge-triggered discipline ensures all components read consistent, stable data simultaneously.
 
@@ -29,4 +30,4 @@ Clock:  ───┐   ┌───┐   ┌───┐   ┌───
      Ignore data between edges → may be invalid
 ```
 
-**Key insight:** Clock edges are why billions of imperfect analog transistors can coordinate as perfect digital switches—they all agree to only "look" at signals at the same precise moments, ignoring the messy analog transitions in between.
+**Key insight:** Clock edges are why billions of imperfect analog [[learning/notes/quick-context/transistor|transistor]]s can coordinate as perfect digital switches—they all agree to only "look" at signals at the same precise moments, ignoring the messy analog transitions in between.

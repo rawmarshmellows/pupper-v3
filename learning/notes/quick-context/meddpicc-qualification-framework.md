@@ -2,6 +2,7 @@
 topic: MEDDPICC Qualification Framework
 created: 2026-02-10
 ---
+> **Related:** [[learning/notes/quick-context/challenger-sale-methodology]] | [[learning/notes/quick-context/miller-heiman-strategic-selling-lamp]] | [[learning/notes/quick-context/sandler-kare-segmentation]] | [[learning/notes/quick-context/sales-methodology-layering]] | [[learning/notes/quick-context/mcdonald-kam-model]]
 
 # MEDDPICC Qualification Framework
 
@@ -125,7 +126,7 @@ MEDDPICC creates friction by design—it slows down unqualified deals. The tensi
 <details>
 <summary><strong>Concrete Example</strong> — MEDDPICC scorecard mid-deal</summary>
 
-**Scenario:** Selling a $75K/year DevOps platform to a 200-person fintech.
+**Scenario:** Selling a $75K/year DevOps [[learning/notes/quick-context/3d-printing-filament-types|pla]]tform to a 200-person fintech.
 
 ```
 DEAL: FinTech Corp - DevOps Platform
@@ -210,7 +211,7 @@ Competition includes "do nothing"—if you don't know what alternatives they're 
 **Q4:** Why would a company using MEDDPICC still lose winnable deals?
 <details>
 <summary>Answer</summary>
-MEDDPICC qualifies deals but doesn't teach you how to sell. You might have perfect information about the Decision Process but execute poorly in meetings. MEDDPICC pairs with selling methodologies like [[quick-context/challenger-sale-methodology|Challenger]] or SPIN that guide customer interactions.
+MEDDPICC qualifies deals but doesn't teach you how to sell. You might have perfect information about the Decision Process but execute poorly in meetings. MEDDPICC pairs with selling methodologies like [[quick-context/challenger-sale-methodology|Challenger]] or [[learning/notes/micro-context/spi|SPI]]N that guide customer interactions.
 </details>
 
 **Q5:** A startup founder says "MEDDPICC is overhead we can't afford at our stage." When would you agree vs. disagree?

@@ -2,12 +2,13 @@
 topic: Pupper Lab 6 — LLM Voice Control (Karel + OpenAI Realtime API)
 created: 2026-03-10
 ---
+> **Related:** [[learning/notes/quick-context/pupper-v3-labs]] | [[learning/notes/quick-context/pupper-lab1-pid-control]] | [[learning/notes/quick-context/pupper-lab2-forward-kinematics]] | [[learning/notes/quick-context/pupper-lab3-inverse-kinematics]] | [[learning/notes/quick-context/pupper-lab4-gait-control]]
 
 # Pupper Lab 6 — LLM Voice Control (Karel + OpenAI Realtime API)
 
 > **Related:** [[quick-context/pupper-v3-labs]] | [[quick-context/pupper-lab5-neural-controller]] | [[quick-context/pupper-lab7-vision-tracking]] | [[quick-context/ros2-architecture]]
 
-> **TL;DR:** Students build a voice-controlled robot by wiring together two systems: a KarelPupper class that wraps ROS2 Twist commands into named actions (move_forward, dance, bob), and an OpenAI Realtime API WebSocket client that streams microphone audio to an LLM whose system prompt constrains its output to exactly those action names, closing the loop from spoken English to motor movement.
+> **TL;DR:** Students build a voice-controlled robot by wiring together two systems: a KarelPupper class that wraps [[learning/notes/quick-context/ros2-architecture|ROS2]] Twist commands into named actions (move_forward, dance, bob), and an OpenAI Realtime API WebSocket client that streams microphone audio to an LLM whose system prompt constrains its output to exactly those action names, closing the loop from spoken English to motor movement.
 
 ## The Core Problem
 
@@ -23,7 +24,7 @@ The hardest part of the lab is prompt engineering. The system prompt fed to the 
 |------|------------|
 | **KarelPupper** | Python class in `karel.py` that wraps ROS2 Twist publishing into named methods (`move_forward()`, `bob()`, `dance()`), giving the LLM a discrete action vocabulary instead of continuous velocity space |
 | **Realtime API** | OpenAI's WebSocket-based voice interface that accepts streaming PCM16 audio and returns text/audio responses with server-side VAD — replaces the traditional Whisper + GPT + TTS three-step pipeline with a single persistent connection |
-| **VAD (Voice Activity Detection)** | Server-side algorithm that detects when the user has stopped speaking, triggering the LLM to generate a response — eliminates the need for push-to-talk or client-side silence detection |
+| **VAD (Voice Activity Detection)** | Server-side algorithm that detects when the user has stopped speaking, triggering the LLM to generate a response — eliminates the need for push-to-talk or client-side [[learning/notes/quick-context/sil-rated-safety-functions|sil]]ence detection |
 | **Twist message** | ROS2 `geometry_msgs/msg/Twist` containing `linear.x/y/z` and `angular.x/y/z` velocities — the universal interface between high-level commands and the locomotion controller on `/cmd_vel` |
 | **System prompt** | The instruction text sent to the Realtime API that constrains the LLM's output format to parseable action commands — the critical bridge between natural language understanding and structured robot control |
 
@@ -89,11 +90,11 @@ VOICE-TO-ACTION PIPELINE
 
 6. **Karel execution**: The matched method (e.g., `move_forward()`) publishes a Twist message to `/cmd_vel` with the appropriate linear and angular velocities, held for a duration (typically 1-2 seconds per movement step).
 
-7. **Motor execution**: The neural controller (from Lab 5) or the classical gait controller (from Lab 4) reads `/cmd_vel` and converts the velocity command into 12 joint position targets at ~50 Hz, which are sent to the servos via CAN bus.
+7. **Motor execution**: The neural controller (from Lab 5) or the classical gait controller (from Lab 4) reads `/cmd_vel` and converts the velocity command into 12 joint position targets at ~50 Hz, which are sent to the servos via [[learning/notes/quick-context/can-bus|CAN bus]].
 
 ### Audio muting for echo prevention
 
-A critical implementation detail: the robot has a speaker for audio playback (the LLM can respond with voice). Without muting, the speaker output feeds back into the microphone, creating an echo loop where the LLM hears itself, responds to its own response, and spirals. The solution is auto-muting: when the system detects that audio playback is active (a `response.audio.delta` event is being received), the microphone input stream is suppressed until playback completes.
+A critical implementation detail: the robot has a speaker for audio [[learning/notes/quick-context/3d-printing-filament-types|pla]]yback (the LLM can respond with voice). Without muting, the speaker output feeds back into the microphone, creating an echo loop where the LLM hears itself, responds to its own response, and [[learning/notes/micro-context/spi|spi]]rals. The solution is auto-muting: when the system detects that audio playback is active (a `response.audio.delta` event is being received), the microphone input stream is suppressed until playback completes.
 
 </details>
 
@@ -193,7 +194,7 @@ The Realtime API also returns an audio version of "Time to bust a move!" as `res
 <summary><strong>Peripheral Knowledge</strong></summary>
 
 - **[[quick-context/pupper-v3-labs]]** — The full 7-lab progression. Lab 6 sits between the neural controller (Lab 5) and vision tracking (Lab 7), adding the voice-to-command layer.
-- **[[quick-context/pupper-brain]]** — The hardware architecture underneath: the Raspberry Pi runs the Python voice client and Karel class, while the STM32 microcontrollers handle the real-time motor loop.
+- **[[quick-context/pupper-brain]]** — The hardware architecture underneath: the Raspberry Pi runs the Python voice client and Karel class, while the [[learning/notes/micro-context/stm32-microcontroller|STM32]] [[learning/notes/micro-context/microcontroller|microcontroller]]s handle the real-time motor loop.
 - **WebSocket protocol** — Lab 6 uses a persistent WebSocket (`wss://`) rather than REST API calls. WebSockets provide full-duplex communication: audio streams up while responses stream down simultaneously, which is essential for real-time voice interaction. REST would require "record, send, wait, receive" — far too slow for conversational feel.
 - **PCM16 audio format** — Pulse-Code Modulation at 16-bit depth. Each sample is a signed 16-bit integer (-32768 to +32767) representing the instantaneous amplitude. At 24 kHz, this produces 48,000 bytes/second of raw audio. No compression (unlike MP3/Opus), which means low latency but high bandwidth.
 - **Echo cancellation** — In production voice systems, acoustic echo cancellation (AEC) algorithms subtract the known speaker output from the microphone input in real time. Lab 6 uses a simpler approach (mute during playback) because full AEC requires DSP expertise beyond the lab's scope. The tradeoff: the robot cannot hear new commands while it is speaking.

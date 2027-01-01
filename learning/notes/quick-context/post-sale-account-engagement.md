@@ -2,12 +2,13 @@
 topic: Post-Sale Account Engagement
 created: 2026-02-10
 ---
+> **Related:** [[learning/notes/quick-context/challenger-sale-methodology]] | [[learning/notes/quick-context/meddpicc-qualification-framework]] | [[learning/notes/quick-context/miller-heiman-strategic-selling-lamp]] | [[learning/notes/quick-context/sandler-kare-segmentation]] | [[learning/notes/quick-context/sales-methodology-layering]]
 
 # Post-Sale Account Engagement
 
 > **Related:** [[quick-context/sales-methodology-layering]] | [[quick-context/mcdonald-kam-model]] | [[quick-context/sandler-kare-segmentation]] | [[quick-context/miller-heiman-strategic-selling-lamp]]
 
-> **TL;DR:** Winning an account is the starting line, not the finish—effective post-sale engagement requires segmenting accounts by strategic potential and relationship maturity, then applying differentiated playbooks: high-touch for strategic accounts, scaled engagement for growth accounts, and efficient automation for transactional accounts.
+> **TL;DR:** Winning an account is the starting line, not the finish—effective post-sale engagement requires segmenting accounts by strategic potential and relationship maturity, then applying differentiated [[learning/notes/quick-context/3d-printing-filament-types|pla]]ybooks: high-touch for strategic accounts, scaled engagement for growth accounts, and efficient automation for transactional accounts.
 
 ## The Core Problem
 
@@ -530,7 +531,7 @@ Consider segment migration to Protect or Maintain. Stable usage with repeated ex
 **Q5:** A Maintain account suddenly shows 3x usage increase and requests a call with your CEO. What's happening, and how should you respond?
 <details>
 <summary>Answer</summary>
-This is a segment migration signal—possibly from Maintain directly to Strategic. The usage spike indicates they've found significant value; the CEO request suggests they want a partnership conversation, not just support. Immediate actions: (1) Research what changed at their company (funding, growth, new initiative); (2) Upgrade engagement immediately—assign a named CSM; (3) Prep your exec for the conversation—this could be a major expansion or strategic partnership opportunity. Don't treat this like a routine Maintain touchpoint.
+This is a segment migration signal—possibly from Maintain directly to Strategic. The usage [[learning/notes/micro-context/spi|spi]]ke indicates they've found significant value; the CEO request suggests they want a partnership conversation, not just support. Immediate actions: (1) Research what changed at their company (funding, growth, new initiative); (2) Upgrade engagement immediately—assign a named CSM; (3) Prep your exec for the conversation—this could be a major expansion or strategic partnership opportunity. Don't treat this like a routine Maintain touchpoint.
 </details>
 
 </details>

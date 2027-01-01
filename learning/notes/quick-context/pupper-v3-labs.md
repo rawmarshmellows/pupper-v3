@@ -2,6 +2,7 @@
 topic: Pupper v3 Labs — CS123 Robotics Curriculum (Labs 1-7)
 created: 2026-03-10
 ---
+> **Related:** [[learning/notes/quick-context/pupper-lab1-pid-control]] | [[learning/notes/quick-context/pupper-lab2-forward-kinematics]] | [[learning/notes/quick-context/pupper-lab3-inverse-kinematics]] | [[learning/notes/quick-context/pupper-lab4-gait-control]] | [[learning/notes/quick-context/pupper-lab5-neural-controller]]
 
 # Pupper v3 Labs — CS123 Robotics Curriculum (Labs 1-7)
 
@@ -21,8 +22,8 @@ Building a walking, seeing, talking robot requires knowledge spanning control th
 |------|------------|
 | **PD Control** | Proportional-Derivative controller that computes torque as $\tau = K_p(q_{target} - q) + K_d(\dot{q}_{target} - \dot{q})$ — the foundation of Labs 1, 3, and 4 |
 | **Forward Kinematics (FK)** | Computing end-effector (foot) position from joint angles using chained 4x4 homogeneous transformation matrices — Lab 2's core concept, reused in every subsequent lab |
-| **Inverse Kinematics (IK)** | Finding joint angles that place the foot at a desired position — Lab 3 solves this via gradient descent on the FK cost function |
-| **Karel** | The `KarelPupper` class (Labs 6-7) that wraps ROS2 Twist commands into simple actions (`move_forward`, `bark`, `begin_tracking`) so an LLM can control the robot through function calls |
+| **Inverse Kinematics (IK)** | Finding joint angles that [[learning/notes/quick-context/3d-printing-filament-types|pla]]ce the foot at a desired position — Lab 3 solves this via gradient descent on the FK cost function |
+| **Karel** | The `KarelPupper` class (Labs 6-7) that wraps [[learning/notes/quick-context/ros2-architecture|ROS2]] Twist commands into simple actions (`move_forward`, `bark`, `begin_tracking`) so an LLM can control the robot through function calls |
 | **State Machine** | Lab 7's IDLE/SEARCH/TRACK controller that transitions between rotating to find a target, and using proportional control to follow it based on camera detections |
 
 <details>
@@ -258,7 +259,7 @@ Numerical IK via gradient descent generalizes to any robot geometry without requ
 Diagonal pairing (trotting) keeps the robot statically stable — at any instant, two diagonally opposite feet are on the ground, forming a support line that passes under the center of mass. If same-side (ipsilateral) legs swung together (pacing), the robot would rock side to side. If both front legs and both hind legs swung together (bounding), the robot would pitch forward and backward. Trotting is the most stable two-phase gait for quadrupeds.
 </details>
 
-**Q3:** Lab 5's neural controller uses `repeat_action: 10` at a 520 Hz update rate. What effective control frequency does the neural network run at, and why not run it faster?
+**Q3:** Lab 5's neural controller uses `repeat_action: 10` at a 520 Hz update rate. What effective control [[learning/notes/quick-context/frequency-and-filtering|frequency]] does the neural network run at, and why not run it faster?
 <details>
 <summary>Answer</summary>
 $520 / 10 = 52$ Hz (the config intentionally runs slightly above 500 Hz to land at exactly ~50 Hz for the neural controller). The neural network doesn't run faster because: (1) RL policies are trained at a specific frequency in simulation — running at a different frequency changes the dynamics and the policy may fail, (2) neural network inference has non-trivial compute cost on the Pi, and (3) the policy outputs position targets that the lower-level PD controller tracks at full rate, so ~50 Hz is sufficient for locomotion commands.
@@ -267,7 +268,7 @@ $520 / 10 = 52$ Hz (the config intentionally runs slightly above 500 Hz to land 
 **Q4:** In Lab 7's state machine, why use a timeout-based transition to SEARCH instead of immediately switching when no detection is found in a single frame?
 <details>
 <summary>Answer</summary>
-Object detection is noisy — the detector can miss the target for a few frames even when it's clearly visible (occlusion, motion blur, inference latency). Immediately switching to SEARCH on a single missed frame would cause erratic behavior: the robot would start spinning every time the detector blinks. The timeout (typically 1-2 seconds) provides hysteresis, keeping the robot in TRACK mode through brief detection dropouts and only switching to SEARCH when the target is genuinely lost.
+Object detection is noisy — the detector can miss the target for a few frames even when it's clearly visible (occlusion, motion blur, inference latency). Immediately switching to SEARCH on a single missed frame would cause erratic behavior: the robot would start [[learning/notes/micro-context/spi|spi]]nning every time the detector blinks. The timeout (typically 1-2 seconds) provides [[learning/notes/micro-context/schmitt-trigger-hysteresis|hysteresis]], keeping the robot in TRACK mode through brief detection dropouts and only switching to SEARCH when the target is genuinely lost.
 </details>
 
 **Q5:** The system prompt in Lab 6's `realtime_voice.py` must instruct the LLM to output specific action phrases that match Karel's command parser. Why is this prompt engineering critical, and what happens if the LLM outputs free-form text instead?

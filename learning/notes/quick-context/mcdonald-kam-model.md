@@ -2,6 +2,7 @@
 topic: Malcolm McDonald KAM Model
 created: 2026-02-10
 ---
+> **Related:** [[learning/notes/quick-context/challenger-sale-methodology]] | [[learning/notes/quick-context/meddpicc-qualification-framework]] | [[learning/notes/quick-context/miller-heiman-strategic-selling-lamp]] | [[learning/notes/quick-context/sandler-kare-segmentation]] | [[learning/notes/quick-context/sales-methodology-layering]]
 
 # Malcolm McDonald KAM Model (Cranfield)
 
@@ -20,7 +21,7 @@ Sales teams often treat all customer relationships the same way, applying deep-p
 | **Relationship Maturity** | The depth of interdependence between vendor and customer—from transactional to truly strategic partnership |
 | **Bow-Tie Model** | Early-stage relationship pattern where communication funnels through single contacts on each side (salesperson ↔ buyer) |
 | **Diamond Model** | Mature relationship pattern with multi-level, multi-functional connections across both organizations |
-| **Synergistic KAM** | The advanced stage where customer and vendor co-create value through joint planning, shared resources, and integrated processes |
+| **Synergistic KAM** | The advanced stage where customer and vendor co-create value through joint [[learning/notes/quick-context/3d-printing-filament-types|pla]]nning, shared resources, and integrated processes |
 | **Relationship Regression** | When mature relationships slide backward due to neglect, personnel changes, or failed expectations—stages aren't permanent |
 
 <details>
@@ -261,7 +262,7 @@ Next Stage Action: Prevent further regression
 
 - **[[quick-context/miller-heiman-strategic-selling-lamp]]** — LAMP provides the account planning mechanics; McDonald's KAM model diagnoses relationship maturity to inform that planning
 - **[[quick-context/sandler-kare-segmentation]]** — KARE segments the portfolio; McDonald's model goes deeper on relationship quality within each segment
-- **[[quick-context/meddpicc-qualification-framework]]** — MEDDPICC qualifies deals; McDonald's model qualifies the *relationship* context in which deals occur
+- **[[quick-context/meddpicc-qualification-framework]]** — [[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]] qualifies deals; McDonald's model qualifies the *relationship* context in which deals occur
 - **Customer Success** — The function most responsible for relationship progression post-sale; KAM model helps CS prioritize accounts
 - **Net Promoter Score (NPS)** — A quantitative signal that sometimes correlates with relationship maturity, though imperfect
 - **[[quick-context/whitespace-mapping]]** — Tool for identifying expansion opportunities; relationship maturity affects which whitespace cells are accessible

@@ -2,6 +2,7 @@
 topic: Pupper Lab 7 — Vision + Tracking (Full Autonomy Stack)
 created: 2026-03-10
 ---
+> **Related:** [[learning/notes/quick-context/pupper-v3-labs]] | [[learning/notes/quick-context/pupper-lab1-pid-control]] | [[learning/notes/quick-context/pupper-lab2-forward-kinematics]] | [[learning/notes/quick-context/pupper-lab3-inverse-kinematics]] | [[learning/notes/quick-context/pupper-lab4-gait-control]]
 
 # Pupper Lab 7 — Vision + Tracking (Full Autonomy Stack)
 
@@ -13,7 +14,7 @@ created: 2026-03-10
 
 A robot that walks and talks is impressive, but it is still blind. Labs 5 and 6 gave the Pupper locomotion and voice understanding, yet every action required an explicit human command — "move forward," "turn left." Real autonomy demands that the robot perceive its environment, decide what to do, and act — the classic **sense-plan-act** loop. Lab 7 fills in the missing "sense" layer with computer vision and replaces open-loop human commands with a closed-loop tracking controller that continuously adjusts behavior based on what the camera sees.
 
-The design centers on a **finite state machine** with three states. In IDLE the robot stands still, awaiting a tracking command. In SEARCH it rotates in place, scanning for the target object. In TRACK it uses a proportional controller to yaw toward the detected object and advance. Transitions between states are driven entirely by the presence or absence of fresh detections: if the detector finds the target, the machine enters TRACK; if detections go stale beyond a timeout threshold, it falls back to SEARCH. This reactive architecture is lightweight enough to run at camera frame rate (~5 Hz) while being robust to the inevitable noise of real-world object detection.
+The design centers on a **finite state machine** with three states. In IDLE the robot stands still, awaiting a tracking command. In SEARCH it rotates in [[learning/notes/quick-context/3d-printing-filament-types|pla]]ce, scanning for the target object. In TRACK it uses a proportional controller to yaw toward the detected object and advance. Transitions between states are driven entirely by the presence or absence of fresh detections: if the detector finds the target, the machine enters TRACK; if detections go stale beyond a timeout threshold, it falls back to SEARCH. This reactive architecture is lightweight enough to run at camera frame rate (~5 Hz) while being robust to the inevitable noise of real-world object detection.
 
 Crucially, Lab 7 does not replace the LLM from Lab 6 — it augments it. The LLM serves as a **deliberative** planner that interprets high-level voice commands ("follow the dog") and translates them into state-machine directives (`begin_tracking("dog")`). The state machine then handles the **reactive**, real-time tracking loop that the LLM's ~500 ms latency could never sustain. This two-tier architecture — slow deliberative reasoning on top, fast reactive control underneath — mirrors how production autonomous systems (self-driving cars, warehouse robots) are built.
 
@@ -24,7 +25,7 @@ Crucially, Lab 7 does not replace the LLM from Lab 6 — it augments it. The LLM
 | **State Machine** | A controller with discrete modes (IDLE, SEARCH, TRACK) and well-defined transitions between them — the decision-making core of Lab 7's tracking behavior |
 | **YOLO (You Only Look Once)** | A single-shot object detection architecture that predicts bounding boxes and class labels in one forward pass; Lab 7 uses YOLOv5 trained on the 80-class COCO dataset |
 | **[[quick-context/raspberry-pi-ai-hat|Hailo Accelerator]]** | An edge AI inference chip (~26 TOPS) mounted on the Pupper via the [[quick-context/raspberry-pi-ai-hat|AI HAT+]] that runs the YOLOv5 network at low power, enabling on-robot detection without cloud connectivity |
-| **Detection2DArray** | A ROS2 message type from `vision_msgs` containing a list of 2D bounding boxes, each with a class ID and confidence score — the output of the Hailo detection node |
+| **Detection2DArray** | A [[learning/notes/quick-context/ros2-architecture|ROS2]] message type from `vision_msgs` containing a list of 2D bounding boxes, each with a class ID and confidence score — the output of the Hailo detection node |
 | **Proportional Tracking Controller** | A P-controller that converts the horizontal pixel offset of a detected object into a yaw rate command: $\omega = -K_p \cdot x_{\text{normalized}}$, steering the robot to center the target in frame |
 
 <details>
@@ -336,9 +337,9 @@ This entire pipeline repeats at ~5 Hz (camera frame rate). Each cycle:
 - **[[quick-context/raspberry-pi-ai-hat|Raspberry Pi AI HAT+]]** — The full product family of Hailo-based NPU boards for edge AI inference, including the 13T, 26T, and AI HAT+ 2 (with on-board RAM for LLMs). Covers TOPS benchmarks, data flow architecture, and the software stack that Lab 7's Hailo detection node runs on.
 - **[[quick-context/camera-fundamentals|Camera Fundamentals]]** — The intrinsic matrix $K$ and distortion coefficients used in `cv2.fisheye.undistortImage()` are explained in detail here, along with sensor physics, focal length/FOV relationships, and the extrinsic transformation that locates the camera in the robot's frame.
 - **Fisheye Lens Models** — Fisheye cameras use ultra-wide-angle lenses (>180 FOV) that introduce severe radial distortion modeled by: $r_d = \frac{1}{\omega} \arctan(2r_u \tan(\omega/2))$ (equidistant projection). Undistortion is essential before running detectors trained on rectilinear images. OpenCV's `cv2.fisheye` module handles the calibration and remapping.
-- **Hysteresis in Control Systems** — The timeout-based TRACK-to-SEARCH transition is a form of hysteresis: the condition for entering TRACK (any fresh detection) differs from the condition for leaving it (no detection for $> T$ seconds). This asymmetry prevents rapid state oscillation (chattering) when detections are intermittent. Hysteresis appears throughout engineering: thermostats, Schmitt triggers, magnetic materials.
+- **[[learning/notes/micro-context/schmitt-trigger-hysteresis|Hysteresis]] in Control Systems** — The timeout-based TRACK-to-SEARCH transition is a form of hysteresis: the condition for entering TRACK (any fresh detection) differs from the condition for leaving it (no detection for $> T$ seconds). This asymmetry prevents rapid state oscillation (chattering) when detections are intermittent. Hysteresis appears throughout engineering: thermostats, Schmitt triggers, magnetic materials.
 - **[[quick-context/pupper-v3-labs]]** — The full 7-lab curriculum overview showing how Labs 1-6 build the foundation that Lab 7 integrates.
-- **[[quick-context/pupper-brain]]** — The hardware architecture (dual STM32 + Raspberry Pi + CAN bus) that executes the motor commands Lab 7's state machine generates.
+- **[[quick-context/pupper-brain]]** — The hardware architecture (dual [[learning/notes/micro-context/stm32-microcontroller|STM32]] + Raspberry Pi + [[learning/notes/quick-context/can-bus|CAN bus]]) that executes the motor commands Lab 7's state machine generates.
 
 </details>
 
@@ -350,7 +351,7 @@ This entire pipeline repeats at ~5 Hz (camera frame rate). Each cycle:
 <details>
 <summary>Answer</summary>
 
-The negative sign creates **negative feedback** — the controller acts to reduce the error. If the target is to the right of center, $x_{\text{norm}} > 0$, and the robot should turn right (negative $\omega$ in standard ROS convention where positive $\omega$ is counter-clockwise). Without the negative sign, the controller would exhibit **positive feedback**: a target to the right would cause the robot to turn left, moving the target further right, causing even more left turn — the robot would spin away from the target instead of toward it. This is the fundamental difference between a stable and unstable control loop.
+The negative sign creates **negative feedback** — the controller acts to reduce the error. If the target is to the right of center, $x_{\text{norm}} > 0$, and the robot should turn right (negative $\omega$ in standard ROS convention where positive $\omega$ is counter-clockwise). Without the negative sign, the controller would exhibit **positive feedback**: a target to the right would cause the robot to turn left, moving the target further right, causing even more left turn — the robot would [[learning/notes/micro-context/spi|spi]]n away from the target instead of toward it. This is the fundamental difference between a stable and unstable control loop.
 </details>
 
 **Q2:** The Hailo detection node runs at ~5 FPS, but the neural locomotion controller runs at ~50 Hz. Why is this mismatch acceptable, and what would break if the detection rate were much lower (say 0.5 FPS)?

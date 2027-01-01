@@ -2,6 +2,7 @@
 topic: Electromigration
 created: 2026-01-26
 ---
+> **Related:** [[learning/notes/quick-context/semiconductor-fabrication]] | [[learning/notes/quick-context/silicon-die]] | [[learning/notes/quick-context/doped-silicon]] | [[learning/notes/quick-context/metal-interconnect-layers]] | [[learning/notes/quick-context/how-passive-and-discrete-components-are-made]]
 
 > **Related:** [[quick-context/metal-interconnect-layers]] | [[quick-context/electric-current]] | [[quick-context/semiconductor-fabrication]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
 
@@ -264,7 +265,7 @@ THE TRADEOFF MAP:
 
 ### Electromigration in a Power Distribution Network
 
-The power grid on a chip must deliver enormous total current to billions of transistors. This is where electromigration is most critical.
+The power grid on a chip must deliver enormous total current to billions of [[learning/notes/quick-context/transistor|transistor]]s. This is where electromigration is most critical.
 
 ```
 CHIP POWER GRID: A CASE STUDY
@@ -352,7 +353,7 @@ ENGINEERING SOLUTIONS:
 
 - **[[quick-context/semiconductor-fabrication|Semiconductor Fabrication]]** — How copper interconnects are deposited and patterned; the damascene process (depositing copper into trenches) creates the grain structure that determines electromigration pathways.
 
-- **[[quick-context/thermal-noise-electronics|Thermal Noise]]** — Temperature appears in both phenomena: thermal noise (random electron motion creating voltage fluctuations) and electromigration (thermal activation of atomic diffusion). Both scale with kT.
+- **[[quick-context/thermal-noise-electronics|Thermal Noise]]** — Temperature appears in both phenomena: [[learning/notes/quick-context/thermal-noise-electronics|thermal noise]] (random electron motion creating [[learning/notes/quick-context/voltage|voltage]] fluctuations) and electromigration (thermal activation of atomic diffusion). Both scale with kT.
 
 - **Copper vs. Aluminum** — The semiconductor industry switched from aluminum to copper interconnects in the late 1990s partly because copper has better electromigration resistance (higher activation energy for diffusion).
 

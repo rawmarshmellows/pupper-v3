@@ -3,10 +3,11 @@ topic: Polymer Chemical Bonds in 3D Printing Filaments
 created: 2026-01-20
 updated: 2026-01-21
 ---
+> **Related:** [[learning/notes/quick-context/3d-printer-hotends]] | [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool]] | [[learning/notes/quick-context/3d-printing-filament-types]] | [[learning/notes/quick-context/3d-printing-slicer-settings]] | [[learning/notes/quick-context/bambu-ams-automatic-material-system]]
 
 > **Related:** [[quick-context/3d-printing-filament-types]] | [[quick-context/melt-index]]
 
-> **TL;DR:** Polymer behavior (melt temperature, flexibility, layer adhesion) is governed by intermolecular forces between chains - van der Waals (weak), dipole-dipole (moderate), and hydrogen bonds (strong). Understanding these forces explains why PLA melts at 180C but ABS needs 240C, and why TPU flexes while PLA snaps.
+> **TL;DR:** Polymer behavior (melt temperature, flexibility, layer adhesion) is governed by intermolecular forces between chains - [[learning/notes/quick-context/van-der-waals-forces|van der Waals]] (weak), dipole-dipole (moderate), and [[learning/notes/quick-context/hydrogen-bonds-beginners|hydrogen bonds]] (strong). Understanding these forces explains why [[learning/notes/quick-context/3d-printing-filament-types|PLA]] melts at 180C but ABS needs 240C, and why TPU flexes while PLA snaps.
 
 # Polymer Chemical Bonds: Quick Context for 3D Printing Filaments
 
@@ -27,7 +28,7 @@ Understanding [[quick-context/chemical-bonds-spectrum|chemical bonds]] explains 
 <details>
 <summary><strong>How It Works</strong></summary>
 
-Polymer behavior emerges from a two-level bonding hierarchy. At the first level, strong covalent bonds link atoms into long chains—the polymer backbone. These bonds are so strong (300-400 kJ/mol) that they never break during normal 3D printing; breaking them means burning the plastic. At the second level, weaker intermolecular forces hold neighboring chains together. When you heat filament, you're adding enough thermal energy to overcome these weaker forces, allowing chains to slide past each other and flow. The type and strength of intermolecular forces present determine the exact temperature needed.
+Polymer behavior emerges from a two-level bonding hierarchy. At the first level, strong [[learning/notes/quick-context/covalent-bonds|covalent bonds]] link atoms into long chains—the polymer backbone. These bonds are so strong (300-400 kJ/mol) that they never break during normal 3D printing; breaking them means burning the plastic. At the second level, weaker intermolecular forces hold neighboring chains together. When you heat filament, you're adding enough thermal energy to overcome these weaker forces, allowing chains to slide past each other and flow. The type and strength of intermolecular forces present determine the exact temperature needed.
 
 The printing process is essentially: heat to break intermolecular forces (chains become mobile), extrude the flowing polymer, then cool to re-establish intermolecular forces (chains lock in place). Layer adhesion depends on chains from the new layer entangling and forming intermolecular bonds with chains from the previous layer before cooling "freezes" them apart. Materials with stronger intermolecular forces (like ABS's aromatic stacking) create stronger layer bonds—but also require higher temperatures to achieve that chain mobility in the first place.
 
@@ -176,7 +177,7 @@ How bond chemistry maps to filament behavior:
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-Concepts that deepen understanding of polymer chemical bonds:
+Concepts that deepen understanding of polymer [[learning/notes/quick-context/chemical-bonds-spectrum|chemical bonds]]:
 
 - **[[quick-context/covalent-bonds]]** — The strong electron-sharing bonds forming the polymer backbone; understanding these explains why degradation (chain breaking) is different from melting (chain mobilization).
 - **[[quick-context/hydrogen-bonds-beginners]]** — The key intermolecular force in PLA, TPU hard segments, and Nylon that determines Tg, layer adhesion, and hygroscopicity.
@@ -194,7 +195,7 @@ Concepts that deepen understanding of polymer chemical bonds:
 **Q1:** Why does PLA deform in a hot car (~60°C) while ABS parts survive?
 <details>
 <summary>Answer</summary>
-PLA has a glass transition temperature (Tg) of only 55-60°C because its ester groups form moderate hydrogen bonds between chains. Above Tg, the amorphous regions mobilize and the material softens. ABS has a Tg of ~105°C because its aromatic rings (benzene) engage in strong π-π stacking interactions, requiring significantly more thermal energy to mobilize chains. A hot car interior easily exceeds PLA's Tg but stays well below ABS's.
+PLA has a [[learning/notes/quick-context/glass-transition-temperature|glass transition temperature]] (Tg) of only 55-60°C because its ester groups form moderate hydrogen bonds between chains. Above Tg, the amorphous regions mobilize and the material softens. ABS has a Tg of ~105°C because its aromatic rings (benzene) engage in strong π-π stacking interactions, requiring significantly more thermal energy to mobilize chains. A hot car interior easily exceeds PLA's Tg but stays well below ABS's.
 </details>
 
 **Q2:** TPU is flexible and elastic, yet it has strong hydrogen bonds. How is this possible?
@@ -218,7 +219,7 @@ Nylon contains amide groups (-NH-C=O-) with both N-H donors and C=O acceptors fo
 **Q5:** ABS prints at ~240°C while PLA prints at ~200°C, but ABS doesn't necessarily make stronger parts. Explain why.
 <details>
 <summary>Answer</summary>
-Print temperature only determines how well polymer chains mobilize for layer fusion—it doesn't determine final part strength. What matters is the strength of intermolecular forces that re-establish as the layer cools. ABS's higher print temperature is needed to overcome its strong π-π stacking and dipole-dipole interactions. Once cooled, those same forces provide excellent layer adhesion and heat resistance, but not necessarily higher ultimate tensile strength than PLA. In fact, PLA often has higher tensile strength than ABS—ABS's advantage is impact resistance (from the butadiene rubber phase) and thermal performance, not raw strength.
+Print temperature only determines how well polymer chains mobilize for layer fusion—it doesn't determine final part strength. What matters is the strength of intermolecular forces that re-establish as the layer cools. ABS's higher print temperature is needed to overcome its strong π-π stacking and [[learning/notes/quick-context/dipole-dipole-interactions|dipole-dipole interactions]]. Once cooled, those same forces provide excellent layer adhesion and heat resistance, but not necessarily higher ultimate [[learning/notes/quick-context/tensile-strength-materials|tensile strength]] than PLA. In fact, PLA often has higher tensile strength than ABS—ABS's advantage is impact resistance (from the butadiene rubber phase) and thermal performance, not raw strength.
 </details>
 
 </details>

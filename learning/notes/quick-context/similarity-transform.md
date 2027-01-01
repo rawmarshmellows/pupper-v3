@@ -2,6 +2,7 @@
 topic: Similarity Transform
 created: 2026-04-04
 ---
+> **Related:** [[learning/notes/micro-context/homogeneous-transformation-matrix]] | [[learning/notes/quick-context/helmert-transform]] | [[learning/notes/quick-context/absolute-orientation]] | [[learning/notes/quick-context/singular-value-decomposition]] | [[learning/notes/quick-context/covariance-matrix]]
 
 # N-Dimensional Similarity Transform
 
@@ -46,7 +47,7 @@ Each component contributes a specific number of free parameters:
 | Component | DOF | Why |
 |-----------|-----|-----|
 | Translation $\mathbf{t}$ | $n$ | One shift per axis |
-| Rotation $R$ | $\frac{n(n-1)}{2}$ | Number of independent plane rotations (Givens rotations) in $n$-space |
+| Rotation $R$ | $\frac{n(n-1)}{2}$ | Number of independent [[learning/notes/quick-context/3d-printing-filament-types|pla]]ne rotations (Givens rotations) in $n$-space |
 | Uniform scale $s$ | $1$ | A single scalar |
 | **Total** | $\frac{n(n+1)}{2} + 1$ | |
 
@@ -133,7 +134,7 @@ Umeyama's algorithm (1991) solves this in closed form:
 6. **Scale:** $s = \frac{\text{tr}(\Sigma S)}{\sigma_p^2}$, where $\sigma_p^2 = \frac{1}{m}\sum \|\mathbf{p}_i - \bar{\mathbf{p}}\|^2$
 7. **Translation:** $\mathbf{t} = \bar{\mathbf{q}} - sR\bar{\mathbf{p}}$
 
-The reflection-correction step (step 4) is Umeyama's key contribution -- earlier SVD-based methods (Arun et al., 1987) could produce improper rotations (reflections) when point data was noisy or nearly coplanar.
+The reflection-correction step (step 4) is Umeyama's key contribution -- earlier [[learning/notes/quick-context/singular-value-decomposition|SVD]]-based methods (Arun et al., 1987) could produce improper rotations (reflections) when point data was noisy or nearly coplanar.
 
 </details>
 
@@ -299,7 +300,7 @@ print(f"Translation error: {np.linalg.norm(t_hat - t_3d):.2e}")
 - **[[quick-context/absolute-orientation|Absolute Orientation]]** -- The problem of recovering a similarity (or rigid) transform from matched 3D point pairs; Umeyama's method is a standard solution
 - **[[quick-context/singular-value-decomposition|Singular Value Decomposition]]** -- The computational engine behind Umeyama's method; decomposes the cross-covariance matrix to extract rotation
 - **[[quick-context/covariance-matrix|Covariance Matrix]]** -- The cross-covariance between source and destination points encodes the rotation and scale information that SVD extracts
-- **Quaternion methods** -- Unit quaternions offer an alternative parameterization of 3D rotations; Horn's method (1987) solves absolute orientation via a quaternion eigenproblem instead of SVD
+- **Quaternion methods** -- Unit quaternions offer an alternative parameterization of 3D rotations; Horn's method (1987) solves [[learning/notes/quick-context/absolute-orientation|absolute orientation]] via a quaternion eigenproblem instead of SVD
 - **Lie groups** -- The similarity group $\text{Sim}(n)$ is a Lie group; its Lie algebra $\mathfrak{sim}(n)$ parameterizes infinitesimal similarities, useful for optimization on the group manifold
 - **RANSAC** -- When point correspondences contain outliers, RANSAC wraps around Umeyama to robustly estimate the similarity transform from a minimal sample
 

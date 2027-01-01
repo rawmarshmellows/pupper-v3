@@ -2,6 +2,7 @@
 topic: Strategic Selling Buyer Roles
 created: 2026-02-10
 ---
+> **Related:** [[learning/notes/quick-context/challenger-sale-methodology]] | [[learning/notes/quick-context/meddpicc-qualification-framework]] | [[learning/notes/quick-context/miller-heiman-strategic-selling-lamp]] | [[learning/notes/quick-context/sandler-kare-segmentation]] | [[learning/notes/quick-context/sales-methodology-layering]]
 
 # Strategic Selling Buyer Roles
 
@@ -140,7 +141,7 @@ The framework creates pressure to engage all buyers, but time is limited:
 - **"Always map all buyers"**: Any unmapped buyer can kill the deal. A veto from a Technical Buyer you never met is worse than a longer cycle.
 - **"Focus on the money"**: Economic Buyer is the only one who can say yes. Get to them fast, let them manage their organization.
 
-**The pragmatic answer:** Scale coverage to deal size. $10K deal? Meet Economic Buyer and one User Buyer. $100K+ deal? Full stakeholder map and engagement plan for all four roles.
+**The pragmatic answer:** Scale coverage to deal size. $10K deal? Meet Economic Buyer and one User Buyer. $100K+ deal? Full stakeholder map and engagement [[learning/notes/quick-context/3d-printing-filament-types|pla]]n for all four roles.
 
 </details>
 
@@ -214,7 +215,7 @@ PRIORITY ACTIONS:
 <summary><strong>Peripheral Knowledge</strong> — Related topics to explore</summary>
 
 - **[[quick-context/miller-heiman-strategic-selling-lamp]]** — The broader account planning framework where these buyer roles originate
-- **[[quick-context/meddpicc-qualification-framework]]** — MEDDPICC's Economic Buyer and Champion overlap with these roles; they're complementary views
+- **[[quick-context/meddpicc-qualification-framework]]** — [[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]]'s Economic Buyer and Champion overlap with these roles; they're complementary views
 - **[[quick-context/challenger-sale-methodology]]** — Challenger's "Tailor" pillar requires adjusting your message for each buyer role
 - **Org Chart Analysis** — The practical skill of mapping formal and informal power structures
 - **Multi-threading** — Sales tactic of building relationships across multiple stakeholders to avoid single-point-of-failure

@@ -48,7 +48,7 @@ CORIOLIS EFFECT — ROTATING FRAME vs INERTIAL FRAME
 
 | Scale | Example | Mechanism |
 |-------|---------|-----------|
-| Planetary | Weather cyclones | Air moving toward low-pressure deflects right (N. hemisphere) / left (S. hemisphere) |
+| [[learning/notes/quick-context/3d-printing-filament-types|Pla]]netary | Weather cyclones | Air moving toward low-pressure deflects right (N. hemisphere) / left (S. hemisphere) |
 | Laboratory | Foucault pendulum | Pendulum's swing plane rotates as Earth turns beneath it: $T = T_{\text{Earth}} / \sin(\text{latitude})$ |
 | Ballistic | Long-range artillery | 1,000-yard northward shot deflects ~71 mm rightward (mid-latitudes) |
 | MEMS | Gyroscope chip | Vibrating proof mass deflects ~nanometers when chip rotates at 1 deg/s |

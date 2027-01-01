@@ -2,10 +2,11 @@
 topic: Cations and Reduction
 created: 2026-01-22
 ---
+> **Related:** [[learning/notes/quick-context/electrolysis]] | [[learning/notes/quick-context/electrolyte]] | [[learning/notes/quick-context/electrodes]] | [[learning/notes/quick-context/galvanic-cells-batteries]] | [[learning/notes/quick-context/making-electrolytes]]
 
 > **Related:** [[quick-context/electrolysis]]
 
-> **TL;DR:** Cations are positively charged ions that have lost electrons; reduction is the process of giving them electrons back, which happens at the cathode during electrolysis and is essential for metal extraction, electroplating, and hydrogen gas production.
+> **TL;DR:** Cations are positively charged ions that have lost electrons; reduction is the process of giving them electrons back, which happens at the [[learning/notes/micro-context/cathode|cathode]] during [[learning/notes/quick-context/electrolysis|electrolysis]] and is essential for metal extraction, electroplating, and hydrogen gas production.
 
 ## The Core Problem
 
@@ -32,7 +33,7 @@ BUILDING BLOCKS - What you need to know before understanding reduction:
 | **Electron** | A subatomic particle with negative charge (written as e^- or just e). Electrons are what flow through wires as electricity. Gaining electrons makes something more negative; losing them makes it more positive. |
 | **Reduction** | The process of *gaining* electrons. When a cation is "reduced," it receives electrons and becomes less positive (or neutral). Remember "OILRIG": **R**eduction **I**s **G**ain of electrons. |
 | **Cathode** | The negative electrode in an electrolysis setup. Because it's negative, it attracts positive cations and supplies them with electrons. Memory trick: **Cat**ions go to the **Cat**hode. |
-| **Electrode** | A conductor (usually metal) that electrons flow through to enter or leave a chemical solution. The cathode is the negative electrode; the anode is the positive one. |
+| **Electrode** | A conductor (usually metal) that electrons flow through to enter or leave a chemical solution. The cathode is the negative electrode; the [[learning/notes/micro-context/anode|anode]] is the positive one. |
 
 <details>
 <summary><strong>How It Works</strong></summary>
@@ -115,7 +116,7 @@ VISUALIZING MULTIPLE CATIONS:
 <details>
 <summary><strong>The Key Tension</strong></summary>
 
-The central challenge is a tug-of-war between **electrical attraction** and **chemical stability**. Cations are desperately "wanting" electrons because opposite charges attract—the positive cation is pulled toward any source of electrons. But not all cations accept electrons equally easily. Some cations (like Cu^(2+), copper ions) readily grab electrons and become solid metal; others (like Na^+, sodium ions) resist reduction so strongly that you need extreme conditions (molten salts, not water solutions) to force them to accept electrons. Practitioners must balance: how much electrical force (voltage) to apply, which electrode materials to use, and what liquid environment provides the right conditions. Too little voltage and nothing happens; too much and you waste energy or produce unwanted byproducts.
+The central challenge is a tug-of-war between **electrical attraction** and **chemical stability**. Cations are desperately "wanting" electrons because opposite charges attract—the positive cation is pulled toward any source of electrons. But not all cations accept electrons equally easily. Some cations (like Cu^(2+), copper ions) readily grab electrons and become solid metal; others (like Na^+, sodium ions) resist reduction so strongly that you need extreme conditions (molten salts, not water solutions) to force them to accept electrons. Practitioners must balance: how much electrical force ([[learning/notes/quick-context/voltage|voltage]]) to apply, which electrode materials to use, and what liquid environment provides the right conditions. Too little voltage and nothing happens; too much and you waste energy or produce unwanted byproducts.
 
 </details>
 
@@ -228,7 +229,7 @@ PATTERN: The charge number tells you how many electrons are needed!
          +1 needs 1 electron, +2 needs 2 electrons, +3 needs 3, etc.
 ```
 
-**The one thing most outsiders get wrong about this is...** thinking that "reduction" means making something smaller. In everyday English, "reduce" means to decrease or shrink. But in chemistry, reduction specifically means **gaining electrons**—and the thing being reduced actually gains mass (from the electrons) and often grows larger (like copper plating building up on an electrode). The term comes from metal extraction: when you "reduce" a metal ore, you're reducing the *charge* on metal ions from positive to zero, turning compounds back into pure metal. So "reduction" refers to reducing the positive charge, not reducing size.
+**The one thing most outsiders get wrong about this is...** thinking that "reduction" means making something smaller. In everyday English, "reduce" means to decrease or shrink. But in chemistry, reduction specifically means **gaining electrons**—and the thing being reduced actually gains mass (from the electrons) and often grows larger (like copper [[learning/notes/quick-context/3d-printing-filament-types|pla]]ting building up on an electrode). The term comes from metal extraction: when you "reduce" a metal ore, you're reducing the *charge* on metal ions from positive to zero, turning compounds back into pure metal. So "reduction" refers to reducing the positive charge, not reducing size.
 
 </details>
 
@@ -237,13 +238,13 @@ PATTERN: The charge number tells you how many electrons are needed!
 
 - **[[quick-context/electrolysis]]** — The broader process where reduction occurs at the cathode. Understanding the full electrolysis setup shows how cations migrate through solution and why they're attracted to the negative electrode.
 
-- **[[quick-context/anions-and-oxidation|Oxidation]] (the opposite of reduction)** — While reduction is gaining electrons, oxidation is *losing* electrons. These always occur together—if one species gains electrons, another must lose them. The mnemonic "OILRIG" captures both: Oxidation Is Loss, Reduction Is Gain.
+- **[[quick-context/anions-and-oxidation|Oxidation]] (the opposite of reduction)** — While reduction is gaining electrons, [[learning/notes/micro-context/oxidation|oxidation]] is *losing* electrons. These always occur together—if one species gains electrons, another must lose them. The mnemonic "OILRIG" captures both: Oxidation Is Loss, Reduction Is Gain.
 
 - **[[quick-context/chemical-bonds-spectrum]]** — Understanding why ions exist in the first place. Atoms form ions when they transfer electrons to achieve stable electron configurations, creating ionic bonds.
 
 - **[[quick-context/reduction-potential|Electrochemical Series (Reduction Potentials)]]** — A ranked list of how easily different cations accept electrons, measured in volts (E°). Cations with more positive E° (like Cu²⁺ at +0.34V) are reduced more easily than those with more negative E° (like Na⁺ at -2.71V). This determines which cation "wins" if multiple are present.
 
-- **[[quick-context/anions-and-oxidation|Anions and Oxidation]]** — The counterpart to cations at the other electrode. While cations (positive) go to the cathode for reduction, anions (negative) go to the [[quick-context/electrodes|anode]] and undergo oxidation (lose electrons).
+- **[[quick-context/anions-and-oxidation|Anions and Oxidation]]** — The counterpart to cations at the other electrode. While cations (positive) go to the cathode for reduction, [[learning/notes/quick-context/anions-and-oxidation|anions]] (negative) go to the [[quick-context/electrodes|anode]] and undergo oxidation (lose electrons).
 
 </details>
 
