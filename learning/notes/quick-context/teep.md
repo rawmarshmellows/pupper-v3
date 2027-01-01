@@ -2,10 +2,11 @@
 topic: TEEP (Total Effective Equipment Performance)
 created: 2026-01-14
 ---
+> **Related:** [[learning/notes/micro-context/plc-programmable-logic-controller]] | [[learning/notes/quick-context/plc-vs-software]] | [[learning/notes/quick-context/plc-vs-software-control]] | [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement]] | [[learning/notes/quick-context/preempt-rt]]
 
 > **Related:** [[quick-context/oee-overall-equipment-effectiveness]] | [[quick-context/isa-95-levels]]
 
-> **TL;DR:** TEEP extends OEE by measuring against all calendar time (24/7/365), revealing the true utilization of capital assets and exposing capacity hidden in unscheduled shifts.
+> **TL;DR:** TEEP extends [[learning/notes/quick-context/oee-overall-equipment-effectiveness|OEE]] by measuring against all calendar time (24/7/365), revealing the true utilization of capital assets and exposing capacity hidden in unscheduled shifts.
 
 # TEEP (Total Effective Equipment Performance)
 
@@ -15,7 +16,7 @@ TEEP exists because OEE lies to you by omission. OEE measures how well you use e
 
 TEEP exposes this by measuring against *all calendar time*—24 hours a day, 365 days a year. The formula is simple: TEEP = OEE x Utilization, where Utilization is scheduled time divided by total calendar time.
 
-If this metric doesn't exist, you get capital planning disasters: companies buy new equipment when they could run a second shift, or they benchmark facilities without accounting for different scheduling practices. A plant running two shifts at 70% OEE might actually be outperforming one running a single shift at 90% OEE, and without TEEP you'd never see it.
+If this metric doesn't exist, you get capital [[learning/notes/quick-context/3d-printing-filament-types|pla]]nning disasters: companies buy new equipment when they could run a second shift, or they benchmark facilities without accounting for different scheduling practices. A plant running two shifts at 70% OEE might actually be outperforming one running a single shift at 90% OEE, and without TEEP you'd never see it.
 
 ## 5 Essential Terms
 

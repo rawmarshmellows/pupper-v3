@@ -2,12 +2,13 @@
 topic: Self-Induction
 created: 2026-02-17
 ---
+> **Related:** [[learning/notes/micro-context/power-inductor]] | [[learning/notes/micro-context/electromagnetic-induction]] | [[learning/notes/quick-context/inductor]] | [[learning/notes/quick-context/lenzs-law]] | [[learning/notes/quick-context/coil-magnetic-field]]
 
 # Self-Induction
 
 > **Related:** [[quick-context/inductor]] | [[quick-context/lenzs-law]] | [[quick-context/electromagnetism]] | [[quick-context/electric-current]] | [[quick-context/voltage]]
 
-> **TL;DR:** Self-induction is the phenomenon where a coil's own changing current creates a changing magnetic flux, which induces a voltage (back-EMF) that opposes the current change. The current creates the flux, but it's the *rate of change* of flux that creates the opposition. This explains why current can't change instantly in an inductor, and why the magnetic field "pushes" current when you try to stop it.
+> **TL;DR:** Self-induction is the phenomenon where a coil's own changing current creates a changing magnetic flux, which induces a [[learning/notes/quick-context/voltage|voltage]] (back-EMF) that opposes the current change. The current creates the flux, but it's the *rate of change* of flux that creates the opposition. This explains why current can't change instantly in an [[learning/notes/quick-context/inductor|inductor]], and why the magnetic field "pushes" current when you try to stop it.
 
 ## The Core Question
 
@@ -23,7 +24,7 @@ The answer: **the flux doesn't oppose the current directly — the *changing* fl
 | **Back-EMF** | The voltage induced in a coil that opposes the change in current. Equal to V = L × dI/dt. It's called "back" because it opposes the applied voltage. |
 | **Flux Linkage** | The total magnetic flux linking with a coil: Λ = N × Φ = L × I. For a coil, each turn links with flux from all turns, multiplying the effect. |
 | **Mutual Induction** | When changing current in one coil induces voltage in a nearby coil. Self-induction is the special case where the coil induces voltage in itself. |
-| **Steady State** | When current is constant (dI/dt = 0), so there's no changing flux, no back-EMF, and the inductor acts like a plain wire. |
+| **Steady State** | When current is constant (dI/dt = 0), so there's no changing flux, no back-EMF, and the inductor acts like a [[learning/notes/quick-context/3d-printing-filament-types|pla]]in wire. |
 
 <details>
 <summary><strong>How It Works</strong> — The complete cycle with voltages</summary>
@@ -457,7 +458,7 @@ HOW A 12V BATTERY CREATES A 40,000V SPARK
 
 - **[[quick-context/electromagnetism]]** — The unified picture: changing magnetic fields create electric fields (which is why changing flux induces EMF), and changing electric fields create magnetic fields.
 
-- **[[quick-context/capacitor]]** — The dual of an inductor. Capacitors store energy in electric fields and oppose voltage changes, while inductors store energy in magnetic fields and oppose current changes.
+- **[[quick-context/capacitor]]** — The dual of an inductor. [[learning/notes/quick-context/capacitor|Capacitor]]s store energy in electric fields and oppose voltage changes, while inductors store energy in magnetic fields and oppose current changes.
 
 - **[[quick-context/electric-current]]** — Current is the flow of charge. In an inductor, the current creates the magnetic field that stores energy.
 
@@ -489,7 +490,7 @@ HOW A 12V BATTERY CREATES A 40,000V SPARK
 **Q4:** An inductor stores 1 joule of energy in its magnetic field. You disconnect it from the source. Where does that 1 joule go?
 <details>
 <summary>Answer</summary>
-**It's converted to heat in whatever the current flows through.** The magnetic field collapses, inducing voltage that drives current through any available path. If a resistor is connected, the current flows through it, dissipating energy as heat (P = I²R). If NO path exists, the inductor generates enough voltage to arc through air or destroy components — the energy still dissipates, just destructively. Energy is always conserved; it transforms from magnetic field energy to thermal energy.
+**It's converted to heat in whatever the current flows through.** The magnetic field collapses, inducing voltage that drives current through any available path. If a [[learning/notes/quick-context/resistor|resistor]] is connected, the current flows through it, dissipating energy as heat (P = I²R). If NO path exists, the inductor generates enough voltage to arc through air or destroy components — the energy still dissipates, just destructively. Energy is always conserved; it transforms from magnetic field energy to thermal energy.
 </details>
 
 **Q5:** A coil has inductance L. You wind it with twice as many turns (2N instead of N), keeping everything else the same. How does the self-inductance change?

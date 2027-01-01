@@ -2,6 +2,7 @@
 topic: Covariance Matrix
 created: 2026-04-04
 ---
+> **Related:** [[learning/notes/micro-context/homogeneous-transformation-matrix]] | [[learning/notes/quick-context/similarity-transform]] | [[learning/notes/quick-context/helmert-transform]] | [[learning/notes/quick-context/absolute-orientation]] | [[learning/notes/quick-context/singular-value-decomposition]]
 
 # Covariance Matrix
 
@@ -106,7 +107,7 @@ Covariance is based on squared deviations, making it highly sensitive to outlier
 
 ### Cross-covariance: no Bessel's correction needed?
 
-In the [[quick-context/helmert-transform|Helmert transform]] and [[quick-context/absolute-orientation|absolute orientation]] problem, the cross-covariance $H = \sum (\mathbf{x}_i - \bar{\mathbf{x}})(\mathbf{y}_i - \bar{\mathbf{y}})^T$ is typically written *without* the $\frac{1}{n-1}$ factor. This is because the rotation extracted via [[quick-context/singular-value-decomposition|SVD]] depends only on the *direction* of $H$'s singular vectors, not its magnitude. Scaling $H$ by a constant does not change the SVD's $U$ or $V$ matrices.
+In the [[quick-context/helmert-transform|Helmert transform]] and [[quick-context/absolute-orientation|absolute orientation]] problem, the cross-covariance $H = \sum (\mathbf{x}_i - \bar{\mathbf{x}})(\mathbf{y}_i - \bar{\mathbf{y}})^T$ is typically written *without* the $\frac{1}{n-1}$ factor. This is because the rotation extracted via [[quick-context/singular-value-decomposition|SVD]] depends only on the *direction* of $H$'s singular vectors, not its magnitude. Scaling $H$ by a constant does not change the [[learning/notes/quick-context/singular-value-decomposition|SVD]]'s $U$ or $V$ matrices.
 
 </details>
 
@@ -216,7 +217,7 @@ The cross-covariance matrix $H$ encodes all the rotational information. The [[qu
 - **[[quick-context/helmert-transform|Helmert Transform]]** -- Uses the cross-covariance matrix $H$ as the key input to SVD-based rotation estimation
 - **[[quick-context/absolute-orientation|Absolute Orientation]]** -- The problem of finding the best rigid-body transform between two point sets, solved through cross-covariance + SVD
 - **[[quick-context/singular-value-decomposition|Singular Value Decomposition]]** -- The decomposition $H = U\Sigma V^T$ that extracts rotation from the cross-covariance matrix
-- **[[quick-context/similarity-transform|Similarity Transform]]** -- Extends the Helmert transform with scale; covariance is used in least-squares estimation of all parameters
+- **[[quick-context/similarity-transform|Similarity Transform]]** -- Extends the [[learning/notes/quick-context/helmert-transform|Helmert transform]] with scale; covariance is used in least-squares estimation of all parameters
 - **Principal Component Analysis (PCA)** -- Eigendecomposition of the auto-covariance matrix yields the principal components; the dominant eigenvectors capture the most variance
 - **Mahalanobis distance** -- Distance metric $d = \sqrt{(\mathbf{x} - \mu)^T \Sigma^{-1} (\mathbf{x} - \mu)}$ that accounts for covariance structure, used in outlier detection and Kalman filter gating
 - **Kalman filter** -- Propagates a state estimate and its covariance matrix through time; the covariance matrix tracks uncertainty at every step
@@ -254,7 +255,7 @@ The cross-covariance matrix $H = \sum (\mathbf{x}_i - \bar{\mathbf{x}})(\mathbf{
 **Q5:** You have a 3D point cloud with covariance matrix $\Sigma$ whose eigenvalues are $\lambda_1 = 100$, $\lambda_2 = 100$, $\lambda_3 = 0.01$. What does this tell you about the geometry of the point cloud, and how would this affect the [[quick-context/helmert-transform|Helmert transform]] if this were one of your input point sets?
 <details>
 <summary>Answer</summary>
-The eigenvalues describe the variance along the principal axes. Two large equal eigenvalues and one tiny eigenvalue mean the points lie nearly in a plane (a flat disk-shaped ellipsoid). For the Helmert transform, this is problematic: the rotation about the normal to that plane is well-determined (constrained by spread in two directions), but the rotation *within* the plane's normal direction is poorly conditioned because there is almost no depth variation to anchor it. The cross-covariance matrix $H$ will have one very small singular value, making the SVD solution sensitive to noise in that direction. In practice, you would need either more points with depth variation or additional constraints to stabilize the solution.
+The eigenvalues describe the variance along the principal axes. Two large equal eigenvalues and one tiny eigenvalue mean the points lie nearly in a [[learning/notes/quick-context/3d-printing-filament-types|pla]]ne (a flat disk-shaped ellipsoid). For the Helmert transform, this is problematic: the rotation about the normal to that plane is well-determined (constrained by spread in two directions), but the rotation *within* the plane's normal direction is poorly conditioned because there is almost no depth variation to anchor it. The cross-covariance matrix $H$ will have one very small singular value, making the SVD solution sensitive to noise in that direction. In practice, you would need either more points with depth variation or additional constraints to stabilize the solution.
 </details>
 
 </details>

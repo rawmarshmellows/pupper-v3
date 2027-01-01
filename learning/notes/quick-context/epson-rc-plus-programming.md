@@ -2,6 +2,7 @@
 topic: EPSON RC+ Programming
 created: 2026-01-16
 ---
+> **Related:** [[learning/notes/quick-context/ros2-architecture]] | [[learning/notes/quick-context/preempt-rt]] | [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement]] | [[learning/notes/quick-context/ppo-proximal-policy-optimization]] | [[learning/notes/quick-context/pupper-v3-labs]]
 
 > **Related:** [[quick-context/robotic-arm-api-levels]] | [[quick-context/robot-cell-integration-best-practices]] | [[quick-context/plc-vs-software-control]]
 
@@ -11,7 +12,7 @@ created: 2026-01-16
 
 ## The Core Problem: Translating Intent into Precise, Repeatable Motion
 
-EPSON RC+ is the integrated development environment for programming Epson SCARA and 6-axis robots. It solves the fundamental problem of translating human intent—"pick this part, place it there, don't crash into the fixture"—into precise, repeatable motion that runs on Epson's robot controllers. Without it, you'd be stuck with teach pendants for point-by-point recording (tedious, inflexible) or trying to shoehorn generic PLCs into motion control they weren't designed for.
+EPSON RC+ is the integrated development environment for programming Epson SCARA and 6-axis robots. It solves the fundamental problem of translating human intent—"pick this part, [[learning/notes/quick-context/3d-printing-filament-types|pla]]ce it there, don't crash into the fixture"—into precise, repeatable motion that runs on Epson's robot controllers. Without it, you'd be stuck with teach pendants for point-by-point recording (tedious, inflexible) or trying to shoehorn generic [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]]s into motion control they weren't designed for.
 
 The IDE bundles simulation, I/O configuration, vision integration, and the SPEL+ programming language into one environment, which matters because industrial robotics lives or dies on the integration between motion planning, sensing, and cell-level logic.
 

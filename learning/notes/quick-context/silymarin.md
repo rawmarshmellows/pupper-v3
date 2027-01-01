@@ -5,7 +5,7 @@ created: 2026-04-06
 
 # Silymarin
 
-> **TL;DR:** Silymarin is a mixture of flavonolignans extracted from milk thistle (*Silybum marianum*) seeds, best known for hepatoprotection — it scavenges free radicals, stabilizes liver cell membranes, and suppresses inflammatory pathways, making it one of the most-studied herbal compounds for liver disease.
+> **TL;DR:** [[learning/notes/quick-context/sil-rated-safety-functions|Sil]]ymarin is a mixture of flavonolignans extracted from milk thistle (*Silybum marianum*) seeds, best known for hepatoprotection — it scavenges free radicals, stabilizes liver cell membranes, and suppresses inflammatory pathways, making it one of the most-studied herbal compounds for liver disease.
 
 ## The Core Problem
 
@@ -26,7 +26,7 @@ The liver is the body's primary detoxification organ, constantly exposed to drug
 
 Silymarin is not a single compound but a mixture of at least seven flavonolignans plus one flavonoid (taxifolin). The major components are silybin A, silybin B, isosilybin A, isosilybin B, silychristin, isosilychristin, and silydianin. Most share the molecular formula $C_{25}H_{22}O_{10}$. Some pairs (e.g., silybin vs. silychristin) are constitutional isomers (different connectivity), while others (e.g., silybin A vs. silybin B) are diastereomers (same connectivity, different 3D arrangement).
 
-**Biosynthesis in the plant:**
+**Biosynthesis in the [[learning/notes/quick-context/3d-printing-filament-types|pla]]nt:**
 
 ```
   Taxifolin (flavonoid)  +  Coniferyl alcohol (phenylpropanoid)

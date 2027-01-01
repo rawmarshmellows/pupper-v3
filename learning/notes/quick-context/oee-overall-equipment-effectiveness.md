@@ -2,6 +2,7 @@
 topic: OEE (Overall Equipment Effectiveness)
 created: 2026-01-14
 ---
+> **Related:** [[learning/notes/micro-context/plc-programmable-logic-controller]] | [[learning/notes/quick-context/plc-vs-software]] | [[learning/notes/quick-context/plc-vs-software-control]] | [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement]] | [[learning/notes/quick-context/preempt-rt]]
 
 > **Related:** [[quick-context/teep]] | [[quick-context/isa-95-levels]]
 
@@ -11,7 +12,7 @@ created: 2026-01-14
 
 ## The Core Problem
 
-OEE exists because manufacturing plants are black boxes of lost capacity, and without a structured way to decompose losses, everyone argues about symptoms instead of root causes. A machine might run 24/7 and still only deliver 40% of its theoretical output—but *why*?
+OEE exists because manufacturing [[learning/notes/quick-context/3d-printing-filament-types|pla]]nts are black boxes of lost capacity, and without a structured way to decompose losses, everyone argues about symptoms instead of root causes. A machine might run 24/7 and still only deliver 40% of its theoretical output—but *why*?
 
 OEE forces you to answer by splitting losses into three buckets: **Availability** (was the machine running when it should have been, or was it down for changeovers, breakdowns, or waiting for materials?), **Performance** (when running, was it at full speed, or did it slow-cycle due to jams, operator hesitation, or worn components?), and **Quality** (of what it produced, how much was good first-pass versus scrapped or reworked?). You multiply these three percentages together—so 90% availability x 85% performance x 95% quality = 72.7% OEE.
 
@@ -24,7 +25,7 @@ The brilliance is the decomposition: when OEE drops, you immediately know which 
 | **Six Big Losses** | The canonical taxonomy: breakdowns, setup/changeover, minor stops, slow cycles, startup rejects, and production rejects—OEE exists to quantify these |
 | **Ideal Cycle Time** | The theoretical minimum time to produce one unit, against which actual cycle times are compared for Performance calculation |
 | **Planned Production Time** | The scheduled hours minus planned downtime like meals or maintenance windows—your denominator for Availability |
-| **TEEP** | Total Effective Equipment Performance—OEE's bigger sibling that measures against *all* calendar time, exposing capacity hidden in unscheduled shifts |
+| **[[learning/notes/quick-context/teep|TEEP]]** | Total Effective Equipment Performance—OEE's bigger sibling that measures against *all* calendar time, exposing capacity hidden in unscheduled shifts |
 | **Pareto of Losses** | The analysis technique of ranking losses by impact to focus improvement efforts—"we're losing 12% to changeovers and 3% to breakdowns, so attack changeovers first" |
 
 <details>

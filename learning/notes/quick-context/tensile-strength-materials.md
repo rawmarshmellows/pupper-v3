@@ -3,6 +3,7 @@ topic: Tensile Strength in Materials (Understanding MPa Ratings)
 created: 2026-01-20
 updated: 2026-01-21
 ---
+> **Related:** [[learning/notes/quick-context/3d-printer-hotends]] | [[learning/notes/quick-context/3d-printing-filament-refill-vs-spool]] | [[learning/notes/quick-context/3d-printing-filament-types]] | [[learning/notes/quick-context/3d-printing-slicer-settings]] | [[learning/notes/quick-context/bambu-ams-automatic-material-system]]
 
 > **Related:** [[quick-context/3d-printing-filament-types]] | [[quick-context/3d-printer-hotends]]
 
@@ -12,7 +13,7 @@ updated: 2026-01-21
 
 ## The Core Problem
 
-**The core problem tensile strength solves** is predicting when a material will break under pulling force. Without this number, you're guessing whether your part survives real-world loads—a bridge cable snaps, a [[quick-context/3d-printing-filament-types|3D printed]] bracket fails, a climbing rope breaks. Tensile strength (measured in MPa, megapascals) tells you the maximum stress a material can handle before it fractures. The "27.3 ± 0.8 MPa" format means: this material withstands ~27.3 megapascals of pulling stress, with a standard deviation of 0.8 MPa across test samples. For context: PLA filament is typically 25-65 MPa, PETG is 30-50 MPa, ABS is 30-45 MPa, mild steel is ~400 MPa, and spider silk is ~1,000 MPa. The ± value matters because real materials vary—if your safety margin doesn't account for that 0.8 MPa variance, the weakest sample in your batch might fail.
+**The core problem tensile strength solves** is predicting when a material will break under pulling force. Without this number, you're guessing whether your part survives real-world loads—a bridge cable snaps, a [[quick-context/3d-printing-filament-types|3D printed]] bracket fails, a climbing rope breaks. Tensile strength (measured in MPa, megapascals) tells you the maximum stress a material can handle before it fractures. The "27.3 ± 0.8 MPa" format means: this material withstands ~27.3 megapascals of pulling stress, with a standard deviation of 0.8 MPa across test samples. For context: [[learning/notes/quick-context/3d-printing-filament-types|PLA]] filament is typically 25-65 MPa, PETG is 30-50 MPa, ABS is 30-45 MPa, mild steel is ~400 MPa, and [[learning/notes/micro-context/spi|spi]]der [[learning/notes/quick-context/sil-rated-safety-functions|sil]]k is ~1,000 MPa. The ± value matters because real materials vary—if your safety margin doesn't account for that 0.8 MPa variance, the weakest sample in your batch might fail.
 
 ## 5 Essential Terms
 
@@ -145,7 +146,7 @@ Aluminum 6061     | 310           | 12%        | Reference: "real" material
 
 ## How Hotend Settings Affect Actual Tensile Strength
 
-The spec sheet says 27.3 MPa, but **your printed part won't achieve that** unless layers properly fuse together. Layer adhesion is controlled by your hotend—specifically temperature, flow rate, and print speed. Here's what happens when hotend settings are wrong:
+The spec sheet says 27.3 MPa, but **your printed part won't achieve that** unless layers properly fuse together. Layer adhesion is controlled by your [[learning/notes/quick-context/3d-printer-hotends|hotend]]—specifically temperature, flow rate, and print speed. Here's what happens when hotend settings are wrong:
 
 ```
 Scenario                        | Layer Adhesion | Actual Strength | Failure Mode
@@ -222,7 +223,7 @@ High-flow hotend + 0.8mm nozzle | 70-85%         | ~20-23 MPa      | Proper melt
 <details>
 <summary>Answer</summary>
 
-Tensile strength in polymers depends heavily on *intermolecular* forces (attractions *between* chains), not just intramolecular backbone bonds (*within* chains). When you pull a polymer apart, you're typically separating chains from each other—not breaking covalent bonds. A polymer with a strong C-C backbone but only weak [[quick-context/van-der-waals-forces|van der Waals forces]] between chains (like polyethylene) will have lower tensile strength than one with a moderate backbone but strong [[quick-context/hydrogen-bonds-beginners|hydrogen bonding]] between chains (like nylon). Adding hydrogen-bonding groups, [[quick-context/pi-pi-stacking-aromatic-interactions|aromatic rings for π-π stacking]], or increasing chain entanglement all strengthen the inter-chain "glue" without changing the backbone chemistry. This is why layer adhesion in 3D prints (an intermolecular phenomenon) determines real-world strength more than the material's rated tensile strength. See: [[quick-context/polymer-chemical-bonds]] and [[quick-context/chemical-bonds-spectrum]]
+Tensile strength in polymers depends heavily on *intermolecular* forces (attractions *between* chains), not just intramolecular backbone bonds (*within* chains). When you pull a polymer apart, you're typically separating chains from each other—not breaking [[learning/notes/quick-context/covalent-bonds|covalent bonds]]. A polymer with a strong C-C backbone but only weak [[quick-context/van-der-waals-forces|van der Waals forces]] between chains (like polyethylene) will have lower tensile strength than one with a moderate backbone but strong [[quick-context/hydrogen-bonds-beginners|hydrogen bonding]] between chains (like nylon). Adding hydrogen-bonding groups, [[quick-context/pi-pi-stacking-aromatic-interactions|aromatic rings for π-π stacking]], or increasing chain entanglement all strengthen the inter-chain "glue" without changing the backbone chemistry. This is why layer adhesion in 3D prints (an intermolecular phenomenon) determines real-world strength more than the material's rated tensile strength. See: [[quick-context/polymer-chemical-bonds]] and [[quick-context/chemical-bonds-spectrum]]
 </details>
 
 </details>

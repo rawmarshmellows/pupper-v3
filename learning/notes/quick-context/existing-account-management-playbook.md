@@ -1,3 +1,4 @@
+> **Related:** [[learning/notes/quick-context/challenger-sale-methodology]] | [[learning/notes/quick-context/meddpicc-qualification-framework]] | [[learning/notes/quick-context/miller-heiman-strategic-selling-lamp]] | [[learning/notes/quick-context/sandler-kare-segmentation]] | [[learning/notes/quick-context/sales-methodology-layering]]
 # Existing Account Management Playbook
 
 > A step-by-step guide for managing and growing existing accounts, synthesizing Miller Heiman LAMP, McDonald KAM Model, KARE Segmentation, Challenger methodology, and Post-Sale Engagement frameworks.
@@ -6,7 +7,7 @@
 
 ## How to Use This Playbook
 
-This playbook is designed to be followed sequentially for each account, then maintained through regular rituals. Work through Steps 1-6 when onboarding a new account or taking over an existing one, then use the Ongoing Rituals section to maintain momentum.
+This [[learning/notes/quick-context/3d-printing-filament-types|pla]]ybook is designed to be followed sequentially for each account, then maintained through regular rituals. Work through Steps 1-6 when onboarding a new account or taking over an existing one, then use the Ongoing Rituals section to maintain momentum.
 
 ---
 
@@ -42,7 +43,7 @@ Based on your primary motion with this account:
 
 ### 1.3 Determine Engagement Level
 
-| Segment | Named CSM | Touchpoint Frequency | QBR Frequency | Accounts per CSM |
+| Segment | Named CSM | Touchpoint [[learning/notes/quick-context/frequency-and-filtering|Frequency]] | QBR Frequency | Accounts per CSM |
 |---|---|---|---|---|
 | STRATEGIC | Dedicated | Weekly | Quarterly | 10-20 |
 | GROWTH | Shared | Bi-weekly | Semi-annual | 30-50 |
@@ -432,7 +433,7 @@ Review monthly for early warning signs:
 ### Usage Risks
 - [ ] Login frequency declining
 - [ ] Feature adoption stalled
-- [ ] Support ticket volume spiking
+- [ ] Support ticket volume [[learning/notes/micro-context/spi|spi]]king
 - [ ] Key users not engaging
 
 ### Competitive Risks
@@ -532,7 +533,7 @@ When you're stuck, remember which framework to consult:
 | "Who should I be talking to?" | Miller Heiman LAMP | Step 3 |
 | "What are we trying to achieve?" | LAMP Charter Statement | Step 4 |
 | "How should I structure this conversation?" | Challenger | Step 6 |
-| "Is this expansion deal real?" | MEDDPICC | (separate qualification framework) |
+| "Is this expansion deal real?" | [[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]] | (separate qualification framework) |
 
 ---
 

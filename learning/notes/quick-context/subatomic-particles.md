@@ -21,7 +21,7 @@ Everything around you—your body, your computer, the air you breathe—is made 
 | **Neutron** | A neutral particle in the nucleus; adds mass without changing element identity. Same mass as proton. Different neutron counts create isotopes (same element, different mass). |
 | **Electron** | A negatively charged particle that orbits the nucleus; participates in [[quick-context/covalent-bonds|chemical bonding]] and [[quick-context/electric-current|electrical conduction]]. Mass: ~9.1 × 10⁻³¹ kg (~1/1836 of a proton). Charge: -1 elementary charge. |
 | **Quark** | A fundamental particle that makes up protons and neutrons. Two types matter here: up quarks (+2/3 charge) and down quarks (-1/3 charge). Proton = 2 up + 1 down; neutron = 1 up + 2 down. |
-| **Strong Force** | The force that binds quarks into protons/neutrons and binds protons/neutrons into nuclei. ~100× stronger than electromagnetism but only works at nuclear distances (~10⁻¹⁵ m). |
+| **Strong Force** | The force that binds quarks into protons/neutrons and binds protons/neutrons into nuclei. ~100× stronger than [[learning/notes/quick-context/electromagnetism|electromagnetism]] but only works at nuclear distances (~10⁻¹⁵ m). |
 
 <details>
 <summary><strong>How It Works</strong></summary>
@@ -314,7 +314,7 @@ ELECTRONS: THE CHEMISTRY AND ELECTRONICS PARTICLE
 
 ## Classical vs. Quantum: Two Ways to Think About Atoms
 
-**Classical (Bohr model):** Electrons orbit the nucleus like planets around the sun, in fixed circular paths at specific energy levels. Simple, intuitive, and useful for basic chemistry—but fundamentally wrong.
+**Classical (Bohr model):** Electrons orbit the nucleus like [[learning/notes/quick-context/3d-printing-filament-types|pla]]nets around the sun, in fixed circular paths at specific energy levels. Simple, intuitive, and useful for basic chemistry—but fundamentally wrong.
 
 **Quantum (modern):** Electrons don't have definite positions; they exist as probability clouds (orbitals) where they're likely to be found. The electron is "everywhere at once" until measured. This is mathematically correct but deeply counterintuitive.
 
@@ -548,11 +548,11 @@ SODIUM IN WATER — A Subatomic Explanation
 
 - **[[quick-context/covalent-bonds]]** — The sharing of electrons between atoms to form molecules. Understanding electron shells explains why carbon forms 4 bonds, oxygen forms 2, hydrogen forms 1.
 
-- **[[quick-context/doped-silicon]]** — Manipulating electron counts at the atomic level (adding dopants) to create controllable semiconductors. The free electrons and holes are literally extra or missing electrons relative to pure silicon.
+- **[[quick-context/doped-silicon]]** — Manipulating electron counts at the atomic level (adding dopants) to create controllable semiconductors. The free electrons and holes are literally extra or missing electrons relative to pure [[learning/notes/quick-context/sil-rated-safety-functions|sil]]icon.
 
 - **[[quick-context/electric-current]]** — Current is flowing electrons. Understanding that electrons are tiny, negatively charged particles explains why conductors work (loose outer electrons) and insulators don't (tightly held electrons).
 
-- **[[quick-context/electrolysis]]** — Using electricity to force electron transfer that wouldn't happen spontaneously. Electrons move from cathode to ions in solution, enabling chemical transformations.
+- **[[quick-context/electrolysis]]** — Using electricity to force electron transfer that wouldn't happen spontaneously. Electrons move from [[learning/notes/micro-context/cathode|cathode]] to ions in solution, enabling chemical transformations.
 
 - **[[quick-context/galvanic-cells-batteries]]** — Batteries harvest electron flow from spontaneous chemical reactions. The electrode potential differences come from how strongly different atoms hold their electrons.
 

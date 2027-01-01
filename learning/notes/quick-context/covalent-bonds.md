@@ -3,6 +3,7 @@ topic: Covalent Bonds
 created: 2026-01-20
 updated: 2026-01-21
 ---
+> **Related:** [[learning/notes/quick-context/chemical-bonds-spectrum]] | [[learning/notes/quick-context/hydrogen-bonds-beginners]] | [[learning/notes/quick-context/van-der-waals-forces]] | [[learning/notes/quick-context/dipole-dipole-interactions]] | [[learning/notes/quick-context/pi-pi-stacking-aromatic-interactions]]
 
 > **Related:** [[quick-context/polymer-chemical-bonds]], [[quick-context/3d-printing-filament-types]]
 
@@ -12,7 +13,7 @@ updated: 2026-01-21
 
 ## The Core Problem: Why Atoms Need to Share
 
-Everything around you—your desk, your skin, your 3D printer filament—is made of atoms that need to stick together somehow. Covalent bonds solve the fundamental problem of **how atoms hold onto each other strongly enough to form stable molecules and materials**. Without covalent bonds, there would be no water, no plastics, no DNA, no you. Atoms have electrons orbiting them, and most atoms are "unhappy" (unstable) unless they have a specific number of electrons in their outer shell—typically 8, called the "octet rule." The problem: most atoms don't naturally have 8. The solution: **share electrons with a neighbor**. When two atoms share electrons, both get to "count" those shared electrons toward their octet, and the sharing creates an attractive force that locks them together. If covalent bonds didn't exist, matter would only exist as isolated atoms or the relatively weak arrangements formed by other bond types—no complex molecules, no polymers, no life.
+Everything around you—your desk, your skin, your 3D printer filament—is made of atoms that need to stick together somehow. Covalent bonds solve the fundamental problem of **how atoms hold onto each other strongly enough to form stable molecules and materials**. Without covalent bonds, there would be no water, no [[learning/notes/quick-context/3d-printing-filament-types|pla]]stics, no DNA, no you. Atoms have electrons orbiting them, and most atoms are "unhappy" (unstable) unless they have a specific number of electrons in their outer shell—typically 8, called the "octet rule." The problem: most atoms don't naturally have 8. The solution: **share electrons with a neighbor**. When two atoms share electrons, both get to "count" those shared electrons toward their octet, and the sharing creates an attractive force that locks them together. If covalent bonds didn't exist, matter would only exist as isolated atoms or the relatively weak arrangements formed by other bond types—no complex molecules, no polymers, no life.
 
 ```
     LONELY ATOMS (UNSTABLE)              BONDED ATOMS (STABLE)
@@ -294,7 +295,7 @@ Related concepts that connect to covalent bonds:
 **Q1:** Why don't covalent bonds break when you melt PLA filament in a 3D printer?
 <details>
 <summary>Answer</summary>
-Covalent bonds are extremely strong (~350 kJ/mol) compared to the weak intermolecular forces between polymer chains (~5 kJ/mol). The heat from your printer (around 200C) provides enough energy to overcome the weak van der Waals forces between chains, allowing them to slide past each other, but nowhere near enough energy to break the covalent bonds within the chains themselves. This is why thermoplastics can be melted and re-solidified repeatedly without degrading—the polymer chains stay intact.
+Covalent bonds are extremely strong (~350 kJ/mol) compared to the weak intermolecular forces between polymer chains (~5 kJ/mol). The heat from your printer (around 200C) provides enough energy to overcome the weak [[learning/notes/quick-context/van-der-waals-forces|van der Waals]] forces between chains, allowing them to slide past each other, but nowhere near enough energy to break the covalent bonds within the chains themselves. This is why thermoplastics can be melted and re-solidified repeatedly without degrading—the polymer chains stay intact.
 </details>
 
 **Q2:** What is the "octet rule" and why does it drive covalent bond formation?

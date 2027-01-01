@@ -3,12 +3,13 @@ topic: PCB Layers
 created: 2026-02-21
 updated: 2026-02-21
 ---
+> **Related:** [[learning/notes/quick-context/pcb-printed-circuit-board]] | [[learning/notes/quick-context/pcb-chip-transistor-hierarchy]] | [[learning/notes/quick-context/pcb-assembly-files-bom-cpl]] | [[learning/notes/micro-context/pick-and-place-file]] | [[learning/notes/quick-context/common-ic-packages]]
 
 # PCB Layers
 
 > **Related:** [[quick-context/pcb-printed-circuit-board]] | [[quick-context/soldering]] | [[quick-context/grounding-and-return-paths]]
 
-> **TL;DR:** A PCB is a sandwich of distinct functional layers — copper for carrying signals and power, soldermask for protection, silkscreen for labeling, paste mask for assembly, and drill files for holes — each manufactured and designed separately, then stacked together to form the complete board you see in a Gerber viewer.
+> **TL;DR:** A [[learning/notes/quick-context/pcb-printed-circuit-board|PCB]] is a sandwich of distinct functional layers — copper for carrying signals and power, soldermask for protection, [[learning/notes/quick-context/sil-rated-safety-functions|sil]]kscreen for labeling, paste mask for assembly, and drill files for holes — each manufactured and designed separately, then stacked together to form the complete board you see in a Gerber viewer.
 
 > **Reference Board:** Pupper v3 Control Board Rev 3.5.2 (Gabrael & Nathan) — all examples in this document reference this 2-layer board.
 > ![Pupper PCB Gerber View](quick-context/Pupper%20PCB.png)
@@ -22,10 +23,10 @@ A PCB isn't a single thing — it's a stack of 10+ distinct layers, each with a 
 | Term | Definition |
 |------|------------|
 | **Copper Layer** | The conductive layer where [[quick-context/pcb-printed-circuit-board#traces-and-vias\|traces, pads, and planes]] are etched from a solid copper sheet — this IS the circuit |
-| **Soldermask** | A polymer coating (typically green) applied over copper, with openings only at [[quick-context/soldering\|solder]] pads — prevents shorts and protects traces from oxidation |
+| **Soldermask** | A polymer coating (typically green) applied over copper, with openings only at [[quick-context/soldering\|solder]] pads — prevents shorts and protects traces from [[learning/notes/micro-context/oxidation|oxidation]] |
 | **Silkscreen (Legend)** | White ink printed on top of the soldermask showing component outlines, reference designators (R1, C3, U1), and labels for human readability |
 | **Paste Mask (Stencil)** | Defines where [[quick-context/soldering#reflow\|solder paste]] gets deposited during SMD assembly — openings match (or slightly shrink) the pad locations |
-| **Drill File** | Instructions for the CNC drill specifying hole locations, diameters, and whether holes are plated (PTH) or non-plated (NPTH) |
+| **Drill File** | Instructions for the CNC drill specifying hole locations, diameters, and whether holes are [[learning/notes/quick-context/3d-printing-filament-types|pla]]ted (PTH) or non-plated (NPTH) |
 
 <details>
 <summary><strong>How It Works</strong> — The complete layer stack</summary>
@@ -150,7 +151,7 @@ On the Pupper board: most IC footprints and the large ground copper pour are on 
 - **PTH Through Via** (`Drill_PTH_Through_Via.DRL`): Plated holes for vias (layer-to-layer connections, no component inserted)
 - **NPTH Through** (`Drill_NPTH_Through.DRL`): Non-plated holes for mounting screws or alignment pins — bare fiberglass, no copper
 
-*How it's manufactured:* **Drilling happens BEFORE copper etching** on production boards. A CNC drill machine spins carbide drill bits at 100,000-150,000 RPM, drilling each hole in ~0.1 seconds. Boards are stacked 2-3 high to drill multiple panels simultaneously. After drilling, PTH holes go through **electroless copper deposition** (a chemical bath that deposits a thin conductive copper layer on the bare fiberglass hole walls), followed by **electrolytic copper plating** (builds up copper thickness to ~25 μm on hole walls). NPTH holes are masked off during plating.
+*How it's manufactured:* **Drilling happens BEFORE copper etching** on production boards. A CNC drill machine [[learning/notes/micro-context/spi|spi]]ns carbide drill bits at 100,000-150,000 RPM, drilling each hole in ~0.1 seconds. Boards are stacked 2-3 high to drill multiple panels simultaneously. After drilling, PTH holes go through **electroless copper deposition** (a chemical bath that deposits a thin conductive copper layer on the bare fiberglass hole walls), followed by **electrolytic copper plating** (builds up copper thickness to ~25 μm on hole walls). NPTH holes are masked off during plating.
 
 ```
 DRILL HOLE TYPES
@@ -209,7 +210,7 @@ SOLDERMASK (LPI) APPLICATION PROCESS
 
 **5. Bottom Soldermask** — `Gerber_BottomSolderMaskLayer.GBS`
 
-*What it is:* Same function as top soldermask, but for the bottom side. Opens up pads for through-hole soldering and any bottom-side SMD components.
+*What it is:* Same function as top soldermask, but for the bottom side. Opens up pads for through-hole [[learning/notes/quick-context/soldering|soldering]] and any bottom-side SMD components.
 
 *How it's manufactured:* Applied simultaneously with the top soldermask — both sides are coated, exposed, and developed in the same process steps.
 
@@ -240,7 +241,7 @@ SOLDERMASK (LPI) APPLICATION PROCESS
 |--------|---------|------|----------|
 | **HASL** | Board dipped in molten solder, leveled with hot air | Low | General purpose, through-hole |
 | **Lead-free HASL** | Same, with lead-free solder | Low | RoHS-compliant general purpose |
-| **ENIG** | Electroless nickel (3-6 μm) + immersion gold (0.05-0.1 μm) | Medium | Fine-pitch, BGA, flat pads |
+| **ENIG** | Electroless nickel (3-6 μm) + immersion gold (0.05-0.1 μm) | Medium | Fine-pitch, [[learning/notes/quick-context/bga-ball-grid-array|BGA]], flat pads |
 | **OSP** | Thin organic coating on copper | Lowest | Short shelf life, reflow-only |
 
 ---
@@ -269,7 +270,7 @@ SOLDERMASK (LPI) APPLICATION PROCESS
 
 **12. Document Layer** — `Gerber_DocumentLayer.GDL`
 
-*What it is:* Fabrication notes, dimensions, tolerances, material specs, layer stackup instructions, and any special requirements. Not part of the physical board — instructions for the manufacturer. May include: board thickness, copper weight, soldermask color, surface finish type, impedance control requirements, and UL markings.
+*What it is:* Fabrication notes, dimensions, tolerances, material specs, layer stackup instructions, and any special requirements. Not part of the physical board — instructions for the manufacturer. May include: board thickness, copper weight, soldermask color, surface finish type, [[learning/notes/quick-context/impedance-and-reactance|impedance]] control requirements, and UL markings.
 
 </details>
 
@@ -407,11 +408,11 @@ The Gerber file list maps directly to the layer stack:
 
 - **[[quick-context/soldering]]** — The paste mask layer is designed specifically for the reflow soldering process. Stencil printing, paste volume, and pad opening ratios directly determine solder joint quality.
 
-- **[[quick-context/grounding-and-return-paths]]** — Ground planes live on copper layers. On a 2-layer board, one copper layer often serves as a partial ground plane; on 4+ layer boards, dedicated inner layers provide unbroken ground planes for better return paths.
+- **[[quick-context/grounding-and-return-paths]]** — Ground planes live on copper layers. On a 2-layer board, one copper layer often serves as a partial ground plane; on 4+ layer boards, dedicated inner layers provide unbroken ground planes for better [[learning/notes/quick-context/grounding-and-return-paths|return path]]s.
 
 - **[[quick-context/common-ic-packages]]** — Package type (DIP, QFP, QFN, BGA) determines pad geometry on the copper layer, paste mask openings, and whether the board needs thermal vias under exposed pads.
 
-- **[[quick-context/schematic-reading]]** — The schematic defines WHAT is connected; the PCB layers define HOW and WHERE those connections are physically implemented as copper traces, pads, and vias.
+- **[[quick-context/schematic-reading]]** — The [[learning/notes/quick-context/schematic-reading|schematic]] defines WHAT is connected; the PCB layers define HOW and WHERE those connections are physically implemented as copper traces, pads, and vias.
 
 </details>
 

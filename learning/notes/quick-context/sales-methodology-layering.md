@@ -2,23 +2,24 @@
 topic: Sales Methodology Layering
 created: 2026-02-10
 ---
+> **Related:** [[learning/notes/quick-context/challenger-sale-methodology]] | [[learning/notes/quick-context/meddpicc-qualification-framework]] | [[learning/notes/quick-context/miller-heiman-strategic-selling-lamp]] | [[learning/notes/quick-context/sandler-kare-segmentation]] | [[learning/notes/quick-context/mcdonald-kam-model]]
 
 # Sales Methodology Layering
 
 > **Related:** [[quick-context/meddpicc-qualification-framework]] | [[quick-context/challenger-sale-methodology]] | [[quick-context/miller-heiman-strategic-selling-lamp]] | [[quick-context/sandler-kare-segmentation]] | [[quick-context/mcdonald-kam-model]] | [[quick-context/e2e-sales-process-skand-80-20]]
 
-> **TL;DR:** No single sales methodology covers the entire account management lifecycle—the most effective organizations layer three types: a qualification framework (deal viability), a selling methodology (how to engage), and an account planning framework (long-term strategy), combining strengths while avoiding redundancy.
+> **TL;DR:** No single sales methodology covers the entire account management lifecycle—the most effective organizations layer three types: a qualification framework (deal viability), a selling methodology (how to engage), and an account [[learning/notes/quick-context/3d-printing-filament-types|pla]]nning framework (long-term strategy), combining strengths while avoiding redundancy.
 
 ## The Core Problem
 
-Sales leaders often pick one methodology and expect it to solve all problems. But MEDDPICC doesn't teach you how to sell, Challenger doesn't tell you who to sell to, and LAMP doesn't help you qualify deals. Using just one framework leaves gaps; using too many creates overhead and confusion. Without intentional layering, teams either under-process (missing deals they should win) or over-process (bureaucracy that slows momentum).
+Sales leaders often pick one methodology and expect it to solve all problems. But [[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]] doesn't teach you how to sell, Challenger doesn't tell you who to sell to, and LAMP doesn't help you qualify deals. Using just one framework leaves gaps; using too many creates overhead and confusion. Without intentional layering, teams either under-process (missing deals they should win) or over-process (bureaucracy that slows momentum).
 
 ## 5 Essential Terms
 
 | Term | Definition |
 |------|------------|
 | **Qualification Framework** | A checklist-based system for assessing whether a deal is worth pursuing based on validated criteria (e.g., [[quick-context/meddpicc-qualification-framework|MEDDPICC]]) |
-| **Selling Methodology** | A philosophy and set of tactics for how to engage buyers and conduct sales conversations (e.g., [[quick-context/challenger-sale-methodology|Challenger]], SPIN) |
+| **Selling Methodology** | A philosophy and set of tactics for how to engage buyers and conduct sales conversations (e.g., [[quick-context/challenger-sale-methodology|Challenger]], [[learning/notes/micro-context/spi|SPI]]N) |
 | **Account Planning Framework** | A strategic system for managing key relationships over 1-3 year horizons (e.g., [[quick-context/miller-heiman-strategic-selling-lamp|LAMP]], [[quick-context/mcdonald-kam-model|KAM]]) |
 | **Segmentation Framework** | A portfolio-level tool for deciding where to invest limited time across accounts (e.g., [[quick-context/sandler-kare-segmentation|KARE]]) |
 | **Framework Collision** | When multiple methodologies create conflicting guidance, duplicated documentation, or overhead that exceeds value |

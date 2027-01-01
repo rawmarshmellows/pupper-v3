@@ -2,10 +2,11 @@
 topic: PLC and why it's different to software and how it's implemented
 created: 2026-01-14
 ---
+> **Related:** [[learning/notes/micro-context/plc-programmable-logic-controller]] | [[learning/notes/quick-context/plc-vs-software-control]] | [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement]] | [[learning/notes/quick-context/preempt-rt]] | [[learning/notes/quick-context/isa-95-levels]]
 
 > **Related:** [[quick-context/plc-vs-software-control]] | [[quick-context/preempt-rt]] | [[quick-context/sil-rated-safety-functions]]
 
-> **TL;DR:** PLCs are purpose-built for deterministic, fail-safe control in harsh industrial environments where general-purpose computers would crash, freeze, or get people killed.
+> **TL;DR:** [[learning/notes/micro-context/plc-programmable-logic-controller|PLC]]s are purpose-built for deterministic, fail-safe control in harsh industrial environments where general-purpose computers would crash, freeze, or get people killed.
 
 # PLC: Why It's Different From Software
 
@@ -21,7 +22,7 @@ Before PLCs, factories used massive relay panels with hundreds of physical switc
 |------|------------|
 | **Scan Cycle** | The fixed-interval loop where a PLC reads inputs, runs logic, and writes outputs—typically 10-50ms, absolutely predictable. |
 | **Ladder Logic** | Visual programming language resembling electrical relay diagrams, designed for electricians who understood relays, not programmers. |
-| **I/O Modules** | Hardware cards that connect PLCs to real-world sensors and actuators—the physical interface to the plant. |
+| **I/O Modules** | Hardware cards that connect PLCs to real-world sensors and actuators—the physical interface to the [[learning/notes/quick-context/3d-printing-filament-types|pla]]nt. |
 | **HMI** | Human-Machine Interface—the touchscreen operators use to monitor and control the process. |
 | **Fail-safe** | The designed behavior when something goes wrong, always defaulting to the safest state (usually: stop everything). |
 
@@ -105,7 +106,7 @@ The Python version:
 
 - **[[quick-context/plc-vs-software-control]]** - How PLCs and software divide responsibilities in modern robotic systems
 - **[[quick-context/preempt-rt]]** - Linux kernel patches that let software approach (but not match) PLC determinism
-- **[[quick-context/preempt-rt-ros2-plc-replacement]]** — The 2025-2026 state of replacing PLCs entirely with PREEMPT_RT + ROS2, including production hardware and real factory deployments
+- **[[quick-context/preempt-rt-ros2-plc-replacement]]** — The 2025-2026 state of replacing PLCs entirely with [[learning/notes/quick-context/preempt-rt|PREEMPT_RT]] + [[learning/notes/quick-context/ros2-architecture|ROS2]], including production hardware and real factory deployments
 - **[[quick-context/sil-rated-safety-functions]]** - The certification framework that makes PLCs mandatory for safety-critical functions
 - **[[quick-context/isa-95-levels]]** - Where PLCs fit in the automation hierarchy (Level 1-2)
 

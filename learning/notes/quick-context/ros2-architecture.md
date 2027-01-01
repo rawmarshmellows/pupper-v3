@@ -2,6 +2,7 @@
 topic: ROS2 Architecture — Robot Operating System 2 for Pupper v3
 created: 2026-03-10
 ---
+> **Related:** [[learning/notes/quick-context/pupper-v3-labs]] | [[learning/notes/quick-context/pupper-lab1-pid-control]] | [[learning/notes/quick-context/pupper-lab2-forward-kinematics]] | [[learning/notes/quick-context/pupper-lab3-inverse-kinematics]] | [[learning/notes/quick-context/pupper-lab4-gait-control]]
 
 # ROS2 Architecture — Robot Operating System 2 for Pupper v3
 
@@ -207,7 +208,7 @@ MESSAGE LATENCY BREAKDOWN (approximate)
   For 1000 Hz motor loop (1 ms period): UNACCEPTABLE
 ```
 
-A 1-5 ms spike might seem small, but at a 1 kHz control loop, a single late message means the motor holds its previous command for an extra millisecond. For a balancing robot, this causes jitter that accumulates into oscillation and falling.
+A 1-5 ms [[learning/notes/micro-context/spi|spi]]ke might seem small, but at a 1 kHz control loop, a single late message means the motor holds its previous command for an extra millisecond. For a balancing robot, this causes jitter that accumulates into oscillation and falling.
 
 ### The Pupper Solution: Split the Architecture
 
@@ -231,7 +232,7 @@ CONTROL FREQUENCY TIERS
   "never miss a deadline"          "usually meets deadlines"
 ```
 
-The STM32 microcontrollers handle everything that must happen every millisecond without exception — current regulation, encoder reading, CAN communication. ROS2 on the Pi handles everything above 5 ms period — joint-level PD control, trajectory planning, neural network inference, vision, voice. The ros2_control `forward_command_controller` sits at the boundary: it runs as a ROS2 node but communicates with the STM32 hardware interface over SPI at a fixed rate.
+The [[learning/notes/micro-context/stm32-microcontroller|STM32]] [[learning/notes/micro-context/microcontroller|microcontroller]]s handle everything that must happen every millisecond without exception — current regulation, encoder reading, CAN communication. ROS2 on the Pi handles everything above 5 ms period — joint-level PD control, trajectory [[learning/notes/quick-context/3d-printing-filament-types|pla]]nning, neural network inference, vision, voice. The ros2_control `forward_command_controller` sits at the boundary: it runs as a ROS2 node but communicates with the STM32 hardware interface over SPI at a fixed rate.
 
 This split explains a recurring pattern in the labs: **you never write code that directly talks to motors**. Your ROS2 nodes publish joint targets or velocity commands, and the ros2_control + STM32 stack translates those into actual motor current at rates your ROS2 node could never sustain reliably.
 
@@ -364,7 +365,7 @@ ABSTRACTION LAYERS
                                      (electrical actuation)
 ```
 
-Each layer only knows about its immediate inputs and outputs. The neural controller doesn't know about CAN buses. The STM32 doesn't know about Twist messages. This separation is what makes the system maintainable — you can swap the neural controller for a hand-tuned gait (Lab 4) or an IK solver (Lab 3) by changing which node publishes to `/joint_position_targets`, and nothing downstream changes.
+Each layer only knows about its immediate inputs and outputs. The neural controller doesn't know about [[learning/notes/quick-context/can-bus|CAN bus]]es. The STM32 doesn't know about Twist messages. This separation is what makes the system maintainable — you can swap the neural controller for a hand-tuned gait (Lab 4) or an IK solver (Lab 3) by changing which node publishes to `/joint_position_targets`, and nothing downstream changes.
 
 </details>
 
@@ -511,7 +512,7 @@ class AddClientAsync(Node):
         self.get_logger().info(f'Result: {future.result().sum}')
 ```
 
-**Critical warning:** The synchronous `client.call()` method will **silently deadlock** unless `rclpy.spin()` runs on a separate thread. Always prefer `call_async()`.
+**Critical warning:** The synchronous `client.call()` method will **[[learning/notes/quick-context/sil-rated-safety-functions|sil]]ently deadlock** unless `rclpy.spin()` runs on a separate thread. Always prefer `call_async()`.
 
 ### 3. Actions — Long-Running Tasks with Feedback and Cancellation
 

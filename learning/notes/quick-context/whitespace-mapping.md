@@ -2,6 +2,7 @@
 topic: Whitespace Mapping
 created: 2026-02-10
 ---
+> **Related:** [[learning/notes/quick-context/challenger-sale-methodology]] | [[learning/notes/quick-context/meddpicc-qualification-framework]] | [[learning/notes/quick-context/miller-heiman-strategic-selling-lamp]] | [[learning/notes/quick-context/sandler-kare-segmentation]] | [[learning/notes/quick-context/sales-methodology-layering]]
 
 # Whitespace Mapping
 
@@ -134,7 +135,7 @@ Whitespace mapping creates a choice: go wide (many buying centers, few products 
 |---------|---------|
 | More stakeholder relationships | Deeper relationships with fewer |
 | Diversified risk (losing one BC doesn't kill account) | Higher product lock-in per BC |
-| Harder to service many small deployments | Easier to deliver excellence in fewer places |
+| Harder to service many small deployments | Easier to deliver excellence in fewer [[learning/notes/quick-context/3d-printing-filament-types|pla]]ces |
 | Lower switching costs per cell | Higher switching costs (full suite) |
 | May trigger enterprise agreement conversation | May miss cross-department synergies |
 
@@ -251,7 +252,7 @@ Action: Wait for: Procore contract renewal, buyer turnover, or delivery failure
 - **[[quick-context/miller-heiman-strategic-selling-lamp]]** — LAMP account planning uses whitespace analysis as a key input to strategy; the Gold Sheet's "Field of Play Opportunities" draws from whitespace
 - **[[quick-context/post-sale-account-engagement]]** — Post-sale expansion playbooks are triggered by whitespace analysis
 - **[[quick-context/mcdonald-kam-model]]** — Relationship maturity affects which whitespace cells are accessible; Cooperative+ accounts enable cross-BC selling
-- **[[quick-context/meddpicc-qualification-framework]]** — Each whitespace cell becoming Pipeline needs MEDDPICC qualification
+- **[[quick-context/meddpicc-qualification-framework]]** — Each whitespace cell becoming Pipeline needs [[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]] qualification
 - **Total Addressable Market (TAM)** — Whitespace map shows account-level TAM; sum across accounts = expansion TAM
 - **Land-and-Expand** — The go-to-market strategy that whitespace mapping operationalizes
 

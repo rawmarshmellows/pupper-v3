@@ -2,12 +2,13 @@
 topic: AC-to-DC Rectification
 created: 2026-03-29
 ---
+> **Related:** [[learning/notes/micro-context/anode]] | [[learning/notes/micro-context/cathode]] | [[learning/notes/micro-context/diode-rectification]] | [[learning/notes/micro-context/full-bridge-rectifier]] | [[learning/notes/micro-context/reverse-and-forward-bias]]
 
 # AC-to-DC Rectification
 
 > **Related:** [[quick-context/diode]] | [[quick-context/capacitor]] | [[quick-context/electric-current]]
 
-> **TL;DR:** The power grid delivers AC because transformers make it efficient to transmit, but electronics need DC -- so every power supply uses diodes (one-way valves built from PN junctions) to rectify AC into DC, then smoothing capacitors to flatten the ripple into steady voltage.
+> **TL;DR:** The power grid delivers AC because transformers make it efficient to transmit, but electronics need DC -- so every power supply uses [[learning/notes/quick-context/diode|diode]]s (one-way valves built from PN junctions) to rectify AC into DC, then smoothing [[learning/notes/quick-context/capacitor|capacitor]]s to flatten the ripple into steady [[learning/notes/quick-context/voltage|voltage]].
 
 ## The Core Problem
 
@@ -19,9 +20,9 @@ Wall outlets deliver AC that swings positive and negative 50-60 times per second
 |------|------------|
 | **AC (Alternating Current)** | Current that reverses direction periodically (sinusoidal, typically 50-60 Hz). The grid uses AC because transformers can step voltage up for efficient long-distance transmission and down for safe household use. |
 | **DC (Direct Current)** | Current that flows in one constant direction. Batteries produce DC; electronics require DC internally. |
-| **Forward Bias** | Applying positive voltage to the P-side and negative to the N-side of a PN junction. Shrinks the depletion zone and lets current flow, with a ~0.7V drop for silicon diodes. |
+| **[[learning/notes/micro-context/reverse-and-forward-bias|Forward Bias]]** | Applying positive voltage to the P-side and negative to the N-side of a PN junction. Shrinks the depletion zone and lets current flow, with a ~0.7V drop for [[learning/notes/quick-context/sil-rated-safety-functions|sil]]icon diodes. |
 | **Reverse Bias** | Applying voltage in the blocking direction (positive to N-side). Widens the depletion zone and blocks current until breakdown voltage is reached. |
-| **Ripple Voltage** | The residual AC variation on top of the DC output after rectification and filtering. Determined by capacitance, load current, and rectification frequency (RC time constant). |
+| **Ripple Voltage** | The residual AC variation on top of the DC output after rectification and filtering. Determined by [[learning/notes/quick-context/capacitance|capacitance]], load current, and rectification [[learning/notes/quick-context/frequency-and-filtering|frequency]] (RC time constant). |
 
 <details>
 <summary><strong>How It Works</strong></summary>
@@ -150,7 +151,7 @@ The RC time constant (R_load x C) determines how much ripple remains. Bigger cap
 |----------|--------|------|------|
 | **Half-wave** | 1 | Simplest, cheapest | Wastes 50% of AC, more ripple, larger cap needed |
 | **Full-bridge** | 4 | Uses both halves, less ripple, smaller cap | 1.4V total drop (2 diodes always in series), more components |
-| **Synchronous rectification** | 0 (MOSFETs) | Lowest loss (~50mV drop), highest efficiency | Complex gate drive, expensive, used in modern switch-mode supplies |
+| **Synchronous rectification** | 0 ([[learning/notes/micro-context/mosfet|MOSFET]]s) | Lowest loss (~50mV drop), highest efficiency | Complex gate drive, expensive, used in modern switch-mode supplies |
 
 The 1.4V drop matters most at low voltages. Rectifying 120V AC? The 1.4V is negligible (1.2%). Rectifying 5V AC for USB? That 1.4V is a 28% loss -- this is why modern USB chargers use switch-mode topologies with synchronous rectification instead of simple bridge rectifiers.
 
@@ -182,7 +183,7 @@ outlet         to ~7V AC)       (4 diodes)     (smooth)     (steady 5V)
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
+- **How a Computer Works — Index-Spine** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
 
 ### Source Micro-Contexts (Glossary Stubs)
 
@@ -196,7 +197,7 @@ outlet         to ~7V AC)       (4 diodes)     (smooth)     (steady 5V)
 - **[[quick-context/diode]]** -- The component itself: PN junction types, forward voltage drop, Schottky vs silicon, LEDs, Zener, freewheeling diodes.
 - **[[quick-context/capacitor]]** -- Smoothing capacitors fill the ripple dips; RC time constant determines ripple voltage.
 - **[[quick-context/electric-current]]** -- Fundamental concept: what current is, conventional vs electron flow.
-- **[[quick-context/inductor]]** -- Transformers (coupled inductors) are why AC exists on the grid in the first place.
+- **[[quick-context/inductor]]** -- Transformers (coupled [[learning/notes/quick-context/inductor|inductor]]s) are why AC exists on the grid in the first [[learning/notes/quick-context/3d-printing-filament-types|pla]]ce.
 - **[[quick-context/voltage]]** -- Voltage drops across diodes, transformer voltage ratios, why stepping voltage up reduces transmission losses.
 
 </details>

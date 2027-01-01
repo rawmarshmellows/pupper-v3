@@ -2,10 +2,11 @@
 topic: Why Billions of Transistors Don't Need Billions of Volts
 created: 2026-01-26
 ---
+> **Related:** [[learning/notes/micro-context/buck-converter]] | [[learning/notes/micro-context/pwm-pulse-width-modulation]] | [[learning/notes/quick-context/power-watts-joules]] | [[learning/notes/quick-context/electricity-generation]] | [[learning/notes/quick-context/pwm-controller-circuit]]
 
 > **Related:** [[quick-context/transistor]] | [[quick-context/electric-current]] | [[quick-context/transistor-analog-to-digital]] | [[quick-context/fundamental-electronic-parts-index|Parts Index]]
 
-> **TL;DR:** Voltages don't add up across parallel components—only across series components. Since transistors in a chip share the same power supply rails (all connected in parallel to Vdd and GND), each transistor sees the same ~0.65V, not 0.65V × 50 billion. It's the current that adds up, not voltage.
+> **TL;DR:** [[learning/notes/quick-context/voltage|Voltage]]s don't add up across parallel components—only across series components. Since [[learning/notes/quick-context/transistor|transistor]]s in a chip share the same power supply rails (all connected in parallel to Vdd and GND), each transistor sees the same ~0.65V, not 0.65V × 50 billion. It's the current that adds up, not voltage.
 
 # Why Billions of Transistors Don't Need Billions of Volts
 
@@ -206,8 +207,8 @@ THE CURRENT DELIVERY PROBLEM
 
 | Challenge | Why It's Hard | Solution |
 |-----------|---------------|----------|
-| Resistance in power delivery | Even tiny resistance × huge current = significant voltage drop | Wide copper planes, many parallel paths |
-| Sudden current changes | Transistors switching creates current spikes | [[quick-context/capacitor|Decoupling capacitors]] everywhere |
+| Resistance in power delivery | Even tiny resistance × huge current = significant voltage drop | Wide copper [[learning/notes/quick-context/3d-printing-filament-types|pla]]nes, many parallel paths |
+| Sudden current changes | Transistors switching creates current [[learning/notes/micro-context/spi|spi]]kes | [[quick-context/capacitor|Decoupling capacitors]] everywhere |
 | Heat from I²R losses | 100A through any resistance generates serious heat | Low-resistance materials, spreading current across many pins |
 | Voltage tolerance | Transistors at 0.65V have very little margin for error | Precision voltage regulators, on-die monitoring |
 
@@ -314,7 +315,7 @@ THE MATH THAT MATTERS:
 <details>
 <summary><strong>Peripheral Knowledge</strong></summary>
 
-- **[[learning/notes/index/how-a-computer-works-index|How a Computer Works — Index-Spine]]** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
+- **How a Computer Works — Index-Spine** — the end-to-end ladder from electricity to code executing; this note is one rung of it.
 
 - **[[quick-context/transistor]]** — How individual transistors work. Each one switches between conducting and non-conducting based on gate voltage, drawing current when active.
 
@@ -322,11 +323,11 @@ THE MATH THAT MATTERS:
 
 - **[[quick-context/transistor-analog-to-digital]]** — Why modern chips use such low voltages (~0.65V). Lower voltage reduces power consumption and allows smaller transistors, but makes power delivery harder.
 
-- **[[quick-context/pcb-chip-transistor-hierarchy]]** — How power is delivered from PCB through package substrate to the die. Each level has dedicated power planes.
+- **[[quick-context/pcb-chip-transistor-hierarchy]]** — How power is delivered from [[learning/notes/quick-context/pcb-printed-circuit-board|PCB]] through package [[learning/notes/quick-context/substrate-ic-packaging|substrate]] to the die. Each level has dedicated power planes.
 
 - **Ohm's Law (V = IR)** — The fundamental relationship. At high currents, even tiny resistances cause significant voltage drops.
 
-- **Power Delivery Networks** — The engineering discipline of getting stable voltage to billions of transistors. Involves voltage regulators, decoupling capacitors, and careful resistance management.
+- **Power Delivery Networks** — The engineering discipline of getting stable voltage to billions of transistors. Involves voltage regulators, [[learning/notes/micro-context/decoupling-capacitor|decoupling capacitor]]s, and careful resistance management.
 
 </details>
 
@@ -365,7 +366,7 @@ THE MATH THAT MATTERS:
 - After 90% efficiency: 180W × 0.9 = 162W available
 - Output current: 162W / 0.6V = 270A
 
-This illustrates why power delivery is so challenging at low voltages—the same power requires much higher current, which is why VRMs use massive inductors and MOSFETs to handle these currents. See: Concrete Example (Voltage Regulator Module).
+This illustrates why power delivery is so challenging at low voltages—the same power requires much higher current, which is why VRMs use massive [[learning/notes/quick-context/inductor|inductor]]s and [[learning/notes/micro-context/mosfet|MOSFET]]s to handle these currents. See: Concrete Example (Voltage Regulator Module).
 </details>
 
 </details>

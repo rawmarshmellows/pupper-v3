@@ -1,3 +1,4 @@
+> **Related:** [[learning/notes/quick-context/challenger-sale-methodology]] | [[learning/notes/quick-context/meddpicc-qualification-framework]] | [[learning/notes/quick-context/miller-heiman-strategic-selling-lamp]] | [[learning/notes/quick-context/sandler-kare-segmentation]] | [[learning/notes/quick-context/sales-methodology-layering]]
 # Existing Account Management Playbook
 
 > A step-by-step guide for managing and growing accounts using KARE Segmentation as the primary classification, synthesized with Miller Heiman LAMP, McDonald KAM Model, Challenger methodology, and Post-Sale Engagement frameworks.
@@ -6,7 +7,7 @@
 
 ## How to Use This Playbook
 
-This playbook is designed to be followed sequentially for each account, then maintained through regular rituals. Work through Steps 1-6 when onboarding a new account or taking over an existing one, then use the Ongoing Rituals section to maintain momentum.
+This [[learning/notes/quick-context/3d-printing-filament-types|pla]]ybook is designed to be followed sequentially for each account, then maintained through regular rituals. Work through Steps 1-6 when onboarding a new account or taking over an existing one, then use the Ongoing Rituals section to maintain momentum.
 
 **Linked Databases:** This playbook works with several database templates (imported separately as CSVs). Link them to your account pages for full functionality.
 
@@ -65,7 +66,7 @@ This playbook is designed to be followed sequentially for each account, then mai
 
 ### 1.3 Engagement Levels by KARE Segment
 
-| Segment | Named CSM | Touchpoint Frequency | QBR Frequency | Typical Time % |
+| Segment | Named CSM | Touchpoint [[learning/notes/quick-context/frequency-and-filtering|Frequency]] | QBR Frequency | Typical Time % |
 |---|---|---|---|---|
 | KEEP | Dedicated | Monthly | Quarterly | 20-30% |
 | ATTAIN | AE-owned | Prospecting cadence | N/A (pre-sale) | 20-30% |
@@ -101,7 +102,7 @@ VALUE           │    MAINTAIN     │    GROWTH       │
 
 - **KEEP accounts** land in Protect (high value, defend) or Maintain (low value, efficient)
 - **EXPAND accounts** land in Strategic (high value + potential) or Growth (low value but high potential)
-- **ATTAIN/RECAPTURE** are pre-sale motions—use sales qualification (MEDDPICC) instead
+- **ATTAIN/RECAPTURE** are pre-sale motions—use sales qualification ([[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]]) instead
 
 **Decision flow:**
 1. **First:** Assign KARE category (portfolio motion)
@@ -373,7 +374,7 @@ Anticipate pushback scenarios:
 ### Usage Risks
 - Login frequency declining
 - Feature adoption stalled
-- Support ticket volume spiking
+- Support ticket volume [[learning/notes/micro-context/spi|spi]]king
 - Key users not engaging
 
 ### Competitive Risks

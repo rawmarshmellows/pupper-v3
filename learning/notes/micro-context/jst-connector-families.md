@@ -14,7 +14,7 @@ updated: 2026-03-27
 
 - Each JST series defines a specific pin pitch (distance between contacts), which determines the connector's size, current capacity, and compatible housings.
 - The wire-side housing crimps onto pre-stripped wires and snaps onto the board-side header (through-hole or SMT).
-- Locking series (GH, XH, VH) have a plastic tab that clicks over a ridge on the header, requiring deliberate release — non-locking series rely on friction alone.
+- Locking series (GH, XH, VH) have a [[learning/notes/quick-context/3d-printing-filament-types|pla]]stic tab that clicks over a ridge on the header, requiring deliberate release — non-locking series rely on friction alone.
 
 ```
 Pitch    Series   Lock?  Current  Common Use

@@ -2,6 +2,7 @@
 topic: Absolute Orientation
 created: 2026-04-04
 ---
+> **Related:** [[learning/notes/micro-context/homogeneous-transformation-matrix]] | [[learning/notes/quick-context/similarity-transform]] | [[learning/notes/quick-context/helmert-transform]] | [[learning/notes/quick-context/singular-value-decomposition]] | [[learning/notes/quick-context/covariance-matrix]]
 
 # Absolute Orientation Problem
 
@@ -39,7 +40,7 @@ The key insight (shared by all closed-form methods) is that translation decouple
 | Method | Year | Rotation Representation | Handles Scale? | Key Matrix |
 |--------|------|------------------------|----------------|------------|
 | **Horn** | 1987 | Unit quaternion | Yes | $4 \times 4$ symmetric $N$ |
-| **Arun et al.** | 1987 | SVD of cross-covariance | No (rigid only) | $3 \times 3$ cross-covariance $H$ |
+| **Arun et al.** | 1987 | [[learning/notes/quick-context/singular-value-decomposition|SVD]] of cross-covariance | No (rigid only) | $3 \times 3$ cross-covariance $H$ |
 | **Umeyama** | 1991 | SVD with scale correction | Yes | $3 \times 3$ cross-covariance $H$ |
 
 Umeyama's extension fixed a flaw in Arun's method where the [[quick-context/singular-value-decomposition|SVD]] could produce a reflection (determinant $-1$) instead of a proper rotation -- most obviously with coplanar points, but also with severely noisy data in general. Arun's ad-hoc fix of flipping a column of $U$ does not always yield the correct least-squares solution; Umeyama provided a principled correction using $\det(V)\det(U)$.
@@ -118,7 +119,7 @@ $$\mathbf{t} = \bar{\mathbf{q}} - s R \, \bar{\mathbf{p}}$$
 
 | Scenario | Minimum Points | Why |
 |----------|---------------|-----|
-| Rigid (6 DOF: 3 rotation + 3 translation) | 3 non-collinear | 3 points define a plane, giving 9 equations for 6 unknowns |
+| Rigid (6 DOF: 3 rotation + 3 translation) | 3 non-collinear | 3 points define a [[learning/notes/quick-context/3d-printing-filament-types|pla]]ne, giving 9 equations for 6 unknowns |
 | [[quick-context/similarity-transform|Similarity]] (7 DOF: + scale) | 3 non-collinear | Scale adds 1 DOF but 3 points still provide enough constraints |
 | Robust estimation | 5+ recommended | Redundancy allows outlier detection and error estimation |
 
@@ -269,7 +270,7 @@ print(f"RMS error: {np.sqrt(np.mean(residuals**2)):.4f} m")
 <details>
 <summary><strong>Peripheral Knowledge</strong> -- Related topics to explore</summary>
 
-- **[[quick-context/helmert-transform|Helmert Transform]]** -- The 7-parameter similarity transformation (3 rotation + 3 translation + 1 scale) that is the direct solution to the absolute orientation problem
+- **[[quick-context/helmert-transform|Helmert Transform]]** -- The 7-parameter [[learning/notes/quick-context/similarity-transform|similarity transform]]ation (3 rotation + 3 translation + 1 scale) that is the direct solution to the absolute orientation problem
 - **[[quick-context/similarity-transform|Similarity Transform]]** -- The class of geometric transformations (preserving shape but not size) that absolute orientation recovers
 - **[[quick-context/singular-value-decomposition|Singular Value Decomposition]]** -- The matrix factorization at the heart of the Arun/Umeyama solution methods
 - **[[quick-context/covariance-matrix|Covariance Matrix]]** -- The cross-covariance matrix $H$ between centered point sets is the key intermediate quantity in the SVD solution

@@ -2,6 +2,7 @@
 topic: Challenger Sale Methodology
 created: 2026-02-10
 ---
+> **Related:** [[learning/notes/quick-context/meddpicc-qualification-framework]] | [[learning/notes/quick-context/miller-heiman-strategic-selling-lamp]] | [[learning/notes/quick-context/sandler-kare-segmentation]] | [[learning/notes/quick-context/sales-methodology-layering]] | [[learning/notes/quick-context/mcdonald-kam-model]]
 
 # Challenger Sale Methodology
 
@@ -137,7 +138,7 @@ Challenger's emphasis on "constructive tension" creates a fine line:
 **Scenario:** Selling security monitoring software to a mid-market retailer.
 
 **Traditional Relationship Builder Approach:**
-> "I'd love to learn about your security challenges. What are your priorities this year? Our platform has X, Y, Z features. Would you like a demo?"
+> "I'd love to learn about your security challenges. What are your priorities this year? Our [[learning/notes/quick-context/3d-printing-filament-types|pla]]tform has X, Y, Z features. Would you like a demo?"
 
 **Challenger Approach:**
 
@@ -162,9 +163,9 @@ The Challenger pitch never asked "what are your priorities?"—it *told* the cus
 <details>
 <summary><strong>Peripheral Knowledge</strong> — Related topics to explore</summary>
 
-- **[[quick-context/meddpicc-qualification-framework]]** — Use MEDDPICC to qualify whether the deal is worth pursuing; use Challenger to shape how you pursue it
+- **[[quick-context/meddpicc-qualification-framework]]** — Use [[learning/notes/quick-context/meddpicc-qualification-framework|MEDDPICC]] to qualify whether the deal is worth pursuing; use Challenger to shape how you pursue it
 - **[[quick-context/miller-heiman-strategic-selling-lamp]]** — LAMP identifies stakeholders; Challenger's "Tailor" pillar customizes the insight message per stakeholder
-- **SPIN Selling** — Neil Rackham's methodology focused on questioning; Challenger shifts from questioning to teaching
+- **[[learning/notes/micro-context/spi|SPI]]N Selling** — Neil Rackham's methodology focused on questioning; Challenger shifts from questioning to teaching
 - **The Challenger Customer** — The sequel book applying Challenger principles to mobilizing customer buying groups
 - **Insight Selling** — Broader category that includes Challenger; emphasizes leading with ideas rather than products
 

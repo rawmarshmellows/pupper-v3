@@ -3,6 +3,7 @@ term: CNC Milling
 created: 2026-01-27
 updated: 2026-03-27
 ---
+> **Related:** [[learning/notes/micro-context/cnc-process-selection]] | [[learning/notes/micro-context/cnc-turning]] | [[learning/notes/quick-context/cnc-machining]] | [[learning/notes/micro-context/edm-machining]] | [[learning/notes/micro-context/thread-pitch-screws]]
 
 # CNC Milling
 
@@ -12,7 +13,7 @@ updated: 2026-03-27
 
 ## How It Works
 
-- A rotating multi-edge cutter (end mill) is mounted in a motorized spindle that spins at thousands of RPM.
+- A rotating multi-edge cutter (end mill) is mounted in a motorized [[learning/notes/micro-context/spi|spi]]ndle that spins at thousands of RPM.
 - The CNC controller moves either the spindle or the workpiece table along X, Y, and Z axes according to G-code.
 - Each pass removes a thin layer of material as chips, gradually carving the programmed geometry from the block.
 

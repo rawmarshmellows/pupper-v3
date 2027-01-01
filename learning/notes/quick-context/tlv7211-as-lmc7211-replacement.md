@@ -2,6 +2,7 @@
 topic: TLV7211 / TLV7211A as an LMC7211-N Replacement
 created: 2026-06-07
 ---
+> **Related:** [[learning/notes/micro-context/common-mode-rejection-ratio]] | [[learning/notes/micro-context/input-bias-current]] | [[learning/notes/micro-context/input-common-mode-range]] | [[learning/notes/micro-context/input-offset-voltage]] | [[learning/notes/micro-context/open-loop-voltage-gain]]
 
 # Can the TLV7211 / TLV7211A Replace the LMC7211-N?
 
@@ -9,11 +10,11 @@ created: 2026-06-07
 >
 > **Parts compared:** [LMC7211-N (TI/National) — local PDF](lmc7211-n.pdf) vs **TLV7211 / TLV7211A** (TI) — [datasheet PDF](tlv7211.pdf). Checklist source: [[quick-context/comparator-specification#choosing-a-replacement|comparator-specification → Choosing a Replacement]].
 
-> **TL;DR:** **Yes — unconditionally.** The TLV7211 is TI's own re-named, *spec-identical* successor to the National-Semiconductor **LMC7211-N**: same 2.7–15 V range, same 16 V absolute max, same 7 µA, same 420/450 ns delay, the same 4.x electrical tables line for line — and the **same pinout in both SOT23-5 and SOIC-8**. It's a true drop-in in either package, no recheck needed. The *one* thing to get right is the **offset grade**: the 5 mV part is the **TLV7211A** (the "A" is the *better* grade), and the 15 mV part is the plain **TLV7211** — the reverse of what a careless reader guesses. (Bonus: TLV7211 adds a smaller SC70 package and documents an internal power-on-reset.)
+> **TL;DR:** **Yes — unconditionally.** The TLV7211 is TI's own re-named, *spec-identical* successor to the National-Semiconductor **LMC7211-N**: same 2.7–15 V range, same 16 V absolute max, same 7 µA, same 420/450 ns delay, the same 4.x electrical tables line for line — and the **same pinout in both SOT23-5 and SOIC-8**. It's a true drop-in in either package, no recheck needed. The *one* thing to get right is the **offset grade**: the 5 mV part is the **TLV7211A** (the "A" is the *better* grade), and the 15 mV part is the [[learning/notes/quick-context/3d-printing-filament-types|pla]]in **TLV7211** — the reverse of what a careless reader guesses. (Bonus: TLV7211 adds a smaller SC70 package and documents an internal power-on-reset.)
 
 ## The Core Problem: The Easiest Replacement Is the Vendor's Own Rename
 
-When a part comes from a *legacy* product line (here, National Semiconductor, which TI acquired in 2011), the manufacturer usually re-releases the identical silicon under its own naming scheme. That successor is the safest possible second-source: same die, same datasheet numbers, same footprint — a guaranteed drop-in rather than a *candidate* you must vet spec-by-spec. The only traps are administrative: a **renamed grade suffix** you can misread, and quietly-added options. This is the opposite end of the spectrum from a true *cross-vendor* swap like the [[quick-context/mcp6541-as-lmc7211-replacement|MCP6541]], which shares the footprint but trades away half the specs.
+When a part comes from a *legacy* product line (here, National Semiconductor, which TI acquired in 2011), the manufacturer usually re-releases the identical [[learning/notes/quick-context/sil-rated-safety-functions|sil]]icon under its own naming scheme. That successor is the safest possible second-source: same die, same datasheet numbers, same footprint — a guaranteed drop-in rather than a *candidate* you must vet spec-by-spec. The only traps are administrative: a **renamed grade suffix** you can misread, and quietly-added options. This is the opposite end of the spectrum from a true *cross-vendor* swap like the [[quick-context/mcp6541-as-lmc7211-replacement|MCP6541]], which shares the footprint but trades away half the specs.
 
 ## 5 Essential Terms
 
@@ -115,9 +116,9 @@ The interesting tension here isn't a performance trade — there is none — it'
 | Hidden detail | Why it bites | What to do |
 |---|---|---|
 | **Grade-suffix inversion** | "TLV7211" *looks* like the base/best part, but the unsuffixed name is the **15 mV** grade; the **A** is the 5 mV grade. | Map by *offset number*, not by which name looks "plain." 5 mV → TLV7211**A**. |
-| **Documented POR** | The TLV7211 explicitly holds OUT low for ~200 µs during supply ramp. In 99% of designs this is benign or helpful, but a circuit that sampled the output *during* power-up could see different behavior. | Confirm nothing reads the comparator output in the first ~200 µs after the rail crosses 1.7 V. |
+| **Documented POR** | The TLV7211 explicitly holds OUT low for ~200 µs during supply ramp. In 99% of designs this is benign or helpful, but a circuit that sampled the output *during* power-up could see different behavior. | Confirm nothing reads the [[learning/notes/quick-context/comparator|comparator]] output in the first ~200 µs after the rail crosses 1.7 V. |
 
-Contrast this with the **cross-vendor** case. The [[quick-context/mcp6541-as-lmc7211-replacement|MCP6541]] also fits the SOT23-5 footprint, but it is a *different* design that trades the LMC7211's 15 V range and 450 ns speed for 10× lower current and built-in hysteresis — a swap that's valid only inside a narrow envelope. The TLV7211 has no such envelope: it *is* the LMC7211. This is the spectrum of "replacement":
+Contrast this with the **cross-vendor** case. The [[quick-context/mcp6541-as-lmc7211-replacement|MCP6541]] also fits the SOT23-5 footprint, but it is a *different* design that trades the LMC7211's 15 V range and 450 ns speed for 10× lower current and built-in [[learning/notes/micro-context/schmitt-trigger-hysteresis|hysteresis]] — a swap that's valid only inside a narrow envelope. The TLV7211 has no such envelope: it *is* the LMC7211. This is the spectrum of "replacement":
 
 ```
 THE REPLACEMENT SPECTRUM
@@ -161,7 +162,7 @@ So a 3.0 V battery monitor built on the 5 mV LMC7211-N (the spec note's worked c
 
 - **[[quick-context/mcp6541-as-lmc7211-replacement]]** — The *cross-vendor* counterpart: a Microchip part that shares the LMC7211 footprint but is only a *conditional* swap. Read both together to see the full "drop-in → functional-equivalent" spectrum.
 
-- **[[quick-context/comparator]]** — How a comparator works (differential pair, push-pull output, hysteresis). Explains *why* identical 4.x specs mean identical silicon behavior.
+- **[[quick-context/comparator]]** — How a comparator works ([[learning/notes/quick-context/differential-pair|differential pair]], [[learning/notes/micro-context/push-pull-vs-open-drain|push-pull]] output, hysteresis). Explains *why* identical 4.x specs mean identical silicon behavior.
 
 - **Part renaming after acquisitions** — A reusable lesson: when a vendor buys a line (TI ← National, here), the safest second-source is usually the acquirer's own re-released equivalent. Always map *grades by number*, since suffix conventions change.
 

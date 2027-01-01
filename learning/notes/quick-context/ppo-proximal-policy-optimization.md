@@ -2,6 +2,7 @@
 topic: PPO (Proximal Policy Optimization)
 created: 2026-03-13
 ---
+> **Related:** [[learning/notes/quick-context/ros2-architecture]] | [[learning/notes/quick-context/preempt-rt]] | [[learning/notes/quick-context/preempt-rt-ros2-plc-replacement]] | [[learning/notes/quick-context/pupper-v3-labs]] | [[learning/notes/quick-context/robot-cell-integration-best-practices]]
 
 # PPO (Proximal Policy Optimization)
 
